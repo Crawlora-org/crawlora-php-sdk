@@ -421,6 +421,30 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        '7brew-store-reviews' => [
+            'id' => '7brew-store-reviews',
+            'method' => 'GET',
+            'path' => '/7brew/store-reviews',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         '7now-catalog' => [
             'id' => '7now-catalog',
             'method' => 'GET',
@@ -2972,6 +2996,122 @@ final class Operations
             'path' => '/allbirds/store',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'allrecipes-categories' => [
+            'id' => 'allrecipes-categories',
+            'method' => 'GET',
+            'path' => '/allrecipes/categories',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'allrecipes-cuisines' => [
+            'id' => 'allrecipes-cuisines',
+            'method' => 'GET',
+            'path' => '/allrecipes/cuisines',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'allrecipes-recipe' => [
+            'id' => 'allrecipes-recipe',
+            'method' => 'GET',
+            'path' => '/allrecipes/recipe',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'allrecipes-search' => [
+            'id' => 'allrecipes-search',
+            'method' => 'GET',
+            'path' => '/allrecipes/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'allrecipes-taxonomy' => [
+            'id' => 'allrecipes-taxonomy',
+            'method' => 'GET',
+            'path' => '/allrecipes/taxonomy',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -8461,6 +8601,15 @@ final class Operations
                         'lu',
                         'be-fr',
                         'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
                     ],
                 ],
                 [
@@ -8491,6 +8640,122 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'autoscout24-facets' => [
+            'id' => 'autoscout24-facets',
+            'method' => 'GET',
+            'path' => '/autoscout24/facets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'com',
+                        'de',
+                        'at',
+                        'it',
+                        'fr',
+                        'es',
+                        'nl',
+                        'lu',
+                        'be-fr',
+                        'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
+                    ],
+                ],
+                [
+                    'name' => 'vehicle_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'car',
+                        'motorbike',
+                        'caravan',
+                        'transporter',
+                        'trailer',
+                    ],
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'A',
+                        'B',
+                        'D',
+                        'E',
+                        'F',
+                        'I',
+                        'L',
+                        'NL',
+                    ],
+                ],
+                [
+                    'name' => 'price_from',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'price_to',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'year_from',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'fuel',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'body',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'offer',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'autoscout24-filters' => [
             'id' => 'autoscout24-filters',
             'method' => 'GET',
@@ -8512,6 +8777,27 @@ final class Operations
                         'lu',
                         'be-fr',
                         'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
+                    ],
+                ],
+                [
+                    'name' => 'vehicle_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'car',
+                        'motorbike',
+                        'caravan',
+                        'transporter',
+                        'trailer',
                     ],
                 ],
             ],
@@ -8547,6 +8833,15 @@ final class Operations
                         'lu',
                         'be-fr',
                         'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
                     ],
                 ],
                 [
@@ -8592,6 +8887,27 @@ final class Operations
                         'lu',
                         'be-fr',
                         'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
+                    ],
+                ],
+                [
+                    'name' => 'vehicle_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'car',
+                        'motorbike',
+                        'caravan',
+                        'transporter',
+                        'trailer',
                     ],
                 ],
             ],
@@ -8627,6 +8943,27 @@ final class Operations
                         'lu',
                         'be-fr',
                         'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
+                    ],
+                ],
+                [
+                    'name' => 'vehicle_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'car',
+                        'motorbike',
+                        'caravan',
+                        'transporter',
+                        'trailer',
                     ],
                 ],
                 [
@@ -8668,6 +9005,27 @@ final class Operations
                         'lu',
                         'be-fr',
                         'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
+                    ],
+                ],
+                [
+                    'name' => 'vehicle_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'car',
+                        'motorbike',
+                        'caravan',
+                        'transporter',
+                        'trailer',
                     ],
                 ],
                 [
@@ -8830,6 +9188,7 @@ final class Operations
                         'L',
                         'M',
                         'O',
+                        'T',
                     ],
                 ],
                 [
@@ -8868,17 +9227,6 @@ final class Operations
                     'name' => 'body',
                     'in' => 'query',
                     'type' => 'string',
-                    'enum' => [
-                        '1',
-                        '2',
-                        '3',
-                        '4',
-                        '5',
-                        '6',
-                        '7',
-                        '12',
-                        '13',
-                    ],
                 ],
                 [
                     'name' => 'body_color',
@@ -9145,6 +9493,56 @@ final class Operations
                     'type' => 'boolean',
                 ],
                 [
+                    'name' => 'beds_from',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'beds_to',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'beds',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'axles',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'gross_weight_from',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'gross_weight_to',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'wheelbase_from',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'wheelbase_to',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'length_from',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'length_to',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
                     'name' => 'sort',
                     'in' => 'query',
                     'type' => 'string',
@@ -9188,6 +9586,65 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'autoscout24-similar' => [
+            'id' => 'autoscout24-similar',
+            'method' => 'GET',
+            'path' => '/autoscout24/similar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'com',
+                        'de',
+                        'at',
+                        'it',
+                        'fr',
+                        'es',
+                        'nl',
+                        'lu',
+                        'be-fr',
+                        'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
+                    ],
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'autoscout24-suggest' => [
             'id' => 'autoscout24-suggest',
             'method' => 'GET',
@@ -9209,6 +9666,15 @@ final class Operations
                         'lu',
                         'be-fr',
                         'be-nl',
+                        'pl',
+                        'hu',
+                        'bg',
+                        'ro',
+                        'cz',
+                        'hr',
+                        'se',
+                        'tr',
+                        'ua',
                     ],
                 ],
                 [
@@ -12020,6 +12486,42 @@ final class Operations
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'billing-me-spend-controls' => [
+            'id' => 'billing-me-spend-controls',
+            'method' => 'GET',
+            'path' => '/billing/me/spend-controls',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'billing-me-spend-controls-update' => [
+            'id' => 'billing-me-spend-controls-update',
+            'method' => 'PUT',
+            'path' => '/billing/me/spend-controls',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'request',
+            'bodyRequired' => true,
             'consumes' => [
                 'application/json',
             ],
@@ -15705,6 +16207,151 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'booksy-business-review-photos' => [
+            'id' => 'booksy-business-review-photos',
+            'method' => 'GET',
+            'path' => '/booksy/business-review-photos',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'au',
+                        'br',
+                        'ca',
+                        'cl',
+                        'co',
+                        'de',
+                        'es',
+                        'fr',
+                        'gb',
+                        'ie',
+                        'it',
+                        'mx',
+                        'nl',
+                        'pl',
+                        'pt',
+                        'us',
+                        'za',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'booksy-business-reviews' => [
+            'id' => 'booksy-business-reviews',
+            'method' => 'GET',
+            'path' => '/booksy/business-reviews',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'au',
+                        'br',
+                        'ca',
+                        'cl',
+                        'co',
+                        'de',
+                        'es',
+                        'fr',
+                        'gb',
+                        'ie',
+                        'it',
+                        'mx',
+                        'nl',
+                        'pl',
+                        'pt',
+                        'us',
+                        'za',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newest',
+                        'oldest',
+                        'highest_rated',
+                        'lowest_rated',
+                    ],
+                ],
+                [
+                    'name' => 'rating',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'staffer_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'booksy-businesses' => [
             'id' => 'booksy-businesses',
@@ -27654,6 +28301,810 @@ final class Operations
                 'cursor',
             ],
         ],
+        'courtyard-asset' => [
+            'id' => 'courtyard-asset',
+            'method' => 'GET',
+            'path' => '/courtyard/asset',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'proof_of_integrity',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'view',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'product',
+                        'native',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-asset-estimate' => [
+            'id' => 'courtyard-asset-estimate',
+            'method' => 'GET',
+            'path' => '/courtyard/asset/estimate',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'proof_of_integrity',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-asset-transactions' => [
+            'id' => 'courtyard-asset-transactions',
+            'method' => 'GET',
+            'path' => '/courtyard/asset/transactions',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'proof_of_integrity',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-ownership' => [
+            'id' => 'courtyard-ownership',
+            'method' => 'GET',
+            'path' => '/courtyard/assets/ownership',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'owner',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'wallet_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'internal',
+                        'external',
+                        'both',
+                    ],
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'courtyard-collection-attributes' => [
+            'id' => 'courtyard-collection-attributes',
+            'method' => 'GET',
+            'path' => '/courtyard/collections/attributes',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'collection',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-events' => [
+            'id' => 'courtyard-events',
+            'method' => 'GET',
+            'path' => '/courtyard/events',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-event' => [
+            'id' => 'courtyard-event',
+            'method' => 'GET',
+            'path' => '/courtyard/events/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-leaderboard' => [
+            'id' => 'courtyard-leaderboard',
+            'method' => 'GET',
+            'path' => '/courtyard/leaderboard',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-market' => [
+            'id' => 'courtyard-market',
+            'method' => 'GET',
+            'path' => '/courtyard/marketplace',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-activity' => [
+            'id' => 'courtyard-activity',
+            'method' => 'GET',
+            'path' => '/courtyard/marketplace/activity',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'tx_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sale',
+                        'mint',
+                        'transfer',
+                    ],
+                ],
+                [
+                    'name' => 'user',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'exclude_user',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'courtyard-market-facet-values' => [
+            'id' => 'courtyard-market-facet-values',
+            'method' => 'POST',
+            'path' => '/courtyard/marketplace/facet-values',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'body',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-recently-listed' => [
+            'id' => 'courtyard-recently-listed',
+            'method' => 'GET',
+            'path' => '/courtyard/marketplace/recently-listed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-market-search' => [
+            'id' => 'courtyard-market-search',
+            'method' => 'POST',
+            'path' => '/courtyard/marketplace/search',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'body',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-transaction' => [
+            'id' => 'courtyard-transaction',
+            'method' => 'GET',
+            'path' => '/courtyard/marketplace/transactions/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tx_hash',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-packs' => [
+            'id' => 'courtyard-packs',
+            'method' => 'GET',
+            'path' => '/courtyard/packs',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-pack-catalog' => [
+            'id' => 'courtyard-pack-catalog',
+            'method' => 'GET',
+            'path' => '/courtyard/packs/catalog',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'pulls24h',
+                    ],
+                ],
+                [
+                    'name' => 'view',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'card',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-pack' => [
+            'id' => 'courtyard-pack',
+            'method' => 'GET',
+            'path' => '/courtyard/packs/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'view',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'product',
+                        'native',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-pack-pulls' => [
+            'id' => 'courtyard-pack-pulls',
+            'method' => 'GET',
+            'path' => '/courtyard/packs/pulls',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-pack-stock' => [
+            'id' => 'courtyard-pack-stock',
+            'method' => 'GET',
+            'path' => '/courtyard/packs/stock',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-price-guide' => [
+            'id' => 'courtyard-price-guide',
+            'method' => 'GET',
+            'path' => '/courtyard/prices',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-price-card' => [
+            'id' => 'courtyard-price-card',
+            'method' => 'GET',
+            'path' => '/courtyard/prices/card',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'card',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'grade',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-price-categories' => [
+            'id' => 'courtyard-price-categories',
+            'method' => 'GET',
+            'path' => '/courtyard/prices/categories',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'courtyard-price-category' => [
+            'id' => 'courtyard-price-category',
+            'method' => 'GET',
+            'path' => '/courtyard/prices/category',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'grader',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'price_desc',
+                        'price_asc',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'courtyard-price-search' => [
+            'id' => 'courtyard-price-search',
+            'method' => 'GET',
+            'path' => '/courtyard/prices/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'refine',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'grader',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'relevance',
+                        'sales_desc',
+                        'price_desc',
+                        'price_asc',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'courtyard-price-set' => [
+            'id' => 'courtyard-price-set',
+            'method' => 'GET',
+            'path' => '/courtyard/prices/set',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'grader',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'value',
+                        'traded',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'courtyard-price-sets' => [
+            'id' => 'courtyard-price-sets',
+            'method' => 'GET',
+            'path' => '/courtyard/prices/sets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'courtyard-recent-pulls' => [
+            'id' => 'courtyard-recent-pulls',
+            'method' => 'GET',
+            'path' => '/courtyard/pulls/recent',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'image_metadata',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'lqip',
+                    ],
+                ],
+                [
+                    'name' => 'vending_machine_ids',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'craigslist-areas' => [
             'id' => 'craigslist-areas',
             'method' => 'GET',
@@ -30071,6 +31522,1748 @@ final class Operations
             'bodyParam' => null,
             'bodyRequired' => false,
             'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-browse' => [
+            'id' => 'crunchyroll-browse',
+            'method' => 'GET',
+            'path' => '/crunchyroll/browse',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'sort_by',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'popularity',
+                        'newly_added',
+                        'alphabetical',
+                    ],
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'series',
+                        'movie_listing',
+                        'episode',
+                    ],
+                ],
+                [
+                    'name' => 'categories',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seasonal_tag',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'is_subbed',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'is_dubbed',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'filtered_audio_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'filtered_text_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'n',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'crunchyroll-browse-index' => [
+            'id' => 'crunchyroll-browse-index',
+            'method' => 'GET',
+            'path' => '/crunchyroll/browse-index',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'series',
+                        'movie_listing',
+                        'episode',
+                    ],
+                ],
+                [
+                    'name' => 'categories',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'is_subbed',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'is_dubbed',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-categories' => [
+            'id' => 'crunchyroll-categories',
+            'method' => 'GET',
+            'path' => '/crunchyroll/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-collection' => [
+            'id' => 'crunchyroll-collection',
+            'method' => 'GET',
+            'path' => '/crunchyroll/collection',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'collection_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-episode' => [
+            'id' => 'crunchyroll-episode',
+            'method' => 'GET',
+            'path' => '/crunchyroll/episode',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-episodes' => [
+            'id' => 'crunchyroll-episodes',
+            'method' => 'GET',
+            'path' => '/crunchyroll/episodes',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'season_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'filtered_audio_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'filtered_text_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-home-feed' => [
+            'id' => 'crunchyroll-home-feed',
+            'method' => 'GET',
+            'path' => '/crunchyroll/home-feed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-languages' => [
+            'id' => 'crunchyroll-languages',
+            'method' => 'GET',
+            'path' => '/crunchyroll/languages',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-music-artist-concerts' => [
+            'id' => 'crunchyroll-music-artist-concerts',
+            'method' => 'GET',
+            'path' => '/crunchyroll/music/artist-concerts',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-music-artist-videos' => [
+            'id' => 'crunchyroll-music-artist-videos',
+            'method' => 'GET',
+            'path' => '/crunchyroll/music/artist-videos',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-music-artists' => [
+            'id' => 'crunchyroll-music-artists',
+            'method' => 'GET',
+            'path' => '/crunchyroll/music/artists',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-music-concerts' => [
+            'id' => 'crunchyroll-music-concerts',
+            'method' => 'GET',
+            'path' => '/crunchyroll/music/concerts',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-music-featured' => [
+            'id' => 'crunchyroll-music-featured',
+            'method' => 'GET',
+            'path' => '/crunchyroll/music/featured',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'series_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-music-feed' => [
+            'id' => 'crunchyroll-music-feed',
+            'method' => 'GET',
+            'path' => '/crunchyroll/music/feed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-music-videos' => [
+            'id' => 'crunchyroll-music-videos',
+            'method' => 'GET',
+            'path' => '/crunchyroll/music/videos',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-news' => [
+            'id' => 'crunchyroll-news',
+            'method' => 'GET',
+            'path' => '/crunchyroll/news',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'top_n',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'latest_n',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-objects' => [
+            'id' => 'crunchyroll-objects',
+            'method' => 'GET',
+            'path' => '/crunchyroll/objects',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'preferred_audio_language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-previous-episode' => [
+            'id' => 'crunchyroll-previous-episode',
+            'method' => 'GET',
+            'path' => '/crunchyroll/previous-episode',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'preferred_audio_language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-rating' => [
+            'id' => 'crunchyroll-rating',
+            'method' => 'GET',
+            'path' => '/crunchyroll/rating',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'series',
+                        'movie_listing',
+                        'episode',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-release-calendar' => [
+            'id' => 'crunchyroll-release-calendar',
+            'method' => 'GET',
+            'path' => '/crunchyroll/release-calendar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'from_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'to_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort_by',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newly_added',
+                        'popularity',
+                        'alphabetical',
+                    ],
+                ],
+                [
+                    'name' => 'filtered_audio_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'crunchyroll-search' => [
+            'id' => 'crunchyroll-search',
+            'method' => 'GET',
+            'path' => '/crunchyroll/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'n',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'preferred_audio_language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'crunchyroll-seasonal-tags' => [
+            'id' => 'crunchyroll-seasonal-tags',
+            'method' => 'GET',
+            'path' => '/crunchyroll/seasonal-tags',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-seasons' => [
+            'id' => 'crunchyroll-seasons',
+            'method' => 'GET',
+            'path' => '/crunchyroll/seasons',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'series_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'force_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-series' => [
+            'id' => 'crunchyroll-series',
+            'method' => 'GET',
+            'path' => '/crunchyroll/series',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-series-mapping' => [
+            'id' => 'crunchyroll-series-mapping',
+            'method' => 'GET',
+            'path' => '/crunchyroll/series-mapping',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'series_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-similar' => [
+            'id' => 'crunchyroll-similar',
+            'method' => 'GET',
+            'path' => '/crunchyroll/similar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'n',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'crunchyroll-sitemap-urls' => [
+            'id' => 'crunchyroll-sitemap-urls',
+            'method' => 'GET',
+            'path' => '/crunchyroll/sitemap-urls',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-sitemaps' => [
+            'id' => 'crunchyroll-sitemaps',
+            'method' => 'GET',
+            'path' => '/crunchyroll/sitemaps',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-sub-categories' => [
+            'id' => 'crunchyroll-sub-categories',
+            'method' => 'GET',
+            'path' => '/crunchyroll/sub-categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'crunchyroll-up-next' => [
+            'id' => 'crunchyroll-up-next',
+            'method' => 'GET',
+            'path' => '/crunchyroll/up-next',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'preferred_audio_language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'id-ID',
+                        'de-DE',
+                        'es-419',
+                        'es-ES',
+                        'fr-FR',
+                        'it-IT',
+                        'ko-KR',
+                        'pl-PL',
+                        'pt-BR',
+                        'pt-PT',
+                        'ru-RU',
+                        'ar-SA',
+                        'hi-IN',
+                        'th-TH',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'GB',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
             'produces' => [
                 'application/json',
             ],
@@ -45931,6 +49124,256 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'discord-app' => [
+            'id' => 'discord-app',
+            'method' => 'GET',
+            'path' => '/discord/app',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'app_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'with_localizations',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'discord-app-categories' => [
+            'id' => 'discord-app-categories',
+            'method' => 'GET',
+            'path' => '/discord/app-categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'id',
+                        'da',
+                        'de',
+                        'en-GB',
+                        'en-US',
+                        'es-ES',
+                        'es-419',
+                        'fr',
+                        'hr',
+                        'it',
+                        'lt',
+                        'hu',
+                        'nl',
+                        'no',
+                        'pl',
+                        'pt-BR',
+                        'ro',
+                        'fi',
+                        'sv-SE',
+                        'vi',
+                        'tr',
+                        'cs',
+                        'el',
+                        'bg',
+                        'ru',
+                        'uk',
+                        'hi',
+                        'th',
+                        'zh-CN',
+                        'ja',
+                        'zh-TW',
+                        'ko',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'discord-app-rpc' => [
+            'id' => 'discord-app-rpc',
+            'method' => 'GET',
+            'path' => '/discord/app-rpc',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'app_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'discord-app-similar' => [
+            'id' => 'discord-app-similar',
+            'method' => 'GET',
+            'path' => '/discord/app-similar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'app_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'id',
+                        'da',
+                        'de',
+                        'en-GB',
+                        'en-US',
+                        'es-ES',
+                        'es-419',
+                        'fr',
+                        'hr',
+                        'it',
+                        'lt',
+                        'hu',
+                        'nl',
+                        'no',
+                        'pl',
+                        'pt-BR',
+                        'ro',
+                        'fi',
+                        'sv-SE',
+                        'vi',
+                        'tr',
+                        'cs',
+                        'el',
+                        'bg',
+                        'ru',
+                        'uk',
+                        'hi',
+                        'th',
+                        'zh-CN',
+                        'ja',
+                        'zh-TW',
+                        'ko',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'discord-apps' => [
+            'id' => 'discord-apps',
+            'method' => 'GET',
+            'path' => '/discord/apps',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                        '5',
+                        '6',
+                        '7',
+                        '8',
+                        '9',
+                        '10',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_user_install_command_count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'exclude_apps_with_custom_install_url',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'exclude_non_embedded_apps',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'exclude_embedded_apps_without_primary_entry_point_app_command',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'discord-invite' => [
             'id' => 'discord-invite',
             'method' => 'GET',
@@ -58897,6 +62340,15 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                 ],
+                [
+                    'name' => 'repo',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'main',
+                        'archive',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -58925,6 +62377,15 @@ final class Operations
                     'name' => 'lang',
                     'in' => 'query',
                     'type' => 'string',
+                ],
+                [
+                    'name' => 'repo',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'main',
+                        'archive',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -59035,6 +62496,15 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                 ],
+                [
+                    'name' => 'repo',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'main',
+                        'archive',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -59048,6 +62518,43 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'fdroid-build-status' => [
+            'id' => 'fdroid-build-status',
+            'method' => 'GET',
+            'path' => '/fdroid/build-status',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'build',
+                        'running',
+                        'update',
+                        'deploy',
+                        'publish',
+                        'gpgsign',
+                        'signindex',
+                    ],
+                ],
+                [
+                    'name' => 'package',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fdroid-categories' => [
             'id' => 'fdroid-categories',
             'method' => 'GET',
@@ -59058,6 +62565,15 @@ final class Operations
                     'name' => 'lang',
                     'in' => 'query',
                     'type' => 'string',
+                ],
+                [
+                    'name' => 'repo',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'main',
+                        'archive',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -59076,7 +62592,17 @@ final class Operations
             'method' => 'GET',
             'path' => '/fdroid/licenses',
             'pathParams' => [],
-            'queryParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'repo',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'main',
+                        'archive',
+                    ],
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -59237,6 +62763,64 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fever-plan-places' => [
+            'id' => 'fever-plan-places',
+            'method' => 'GET',
+            'path' => '/fever/plan-places',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'plan_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fever-plan-similar' => [
+            'id' => 'fever-plan-similar',
+            'method' => 'GET',
+            'path' => '/fever/plan-similar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'plan_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'city_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fever-plans' => [
             'id' => 'fever-plans',
             'method' => 'GET',
@@ -59307,6 +62891,26 @@ final class Operations
                         'random',
                         'id',
                     ],
+                ],
+                [
+                    'name' => 'ne_lat',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'ne_lng',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'sw_lat',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'sw_lng',
+                    'in' => 'query',
+                    'type' => 'number',
                 ],
             ],
             'formParams' => [],
@@ -64182,12 +67786,153 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fortnite-emergency-notices' => [
+            'id' => 'fortnite-emergency-notices',
+            'method' => 'GET',
+            'path' => '/fortnite/emergency-notices',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'de',
+                        'es',
+                        'es-419',
+                        'fr',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fortnite-enums' => [
             'id' => 'fortnite-enums',
             'method' => 'GET',
             'path' => '/fortnite/enums',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fortnite-game-content' => [
+            'id' => 'fortnite-game-content',
+            'method' => 'GET',
+            'path' => '/fortnite/game-content',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'key',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'de',
+                        'es',
+                        'es-419',
+                        'fr',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fortnite-game-content-keys' => [
+            'id' => 'fortnite-game-content-keys',
+            'method' => 'GET',
+            'path' => '/fortnite/game-content-keys',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'de',
+                        'es',
+                        'es-419',
+                        'fr',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -64473,6 +68218,198 @@ final class Operations
                     'name' => 'size',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fortnite-news' => [
+            'id' => 'fortnite-news',
+            'method' => 'GET',
+            'path' => '/fortnite/news',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'de',
+                        'es',
+                        'es-419',
+                        'fr',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'battleroyalenewsv2',
+                        'battleroyalenews',
+                        'creativenewsv2',
+                        'creativenews',
+                        'savetheworldnews',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fortnite-playlist-info' => [
+            'id' => 'fortnite-playlist-info',
+            'method' => 'GET',
+            'path' => '/fortnite/playlist-info',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'de',
+                        'es',
+                        'es-419',
+                        'fr',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fortnite-shop-sections' => [
+            'id' => 'fortnite-shop-sections',
+            'method' => 'GET',
+            'path' => '/fortnite/shop-sections',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'de',
+                        'es',
+                        'es-419',
+                        'fr',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fortnite-tournament-info' => [
+            'id' => 'fortnite-tournament-info',
+            'method' => 'GET',
+            'path' => '/fortnite/tournament-info',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'de',
+                        'es',
+                        'es-419',
+                        'fr',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -66575,6 +70512,116 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fresha-search-count' => [
+            'id' => 'fresha-search-count',
+            'method' => 'GET',
+            'path' => '/fresha/search-count',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'distance_max_km',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'service_gender',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'awards',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'treatment_category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'treatment_tag_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'treatment_type_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'verified_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_deals',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_group_appointments',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'availability_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'availability_start_time_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'availability_start_time_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'availability_time_zone',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fresha-search-venues' => [
             'id' => 'fresha-search-venues',
             'method' => 'GET',
@@ -66612,23 +70659,24 @@ final class Operations
                     'type' => 'number',
                 ],
                 [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'distance_max_km',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
                     'name' => 'service_gender',
                     'in' => 'query',
                     'type' => 'string',
-                    'enum' => [
-                        'EVERYONE',
-                        'MALE',
-                        'FEMALE',
-                    ],
                 ],
                 [
                     'name' => 'awards',
                     'in' => 'query',
                     'type' => 'string',
-                    'enum' => [
-                        'BEST_IN_CLASS',
-                        'HIGHLY_RECOMMENDED',
-                    ],
                 ],
                 [
                     'name' => 'treatment_category_id',
@@ -66642,6 +70690,41 @@ final class Operations
                 ],
                 [
                     'name' => 'treatment_type_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'verified_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_deals',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_group_appointments',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'availability_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'availability_start_time_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'availability_start_time_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'availability_time_zone',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -66719,6 +70802,82 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fresha-venue-reviews' => [
+            'id' => 'fresha-venue-reviews',
+            'method' => 'GET',
+            'path' => '/fresha/venue-reviews',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'RELEVANCE',
+                        'LATEST',
+                        'BEST',
+                        'WORST',
+                    ],
+                ],
+                [
+                    'name' => 'ratings',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'reply',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'WITH_REPLY',
+                        'WITHOUT_REPLY',
+                    ],
+                ],
+                [
+                    'name' => 'service_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'employee_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'search',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'first',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
             ],
             'formParams' => [],
@@ -78217,6 +82376,636 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'grabfood-category' => [
+            'id' => 'grabfood-category',
+            'method' => 'GET',
+            'path' => '/grabfood/category',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category_shortcut_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabfood-chain' => [
+            'id' => 'grabfood-chain',
+            'method' => 'GET',
+            'path' => '/grabfood/chain',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'chain_key',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabfood-collections' => [
+            'id' => 'grabfood-collections',
+            'method' => 'GET',
+            'path' => '/grabfood/collections',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabfood-country' => [
+            'id' => 'grabfood-country',
+            'method' => 'GET',
+            'path' => '/grabfood/country',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabfood-cuisines' => [
+            'id' => 'grabfood-cuisines',
+            'method' => 'GET',
+            'path' => '/grabfood/cuisines',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabfood-merchant' => [
+            'id' => 'grabfood-merchant',
+            'method' => 'GET',
+            'path' => '/grabfood/merchant',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'merchant_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabfood-search' => [
+            'id' => 'grabfood-search',
+            'method' => 'GET',
+            'path' => '/grabfood/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'grabmart-categories' => [
+            'id' => 'grabmart-categories',
+            'method' => 'GET',
+            'path' => '/grabmart/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabmart-category' => [
+            'id' => 'grabmart-category',
+            'method' => 'GET',
+            'path' => '/grabmart/category',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabmart-cities' => [
+            'id' => 'grabmart-cities',
+            'method' => 'GET',
+            'path' => '/grabmart/cities',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabmart-home' => [
+            'id' => 'grabmart-home',
+            'method' => 'GET',
+            'path' => '/grabmart/home',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabmart-locales' => [
+            'id' => 'grabmart-locales',
+            'method' => 'GET',
+            'path' => '/grabmart/locales',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabmart-merchant' => [
+            'id' => 'grabmart-merchant',
+            'method' => 'GET',
+            'path' => '/grabmart/merchant',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'merchant_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabmart-products' => [
+            'id' => 'grabmart-products',
+            'method' => 'GET',
+            'path' => '/grabmart/products',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'city',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'shard',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'grabmart-shop' => [
+            'id' => 'grabmart-shop',
+            'method' => 'GET',
+            'path' => '/grabmart/shop',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'grabmart-shops' => [
+            'id' => 'grabmart-shops',
+            'method' => 'GET',
+            'path' => '/grabmart/shops',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'city',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'grailed-categories' => [
             'id' => 'grailed-categories',
             'method' => 'GET',
@@ -81181,6 +85970,23 @@ final class Operations
                     'name' => 'locale',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'de_DE',
+                        'en_GB',
+                        'en_US',
+                        'es_ES',
+                        'es_MX',
+                        'fr_FR',
+                        'it_IT',
+                        'ja_JP',
+                        'ko_KR',
+                        'pl_PL',
+                        'pt_BR',
+                        'ru_RU',
+                        'th_TH',
+                        'zh_TW',
+                        'zh_CN',
+                    ],
                 ],
                 [
                     'name' => 'class',
@@ -81389,6 +86195,77 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'hearthstone-deck' => [
+            'id' => 'hearthstone-deck',
+            'method' => 'GET',
+            'path' => '/hearthstone/deck',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'code',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'wild',
+                        'standard',
+                    ],
+                ],
+                [
+                    'name' => 'hero',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sideboardCards',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'de_DE',
+                        'en_GB',
+                        'en_US',
+                        'es_ES',
+                        'es_MX',
+                        'fr_FR',
+                        'it_IT',
+                        'ja_JP',
+                        'ko_KR',
+                        'pl_PL',
+                        'pt_BR',
+                        'ru_RU',
+                        'th_TH',
+                        'zh_TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'hearthstone-filters' => [
             'id' => 'hearthstone-filters',
             'method' => 'GET',
@@ -81401,6 +86278,879 @@ final class Operations
             'consumes' => [
                 'application/json',
             ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hearthstone-leaderboards' => [
+            'id' => 'hearthstone-leaderboards',
+            'method' => 'GET',
+            'path' => '/hearthstone/leaderboards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'US',
+                        'EU',
+                        'AP',
+                    ],
+                ],
+                [
+                    'name' => 'leaderboardId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'standard',
+                        'wild',
+                        'classic',
+                        'twist',
+                        'arena',
+                        'battlegrounds',
+                        'battlegroundsduo',
+                        'mercenaries',
+                        'undergroundarena',
+                    ],
+                ],
+                [
+                    'name' => 'seasonId',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'de_DE',
+                        'en_GB',
+                        'en_US',
+                        'es_ES',
+                        'es_MX',
+                        'fr_FR',
+                        'it_IT',
+                        'ja_JP',
+                        'ko_KR',
+                        'pl_PL',
+                        'pt_BR',
+                        'ru_RU',
+                        'th_TH',
+                        'zh_TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hearthstone-news' => [
+            'id' => 'hearthstone-news',
+            'method' => 'GET',
+            'path' => '/hearthstone/news',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'pageSize',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'all',
+                        'patchnotes',
+                        'featured',
+                        'esports',
+                    ],
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'de_DE',
+                        'en_GB',
+                        'en_US',
+                        'es_ES',
+                        'es_MX',
+                        'fr_FR',
+                        'it_IT',
+                        'ja_JP',
+                        'ko_KR',
+                        'pl_PL',
+                        'pt_BR',
+                        'ru_RU',
+                        'th_TH',
+                        'zh_TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hemmings-auction' => [
+            'id' => 'hemmings-auction',
+            'method' => 'GET',
+            'path' => '/hemmings/auctions/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'auction',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'state',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sold',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-partner-auctions' => [
+            'id' => 'hemmings-partner-auctions',
+            'method' => 'GET',
+            'path' => '/hemmings/auctions/partners',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-sold-auctions' => [
+            'id' => 'hemmings-sold-auctions',
+            'method' => 'GET',
+            'path' => '/hemmings/auctions/sold',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-catalog' => [
+            'id' => 'hemmings-catalog',
+            'method' => 'GET',
+            'path' => '/hemmings/catalog',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-dealers' => [
+            'id' => 'hemmings-dealers',
+            'method' => 'GET',
+            'path' => '/hemmings/dealers',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'order_by',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'title__asc',
+                        'title__desc',
+                        'inventory_count__desc',
+                        'inventory_count__asc',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hemmings-dealers-by-location' => [
+            'id' => 'hemmings-dealers-by-location',
+            'method' => 'GET',
+            'path' => '/hemmings/dealers/by-location',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'location',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-dealer-showroom' => [
+            'id' => 'hemmings-dealer-showroom',
+            'method' => 'GET',
+            'path' => '/hemmings/dealers/showroom',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-filters' => [
+            'id' => 'hemmings-filters',
+            'method' => 'GET',
+            'path' => '/hemmings/listings/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'metro',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'browse_category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'dealer',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-listing' => [
+            'id' => 'hemmings-listing',
+            'method' => 'GET',
+            'path' => '/hemmings/listings/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'listing',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-search' => [
+            'id' => 'hemmings-search',
+            'method' => 'GET',
+            'path' => '/hemmings/listings/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'metro',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'browse_category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'dealer',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'auction_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'exotics',
+                        'classics',
+                        'muscle-cars',
+                        'trucks-suv',
+                        'motorcycles',
+                        'performance-cars',
+                        'restomods-customs',
+                    ],
+                ],
+                [
+                    'name' => 'transmission_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'auto',
+                        'manual',
+                    ],
+                ],
+                [
+                    'name' => 'seller_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'private_seller',
+                        'dealer',
+                    ],
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'excellent',
+                        'fair',
+                        'good',
+                        'mint',
+                        'project',
+                    ],
+                ],
+                [
+                    'name' => 'listing_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'auction',
+                        'hemmings_auctions_only',
+                        'hemmings_auctions_no_reserve',
+                        'hemmings_auctions_reserve_met',
+                        'classified',
+                        'make_offer',
+                    ],
+                ],
+                [
+                    'name' => 'listing_status',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'available',
+                        'sold',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'zip',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'distance',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '10',
+                        '50',
+                        '100',
+                        '250',
+                        '500',
+                        '1500',
+                    ],
+                ],
+                [
+                    'name' => 'images_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'prices_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'recommended',
+                        'most_popular',
+                        'newest',
+                        'oldest',
+                        'price_asc',
+                        'price_desc',
+                        'year_asc',
+                        'year_desc',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '30',
+                        '60',
+                        '90',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hemmings-sold-classifieds' => [
+            'id' => 'hemmings-sold-classifieds',
+            'method' => 'GET',
+            'path' => '/hemmings/listings/sold',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-metros' => [
+            'id' => 'hemmings-metros',
+            'method' => 'GET',
+            'path' => '/hemmings/metros',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-parts-filters' => [
+            'id' => 'hemmings-parts-filters',
+            'method' => 'GET',
+            'path' => '/hemmings/parts/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sub_category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'listing_seller_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seller_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'dealer',
+                        'private_seller',
+                    ],
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'New',
+                        'New Old Stock',
+                        'Refurbished',
+                        'Used',
+                    ],
+                ],
+                [
+                    'name' => 'is_buynow',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-part' => [
+            'id' => 'hemmings-part',
+            'method' => 'GET',
+            'path' => '/hemmings/parts/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-parts' => [
+            'id' => 'hemmings-parts',
+            'method' => 'GET',
+            'path' => '/hemmings/parts/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sub_category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'listing_seller_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seller_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'dealer',
+                        'private_seller',
+                    ],
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'New',
+                        'New Old Stock',
+                        'Refurbished',
+                        'Used',
+                    ],
+                ],
+                [
+                    'name' => 'is_buynow',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'recommended',
+                        'date_new_to_old',
+                        'date_old_to_new',
+                        'price_low_to_high',
+                        'price_high_to_low',
+                        'price_shipping_low_to_high',
+                        'price_shipping_high_to_low',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hemmings-price-guide' => [
+            'id' => 'hemmings-price-guide',
+            'method' => 'GET',
+            'path' => '/hemmings/price-guide',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-price-guide-selectors' => [
+            'id' => 'hemmings-price-guide-selectors',
+            'method' => 'GET',
+            'path' => '/hemmings/price-guide/selectors',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
             'produces' => [
                 'application/json',
             ],
@@ -82474,6 +88224,52 @@ final class Operations
             'path' => '/hltv/matches',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hltv-news' => [
+            'id' => 'hltv-news',
+            'method' => 'GET',
+            'path' => '/hltv/news',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hltv-news-article' => [
+            'id' => 'hltv-news-article',
+            'method' => 'GET',
+            'path' => '/hltv/news-article',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -87178,6 +92974,32 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'ipinfo-lookup' => [
+            'id' => 'ipinfo-lookup',
+            'method' => 'GET',
+            'path' => '/ipinfo/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ip',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'irishindependent-article' => [
             'id' => 'irishindependent-article',
             'method' => 'GET',
@@ -87592,6 +93414,30 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'itchio-bundle' => [
+            'id' => 'itchio-bundle',
+            'method' => 'GET',
+            'path' => '/itchio/bundle',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'path',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'itchio-catalog' => [
             'id' => 'itchio-catalog',
             'method' => 'GET',
@@ -87610,6 +93456,92 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'itchio-creator' => [
+            'id' => 'itchio-creator',
+            'method' => 'GET',
+            'path' => '/itchio/creator',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'itchio-devlogs' => [
+            'id' => 'itchio-devlogs',
+            'method' => 'GET',
+            'path' => '/itchio/devlogs',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'new-and-popular',
+                        'most-recent',
+                        'most-popular',
+                    ],
+                ],
+                [
+                    'name' => 'project_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'games',
+                        'game-assets',
+                        'physical-games',
+                        'tools',
+                        'comics',
+                        'books',
+                    ],
+                ],
+                [
+                    'name' => 'post_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'major-update',
+                        'postmortems',
+                        'game-design',
+                        'tech-discussion',
+                        'tutorials',
+                        'post_type-announcement',
+                        'culture',
+                        'marketing',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'itchio-top-rated' => [
             'id' => 'itchio-top-rated',
@@ -87841,6 +93773,164 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'itchio-project-data' => [
+            'id' => 'itchio-project-data',
+            'method' => 'GET',
+            'path' => '/itchio/project/data',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'itchio-project-devlog' => [
+            'id' => 'itchio-project-devlog',
+            'method' => 'GET',
+            'path' => '/itchio/project/devlog',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'itchio-sale' => [
+            'id' => 'itchio-sale',
+            'method' => 'GET',
+            'path' => '/itchio/sale',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'path',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'itchio-sales' => [
+            'id' => 'itchio-sales',
+            'method' => 'GET',
+            'path' => '/itchio/sales',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sales',
+                        'bundles',
+                        'co-op',
+                    ],
+                ],
+                [
+                    'name' => 'goal',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'all',
+                        'with-goal',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'itchio-search' => [
+            'id' => 'itchio-search',
+            'method' => 'GET',
+            'path' => '/itchio/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'projects',
+                        'jams',
+                    ],
+                ],
+                [
+                    'name' => 'facets',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'jam_state',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'before',
+                        'during_submit',
+                        'during_voting',
+                        'finished',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -95199,6 +101289,60 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'letterboxd-film-members' => [
+            'id' => 'letterboxd-film-members',
+            'method' => 'GET',
+            'path' => '/letterboxd/film/{slug}/members',
+            'pathParams' => [
+                'slug',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'members',
+                        'fans',
+                        'likes',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'date',
+                        'date-earliest',
+                        'name',
+                        'popular',
+                    ],
+                ],
+                [
+                    'name' => 'rating',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'letterboxd-film-rating-histogram' => [
             'id' => 'letterboxd-film-rating-histogram',
             'method' => 'GET',
@@ -95233,6 +101377,28 @@ final class Operations
                     'in' => 'query',
                     'type' => 'integer',
                 ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'activity',
+                        'added',
+                        'added-earliest',
+                        'entry-rating',
+                        'entry-rating-lowest',
+                    ],
+                ],
+                [
+                    'name' => 'rating',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -95246,6 +101412,7 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+            'paginatable' => true,
         ],
         'letterboxd-film-similar' => [
             'id' => 'letterboxd-film-similar',
@@ -95288,6 +101455,45 @@ final class Operations
             'consumes' => [
                 'application/json',
             ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'letterboxd-member-film-activity' => [
+            'id' => 'letterboxd-member-film-activity',
+            'method' => 'GET',
+            'path' => '/letterboxd/member/{username}/film/{slug}/activity',
+            'pathParams' => [
+                'username',
+                'slug',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'letterboxd-options' => [
+            'id' => 'letterboxd-options',
+            'method' => 'GET',
+            'path' => '/letterboxd/options',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
             'produces' => [
                 'application/json',
             ],
@@ -95409,6 +101615,433 @@ final class Operations
             'consumes' => [
                 'application/json',
             ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-cities' => [
+            'id' => 'levelsfyi-cities',
+            'method' => 'GET',
+            'path' => '/levelsfyi/cities',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-communities' => [
+            'id' => 'levelsfyi-communities',
+            'method' => 'GET',
+            'path' => '/levelsfyi/communities',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-community-feed' => [
+            'id' => 'levelsfyi-community-feed',
+            'method' => 'GET',
+            'path' => '/levelsfyi/community-feed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'trending',
+                        'new',
+                    ],
+                ],
+                [
+                    'name' => 'community_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'search',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-community-thread' => [
+            'id' => 'levelsfyi-community-thread',
+            'method' => 'GET',
+            'path' => '/levelsfyi/community-thread',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-companies-by-level' => [
+            'id' => 'levelsfyi-companies-by-level',
+            'method' => 'GET',
+            'path' => '/levelsfyi/companies-by-level',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'job_family_slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-company' => [
+            'id' => 'levelsfyi-company',
+            'method' => 'GET',
+            'path' => '/levelsfyi/company',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-company-default-country' => [
+            'id' => 'levelsfyi-company-default-country',
+            'method' => 'GET',
+            'path' => '/levelsfyi/company-default-country',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-company-search' => [
+            'id' => 'levelsfyi-company-search',
+            'method' => 'GET',
+            'path' => '/levelsfyi/company-search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-currencies' => [
+            'id' => 'levelsfyi-currencies',
+            'method' => 'GET',
+            'path' => '/levelsfyi/currencies',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-focus-tags' => [
+            'id' => 'levelsfyi-focus-tags',
+            'method' => 'GET',
+            'path' => '/levelsfyi/focus-tags',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-histogram' => [
+            'id' => 'levelsfyi-histogram',
+            'method' => 'GET',
+            'path' => '/levelsfyi/histogram',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'job_family_slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'location_slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-job-families' => [
+            'id' => 'levelsfyi-job-families',
+            'method' => 'GET',
+            'path' => '/levelsfyi/job-families',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-job-titles' => [
+            'id' => 'levelsfyi-job-titles',
+            'method' => 'GET',
+            'path' => '/levelsfyi/job-titles',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-locations' => [
+            'id' => 'levelsfyi-locations',
+            'method' => 'GET',
+            'path' => '/levelsfyi/locations',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slugs',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-salaries' => [
+            'id' => 'levelsfyi-salaries',
+            'method' => 'GET',
+            'path' => '/levelsfyi/salaries',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'job_family_slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'company_slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'focus_tag_slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-sitemap' => [
+            'id' => 'levelsfyi-sitemap',
+            'method' => 'GET',
+            'path' => '/levelsfyi/sitemap',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'levelsfyi-top-companies' => [
+            'id' => 'levelsfyi-top-companies',
+            'method' => 'GET',
+            'path' => '/levelsfyi/top-companies',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'job_family_slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
             'produces' => [
                 'application/json',
             ],
@@ -96219,6 +102852,204 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'limitless-onepiece-card' => [
+            'id' => 'limitless-onepiece-card',
+            'method' => 'GET',
+            'path' => '/limitless/onepiece/card',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'variant',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-onepiece-cards' => [
+            'id' => 'limitless-onepiece-cards',
+            'method' => 'GET',
+            'path' => '/limitless/onepiece/cards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'all',
+                    ],
+                ],
+                [
+                    'name' => 'unique',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'prints',
+                        'cards',
+                        'text',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'set',
+                        'id',
+                        'name',
+                        'category',
+                        'color',
+                        'cost',
+                        'power',
+                        'rarity',
+                        'usd',
+                        'eur',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '25',
+                        '50',
+                        '100',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'limitless-online-metagame' => [
+            'id' => 'limitless-online-metagame',
+            'method' => 'GET',
+            'path' => '/limitless/online/metagame',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'PTCG',
+                        'OP',
+                        'DCG',
+                        'POCKET',
+                    ],
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rotation',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'combine',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-online-metagame-filters' => [
+            'id' => 'limitless-online-metagame-filters',
+            'method' => 'GET',
+            'path' => '/limitless/online/metagame/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'PTCG',
+                        'OP',
+                        'DCG',
+                        'POCKET',
+                    ],
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'limitless-online-pairings' => [
             'id' => 'limitless-online-pairings',
             'method' => 'GET',
@@ -96556,6 +103387,97 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'limitless-pocket-card' => [
+            'id' => 'limitless-pocket-card',
+            'method' => 'GET',
+            'path' => '/limitless/pocket/card',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'number',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-pocket-cards' => [
+            'id' => 'limitless-pocket-cards',
+            'method' => 'GET',
+            'path' => '/limitless/pocket/cards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'unique',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'prints',
+                        'cards',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'set',
+                        'name',
+                        'type',
+                        'rarity',
+                        'pokedex',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '25',
+                        '50',
+                        '100',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'limitless-tournament' => [
             'id' => 'limitless-tournament',
             'method' => 'GET',
@@ -96576,6 +103498,40 @@ final class Operations
                         'global',
                         'japan',
                     ],
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'masters',
+                        'seniors',
+                        'juniors',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-tournament-statistics' => [
+            'id' => 'limitless-tournament-statistics',
+            'method' => 'GET',
+            'path' => '/limitless/tournament/statistics',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
                 ],
                 [
                     'name' => 'division',
@@ -96722,6 +103678,11 @@ final class Operations
             'path' => '/limitless/tournaments/upcoming',
             'pathParams' => [],
             'queryParams' => [
+                [
+                    'name' => 'time',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
                 [
                     'name' => 'type',
                     'in' => 'query',
@@ -97340,6 +104301,82 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'liquipedia-embeddedin' => [
+            'id' => 'liquipedia-embeddedin',
+            'method' => 'GET',
+            'path' => '/liquipedia/embeddedin',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'wiki',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'eititle',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'eipageid',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'einamespace',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'eidir',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ascending',
+                        'descending',
+                    ],
+                ],
+                [
+                    'name' => 'eifilterredir',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'all',
+                        'nonredirects',
+                        'redirects',
+                    ],
+                ],
+                [
+                    'name' => 'eilimit',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'eicontinue',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'continue',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'liquipedia-enums' => [
             'id' => 'liquipedia-enums',
             'method' => 'GET',
@@ -97619,14 +104656,19 @@ final class Operations
                     'collectionFormat' => 'csv',
                     'type' => 'array',
                     'enum' => [
+                        'comment',
                         'flags',
                         'ids',
+                        'loginfo',
+                        'parsedcomment',
                         'redirect',
                         'sha1',
                         'sizes',
                         'tags',
                         'timestamp',
                         'title',
+                        'user',
+                        'userid',
                     ],
                 ],
                 [
@@ -97922,6 +104964,149 @@ final class Operations
             'path' => '/liquipedia/wikis',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'liquipedia-wikitext' => [
+            'id' => 'liquipedia-wikitext',
+            'method' => 'GET',
+            'path' => '/liquipedia/wikitext',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'wiki',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'titles',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'pageids',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'revids',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'rvprop',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'comment',
+                        'content',
+                        'contentmodel',
+                        'flagged',
+                        'flags',
+                        'ids',
+                        'parsedcomment',
+                        'parsetree',
+                        'roles',
+                        'sha1',
+                        'size',
+                        'slotsha1',
+                        'slotsize',
+                        'tags',
+                        'timestamp',
+                        'user',
+                        'userid',
+                    ],
+                ],
+                [
+                    'name' => 'rvsection',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rvlimit',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rvstartid',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'rvendid',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'rvstart',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rvend',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rvdir',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newer',
+                        'older',
+                    ],
+                ],
+                [
+                    'name' => 'rvuser',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rvexcludeuser',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rvtag',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rvcontinue',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'continue',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'redirects',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'infobox',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -99838,6 +107023,36 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'luma-discover' => [
+            'id' => 'luma-discover',
+            'method' => 'GET',
+            'path' => '/luma/discover',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'luma-event' => [
             'id' => 'luma-event',
             'method' => 'GET',
@@ -99936,6 +107151,34 @@ final class Operations
                     'name' => 'pagination_cursor',
                     'in' => 'query',
                     'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'luma-places' => [
+            'id' => 'luma-places',
+            'method' => 'GET',
+            'path' => '/luma/places',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
                 ],
             ],
             'formParams' => [],
@@ -116019,6 +123262,86 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'motogp-riders' => [
+            'id' => 'motogp-riders',
+            'method' => 'GET',
+            'path' => '/motogp/riders',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category_uuid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'motogp-rider' => [
+            'id' => 'motogp-rider',
+            'method' => 'GET',
+            'path' => '/motogp/riders/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'motogp-rider-statistics' => [
+            'id' => 'motogp-rider-statistics',
+            'method' => 'GET',
+            'path' => '/motogp/riders/{id}/statistics',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'motogp-rider-stats' => [
+            'id' => 'motogp-rider-stats',
+            'method' => 'GET',
+            'path' => '/motogp/riders/{id}/stats',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'motogp-seasons' => [
             'id' => 'motogp-seasons',
             'method' => 'GET',
@@ -116150,6 +123473,36 @@ final class Operations
                 ],
                 [
                     'name' => 'category_name',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'motogp-teams' => [
+            'id' => 'motogp-teams',
+            'method' => 'GET',
+            'path' => '/motogp/teams',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'season_year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'category_uuid',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
@@ -116872,6 +124225,155 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nascar-live-points' => [
+            'id' => 'nascar-live-points',
+            'method' => 'GET',
+            'path' => '/nascar/live-points',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-lap-averages' => [
+            'id' => 'nascar-lap-averages',
+            'method' => 'GET',
+            'path' => '/nascar/race/{season}/{series}/{race}/lap-averages',
+            'pathParams' => [
+                'season',
+                'series',
+                'race',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-lap-notes' => [
+            'id' => 'nascar-lap-notes',
+            'method' => 'GET',
+            'path' => '/nascar/race/{season}/{series}/{race}/lap-notes',
+            'pathParams' => [
+                'season',
+                'series',
+                'race',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-lap-times' => [
+            'id' => 'nascar-lap-times',
+            'method' => 'GET',
+            'path' => '/nascar/race/{season}/{series}/{race}/lap-times',
+            'pathParams' => [
+                'season',
+                'series',
+                'race',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'driver_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-race-live-feed' => [
+            'id' => 'nascar-race-live-feed',
+            'method' => 'GET',
+            'path' => '/nascar/race/{season}/{series}/{race}/live-feed',
+            'pathParams' => [
+                'season',
+                'series',
+                'race',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-loop-data' => [
+            'id' => 'nascar-loop-data',
+            'method' => 'GET',
+            'path' => '/nascar/race/{season}/{series}/{race}/loop-data',
+            'pathParams' => [
+                'season',
+                'series',
+                'race',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-pit-stops' => [
+            'id' => 'nascar-pit-stops',
+            'method' => 'GET',
+            'path' => '/nascar/race/{season}/{series}/{race}/pit-stops',
+            'pathParams' => [
+                'season',
+                'series',
+                'race',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nascar-races' => [
             'id' => 'nascar-races',
             'method' => 'GET',
@@ -116908,6 +124410,26 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nascar-schedule' => [
+            'id' => 'nascar-schedule',
+            'method' => 'GET',
+            'path' => '/nascar/schedule/{season}/{series}',
+            'pathParams' => [
+                'season',
+                'series',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nascar-series' => [
             'id' => 'nascar-series',
             'method' => 'GET',
@@ -116920,6 +124442,82 @@ final class Operations
                     'type' => 'integer',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-driver-standings' => [
+            'id' => 'nascar-driver-standings',
+            'method' => 'GET',
+            'path' => '/nascar/standings/drivers/{series}',
+            'pathParams' => [
+                'series',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-manufacturer-standings' => [
+            'id' => 'nascar-manufacturer-standings',
+            'method' => 'GET',
+            'path' => '/nascar/standings/manufacturers/{season}/{series}',
+            'pathParams' => [
+                'season',
+                'series',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-owner-standings' => [
+            'id' => 'nascar-owner-standings',
+            'method' => 'GET',
+            'path' => '/nascar/standings/owners/{season}/{series}',
+            'pathParams' => [
+                'season',
+                'series',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-tracks' => [
+            'id' => 'nascar-tracks',
+            'method' => 'GET',
+            'path' => '/nascar/tracks',
+            'pathParams' => [],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -123240,10 +130838,241 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nhl-countries' => [
+            'id' => 'nhl-countries',
+            'method' => 'GET',
+            'path' => '/nhl/countries',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-draft-picks' => [
+            'id' => 'nhl-draft-picks',
+            'method' => 'GET',
+            'path' => '/nhl/draft/picks',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'round',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-draft-rankings' => [
+            'id' => 'nhl-draft-rankings',
+            'method' => 'GET',
+            'path' => '/nhl/draft/rankings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-edge-goalie' => [
+            'id' => 'nhl-edge-goalie',
+            'method' => 'GET',
+            'path' => '/nhl/edge/goalie',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-edge-skater' => [
+            'id' => 'nhl-edge-skater',
+            'method' => 'GET',
+            'path' => '/nhl/edge/skater',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-edge-team' => [
+            'id' => 'nhl-edge-team',
+            'method' => 'GET',
+            'path' => '/nhl/edge/team',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nhl-gamecenter-boxscore' => [
             'id' => 'nhl-gamecenter-boxscore',
             'method' => 'GET',
             'path' => '/nhl/gamecenter/boxscore',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-gamecenter-landing' => [
+            'id' => 'nhl-gamecenter-landing',
+            'method' => 'GET',
+            'path' => '/nhl/gamecenter/landing',
             'pathParams' => [],
             'queryParams' => [
                 [
@@ -123292,10 +131121,343 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nhl-gamecenter-right-rail' => [
+            'id' => 'nhl-gamecenter-right-rail',
+            'method' => 'GET',
+            'path' => '/nhl/gamecenter/right-rail',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-gamecenter-shifts' => [
+            'id' => 'nhl-gamecenter-shifts',
+            'method' => 'GET',
+            'path' => '/nhl/gamecenter/shifts',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-leaders-goalies' => [
+            'id' => 'nhl-leaders-goalies',
+            'method' => 'GET',
+            'path' => '/nhl/leaders/goalies',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+                [
+                    'name' => 'categories',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'goalsAgainstAverage',
+                        'savePctg',
+                        'shutouts',
+                        'wins',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-leaders-skaters' => [
+            'id' => 'nhl-leaders-skaters',
+            'method' => 'GET',
+            'path' => '/nhl/leaders/skaters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+                [
+                    'name' => 'categories',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'assists',
+                        'faceoffLeaders',
+                        'goals',
+                        'goalsPp',
+                        'goalsSh',
+                        'penaltyMins',
+                        'plusMinus',
+                        'points',
+                        'toi',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-player' => [
+            'id' => 'nhl-player',
+            'method' => 'GET',
+            'path' => '/nhl/player',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-player-game-log' => [
+            'id' => 'nhl-player-game-log',
+            'method' => 'GET',
+            'path' => '/nhl/player/game-log',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-playoff-bracket' => [
+            'id' => 'nhl-playoff-bracket',
+            'method' => 'GET',
+            'path' => '/nhl/playoff-bracket',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-roster' => [
+            'id' => 'nhl-roster',
+            'method' => 'GET',
+            'path' => '/nhl/roster',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-roster-seasons' => [
+            'id' => 'nhl-roster-seasons',
+            'method' => 'GET',
+            'path' => '/nhl/roster/seasons',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nhl-schedule' => [
             'id' => 'nhl-schedule',
             'method' => 'GET',
             'path' => '/nhl/schedule',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-scores' => [
+            'id' => 'nhl-scores',
+            'method' => 'GET',
+            'path' => '/nhl/scores',
             'pathParams' => [],
             'queryParams' => [
                 [
@@ -123348,6 +131510,226 @@ final class Operations
                     'type' => 'string',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-stats' => [
+            'id' => 'nhl-stats',
+            'method' => 'GET',
+            'path' => '/nhl/stats',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'entity',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'skater',
+                        'goalie',
+                        'team',
+                    ],
+                ],
+                [
+                    'name' => 'report',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'report_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'season',
+                        'game',
+                    ],
+                ],
+                [
+                    'name' => 'aggregate',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'season_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+                [
+                    'name' => 'position',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'C',
+                        'L',
+                        'R',
+                        'D',
+                        'F',
+                    ],
+                ],
+                [
+                    'name' => 'nationality',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'shoots_catches',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'L',
+                        'R',
+                    ],
+                ],
+                [
+                    'name' => 'franchise_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'team_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rookie',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'active',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'home_road',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'H',
+                        'R',
+                    ],
+                ],
+                [
+                    'name' => 'opponent_franchise_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'date_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'date_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'decision',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'W',
+                        'L',
+                        'O',
+                    ],
+                ],
+                [
+                    'name' => 'filter',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'nhl-stats-config' => [
+            'id' => 'nhl-stats-config',
+            'method' => 'GET',
+            'path' => '/nhl/stats/config',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-teams' => [
+            'id' => 'nhl-teams',
+            'method' => 'GET',
+            'path' => '/nhl/teams',
+            'pathParams' => [],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -133353,6 +141735,126 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'pgatour-player' => [
+            'id' => 'pgatour-player',
+            'method' => 'GET',
+            'path' => '/pgatour/players/{player_id}',
+            'pathParams' => [
+                'player_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-player-career' => [
+            'id' => 'pgatour-player-career',
+            'method' => 'GET',
+            'path' => '/pgatour/players/{player_id}/career',
+            'pathParams' => [
+                'player_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-player-results' => [
+            'id' => 'pgatour-player-results',
+            'method' => 'GET',
+            'path' => '/pgatour/players/{player_id}/results',
+            'pathParams' => [
+                'player_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'season',
+                        'tournament',
+                        'course',
+                        'majors',
+                        'career',
+                    ],
+                ],
+                [
+                    'name' => 'tour',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'course_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-player-stats' => [
+            'id' => 'pgatour-player-stats',
+            'method' => 'GET',
+            'path' => '/pgatour/players/{player_id}/stats',
+            'pathParams' => [
+                'player_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'tour',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'pgatour-schedule' => [
             'id' => 'pgatour-schedule',
             'method' => 'GET',
@@ -133403,6 +141905,102 @@ final class Operations
                         'H',
                         'Y',
                     ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-scorecard' => [
+            'id' => 'pgatour-scorecard',
+            'method' => 'GET',
+            'path' => '/pgatour/scorecard',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-scorecard-stats' => [
+            'id' => 'pgatour-scorecard-stats',
+            'method' => 'GET',
+            'path' => '/pgatour/scorecard-stats',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-shot-details' => [
+            'id' => 'pgatour-shot-details',
+            'method' => 'GET',
+            'path' => '/pgatour/shot-details',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'player_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'round',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
                 ],
             ],
             'formParams' => [],
@@ -134237,6 +142835,185 @@ final class Operations
             'bodyParam' => null,
             'bodyRequired' => false,
             'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pinedrama-browse' => [
+            'id' => 'pinedrama-browse',
+            'method' => 'GET',
+            'path' => '/pinedrama/browse',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'pinedrama-drama' => [
+            'id' => 'pinedrama-drama',
+            'method' => 'GET',
+            'path' => '/pinedrama/drama',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'collection_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pinedrama-filters' => [
+            'id' => 'pinedrama-filters',
+            'method' => 'GET',
+            'path' => '/pinedrama/filters',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pinedrama-home' => [
+            'id' => 'pinedrama-home',
+            'method' => 'GET',
+            'path' => '/pinedrama/home',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'scene',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '5',
+                    ],
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'pinedrama-recent' => [
+            'id' => 'pinedrama-recent',
+            'method' => 'GET',
+            'path' => '/pinedrama/recent',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'days',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '7',
+                        '30',
+                    ],
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'pinedrama-scenes' => [
+            'id' => 'pinedrama-scenes',
+            'method' => 'GET',
+            'path' => '/pinedrama/scenes',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
             'produces' => [
                 'application/json',
             ],
@@ -142768,6 +151545,355 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'ratemyprofessors-professor-courses' => [
+            'id' => 'ratemyprofessors-professor-courses',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/professors/courses',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'professor_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-professor-profile' => [
+            'id' => 'ratemyprofessors-professor-profile',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/professors/profile',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'professor_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-professor-ratings' => [
+            'id' => 'ratemyprofessors-professor-ratings',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/professors/ratings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'professor_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'first',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'course',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-related-professors' => [
+            'id' => 'ratemyprofessors-related-professors',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/professors/related',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'professor_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'first',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'last',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'before',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-professor-search' => [
+            'id' => 'ratemyprofessors-professor-search',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/professors/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'school_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'department_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'fallback',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'first',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'last',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'before',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-professor-department-filters' => [
+            'id' => 'ratemyprofessors-professor-department-filters',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/professors/search/departments',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-rating-tags' => [
+            'id' => 'ratemyprofessors-rating-tags',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/rating-tags',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-school-departments' => [
+            'id' => 'ratemyprofessors-school-departments',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/schools/departments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'school_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-school-profile' => [
+            'id' => 'ratemyprofessors-school-profile',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/schools/profile',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'school_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-school-ratings' => [
+            'id' => 'ratemyprofessors-school-ratings',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/schools/ratings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'school_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'first',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'ratemyprofessors-school-search' => [
+            'id' => 'ratemyprofessors-school-search',
+            'method' => 'GET',
+            'path' => '/ratemyprofessors/schools/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'first',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'last',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'before',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'rawstory-article' => [
             'id' => 'rawstory-article',
             'method' => 'GET',
@@ -150714,6 +159840,966 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'scryfall-bulk-index' => [
+            'id' => 'scryfall-bulk-index',
+            'method' => 'GET',
+            'path' => '/scryfall/bulk-data',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-bulk' => [
+            'id' => 'scryfall-bulk',
+            'method' => 'GET',
+            'path' => '/scryfall/bulk-data/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'oracle_cards',
+                        'unique_artwork',
+                        'default_cards',
+                        'all_cards',
+                        'rulings',
+                        'art_tags',
+                        'oracle_tags',
+                    ],
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'json',
+                        'file',
+                    ],
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-autocomplete' => [
+            'id' => 'scryfall-autocomplete',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/autocomplete',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'include_extras',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'json',
+                    ],
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-collection' => [
+            'id' => 'scryfall-collection',
+            'method' => 'POST',
+            'path' => '/scryfall/cards/collection',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => 'request',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-card' => [
+            'id' => 'scryfall-card',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'id',
+                        'collector',
+                        'multiverse',
+                        'mtgo',
+                        'arena',
+                        'tcgplayer',
+                        'cardmarket',
+                    ],
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'collector_number',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'es',
+                        'fr',
+                        'de',
+                        'it',
+                        'pt',
+                        'ja',
+                        'ko',
+                        'ru',
+                        'zhs',
+                        'zht',
+                        'he',
+                        'la',
+                        'grc',
+                        'ar',
+                        'sa',
+                        'ph',
+                        'qya',
+                        'dw',
+                        'tlh',
+                    ],
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'json',
+                        'text',
+                        'image',
+                    ],
+                ],
+                [
+                    'name' => 'face',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'back',
+                    ],
+                ],
+                [
+                    'name' => 'version',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'png',
+                        'small',
+                        'normal',
+                        'large',
+                        'border_crop',
+                        'art_crop',
+                        'thumb',
+                        'grid',
+                        'display',
+                        'crop',
+                        'art',
+                    ],
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-manifest' => [
+            'id' => 'scryfall-manifest',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/manifest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'es',
+                        'fr',
+                        'de',
+                        'it',
+                        'pt',
+                        'ja',
+                        'ko',
+                        'ru',
+                        'zhs',
+                        'zht',
+                        'he',
+                        'la',
+                        'grc',
+                        'ar',
+                        'sa',
+                        'ph',
+                        'qya',
+                        'dw',
+                        'tlh',
+                    ],
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'released',
+                        'imageupdated',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'scryfall-named' => [
+            'id' => 'scryfall-named',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/named',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'exact',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'fuzzy',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'json',
+                        'text',
+                        'image',
+                    ],
+                ],
+                [
+                    'name' => 'face',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'back',
+                    ],
+                ],
+                [
+                    'name' => 'version',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'png',
+                        'small',
+                        'normal',
+                        'large',
+                        'border_crop',
+                        'art_crop',
+                        'thumb',
+                        'grid',
+                        'display',
+                        'crop',
+                        'art',
+                    ],
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-random' => [
+            'id' => 'scryfall-random',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/random',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'json',
+                        'text',
+                        'image',
+                    ],
+                ],
+                [
+                    'name' => 'face',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'back',
+                    ],
+                ],
+                [
+                    'name' => 'version',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'png',
+                        'small',
+                        'normal',
+                        'large',
+                        'border_crop',
+                        'art_crop',
+                        'thumb',
+                        'grid',
+                        'display',
+                        'crop',
+                        'art',
+                    ],
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-rulings' => [
+            'id' => 'scryfall-rulings',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/rulings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'id',
+                        'collector',
+                        'multiverse',
+                        'mtgo',
+                        'arena',
+                    ],
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'collector_number',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-search' => [
+            'id' => 'scryfall-search',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'unique',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'cards',
+                        'art',
+                        'prints',
+                    ],
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'name',
+                        'set',
+                        'released',
+                        'rarity',
+                        'color',
+                        'usd',
+                        'tix',
+                        'eur',
+                        'cmc',
+                        'power',
+                        'toughness',
+                        'edhrec',
+                        'penny',
+                        'artist',
+                        'review',
+                    ],
+                ],
+                [
+                    'name' => 'dir',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'auto',
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'include_extras',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'include_multilingual',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'include_variations',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'json',
+                        'csv',
+                    ],
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'scryfall-advanced-filters' => [
+            'id' => 'scryfall-advanced-filters',
+            'method' => 'GET',
+            'path' => '/scryfall/cards/search/filters',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-catalog' => [
+            'id' => 'scryfall-catalog',
+            'method' => 'GET',
+            'path' => '/scryfall/catalog',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'card-names',
+                        'artist-names',
+                        'word-bank',
+                        'supertypes',
+                        'card-types',
+                        'artifact-types',
+                        'battle-types',
+                        'creature-types',
+                        'enchantment-types',
+                        'land-types',
+                        'planeswalker-types',
+                        'spell-types',
+                        'powers',
+                        'toughnesses',
+                        'loyalties',
+                        'keyword-abilities',
+                        'keyword-actions',
+                        'ability-words',
+                        'flavor-words',
+                        'watermarks',
+                    ],
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-filters' => [
+            'id' => 'scryfall-filters',
+            'method' => 'GET',
+            'path' => '/scryfall/filters',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-migrations' => [
+            'id' => 'scryfall-migrations',
+            'method' => 'GET',
+            'path' => '/scryfall/migrations',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'scryfall-migration' => [
+            'id' => 'scryfall-migration',
+            'method' => 'GET',
+            'path' => '/scryfall/migrations/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-sets' => [
+            'id' => 'scryfall-sets',
+            'method' => 'GET',
+            'path' => '/scryfall/sets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-set' => [
+            'id' => 'scryfall-set',
+            'method' => 'GET',
+            'path' => '/scryfall/sets/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'code',
+                        'id',
+                        'tcgplayer',
+                    ],
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-symbology' => [
+            'id' => 'scryfall-symbology',
+            'method' => 'GET',
+            'path' => '/scryfall/symbology',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-parse-mana' => [
+            'id' => 'scryfall-parse-mana',
+            'method' => 'GET',
+            'path' => '/scryfall/symbology/parse-mana',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'cost',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'pretty',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-tagger-filters' => [
+            'id' => 'scryfall-tagger-filters',
+            'method' => 'GET',
+            'path' => '/scryfall/tagger/filters',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-printing-tag' => [
+            'id' => 'scryfall-printing-tag',
+            'method' => 'GET',
+            'path' => '/scryfall/tagger/printing/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'scryfall-tags' => [
+            'id' => 'scryfall-tags',
+            'method' => 'GET',
+            'path' => '/scryfall/tags',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'art_tags',
+                        'oracle_tags',
+                    ],
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'alias',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'seatgeek-categories' => [
             'id' => 'seatgeek-categories',
             'method' => 'GET',
@@ -152085,6 +162171,272 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'serebii-abilitydex-ability' => [
+            'id' => 'serebii-abilitydex-ability',
+            'method' => 'GET',
+            'path' => '/serebii/abilitydex/ability',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ability',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-abilitydex-ability-list' => [
+            'id' => 'serebii-abilitydex-ability-list',
+            'method' => 'GET',
+            'path' => '/serebii/abilitydex/ability-list',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-attackdex-move' => [
+            'id' => 'serebii-attackdex-move',
+            'method' => 'GET',
+            'path' => '/serebii/attackdex/move',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'edition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'rby',
+                        'gs',
+                        'rs',
+                        'dp',
+                        'bw',
+                        'xy',
+                        'sm',
+                        'swsh',
+                        'sv',
+                        'champions',
+                    ],
+                ],
+                [
+                    'name' => 'move',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-attackdex-move-list' => [
+            'id' => 'serebii-attackdex-move-list',
+            'method' => 'GET',
+            'path' => '/serebii/attackdex/move-list',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'edition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'rby',
+                        'gs',
+                        'rs',
+                        'dp',
+                        'bw',
+                        'xy',
+                        'sm',
+                        'swsh',
+                        'sv',
+                        'champions',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-itemdex-item' => [
+            'id' => 'serebii-itemdex-item',
+            'method' => 'GET',
+            'path' => '/serebii/itemdex/item',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'item',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-itemdex-item-list' => [
+            'id' => 'serebii-itemdex-item-list',
+            'method' => 'GET',
+            'path' => '/serebii/itemdex/item-list',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-news' => [
+            'id' => 'serebii-news',
+            'method' => 'GET',
+            'path' => '/serebii/news',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-pokedex-pokemon' => [
+            'id' => 'serebii-pokedex-pokemon',
+            'method' => 'GET',
+            'path' => '/serebii/pokedex/pokemon',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'edition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'rby',
+                        'gs',
+                        'rs',
+                        'dp',
+                        'bw',
+                        'xy',
+                        'sm',
+                        'swsh',
+                        'sv',
+                        'champions',
+                    ],
+                ],
+                [
+                    'name' => 'pokemon',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-pokedex-pokemon-list' => [
+            'id' => 'serebii-pokedex-pokemon-list',
+            'method' => 'GET',
+            'path' => '/serebii/pokedex/pokemon-list',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'edition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'rby',
+                        'gs',
+                        'rs',
+                        'dp',
+                        'bw',
+                        'xy',
+                        'sm',
+                        'swsh',
+                        'sv',
+                        'champions',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'serebii-pokemongo-event-detail-community-day' => [
             'id' => 'serebii-pokemongo-event-detail-community-day',
             'method' => 'GET',
@@ -152302,6 +162654,47 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'serebii-pokemongo-pokemon' => [
+            'id' => 'serebii-pokemongo-pokemon',
+            'method' => 'GET',
+            'path' => '/serebii/pokemongo/pokemon',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'number',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-pokemongo-pokemon-list' => [
+            'id' => 'serebii-pokemongo-pokemon-list',
+            'method' => 'GET',
+            'path' => '/serebii/pokemongo/pokemon-list',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'serebii-pokemongo-raid-bosses' => [
             'id' => 'serebii-pokemongo-raid-bosses',
             'method' => 'GET',
@@ -152374,6 +162767,23 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'serebii-pokemongo-team-go-rocket' => [
+            'id' => 'serebii-pokemongo-team-go-rocket',
+            'method' => 'GET',
+            'path' => '/serebii/pokemongo/team-go-rocket',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'serebii-pokemongo-event-detail-ticket' => [
             'id' => 'serebii-pokemongo-event-detail-ticket',
             'method' => 'GET',
@@ -152399,6 +162809,60 @@ final class Operations
             'path' => '/serebii/pokemongo/unown-events',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-scarletviolet-tera-raid-events' => [
+            'id' => 'serebii-scarletviolet-tera-raid-events',
+            'method' => 'GET',
+            'path' => '/serebii/scarletviolet/tera-raid-events',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'serebii-serial-codes' => [
+            'id' => 'serebii-serial-codes',
+            'method' => 'GET',
+            'path' => '/serebii/serial-codes',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'scarletviolet',
+                        'legendsz-a',
+                        'pokemonchampions',
+                        'pokemonpokopia',
+                        'swordshield',
+                        'brilliantdiamondshiningpearl',
+                        'legendsarceus',
+                        'letsgopikachueevee',
+                        'ultrasunultramoon',
+                        'sunmoon',
+                        'xy',
+                    ],
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -155486,12 +165950,213 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'skyscanner-carhire-airport-deals' => [
+            'id' => 'skyscanner-carhire-airport-deals',
+            'method' => 'GET',
+            'path' => '/skyscanner/carhire/airport-deals',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'airport_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-carhire-autosuggest' => [
+            'id' => 'skyscanner-carhire-autosuggest',
+            'method' => 'GET',
+            'path' => '/skyscanner/carhire/autosuggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-carhire-city-deals' => [
+            'id' => 'skyscanner-carhire-city-deals',
+            'method' => 'GET',
+            'path' => '/skyscanner/carhire/city-deals',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'entity_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'skyscanner-currencies' => [
             'id' => 'skyscanner-currencies',
             'method' => 'GET',
             'path' => '/skyscanner/currencies',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-drops' => [
+            'id' => 'skyscanner-drops',
+            'method' => 'GET',
+            'path' => '/skyscanner/drops',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'origin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'adults',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                        '5',
+                        '6',
+                        '7',
+                        '8',
+                    ],
+                ],
+                [
+                    'name' => 'children_ages',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-flight-board' => [
+            'id' => 'skyscanner-flight-board',
+            'method' => 'GET',
+            'path' => '/skyscanner/flights/board',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'airport',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'direction',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'arrivals',
+                        'departures',
+                    ],
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'include_flight_tracker_urls',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -155889,6 +166554,637 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'skyscanner-flight-status' => [
+            'id' => 'skyscanner-flight-status',
+            'method' => 'GET',
+            'path' => '/skyscanner/flights/status',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'flight_number',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-home-feed' => [
+            'id' => 'skyscanner-home-feed',
+            'method' => 'GET',
+            'path' => '/skyscanner/home-feed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'last_origin',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'last_destination',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'personalised',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'sponsored_preview_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-hotels-autosuggest' => [
+            'id' => 'skyscanner-hotels-autosuggest',
+            'method' => 'GET',
+            'path' => '/skyscanner/hotels/autosuggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-hotels-detail' => [
+            'id' => 'skyscanner-hotels-detail',
+            'method' => 'GET',
+            'path' => '/skyscanner/hotels/detail',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'hotel_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-hotels-options' => [
+            'id' => 'skyscanner-hotels-options',
+            'method' => 'GET',
+            'path' => '/skyscanner/hotels/options',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-hotels-price-insights' => [
+            'id' => 'skyscanner-hotels-price-insights',
+            'method' => 'GET',
+            'path' => '/skyscanner/hotels/price-insights',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'entity_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'entity_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'City',
+                        'District',
+                        'Airport',
+                        'Hotel',
+                    ],
+                ],
+                [
+                    'name' => 'checkin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'checkout',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'baseline_price',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-hotels-prices' => [
+            'id' => 'skyscanner-hotels-prices',
+            'method' => 'GET',
+            'path' => '/skyscanner/hotels/prices',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'hotel_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'entity_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'checkin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'checkout',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'adults',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'rooms',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'child_ages',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'price_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'per_night',
+                        'total',
+                    ],
+                ],
+                [
+                    'name' => 'providers',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'room_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'bed_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'meal_plans',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'free_cancellation',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'family_friendly',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'price_min',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'price_max',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-hotels-reviews' => [
+            'id' => 'skyscanner-hotels-reviews',
+            'method' => 'GET',
+            'path' => '/skyscanner/hotels/reviews',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'hotel_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'recommended',
+                        'rating_desc',
+                        'rating_asc',
+                        'most_recent',
+                    ],
+                ],
+                [
+                    'name' => 'rating',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'rating_excellent',
+                        'rating_good',
+                        'rating_average',
+                        'rating_below_average',
+                    ],
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'guest_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'family',
+                        'couple',
+                        'business',
+                        'solo',
+                        'group',
+                        'other',
+                    ],
+                ],
+                [
+                    'name' => 'source',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'tag',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'skyscanner-hotels-search' => [
+            'id' => 'skyscanner-hotels-search',
+            'method' => 'GET',
+            'path' => '/skyscanner/hotels/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'entity_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'checkin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'checkout',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'adults',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'rooms',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'child_ages',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'best',
+                        'price_asc',
+                        'price_desc',
+                        'distance',
+                        'guest_rating',
+                        'stars_desc',
+                        'stars_asc',
+                    ],
+                ],
+                [
+                    'name' => 'price_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'per_night',
+                        'total',
+                    ],
+                ],
+                [
+                    'name' => 'stars',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'guest_rating',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '3',
+                        '3.5',
+                        '4',
+                        '4.5',
+                        '5',
+                    ],
+                ],
+                [
+                    'name' => 'price_min',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'price_max',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'free_cancellation',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'breakfast_included',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accommodation_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'amenities',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'meal_plans',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'guest_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'room_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'chains',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'districts',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'partners',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'labels',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'discounts_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'skyscanner-locales' => [
             'id' => 'skyscanner-locales',
             'method' => 'GET',
@@ -155912,6 +167208,35 @@ final class Operations
             'path' => '/skyscanner/markets',
             'pathParams' => [],
             'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-place-entities' => [
+            'id' => 'skyscanner-place-entities',
+            'method' => 'GET',
+            'path' => '/skyscanner/place-entities',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'entity_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
                 [
                     'name' => 'locale',
                     'in' => 'query',
@@ -155962,6 +167287,250 @@ final class Operations
                     'type' => 'string',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-savings-generator-destinations' => [
+            'id' => 'skyscanner-savings-generator-destinations',
+            'method' => 'GET',
+            'path' => '/skyscanner/savings-generator/destinations',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'origin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        '0',
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                        '5',
+                        '6',
+                        '7',
+                        '8',
+                        '9',
+                        '10',
+                        '11',
+                    ],
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'fr-FR',
+                        'nl-NL',
+                        'de-DE',
+                        'es-ES',
+                        'it-IT',
+                        'ar-AE',
+                        'en-GB',
+                        'en-CA',
+                        'en-AU',
+                        'ko-KR',
+                        'en-SG',
+                        'en-IN',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-savings-generator-insights' => [
+            'id' => 'skyscanner-savings-generator-insights',
+            'method' => 'GET',
+            'path' => '/skyscanner/savings-generator/insights',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'origin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'destination',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        '0',
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                        '5',
+                        '6',
+                        '7',
+                        '8',
+                        '9',
+                        '10',
+                        '11',
+                    ],
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'fr-FR',
+                        'nl-NL',
+                        'de-DE',
+                        'es-ES',
+                        'it-IT',
+                        'ar-AE',
+                        'en-GB',
+                        'en-CA',
+                        'en-AU',
+                        'ko-KR',
+                        'en-SG',
+                        'en-IN',
+                    ],
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'GBP',
+                        'USD',
+                        'EUR',
+                        'SAR',
+                        'CAD',
+                        'AED',
+                        'KRW',
+                        'SGD',
+                        'INR',
+                        'AUD',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-savings-generator-months' => [
+            'id' => 'skyscanner-savings-generator-months',
+            'method' => 'GET',
+            'path' => '/skyscanner/savings-generator/months',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'fr-FR',
+                        'nl-NL',
+                        'de-DE',
+                        'es-ES',
+                        'it-IT',
+                        'ar-AE',
+                        'en-GB',
+                        'en-CA',
+                        'en-AU',
+                        'ko-KR',
+                        'en-SG',
+                        'en-IN',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-savings-generator-origins' => [
+            'id' => 'skyscanner-savings-generator-origins',
+            'method' => 'GET',
+            'path' => '/skyscanner/savings-generator/origins',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-US',
+                        'fr-FR',
+                        'nl-NL',
+                        'de-DE',
+                        'es-ES',
+                        'it-IT',
+                        'ar-AE',
+                        'en-GB',
+                        'en-CA',
+                        'en-AU',
+                        'ko-KR',
+                        'en-SG',
+                        'en-IN',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'skyscanner-savings-generator-settings' => [
+            'id' => 'skyscanner-savings-generator-settings',
+            'method' => 'GET',
+            'path' => '/skyscanner/savings-generator/settings',
+            'pathParams' => [],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -161336,6 +172905,656 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'songkick-artist-calendar' => [
+            'id' => 'songkick-artist-calendar',
+            'method' => 'GET',
+            'path' => '/songkick/artists/calendar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'artist',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-artist-gigography' => [
+            'id' => 'songkick-artist-gigography',
+            'method' => 'GET',
+            'path' => '/songkick/artists/gigography',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'artist',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-leaderboard' => [
+            'id' => 'songkick-leaderboard',
+            'method' => 'GET',
+            'path' => '/songkick/artists/leaderboard',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'board',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'trending_artists',
+                        'popular_artists',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-artist-media' => [
+            'id' => 'songkick-artist-media',
+            'method' => 'GET',
+            'path' => '/songkick/artists/media',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'artist',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'photo',
+                        'video',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-artist' => [
+            'id' => 'songkick-artist',
+            'method' => 'GET',
+            'path' => '/songkick/artists/profile',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'artist',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-similar-concerts' => [
+            'id' => 'songkick-similar-concerts',
+            'method' => 'GET',
+            'path' => '/songkick/concerts/similar-to',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'artist',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-event' => [
+            'id' => 'songkick-event',
+            'method' => 'GET',
+            'path' => '/songkick/events/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'concert',
+                        'festival',
+                        'livestream',
+                    ],
+                ],
+                [
+                    'name' => 'event',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'festival',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-festivals' => [
+            'id' => 'songkick-festivals',
+            'method' => 'GET',
+            'path' => '/songkick/festivals',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-festival' => [
+            'id' => 'songkick-festival',
+            'method' => 'GET',
+            'path' => '/songkick/festivals/series',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'festival',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-filters' => [
+            'id' => 'songkick-filters',
+            'method' => 'GET',
+            'path' => '/songkick/filters',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-genre-guide' => [
+            'id' => 'songkick-genre-guide',
+            'method' => 'GET',
+            'path' => '/songkick/genres/guide',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'rock',
+                        'hip-hop',
+                        'pop',
+                        'metal',
+                        'electronic',
+                        'country',
+                        'comedy',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-livestreams' => [
+            'id' => 'songkick-livestreams',
+            'method' => 'GET',
+            'path' => '/songkick/livestreams',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-media' => [
+            'id' => 'songkick-media',
+            'method' => 'GET',
+            'path' => '/songkick/media/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'photo',
+                        'video',
+                    ],
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-metros' => [
+            'id' => 'songkick-metros',
+            'method' => 'GET',
+            'path' => '/songkick/metros',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-metro-calendar' => [
+            'id' => 'songkick-metro-calendar',
+            'method' => 'GET',
+            'path' => '/songkick/metros/calendar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'metro',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'rock',
+                        'comedy',
+                        'pop',
+                        'hip-hop',
+                        'r-and-b',
+                        'indie-alternative',
+                        'electronic',
+                        'country',
+                        'classical',
+                        'metal',
+                        'latin',
+                        'folk',
+                        'jazz',
+                        'funk-soul',
+                        'reggae',
+                    ],
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'min_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'max_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-search' => [
+            'id' => 'songkick-search',
+            'method' => 'GET',
+            'path' => '/songkick/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'events',
+                        'past_events',
+                        'artists',
+                        'venues',
+                        'cities',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-sitemap' => [
+            'id' => 'songkick-sitemap',
+            'method' => 'GET',
+            'path' => '/songkick/sitemaps',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-sitemap-file' => [
+            'id' => 'songkick-sitemap-file',
+            'method' => 'GET',
+            'path' => '/songkick/sitemaps/file',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'path',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-suggestions' => [
+            'id' => 'songkick-suggestions',
+            'method' => 'GET',
+            'path' => '/songkick/suggestions',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'songkick-venue-calendar' => [
+            'id' => 'songkick-venue-calendar',
+            'method' => 'GET',
+            'path' => '/songkick/venues/calendar',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'venue',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-venue-gigography' => [
+            'id' => 'songkick-venue-gigography',
+            'method' => 'GET',
+            'path' => '/songkick/venues/gigography',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'venue',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'songkick-venue' => [
+            'id' => 'songkick-venue',
+            'method' => 'GET',
+            'path' => '/songkick/venues/profile',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'venue',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'sonic-availability' => [
             'id' => 'sonic-availability',
             'method' => 'GET',
@@ -162630,6 +174849,25 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'speedrun-game-summary' => [
+            'id' => 'speedrun-game-summary',
+            'method' => 'GET',
+            'path' => '/speedrun/games/{id}/summary',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'speedrun-variables' => [
             'id' => 'speedrun-variables',
             'method' => 'GET',
@@ -163202,6 +175440,215 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'speedrun-series' => [
+            'id' => 'speedrun-series',
+            'method' => 'GET',
+            'path' => '/speedrun/series',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'abbreviation',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'orderby',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'name.int',
+                        'name.jap',
+                        'abbreviation',
+                        'created',
+                    ],
+                ],
+                [
+                    'name' => 'direction',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'speedrun-series-detail' => [
+            'id' => 'speedrun-series-detail',
+            'method' => 'GET',
+            'path' => '/speedrun/series/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'speedrun-series-games' => [
+            'id' => 'speedrun-series-games',
+            'method' => 'GET',
+            'path' => '/speedrun/series/{id}/games',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'abbreviation',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'released',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'gametype',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'engine',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'developer',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'publisher',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'orderby',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'name.int',
+                        'name.jap',
+                        'abbreviation',
+                        'released',
+                        'created',
+                        'similarity',
+                    ],
+                ],
+                [
+                    'name' => 'direction',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => '_bulk',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'romhack',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'embed',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'categories',
+                        'levels',
+                        'variables',
+                        'platforms',
+                        'regions',
+                        'gametypes',
+                        'genres',
+                        'engines',
+                        'developers',
+                        'publishers',
+                    ],
+                ],
+                [
+                    'name' => 'max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'sportingnews-article' => [
             'id' => 'sportingnews-article',
@@ -165383,6 +177830,553 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'spothero-airport-search' => [
+            'id' => 'spothero-airport-search',
+            'method' => 'GET',
+            'path' => '/spothero/airport-search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'iata',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'starts',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'ends',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'oversize',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-airports' => [
+            'id' => 'spothero-airports',
+            'method' => 'GET',
+            'path' => '/spothero/airports',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-airport' => [
+            'id' => 'spothero-airport',
+            'method' => 'GET',
+            'path' => '/spothero/airports/{iata}',
+            'pathParams' => [
+                'iata',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-cities' => [
+            'id' => 'spothero-cities',
+            'method' => 'GET',
+            'path' => '/spothero/cities',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lat',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lon',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-city' => [
+            'id' => 'spothero-city',
+            'method' => 'GET',
+            'path' => '/spothero/cities/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-city-destination' => [
+            'id' => 'spothero-city-destination',
+            'method' => 'GET',
+            'path' => '/spothero/city-destination',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'city',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-destination-categories' => [
+            'id' => 'spothero-destination-categories',
+            'method' => 'GET',
+            'path' => '/spothero/destination-categories',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-destinations' => [
+            'id' => 'spothero-destinations',
+            'method' => 'GET',
+            'path' => '/spothero/destinations',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'city_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                        '5',
+                        '6',
+                        '7',
+                        '8',
+                        '9',
+                        '10',
+                        '11',
+                        '12',
+                        '13',
+                        '14',
+                        '47',
+                        '48',
+                        '49',
+                        '82',
+                        '83',
+                        '84',
+                        '117',
+                        '150',
+                        'neighborhood',
+                        'theaters-and-venues',
+                        'landmark',
+                        'airport',
+                        'hotel',
+                        'restaurant',
+                        'points-of-interest',
+                        'university-parking',
+                        'stadium',
+                        'festival',
+                        'office-buildings',
+                        'boroughs',
+                        'businesses',
+                        'fitness',
+                        'condo-buildings',
+                        'intersections',
+                        'parking-spots',
+                        'addresses',
+                        'zip-codes',
+                        'travel',
+                        'cities',
+                        'Cruise',
+                    ],
+                ],
+                [
+                    'name' => 'title',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'spothero-destination' => [
+            'id' => 'spothero-destination',
+            'method' => 'GET',
+            'path' => '/spothero/destinations/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-destination-rates' => [
+            'id' => 'spothero-destination-rates',
+            'method' => 'GET',
+            'path' => '/spothero/destinations/{id}/rates',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-events' => [
+            'id' => 'spothero-events',
+            'method' => 'GET',
+            'path' => '/spothero/events',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'destination_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'starts',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'ends',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'spothero-events-nearby' => [
+            'id' => 'spothero-events-nearby',
+            'method' => 'GET',
+            'path' => '/spothero/events/nearby',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lat',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lon',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'us',
+                        'ca',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-events-search' => [
+            'id' => 'spothero-events-search',
+            'method' => 'GET',
+            'path' => '/spothero/events/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lat',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lon',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-event' => [
+            'id' => 'spothero-event',
+            'method' => 'GET',
+            'path' => '/spothero/events/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-facility' => [
+            'id' => 'spothero-facility',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-facility-monthly' => [
+            'id' => 'spothero-facility-monthly',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/{id}/monthly',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'starts',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-facility-transient' => [
+            'id' => 'spothero-facility-transient',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/{id}/transient',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'starts',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'ends',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'oversize',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'spothero-monthly-search' => [
             'id' => 'spothero-monthly-search',
             'method' => 'GET',
@@ -165390,22 +178384,92 @@ final class Operations
             'pathParams' => [],
             'queryParams' => [
                 [
-                    'name' => 'oversize',
+                    'name' => 'lat',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lon',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'starts',
                     'in' => 'query',
                     'type' => 'string',
                 ],
                 [
                     'name' => 'page_size',
                     'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'oversize',
+                    'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'max_distance_meters',
+                    'in' => 'query',
+                    'type' => 'integer',
                 ],
                 [
                     'name' => 'include_walking_distance',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'show_unavailable',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
                 ],
                 [
                     'name' => 'sort_by',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'relevance',
+                    ],
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-search-params' => [
+            'id' => 'spothero-search-params',
+            'method' => 'GET',
+            'path' => '/spothero/search-params',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -165420,17 +178484,17 @@ final class Operations
                     'type' => 'string',
                 ],
                 [
+                    'name' => 'monthly',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
                     'name' => 'starts',
                     'in' => 'query',
                     'type' => 'string',
                 ],
                 [
-                    'name' => 'show_unavailable',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'max_distance_meters',
+                    'name' => 'ends',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -165453,34 +178517,16 @@ final class Operations
             'pathParams' => [],
             'queryParams' => [
                 [
-                    'name' => 'oversize',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'page_size',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'max_distance_meters',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
                     'name' => 'lat',
                     'in' => 'query',
                     'type' => 'string',
+                    'required' => true,
                 ],
                 [
                     'name' => 'lon',
                     'in' => 'query',
                     'type' => 'string',
-                ],
-                [
-                    'name' => 'include_walking_distance',
-                    'in' => 'query',
-                    'type' => 'string',
+                    'required' => true,
                 ],
                 [
                     'name' => 'starts',
@@ -165489,6 +178535,53 @@ final class Operations
                 ],
                 [
                     'name' => 'ends',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'oversize',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'max_distance_meters',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'include_walking_distance',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'show_unavailable',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+                [
+                    'name' => 'after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'overflow_candidates',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -177751,31 +190844,6 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'tiktok-creative-center-top-content' => [
-            'id' => 'tiktok-creative-center-top-content',
-            'method' => 'GET',
-            'path' => '/tiktok/creative-center/top-content',
-            'pathParams' => [],
-            'queryParams' => [
-                [
-                    'name' => 'include_comments',
-                    'in' => 'query',
-                    'type' => 'boolean',
-                ],
-            ],
-            'formParams' => [],
-            'bodyParam' => null,
-            'bodyRequired' => false,
-            'consumes' => [
-                'application/json',
-            ],
-            'produces' => [
-                'application/json',
-            ],
-            'security' => [
-                'ApiKeyAuth',
-            ],
-        ],
         'tiktok-creative-center-videos' => [
             'id' => 'tiktok-creative-center-videos',
             'method' => 'GET',
@@ -188584,6 +201652,300 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'webtoon-canvas' => [
+            'id' => 'webtoon-canvas',
+            'method' => 'GET',
+            'path' => '/webtoon/canvas',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'genre_tab',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ALL',
+                        'ACTION',
+                        'ALL_AGES',
+                        'ANIMALS',
+                        'BL_GL',
+                        'COMEDY',
+                        'CRIME_MYSTERY',
+                        'DRAMA',
+                        'FANTASY',
+                        'HEARTWARMING',
+                        'HISTORICAL',
+                        'HORROR',
+                        'INSPIRATIONAL',
+                        'POST_APOCALYPTIC',
+                        'ROMANCE',
+                        'ROMANTIC_FANTASY',
+                        'SCHOOL',
+                        'SF',
+                        'SHORT_STORY',
+                        'SLICE_OF_LIFE',
+                        'SPORTS',
+                        'SUPERNATURAL',
+                        'SUPER_HERO',
+                        'THRILLER',
+                        'TIPTOON',
+                        'ZOMBIES',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'MANA',
+                        'LIKEIT',
+                        'UPDATE',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'webtoon-comment-replies' => [
+            'id' => 'webtoon-comment-replies',
+            'method' => 'GET',
+            'path' => '/webtoon/comment-replies',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'comment_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'webtoon-comments' => [
+            'id' => 'webtoon-comments',
+            'method' => 'GET',
+            'path' => '/webtoon/comments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'title_no',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'episode_no',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'originals',
+                        'canvas',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newest',
+                        'top',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'webtoon-creator' => [
+            'id' => 'webtoon-creator',
+            'method' => 'GET',
+            'path' => '/webtoon/creator',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'creator_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'webtoon-episode-likes' => [
+            'id' => 'webtoon-episode-likes',
+            'method' => 'GET',
+            'path' => '/webtoon/episode-likes',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'title_no',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'episodes',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'originals',
+                        'canvas',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'webtoon-episodes-feed' => [
+            'id' => 'webtoon-episodes-feed',
+            'method' => 'GET',
+            'path' => '/webtoon/episodes-feed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'title_no',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'webtoon-genre' => [
             'id' => 'webtoon-genre',
             'method' => 'GET',
@@ -188595,25 +201957,6 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
-                    'enum' => [
-                        'action',
-                        'comedy',
-                        'drama',
-                        'fantasy',
-                        'graphic_novel',
-                        'heartwarming',
-                        'historical',
-                        'horror',
-                        'mystery',
-                        'romance',
-                        'sf',
-                        'slice_of_life',
-                        'super_hero',
-                        'sports',
-                        'supernatural',
-                        'thriller',
-                        'tiptoon',
-                    ],
                 ],
                 [
                     'name' => 'sort',
@@ -188623,6 +201966,20 @@ final class Operations
                         'MANA',
                         'LIKEIT',
                         'UPDATE',
+                    ],
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
                     ],
                 ],
             ],
@@ -188643,6 +202000,40 @@ final class Operations
             'id' => 'webtoon-genres',
             'method' => 'GET',
             'path' => '/webtoon/genres',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'webtoon-locales' => [
+            'id' => 'webtoon-locales',
+            'method' => 'GET',
+            'path' => '/webtoon/locales',
             'pathParams' => [],
             'queryParams' => [],
             'formParams' => [],
@@ -188690,6 +202081,20 @@ final class Operations
                         'UPDATE',
                     ],
                 ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -188719,6 +202124,20 @@ final class Operations
                         'popular',
                         'originals',
                         'canvas',
+                    ],
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
                     ],
                 ],
             ],
@@ -188762,6 +202181,20 @@ final class Operations
                     'in' => 'query',
                     'type' => 'integer',
                 ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -188793,6 +202226,15 @@ final class Operations
                     'name' => 'page',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'originals',
+                        'canvas',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -190089,6 +203531,63 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'wta-coaches' => [
+            'id' => 'wta-coaches',
+            'method' => 'GET',
+            'path' => '/wta/coaches',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'wta-coach' => [
+            'id' => 'wta-coach',
+            'method' => 'GET',
+            'path' => '/wta/coaches/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'wta-countries' => [
             'id' => 'wta-countries',
             'method' => 'GET',
@@ -190112,6 +203611,388 @@ final class Operations
             'path' => '/wta/match-states',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-search' => [
+            'id' => 'wta-player-search',
+            'method' => 'GET',
+            'path' => '/wta/players/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'nationality',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'wta-player' => [
+            'id' => 'wta-player',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-detailed' => [
+            'id' => 'wta-player-detailed',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/detailed',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-head-to-head' => [
+            'id' => 'wta-player-head-to-head',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/head-to-head/{opponent_id}',
+            'pathParams' => [
+                'id',
+                'opponent_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'surface',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'hard',
+                        'clay',
+                        'grass',
+                        'carpet',
+                    ],
+                ],
+                [
+                    'name' => 'finals_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-matches' => [
+            'id' => 'wta-player-matches',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/matches',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'S',
+                        'D',
+                    ],
+                ],
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'tournament_group_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'surface',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'hard',
+                        'clay',
+                        'grass',
+                        'carpet',
+                    ],
+                ],
+                [
+                    'name' => 'finals_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'wta-player-performance' => [
+            'id' => 'wta-player-performance',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/performance',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-ranking-history' => [
+            'id' => 'wta-player-ranking-history',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/ranking-history',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'aggregation',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'weekly',
+                        'yearly',
+                        'yearlyTopRank',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-records' => [
+            'id' => 'wta-player-records',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/records',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'S',
+                        'D',
+                    ],
+                ],
+                [
+                    'name' => 'surface',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'hard',
+                        'clay',
+                        'grass',
+                        'carpet',
+                    ],
+                ],
+                [
+                    'name' => 'level',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Grand Slam',
+                        'WTA 1000',
+                        'WTA 500',
+                        'WTA 250',
+                        'WTA 125',
+                        'Finals',
+                        'Other',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-tournament-groups' => [
+            'id' => 'wta-player-tournament-groups',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/tournament-groups',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-player-year' => [
+            'id' => 'wta-player-year',
+            'method' => 'GET',
+            'path' => '/wta/players/{id}/year/{year}',
+            'pathParams' => [
+                'id',
+                'year',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'surface',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'hard',
+                        'clay',
+                        'grass',
+                    ],
+                ],
+                [
+                    'name' => 'finals_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -190343,6 +204224,31 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'wta-tournament-winners' => [
+            'id' => 'wta-tournament-winners',
+            'method' => 'GET',
+            'path' => '/wta/tournaments/{group_id}/winners',
+            'pathParams' => [
+                'group_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'wta-tournament' => [
             'id' => 'wta-tournament',
             'method' => 'GET',
@@ -190433,6 +204339,26 @@ final class Operations
             'id' => 'wta-tournament-players',
             'method' => 'GET',
             'path' => '/wta/tournaments/{group_id}/{year}/players',
+            'pathParams' => [
+                'group_id',
+                'year',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-tournament-standings' => [
+            'id' => 'wta-tournament-standings',
+            'method' => 'GET',
+            'path' => '/wta/tournaments/{group_id}/{year}/standings',
             'pathParams' => [
                 'group_id',
                 'year',
@@ -198348,6 +212274,7 @@ final class Operations
             'nearby' => '7brew-nearby',
             'options' => '7brew-options',
             'store' => '7brew-store',
+            'storeReviews' => '7brew-store-reviews',
         ],
         'sevenNow' => [
             'catalog' => '7now-catalog',
@@ -198450,6 +212377,13 @@ final class Operations
             'sitemapUrls' => 'allbirds-sitemap-urls',
             'sitemaps' => 'allbirds-sitemaps',
             'store' => 'allbirds-store',
+        ],
+        'allRecipes' => [
+            'allrecipesCategories' => 'allrecipes-categories',
+            'allrecipesCuisines' => 'allrecipes-cuisines',
+            'allrecipesRecipe' => 'allrecipes-recipe',
+            'allrecipesSearch' => 'allrecipes-search',
+            'allrecipesTaxonomy' => 'allrecipes-taxonomy',
         ],
         'alt' => [
             'asset' => 'alt-asset',
@@ -198623,11 +212557,13 @@ final class Operations
         ],
         'autoScout24' => [
             'autoscout24Dealer' => 'autoscout24-dealer',
+            'autoscout24Facets' => 'autoscout24-facets',
             'autoscout24Filters' => 'autoscout24-filters',
             'autoscout24Listing' => 'autoscout24-listing',
             'autoscout24Makes' => 'autoscout24-makes',
             'autoscout24Models' => 'autoscout24-models',
             'autoscout24Search' => 'autoscout24-search',
+            'autoscout24Similar' => 'autoscout24-similar',
             'autoscout24Suggest' => 'autoscout24-suggest',
         ],
         'autotrader' => [
@@ -198745,6 +212681,8 @@ final class Operations
             'mePeriodStatementDownload' => 'billing-me-period-statement-download',
             'mePortal' => 'billing-me-portal',
             'meRejections' => 'billing-me-rejections',
+            'meSpendControls' => 'billing-me-spend-controls',
+            'meSpendControlsUpdate' => 'billing-me-spend-controls-update',
             'meSubscriptionChange' => 'billing-me-subscription-change',
             'meSubscriptionChangeCancel' => 'billing-me-subscription-change-cancel',
             'meSubscriptionPreview' => 'billing-me-subscription-preview',
@@ -198856,6 +212794,8 @@ final class Operations
         ],
         'booksy' => [
             'business' => 'booksy-business',
+            'businessReviewPhotos' => 'booksy-business-review-photos',
+            'businessReviews' => 'booksy-business-reviews',
             'businesses' => 'booksy-businesses',
             'categories' => 'booksy-categories',
             'treatmentHints' => 'booksy-treatment-hints',
@@ -199237,6 +213177,35 @@ final class Operations
             'courtlistenerPeople' => 'courtlistener-people',
             'courtlistenerSearch' => 'courtlistener-search',
         ],
+        'courtyard' => [
+            'asset' => 'courtyard-asset',
+            'assetEstimate' => 'courtyard-asset-estimate',
+            'assetTransactions' => 'courtyard-asset-transactions',
+            'ownership' => 'courtyard-ownership',
+            'collectionAttributes' => 'courtyard-collection-attributes',
+            'events' => 'courtyard-events',
+            'event' => 'courtyard-event',
+            'leaderboard' => 'courtyard-leaderboard',
+            'market' => 'courtyard-market',
+            'activity' => 'courtyard-activity',
+            'marketFacetValues' => 'courtyard-market-facet-values',
+            'recentlyListed' => 'courtyard-recently-listed',
+            'marketSearch' => 'courtyard-market-search',
+            'transaction' => 'courtyard-transaction',
+            'packs' => 'courtyard-packs',
+            'packCatalog' => 'courtyard-pack-catalog',
+            'pack' => 'courtyard-pack',
+            'packPulls' => 'courtyard-pack-pulls',
+            'packStock' => 'courtyard-pack-stock',
+            'priceGuide' => 'courtyard-price-guide',
+            'priceCard' => 'courtyard-price-card',
+            'priceCategories' => 'courtyard-price-categories',
+            'priceCategory' => 'courtyard-price-category',
+            'priceSearch' => 'courtyard-price-search',
+            'priceSet' => 'courtyard-price-set',
+            'priceSets' => 'courtyard-price-sets',
+            'recentPulls' => 'courtyard-recent-pulls',
+        ],
         'craigslist' => [
             'areas' => 'craigslist-areas',
             'categories' => 'craigslist-categories',
@@ -199315,6 +213284,38 @@ final class Operations
             'venue' => 'cricinfo-venue',
             'venueMatches' => 'cricinfo-venue-matches',
             'videos' => 'cricinfo-videos',
+        ],
+        'crunchyroll' => [
+            'browse' => 'crunchyroll-browse',
+            'browseIndex' => 'crunchyroll-browse-index',
+            'categories' => 'crunchyroll-categories',
+            'collection' => 'crunchyroll-collection',
+            'episode' => 'crunchyroll-episode',
+            'episodes' => 'crunchyroll-episodes',
+            'homeFeed' => 'crunchyroll-home-feed',
+            'languages' => 'crunchyroll-languages',
+            'musicArtistConcerts' => 'crunchyroll-music-artist-concerts',
+            'musicArtistVideos' => 'crunchyroll-music-artist-videos',
+            'musicArtists' => 'crunchyroll-music-artists',
+            'musicConcerts' => 'crunchyroll-music-concerts',
+            'musicFeatured' => 'crunchyroll-music-featured',
+            'musicFeed' => 'crunchyroll-music-feed',
+            'musicVideos' => 'crunchyroll-music-videos',
+            'news' => 'crunchyroll-news',
+            'objects' => 'crunchyroll-objects',
+            'previousEpisode' => 'crunchyroll-previous-episode',
+            'rating' => 'crunchyroll-rating',
+            'releaseCalendar' => 'crunchyroll-release-calendar',
+            'search' => 'crunchyroll-search',
+            'seasonalTags' => 'crunchyroll-seasonal-tags',
+            'seasons' => 'crunchyroll-seasons',
+            'series' => 'crunchyroll-series',
+            'seriesMapping' => 'crunchyroll-series-mapping',
+            'similar' => 'crunchyroll-similar',
+            'sitemapUrls' => 'crunchyroll-sitemap-urls',
+            'sitemaps' => 'crunchyroll-sitemaps',
+            'subCategories' => 'crunchyroll-sub-categories',
+            'upNext' => 'crunchyroll-up-next',
         ],
         'ctvNews' => [
             'ctvnewsArticle' => 'ctvnews-article',
@@ -199629,6 +213630,11 @@ final class Operations
             'search' => 'discogs-search',
         ],
         'discord' => [
+            'app' => 'discord-app',
+            'appCategories' => 'discord-app-categories',
+            'appRpc' => 'discord-app-rpc',
+            'appSimilar' => 'discord-app-similar',
+            'apps' => 'discord-apps',
             'invite' => 'discord-invite',
             'server' => 'discord-server',
             'servers' => 'discord-servers',
@@ -200055,6 +214061,7 @@ final class Operations
             'fdroidAntiFeatures' => 'fdroid-anti-features',
             'fdroidApp' => 'fdroid-app',
             'fdroidApps' => 'fdroid-apps',
+            'fdroidBuildStatus' => 'fdroid-build-status',
             'fdroidCategories' => 'fdroid-categories',
             'fdroidLicenses' => 'fdroid-licenses',
             'fdroidSearch' => 'fdroid-search',
@@ -200064,6 +214071,8 @@ final class Operations
             'feed' => 'fever-feed',
             'filters' => 'fever-filters',
             'plan' => 'fever-plan',
+            'planPlaces' => 'fever-plan-places',
+            'planSimilar' => 'fever-plan-similar',
             'plans' => 'fever-plans',
             'topCities' => 'fever-top-cities',
         ],
@@ -200216,7 +214225,10 @@ final class Operations
         'fortnite' => [
             'ecosystemMetric' => 'fortnite-ecosystem-metric',
             'ecosystemMetrics' => 'fortnite-ecosystem-metrics',
+            'emergencyNotices' => 'fortnite-emergency-notices',
             'enums' => 'fortnite-enums',
+            'gameContent' => 'fortnite-game-content',
+            'gameContentKeys' => 'fortnite-game-content-keys',
             'genreRankings' => 'fortnite-genre-rankings',
             'genres' => 'fortnite-genres',
             'island' => 'fortnite-island',
@@ -200224,6 +214236,10 @@ final class Operations
             'islandMetrics' => 'fortnite-island-metrics',
             'islandRankings' => 'fortnite-island-rankings',
             'islands' => 'fortnite-islands',
+            'news' => 'fortnite-news',
+            'playlistInfo' => 'fortnite-playlist-info',
+            'shopSections' => 'fortnite-shop-sections',
+            'tournamentInfo' => 'fortnite-tournament-info',
         ],
         'fortune' => [
             'article' => 'fortune-article',
@@ -200301,9 +214317,11 @@ final class Operations
         ],
         'fresha' => [
             'landingVenues' => 'fresha-landing-venues',
+            'searchCount' => 'fresha-search-count',
             'searchVenues' => 'fresha-search-venues',
             'taxonomy' => 'fresha-taxonomy',
             'venue' => 'fresha-venue',
+            'venueReviews' => 'fresha-venue-reviews',
         ],
         'ft' => [
             'article' => 'ft-article',
@@ -200642,6 +214660,26 @@ final class Operations
             'news' => 'gq-news',
             'sections' => 'gq-sections',
         ],
+        'grabFood' => [
+            'grabfoodCategory' => 'grabfood-category',
+            'grabfoodChain' => 'grabfood-chain',
+            'grabfoodCollections' => 'grabfood-collections',
+            'grabfoodCountry' => 'grabfood-country',
+            'grabfoodCuisines' => 'grabfood-cuisines',
+            'grabfoodMerchant' => 'grabfood-merchant',
+            'grabfoodSearch' => 'grabfood-search',
+        ],
+        'grabMart' => [
+            'grabmartCategories' => 'grabmart-categories',
+            'grabmartCategory' => 'grabmart-category',
+            'grabmartCities' => 'grabmart-cities',
+            'grabmartHome' => 'grabmart-home',
+            'grabmartLocales' => 'grabmart-locales',
+            'grabmartMerchant' => 'grabmart-merchant',
+            'grabmartProducts' => 'grabmart-products',
+            'grabmartShop' => 'grabmart-shop',
+            'grabmartShops' => 'grabmart-shops',
+        ],
         'grailed' => [
             'categories' => 'grailed-categories',
             'collection' => 'grailed-collection',
@@ -200742,7 +214780,29 @@ final class Operations
         'hearthstone' => [
             'card' => 'hearthstone-card',
             'cards' => 'hearthstone-cards',
+            'deck' => 'hearthstone-deck',
             'filters' => 'hearthstone-filters',
+            'leaderboards' => 'hearthstone-leaderboards',
+            'news' => 'hearthstone-news',
+        ],
+        'hemmings' => [
+            'auction' => 'hemmings-auction',
+            'partnerAuctions' => 'hemmings-partner-auctions',
+            'soldAuctions' => 'hemmings-sold-auctions',
+            'catalog' => 'hemmings-catalog',
+            'dealers' => 'hemmings-dealers',
+            'dealersByLocation' => 'hemmings-dealers-by-location',
+            'dealerShowroom' => 'hemmings-dealer-showroom',
+            'filters' => 'hemmings-filters',
+            'listing' => 'hemmings-listing',
+            'search' => 'hemmings-search',
+            'soldClassifieds' => 'hemmings-sold-classifieds',
+            'metros' => 'hemmings-metros',
+            'partsFilters' => 'hemmings-parts-filters',
+            'part' => 'hemmings-part',
+            'parts' => 'hemmings-parts',
+            'priceGuide' => 'hemmings-price-guide',
+            'priceGuideSelectors' => 'hemmings-price-guide-selectors',
         ],
         'hermes' => [
             'categories' => 'hermes-categories',
@@ -200774,6 +214834,8 @@ final class Operations
             'events' => 'hltv-events',
             'match_' => 'hltv-match',
             'matches' => 'hltv-matches',
+            'news' => 'hltv-news',
+            'newsArticle' => 'hltv-news-article',
             'player' => 'hltv-player',
             'rankings' => 'hltv-rankings',
             'results' => 'hltv-results',
@@ -200968,6 +215030,9 @@ final class Operations
             'news' => 'iol-news',
             'sections' => 'iol-sections',
         ],
+        'ipIntelligence' => [
+            'ipinfoLookup' => 'ipinfo-lookup',
+        ],
         'irishIndependent' => [
             'irishindependentArticle' => 'irishindependent-article',
             'irishindependentAuthor' => 'irishindependent-author',
@@ -200985,7 +215050,10 @@ final class Operations
         'itchIo' => [
             'itchioBrowse' => 'itchio-browse',
             'itchioBrowseOptions' => 'itchio-browse-options',
+            'itchioBundle' => 'itchio-bundle',
             'itchioCatalog' => 'itchio-catalog',
+            'itchioCreator' => 'itchio-creator',
+            'itchioDevlogs' => 'itchio-devlogs',
             'itchioTopRated' => 'itchio-top-rated',
             'itchioJamsBrowse' => 'itchio-jams-browse',
             'itchioJamCalendar' => 'itchio-jam-calendar',
@@ -200996,6 +215064,11 @@ final class Operations
             'itchioJamsResultsOptions' => 'itchio-jams-results-options',
             'itchioJamsSubmission' => 'itchio-jams-submission',
             'itchioProject' => 'itchio-project',
+            'itchioProjectData' => 'itchio-project-data',
+            'itchioProjectDevlog' => 'itchio-project-devlog',
+            'itchioSale' => 'itchio-sale',
+            'itchioSales' => 'itchio-sales',
+            'itchioSearch' => 'itchio-search',
             'itchioTags' => 'itchio-tags',
         ],
         'theJapanTimes' => [
@@ -201246,13 +215319,35 @@ final class Operations
         ],
         'letterboxd' => [
             'film' => 'letterboxd-film',
+            'filmMembers' => 'letterboxd-film-members',
             'filmRatingHistogram' => 'letterboxd-film-rating-histogram',
             'filmReviews' => 'letterboxd-film-reviews',
             'filmSimilar' => 'letterboxd-film-similar',
             'member' => 'letterboxd-member',
+            'memberFilmActivity' => 'letterboxd-member-film-activity',
+            'options' => 'letterboxd-options',
             'person' => 'letterboxd-person',
             'popular' => 'letterboxd-popular',
             'search' => 'letterboxd-search',
+        ],
+        'levelsFyi' => [
+            'levelsfyiCities' => 'levelsfyi-cities',
+            'levelsfyiCommunities' => 'levelsfyi-communities',
+            'levelsfyiCommunityFeed' => 'levelsfyi-community-feed',
+            'levelsfyiCommunityThread' => 'levelsfyi-community-thread',
+            'levelsfyiCompaniesByLevel' => 'levelsfyi-companies-by-level',
+            'levelsfyiCompany' => 'levelsfyi-company',
+            'levelsfyiCompanyDefaultCountry' => 'levelsfyi-company-default-country',
+            'levelsfyiCompanySearch' => 'levelsfyi-company-search',
+            'levelsfyiCurrencies' => 'levelsfyi-currencies',
+            'levelsfyiFocusTags' => 'levelsfyi-focus-tags',
+            'levelsfyiHistogram' => 'levelsfyi-histogram',
+            'levelsfyiJobFamilies' => 'levelsfyi-job-families',
+            'levelsfyiJobTitles' => 'levelsfyi-job-titles',
+            'levelsfyiLocations' => 'levelsfyi-locations',
+            'levelsfyiSalaries' => 'levelsfyi-salaries',
+            'levelsfyiSitemap' => 'levelsfyi-sitemap',
+            'levelsfyiTopCompanies' => 'levelsfyi-top-companies',
         ],
         'lichess' => [
             'cloudEval' => 'lichess-cloud-eval',
@@ -201276,13 +215371,20 @@ final class Operations
             'limitlessDecks' => 'limitless-decks',
             'limitlessFilters' => 'limitless-filters',
             'limitlessGames' => 'limitless-games',
+            'limitlessOnepieceCard' => 'limitless-onepiece-card',
+            'limitlessOnepieceCards' => 'limitless-onepiece-cards',
+            'limitlessOnlineMetagame' => 'limitless-online-metagame',
+            'limitlessOnlineMetagameFilters' => 'limitless-online-metagame-filters',
             'limitlessOnlinePairings' => 'limitless-online-pairings',
             'limitlessOnlineStandings' => 'limitless-online-standings',
             'limitlessOnlineTournament' => 'limitless-online-tournament',
             'limitlessOnlineTournaments' => 'limitless-online-tournaments',
             'limitlessPlayer' => 'limitless-player',
             'limitlessPlayers' => 'limitless-players',
+            'limitlessPocketCard' => 'limitless-pocket-card',
+            'limitlessPocketCards' => 'limitless-pocket-cards',
             'limitlessTournament' => 'limitless-tournament',
+            'limitlessTournamentStatistics' => 'limitless-tournament-statistics',
             'limitlessTournaments' => 'limitless-tournaments',
             'limitlessTournamentsJapan' => 'limitless-tournaments-japan',
             'limitlessTournamentsUpcoming' => 'limitless-tournaments-upcoming',
@@ -201299,6 +215401,7 @@ final class Operations
             'backlinks' => 'liquipedia-backlinks',
             'categories' => 'liquipedia-categories',
             'categoryMembers' => 'liquipedia-category-members',
+            'embeddedin' => 'liquipedia-embeddedin',
             'enums' => 'liquipedia-enums',
             'links' => 'liquipedia-links',
             'page' => 'liquipedia-page',
@@ -201307,6 +215410,7 @@ final class Operations
             'search' => 'liquipedia-search',
             'tags' => 'liquipedia-tags',
             'wikis' => 'liquipedia-wikis',
+            'wikitext' => 'liquipedia-wikitext',
         ],
         'mint' => [
             'livemintArticle' => 'livemint-article',
@@ -201375,10 +215479,12 @@ final class Operations
             'categories' => 'luma-categories',
             'category' => 'luma-category',
             'categoryEvents' => 'luma-category-events',
+            'discover' => 'luma-discover',
             'event' => 'luma-event',
             'place' => 'luma-place',
             'placeCalendars' => 'luma-place-calendars',
             'placeEvents' => 'luma-place-events',
+            'places' => 'luma-places',
         ],
         'macRumors' => [
             'macrumorsArticle' => 'macrumors-article',
@@ -201704,11 +215810,16 @@ final class Operations
             'motogpEntryGridOptions' => 'motogp-entry-grid-options',
             'motogpEventFiles' => 'motogp-event-files',
             'motogpEvents' => 'motogp-events',
+            'motogpRiders' => 'motogp-riders',
+            'motogpRider' => 'motogp-rider',
+            'motogpRiderStatistics' => 'motogp-rider-statistics',
+            'motogpRiderStats' => 'motogp-rider-stats',
             'motogpSeasons' => 'motogp-seasons',
             'motogpSessions' => 'motogp-sessions',
             'motogpStandings' => 'motogp-standings',
             'motogpStandingsFiles' => 'motogp-standings-files',
             'motogpStartingGrid' => 'motogp-starting-grid',
+            'motogpTeams' => 'motogp-teams',
             'motogpWorldStandings' => 'motogp-world-standings',
         ],
         'mtggoldfish' => [
@@ -201731,9 +215842,21 @@ final class Operations
         ],
         'nascar' => [
             'liveFeed' => 'nascar-live-feed',
+            'livePoints' => 'nascar-live-points',
+            'lapAverages' => 'nascar-lap-averages',
+            'lapNotes' => 'nascar-lap-notes',
+            'lapTimes' => 'nascar-lap-times',
+            'raceLiveFeed' => 'nascar-race-live-feed',
+            'loopData' => 'nascar-loop-data',
+            'pitStops' => 'nascar-pit-stops',
             'races' => 'nascar-races',
             'seasonRaces' => 'nascar-season-races',
+            'schedule' => 'nascar-schedule',
             'series' => 'nascar-series',
+            'driverStandings' => 'nascar-driver-standings',
+            'manufacturerStandings' => 'nascar-manufacturer-standings',
+            'ownerStandings' => 'nascar-owner-standings',
+            'tracks' => 'nascar-tracks',
             'raceWeekend' => 'nascar-race-weekend',
         ],
         'nationAfrica' => [
@@ -201921,11 +216044,31 @@ final class Operations
             'suggest' => 'nfhs-suggest',
         ],
         'nhl' => [
+            'countries' => 'nhl-countries',
+            'draftPicks' => 'nhl-draft-picks',
+            'draftRankings' => 'nhl-draft-rankings',
+            'edgeGoalie' => 'nhl-edge-goalie',
+            'edgeSkater' => 'nhl-edge-skater',
+            'edgeTeam' => 'nhl-edge-team',
             'gamecenterBoxscore' => 'nhl-gamecenter-boxscore',
+            'gamecenterLanding' => 'nhl-gamecenter-landing',
             'gamecenterPlayByPlay' => 'nhl-gamecenter-play-by-play',
+            'gamecenterRightRail' => 'nhl-gamecenter-right-rail',
+            'gamecenterShifts' => 'nhl-gamecenter-shifts',
+            'leadersGoalies' => 'nhl-leaders-goalies',
+            'leadersSkaters' => 'nhl-leaders-skaters',
+            'player' => 'nhl-player',
+            'playerGameLog' => 'nhl-player-game-log',
+            'playoffBracket' => 'nhl-playoff-bracket',
+            'roster' => 'nhl-roster',
+            'rosterSeasons' => 'nhl-roster-seasons',
             'schedule' => 'nhl-schedule',
+            'scores' => 'nhl-scores',
             'seasons' => 'nhl-seasons',
             'standings' => 'nhl-standings',
+            'stats' => 'nhl-stats',
+            'statsConfig' => 'nhl-stats-config',
+            'teams' => 'nhl-teams',
         ],
         'nike' => [
             'categories' => 'nike-categories',
@@ -202272,8 +216415,15 @@ final class Operations
             'pgatourCupOptions' => 'pgatour-cup-options',
             'pgatourLeaderboard' => 'pgatour-leaderboard',
             'pgatourPlayers' => 'pgatour-players',
+            'pgatourPlayer' => 'pgatour-player',
+            'pgatourPlayerCareer' => 'pgatour-player-career',
+            'pgatourPlayerResults' => 'pgatour-player-results',
+            'pgatourPlayerStats' => 'pgatour-player-stats',
             'pgatourSchedule' => 'pgatour-schedule',
             'pgatourScheduleSeasons' => 'pgatour-schedule-seasons',
+            'pgatourScorecard' => 'pgatour-scorecard',
+            'pgatourScorecardStats' => 'pgatour-scorecard-stats',
+            'pgatourShotDetails' => 'pgatour-shot-details',
             'pgatourStats' => 'pgatour-stats',
             'pgatourStatDetail' => 'pgatour-stat-detail',
             'pgatourStatOptions' => 'pgatour-stat-options',
@@ -202312,6 +216462,14 @@ final class Operations
             'physorgHeadlines' => 'physorg-headlines',
             'physorgNews' => 'physorg-news',
             'physorgSections' => 'physorg-sections',
+        ],
+        'pineDrama' => [
+            'pinedramaBrowse' => 'pinedrama-browse',
+            'pinedramaDrama' => 'pinedrama-drama',
+            'pinedramaFilters' => 'pinedrama-filters',
+            'pinedramaHome' => 'pinedrama-home',
+            'pinedramaRecent' => 'pinedrama-recent',
+            'pinedramaScenes' => 'pinedrama-scenes',
         ],
         'meta' => [
             'ping' => 'ping',
@@ -202611,6 +216769,19 @@ final class Operations
             'news' => 'rappler-news',
             'sections' => 'rappler-sections',
         ],
+        'rateMyProfessors' => [
+            'ratemyprofessorsProfessorCourses' => 'ratemyprofessors-professor-courses',
+            'ratemyprofessorsProfessorProfile' => 'ratemyprofessors-professor-profile',
+            'ratemyprofessorsProfessorRatings' => 'ratemyprofessors-professor-ratings',
+            'ratemyprofessorsRelatedProfessors' => 'ratemyprofessors-related-professors',
+            'ratemyprofessorsProfessorSearch' => 'ratemyprofessors-professor-search',
+            'ratemyprofessorsProfessorDepartmentFilters' => 'ratemyprofessors-professor-department-filters',
+            'ratemyprofessorsRatingTags' => 'ratemyprofessors-rating-tags',
+            'ratemyprofessorsSchoolDepartments' => 'ratemyprofessors-school-departments',
+            'ratemyprofessorsSchoolProfile' => 'ratemyprofessors-school-profile',
+            'ratemyprofessorsSchoolRatings' => 'ratemyprofessors-school-ratings',
+            'ratemyprofessorsSchoolSearch' => 'ratemyprofessors-school-search',
+        ],
         'rawStory' => [
             'rawstoryArticle' => 'rawstory-article',
             'rawstoryAuthor' => 'rawstory-author',
@@ -202888,6 +217059,30 @@ final class Operations
             'screenrantNews' => 'screenrant-news',
             'screenrantSections' => 'screenrant-sections',
         ],
+        'scryfall' => [
+            'bulkIndex' => 'scryfall-bulk-index',
+            'bulk' => 'scryfall-bulk',
+            'autocomplete' => 'scryfall-autocomplete',
+            'collection' => 'scryfall-collection',
+            'card' => 'scryfall-card',
+            'manifest' => 'scryfall-manifest',
+            'named' => 'scryfall-named',
+            'random' => 'scryfall-random',
+            'rulings' => 'scryfall-rulings',
+            'search' => 'scryfall-search',
+            'advancedFilters' => 'scryfall-advanced-filters',
+            'catalog' => 'scryfall-catalog',
+            'filters' => 'scryfall-filters',
+            'migrations' => 'scryfall-migrations',
+            'migration' => 'scryfall-migration',
+            'sets' => 'scryfall-sets',
+            'set' => 'scryfall-set',
+            'symbology' => 'scryfall-symbology',
+            'parseMana' => 'scryfall-parse-mana',
+            'taggerFilters' => 'scryfall-tagger-filters',
+            'printingTag' => 'scryfall-printing-tag',
+            'tags' => 'scryfall-tags',
+        ],
         'seatGeek' => [
             'seatgeekCategories' => 'seatgeek-categories',
             'seatgeekCities' => 'seatgeek-cities',
@@ -202932,6 +217127,15 @@ final class Operations
             'suggest' => 'sephora-suggest',
         ],
         'serebii' => [
+            'abilitydexAbility' => 'serebii-abilitydex-ability',
+            'abilitydexAbilityList' => 'serebii-abilitydex-ability-list',
+            'attackdexMove' => 'serebii-attackdex-move',
+            'attackdexMoveList' => 'serebii-attackdex-move-list',
+            'itemdexItem' => 'serebii-itemdex-item',
+            'itemdexItemList' => 'serebii-itemdex-item-list',
+            'news' => 'serebii-news',
+            'pokedexPokemon' => 'serebii-pokedex-pokemon',
+            'pokedexPokemonList' => 'serebii-pokedex-pokemon-list',
             'pokemongoEventDetailCommunityDay' => 'serebii-pokemongo-event-detail-community-day',
             'pokemongoEggs' => 'serebii-pokemongo-eggs',
             'pokemongoEventCategories' => 'serebii-pokemongo-event-categories',
@@ -202943,12 +217147,17 @@ final class Operations
             'pokemongoEventDetailIncenseDay' => 'serebii-pokemongo-event-detail-incense-day',
             'pokemongoEventDetailResearchDay' => 'serebii-pokemongo-event-detail-research-day',
             'pokemongoEventDetailMaxBattleDay' => 'serebii-pokemongo-event-detail-max-battle-day',
+            'pokemongoPokemon' => 'serebii-pokemongo-pokemon',
+            'pokemongoPokemonList' => 'serebii-pokemongo-pokemon-list',
             'pokemongoRaidBosses' => 'serebii-pokemongo-raid-bosses',
             'pokemongoEventDetailRaidDay' => 'serebii-pokemongo-event-detail-raid-day',
             'pokemongoEventDetailRealLife' => 'serebii-pokemongo-event-detail-real-life',
             'pokemongoSpotlightHours' => 'serebii-pokemongo-spotlight-hours',
+            'pokemongoTeamGoRocket' => 'serebii-pokemongo-team-go-rocket',
             'pokemongoEventDetailTicket' => 'serebii-pokemongo-event-detail-ticket',
             'pokemongoUnownEvents' => 'serebii-pokemongo-unown-events',
+            'scarletvioletTeraRaidEvents' => 'serebii-scarletviolet-tera-raid-events',
+            'serialCodes' => 'serebii-serial-codes',
         ],
         'sevenNewsAustralia' => [
             'article' => 'sevennewsau-article',
@@ -203063,15 +217272,35 @@ final class Operations
             'skynewsVideos' => 'skynews-videos',
         ],
         'skyscanner' => [
+            'carhireAirportDeals' => 'skyscanner-carhire-airport-deals',
+            'carhireAutosuggest' => 'skyscanner-carhire-autosuggest',
+            'carhireCityDeals' => 'skyscanner-carhire-city-deals',
             'currencies' => 'skyscanner-currencies',
+            'drops' => 'skyscanner-drops',
+            'flightBoard' => 'skyscanner-flight-board',
             'flightsExplore' => 'skyscanner-flights-explore',
             'flightsOptions' => 'skyscanner-flights-options',
             'flightsPriceCalendar' => 'skyscanner-flights-price-calendar',
             'flightsPriceCalendarMonths' => 'skyscanner-flights-price-calendar-months',
             'flightsSearch' => 'skyscanner-flights-search',
+            'flightStatus' => 'skyscanner-flight-status',
+            'homeFeed' => 'skyscanner-home-feed',
+            'hotelsAutosuggest' => 'skyscanner-hotels-autosuggest',
+            'hotelsDetail' => 'skyscanner-hotels-detail',
+            'hotelsOptions' => 'skyscanner-hotels-options',
+            'hotelsPriceInsights' => 'skyscanner-hotels-price-insights',
+            'hotelsPrices' => 'skyscanner-hotels-prices',
+            'hotelsReviews' => 'skyscanner-hotels-reviews',
+            'hotelsSearch' => 'skyscanner-hotels-search',
             'locales' => 'skyscanner-locales',
             'markets' => 'skyscanner-markets',
+            'placeEntities' => 'skyscanner-place-entities',
             'placesAutosuggest' => 'skyscanner-places-autosuggest',
+            'savingsGeneratorDestinations' => 'skyscanner-savings-generator-destinations',
+            'savingsGeneratorInsights' => 'skyscanner-savings-generator-insights',
+            'savingsGeneratorMonths' => 'skyscanner-savings-generator-months',
+            'savingsGeneratorOrigins' => 'skyscanner-savings-generator-origins',
+            'savingsGeneratorSettings' => 'skyscanner-savings-generator-settings',
         ],
         'skySports' => [
             'skysportsArticle' => 'skysports-article',
@@ -203241,6 +217470,30 @@ final class Operations
             'sofascoreVenue' => 'sofascore-venue',
             'sofascoreVenueEvents' => 'sofascore-venue-events',
         ],
+        'songkick' => [
+            'artistCalendar' => 'songkick-artist-calendar',
+            'artistGigography' => 'songkick-artist-gigography',
+            'leaderboard' => 'songkick-leaderboard',
+            'artistMedia' => 'songkick-artist-media',
+            'artist' => 'songkick-artist',
+            'similarConcerts' => 'songkick-similar-concerts',
+            'event' => 'songkick-event',
+            'festivals' => 'songkick-festivals',
+            'festival' => 'songkick-festival',
+            'filters' => 'songkick-filters',
+            'genreGuide' => 'songkick-genre-guide',
+            'livestreams' => 'songkick-livestreams',
+            'media' => 'songkick-media',
+            'metros' => 'songkick-metros',
+            'metroCalendar' => 'songkick-metro-calendar',
+            'search' => 'songkick-search',
+            'sitemap' => 'songkick-sitemap',
+            'sitemapFile' => 'songkick-sitemap-file',
+            'suggestions' => 'songkick-suggestions',
+            'venueCalendar' => 'songkick-venue-calendar',
+            'venueGigography' => 'songkick-venue-gigography',
+            'venue' => 'songkick-venue',
+        ],
         'sonic' => [
             'availability' => 'sonic-availability',
             'categories' => 'sonic-categories',
@@ -203285,6 +217538,7 @@ final class Operations
             'speedrunCategories' => 'speedrun-categories',
             'speedrunLevels' => 'speedrun-levels',
             'speedrunRecords' => 'speedrun-records',
+            'speedrunGameSummary' => 'speedrun-game-summary',
             'speedrunVariables' => 'speedrun-variables',
             'speedrunGameLeaderboard' => 'speedrun-game-leaderboard',
             'speedrunLevelLeaderboard' => 'speedrun-level-leaderboard',
@@ -203296,6 +217550,9 @@ final class Operations
             'speedrunRuns' => 'speedrun-runs',
             'speedrunRunsOptions' => 'speedrun-runs-options',
             'speedrunRun' => 'speedrun-run',
+            'speedrunSeries' => 'speedrun-series',
+            'speedrunSeriesDetail' => 'speedrun-series-detail',
+            'speedrunSeriesGames' => 'speedrun-series-games',
         ],
         'sportingNews' => [
             'sportingnewsArticle' => 'sportingnews-article',
@@ -203363,7 +217620,25 @@ final class Operations
             'wikiSummary' => 'sportskeeda-wiki-summary',
         ],
         'spotHero' => [
+            'spotheroAirportSearch' => 'spothero-airport-search',
+            'spotheroAirports' => 'spothero-airports',
+            'spotheroAirport' => 'spothero-airport',
+            'spotheroCities' => 'spothero-cities',
+            'spotheroCity' => 'spothero-city',
+            'spotheroCityDestination' => 'spothero-city-destination',
+            'spotheroDestinationCategories' => 'spothero-destination-categories',
+            'spotheroDestinations' => 'spothero-destinations',
+            'spotheroDestination' => 'spothero-destination',
+            'spotheroDestinationRates' => 'spothero-destination-rates',
+            'spotheroEvents' => 'spothero-events',
+            'spotheroEventsNearby' => 'spothero-events-nearby',
+            'spotheroEventsSearch' => 'spothero-events-search',
+            'spotheroEvent' => 'spothero-event',
+            'spotheroFacility' => 'spothero-facility',
+            'spotheroFacilityMonthly' => 'spothero-facility-monthly',
+            'spotheroFacilityTransient' => 'spothero-facility-transient',
             'spotheroMonthlySearch' => 'spothero-monthly-search',
+            'spotheroSearchParams' => 'spothero-search-params',
             'spotheroTransientSearch' => 'spothero-transient-search',
         ],
         'spotifyPodcasts' => [
@@ -203798,7 +218073,6 @@ final class Operations
             'videoComments' => 'tiktok-video-comments',
             'creativeCenterFilters' => 'tiktok-creative-center-filters',
             'creativeCenterHashtags' => 'tiktok-creative-center-hashtags',
-            'creativeCenterTopContent' => 'tiktok-creative-center-top-content',
             'creativeCenterVideos' => 'tiktok-creative-center-videos',
             'explore' => 'tiktok-explore',
             'challenge' => 'tiktok-challenge',
@@ -204214,8 +218488,15 @@ final class Operations
             'sections' => 'wccftech-sections',
         ],
         'webtoon' => [
+            'canvas' => 'webtoon-canvas',
+            'commentReplies' => 'webtoon-comment-replies',
+            'comments' => 'webtoon-comments',
+            'creator' => 'webtoon-creator',
+            'episodeLikes' => 'webtoon-episode-likes',
+            'episodesFeed' => 'webtoon-episodes-feed',
             'genre' => 'webtoon-genre',
             'genres' => 'webtoon-genres',
+            'locales' => 'webtoon-locales',
             'originals' => 'webtoon-originals',
             'rankings' => 'webtoon-rankings',
             'search' => 'webtoon-search',
@@ -204281,18 +218562,32 @@ final class Operations
             'wsjAuthor' => 'wsj-author',
         ],
         'wta' => [
+            'coaches' => 'wta-coaches',
+            'coach' => 'wta-coach',
             'countries' => 'wta-countries',
             'matchStates' => 'wta-match-states',
+            'playerSearch' => 'wta-player-search',
+            'player' => 'wta-player',
+            'playerDetailed' => 'wta-player-detailed',
+            'playerHeadToHead' => 'wta-player-head-to-head',
+            'playerMatches' => 'wta-player-matches',
+            'playerPerformance' => 'wta-player-performance',
+            'playerRankingHistory' => 'wta-player-ranking-history',
+            'playerRecords' => 'wta-player-records',
+            'playerTournamentGroups' => 'wta-player-tournament-groups',
+            'playerYear' => 'wta-player-year',
             'rankings' => 'wta-rankings',
             'seasonStatsOptions' => 'wta-season-stats-options',
             'seasonStats' => 'wta-season-stats',
             'tournamentSeasons' => 'wta-tournament-seasons',
             'tournaments' => 'wta-tournaments',
+            'tournamentWinners' => 'wta-tournament-winners',
             'tournament' => 'wta-tournament',
             'tournamentDraws' => 'wta-tournament-draws',
             'tournamentMatches' => 'wta-tournament-matches',
             'tournamentOrderOfPlay' => 'wta-tournament-order-of-play',
             'tournamentPlayers' => 'wta-tournament-players',
+            'tournamentStandings' => 'wta-tournament-standings',
         ],
         'x' => [
             'post' => 'x-post',
@@ -204578,7 +218873,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5106;
+    public const OPERATION_COUNT = 5451;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -204593,6 +218888,7 @@ final class Operations
         '7brew-nearby',
         '7brew-options',
         '7brew-store',
+        '7brew-store-reviews',
         '7now-catalog',
         '7now-categories',
         '7now-category',
@@ -204673,6 +218969,11 @@ final class Operations
         'allbirds-sitemap-urls',
         'allbirds-sitemaps',
         'allbirds-store',
+        'allrecipes-categories',
+        'allrecipes-cuisines',
+        'allrecipes-recipe',
+        'allrecipes-search',
+        'allrecipes-taxonomy',
         'alt-asset',
         'alt-auctions',
         'alt-card-search',
@@ -204810,11 +219111,13 @@ final class Operations
         'audible-search',
         'audible-series',
         'autoscout24-dealer',
+        'autoscout24-facets',
         'autoscout24-filters',
         'autoscout24-listing',
         'autoscout24-makes',
         'autoscout24-models',
         'autoscout24-search',
+        'autoscout24-similar',
         'autoscout24-suggest',
         'autotrader-dealer',
         'autotrader-search',
@@ -204904,6 +219207,8 @@ final class Operations
         'billing-me-period-statement-download',
         'billing-me-portal',
         'billing-me-rejections',
+        'billing-me-spend-controls',
+        'billing-me-spend-controls-update',
         'billing-me-subscription-change',
         'billing-me-subscription-change-cancel',
         'billing-me-subscription-preview',
@@ -204995,6 +219300,8 @@ final class Operations
         'booking-reviews',
         'booking-search',
         'booksy-business',
+        'booksy-business-review-photos',
+        'booksy-business-reviews',
         'booksy-businesses',
         'booksy-categories',
         'booksy-treatment-hints',
@@ -205284,6 +219591,33 @@ final class Operations
         'courtlistener-courts',
         'courtlistener-people',
         'courtlistener-search',
+        'courtyard-asset',
+        'courtyard-asset-estimate',
+        'courtyard-asset-transactions',
+        'courtyard-ownership',
+        'courtyard-collection-attributes',
+        'courtyard-events',
+        'courtyard-event',
+        'courtyard-leaderboard',
+        'courtyard-market',
+        'courtyard-activity',
+        'courtyard-market-facet-values',
+        'courtyard-recently-listed',
+        'courtyard-market-search',
+        'courtyard-transaction',
+        'courtyard-packs',
+        'courtyard-pack-catalog',
+        'courtyard-pack',
+        'courtyard-pack-pulls',
+        'courtyard-pack-stock',
+        'courtyard-price-guide',
+        'courtyard-price-card',
+        'courtyard-price-categories',
+        'courtyard-price-category',
+        'courtyard-price-search',
+        'courtyard-price-set',
+        'courtyard-price-sets',
+        'courtyard-recent-pulls',
         'craigslist-areas',
         'craigslist-categories',
         'craigslist-category-counts',
@@ -205357,6 +219691,36 @@ final class Operations
         'cricinfo-venue',
         'cricinfo-venue-matches',
         'cricinfo-videos',
+        'crunchyroll-browse',
+        'crunchyroll-browse-index',
+        'crunchyroll-categories',
+        'crunchyroll-collection',
+        'crunchyroll-episode',
+        'crunchyroll-episodes',
+        'crunchyroll-home-feed',
+        'crunchyroll-languages',
+        'crunchyroll-music-artist-concerts',
+        'crunchyroll-music-artist-videos',
+        'crunchyroll-music-artists',
+        'crunchyroll-music-concerts',
+        'crunchyroll-music-featured',
+        'crunchyroll-music-feed',
+        'crunchyroll-music-videos',
+        'crunchyroll-news',
+        'crunchyroll-objects',
+        'crunchyroll-previous-episode',
+        'crunchyroll-rating',
+        'crunchyroll-release-calendar',
+        'crunchyroll-search',
+        'crunchyroll-seasonal-tags',
+        'crunchyroll-seasons',
+        'crunchyroll-series',
+        'crunchyroll-series-mapping',
+        'crunchyroll-similar',
+        'crunchyroll-sitemap-urls',
+        'crunchyroll-sitemaps',
+        'crunchyroll-sub-categories',
+        'crunchyroll-up-next',
         'ctvnews-article',
         'ctvnews-author',
         'ctvnews-headlines',
@@ -205625,6 +219989,11 @@ final class Operations
         'discogs-master',
         'discogs-release',
         'discogs-search',
+        'discord-app',
+        'discord-app-categories',
+        'discord-app-rpc',
+        'discord-app-similar',
+        'discord-apps',
         'discord-invite',
         'discord-server',
         'discord-servers',
@@ -205979,6 +220348,7 @@ final class Operations
         'fdroid-anti-features',
         'fdroid-app',
         'fdroid-apps',
+        'fdroid-build-status',
         'fdroid-categories',
         'fdroid-licenses',
         'fdroid-search',
@@ -205986,6 +220356,8 @@ final class Operations
         'fever-feed',
         'fever-filters',
         'fever-plan',
+        'fever-plan-places',
+        'fever-plan-similar',
         'fever-plans',
         'fever-top-cities',
         'fiveguys-directory',
@@ -206118,7 +220490,10 @@ final class Operations
         'formula1-team-standings',
         'fortnite-ecosystem-metric',
         'fortnite-ecosystem-metrics',
+        'fortnite-emergency-notices',
         'fortnite-enums',
+        'fortnite-game-content',
+        'fortnite-game-content-keys',
         'fortnite-genre-rankings',
         'fortnite-genres',
         'fortnite-island',
@@ -206126,6 +220501,10 @@ final class Operations
         'fortnite-island-metrics',
         'fortnite-island-rankings',
         'fortnite-islands',
+        'fortnite-news',
+        'fortnite-playlist-info',
+        'fortnite-shop-sections',
+        'fortnite-tournament-info',
         'fortune-article',
         'fortune-author',
         'fortune-companies',
@@ -206189,9 +220568,11 @@ final class Operations
         'freemalaysiatoday-news',
         'freemalaysiatoday-sections',
         'fresha-landing-venues',
+        'fresha-search-count',
         'fresha-search-venues',
         'fresha-taxonomy',
         'fresha-venue',
+        'fresha-venue-reviews',
         'ft-article',
         'ft-author',
         'ft-categories',
@@ -206477,6 +220858,22 @@ final class Operations
         'gq-headlines',
         'gq-news',
         'gq-sections',
+        'grabfood-category',
+        'grabfood-chain',
+        'grabfood-collections',
+        'grabfood-country',
+        'grabfood-cuisines',
+        'grabfood-merchant',
+        'grabfood-search',
+        'grabmart-categories',
+        'grabmart-category',
+        'grabmart-cities',
+        'grabmart-home',
+        'grabmart-locales',
+        'grabmart-merchant',
+        'grabmart-products',
+        'grabmart-shop',
+        'grabmart-shops',
         'grailed-categories',
         'grailed-collection',
         'grailed-collections',
@@ -206558,7 +220955,27 @@ final class Operations
         'healthgrades-top-searches',
         'hearthstone-card',
         'hearthstone-cards',
+        'hearthstone-deck',
         'hearthstone-filters',
+        'hearthstone-leaderboards',
+        'hearthstone-news',
+        'hemmings-auction',
+        'hemmings-partner-auctions',
+        'hemmings-sold-auctions',
+        'hemmings-catalog',
+        'hemmings-dealers',
+        'hemmings-dealers-by-location',
+        'hemmings-dealer-showroom',
+        'hemmings-filters',
+        'hemmings-listing',
+        'hemmings-search',
+        'hemmings-sold-classifieds',
+        'hemmings-metros',
+        'hemmings-parts-filters',
+        'hemmings-part',
+        'hemmings-parts',
+        'hemmings-price-guide',
+        'hemmings-price-guide-selectors',
         'hermes-categories',
         'hermes-category',
         'hermes-product',
@@ -206582,6 +220999,8 @@ final class Operations
         'hltv-events',
         'hltv-match',
         'hltv-matches',
+        'hltv-news',
+        'hltv-news-article',
         'hltv-player',
         'hltv-rankings',
         'hltv-results',
@@ -206729,6 +221148,7 @@ final class Operations
         'iol-headlines',
         'iol-news',
         'iol-sections',
+        'ipinfo-lookup',
         'irishindependent-article',
         'irishindependent-author',
         'irishindependent-headlines',
@@ -206741,7 +221161,10 @@ final class Operations
         'irishtimes-sections',
         'itchio-browse',
         'itchio-browse-options',
+        'itchio-bundle',
         'itchio-catalog',
+        'itchio-creator',
+        'itchio-devlogs',
         'itchio-top-rated',
         'itchio-jams-browse',
         'itchio-jam-calendar',
@@ -206752,6 +221175,11 @@ final class Operations
         'itchio-jams-results-options',
         'itchio-jams-submission',
         'itchio-project',
+        'itchio-project-data',
+        'itchio-project-devlog',
+        'itchio-sale',
+        'itchio-sales',
+        'itchio-search',
         'itchio-tags',
         'japantimes-article',
         'japantimes-author',
@@ -206958,13 +221386,33 @@ final class Operations
         'leboncoin-listing',
         'leboncoin-search',
         'letterboxd-film',
+        'letterboxd-film-members',
         'letterboxd-film-rating-histogram',
         'letterboxd-film-reviews',
         'letterboxd-film-similar',
         'letterboxd-member',
+        'letterboxd-member-film-activity',
+        'letterboxd-options',
         'letterboxd-person',
         'letterboxd-popular',
         'letterboxd-search',
+        'levelsfyi-cities',
+        'levelsfyi-communities',
+        'levelsfyi-community-feed',
+        'levelsfyi-community-thread',
+        'levelsfyi-companies-by-level',
+        'levelsfyi-company',
+        'levelsfyi-company-default-country',
+        'levelsfyi-company-search',
+        'levelsfyi-currencies',
+        'levelsfyi-focus-tags',
+        'levelsfyi-histogram',
+        'levelsfyi-job-families',
+        'levelsfyi-job-titles',
+        'levelsfyi-locations',
+        'levelsfyi-salaries',
+        'levelsfyi-sitemap',
+        'levelsfyi-top-companies',
         'lichess-cloud-eval',
         'lichess-enums',
         'lichess-puzzle',
@@ -206984,13 +221432,20 @@ final class Operations
         'limitless-decks',
         'limitless-filters',
         'limitless-games',
+        'limitless-onepiece-card',
+        'limitless-onepiece-cards',
+        'limitless-online-metagame',
+        'limitless-online-metagame-filters',
         'limitless-online-pairings',
         'limitless-online-standings',
         'limitless-online-tournament',
         'limitless-online-tournaments',
         'limitless-player',
         'limitless-players',
+        'limitless-pocket-card',
+        'limitless-pocket-cards',
         'limitless-tournament',
+        'limitless-tournament-statistics',
         'limitless-tournaments',
         'limitless-tournaments-japan',
         'limitless-tournaments-upcoming',
@@ -207003,6 +221458,7 @@ final class Operations
         'liquipedia-backlinks',
         'liquipedia-categories',
         'liquipedia-category-members',
+        'liquipedia-embeddedin',
         'liquipedia-enums',
         'liquipedia-links',
         'liquipedia-page',
@@ -207011,6 +221467,7 @@ final class Operations
         'liquipedia-search',
         'liquipedia-tags',
         'liquipedia-wikis',
+        'liquipedia-wikitext',
         'livemint-article',
         'livemint-author',
         'livemint-headlines',
@@ -207065,10 +221522,12 @@ final class Operations
         'luma-categories',
         'luma-category',
         'luma-category-events',
+        'luma-discover',
         'luma-event',
         'luma-place',
         'luma-place-calendars',
         'luma-place-events',
+        'luma-places',
         'macrumors-article',
         'macrumors-author',
         'macrumors-headlines',
@@ -207338,11 +221797,16 @@ final class Operations
         'motogp-entry-grid-options',
         'motogp-event-files',
         'motogp-events',
+        'motogp-riders',
+        'motogp-rider',
+        'motogp-rider-statistics',
+        'motogp-rider-stats',
         'motogp-seasons',
         'motogp-sessions',
         'motogp-standings',
         'motogp-standings-files',
         'motogp-starting-grid',
+        'motogp-teams',
         'motogp-world-standings',
         'mtggoldfish-archetype',
         'mtggoldfish-autocomplete',
@@ -207361,9 +221825,21 @@ final class Operations
         'mtggoldfish-tournament',
         'mtggoldfish-tournaments',
         'nascar-live-feed',
+        'nascar-live-points',
+        'nascar-lap-averages',
+        'nascar-lap-notes',
+        'nascar-lap-times',
+        'nascar-race-live-feed',
+        'nascar-loop-data',
+        'nascar-pit-stops',
         'nascar-races',
         'nascar-season-races',
+        'nascar-schedule',
         'nascar-series',
+        'nascar-driver-standings',
+        'nascar-manufacturer-standings',
+        'nascar-owner-standings',
+        'nascar-tracks',
         'nascar-race-weekend',
         'nationafrica-article',
         'nationafrica-author',
@@ -207521,11 +221997,31 @@ final class Operations
         'nfhs-sports',
         'nfhs-states',
         'nfhs-suggest',
+        'nhl-countries',
+        'nhl-draft-picks',
+        'nhl-draft-rankings',
+        'nhl-edge-goalie',
+        'nhl-edge-skater',
+        'nhl-edge-team',
         'nhl-gamecenter-boxscore',
+        'nhl-gamecenter-landing',
         'nhl-gamecenter-play-by-play',
+        'nhl-gamecenter-right-rail',
+        'nhl-gamecenter-shifts',
+        'nhl-leaders-goalies',
+        'nhl-leaders-skaters',
+        'nhl-player',
+        'nhl-player-game-log',
+        'nhl-playoff-bracket',
+        'nhl-roster',
+        'nhl-roster-seasons',
         'nhl-schedule',
+        'nhl-scores',
         'nhl-seasons',
         'nhl-standings',
+        'nhl-stats',
+        'nhl-stats-config',
+        'nhl-teams',
         'nike-categories',
         'nike-product',
         'nike-product-availability',
@@ -207808,8 +222304,15 @@ final class Operations
         'pgatour-cup-options',
         'pgatour-leaderboard',
         'pgatour-players',
+        'pgatour-player',
+        'pgatour-player-career',
+        'pgatour-player-results',
+        'pgatour-player-stats',
         'pgatour-schedule',
         'pgatour-schedule-seasons',
+        'pgatour-scorecard',
+        'pgatour-scorecard-stats',
+        'pgatour-shot-details',
         'pgatour-stats',
         'pgatour-stat-detail',
         'pgatour-stat-options',
@@ -207840,6 +222343,12 @@ final class Operations
         'physorg-headlines',
         'physorg-news',
         'physorg-sections',
+        'pinedrama-browse',
+        'pinedrama-drama',
+        'pinedrama-filters',
+        'pinedrama-home',
+        'pinedrama-recent',
+        'pinedrama-scenes',
         'ping',
         'pinterest-board',
         'pinterest-categories',
@@ -208085,6 +222594,17 @@ final class Operations
         'rappler-headlines',
         'rappler-news',
         'rappler-sections',
+        'ratemyprofessors-professor-courses',
+        'ratemyprofessors-professor-profile',
+        'ratemyprofessors-professor-ratings',
+        'ratemyprofessors-related-professors',
+        'ratemyprofessors-professor-search',
+        'ratemyprofessors-professor-department-filters',
+        'ratemyprofessors-rating-tags',
+        'ratemyprofessors-school-departments',
+        'ratemyprofessors-school-profile',
+        'ratemyprofessors-school-ratings',
+        'ratemyprofessors-school-search',
         'rawstory-article',
         'rawstory-author',
         'rawstory-headlines',
@@ -208309,6 +222829,28 @@ final class Operations
         'screenrant-headlines',
         'screenrant-news',
         'screenrant-sections',
+        'scryfall-bulk-index',
+        'scryfall-bulk',
+        'scryfall-autocomplete',
+        'scryfall-collection',
+        'scryfall-card',
+        'scryfall-manifest',
+        'scryfall-named',
+        'scryfall-random',
+        'scryfall-rulings',
+        'scryfall-search',
+        'scryfall-advanced-filters',
+        'scryfall-catalog',
+        'scryfall-filters',
+        'scryfall-migrations',
+        'scryfall-migration',
+        'scryfall-sets',
+        'scryfall-set',
+        'scryfall-symbology',
+        'scryfall-parse-mana',
+        'scryfall-tagger-filters',
+        'scryfall-printing-tag',
+        'scryfall-tags',
         'seatgeek-categories',
         'seatgeek-cities',
         'seatgeek-event',
@@ -208344,6 +222886,15 @@ final class Operations
         'sephora-search',
         'sephora-stores',
         'sephora-suggest',
+        'serebii-abilitydex-ability',
+        'serebii-abilitydex-ability-list',
+        'serebii-attackdex-move',
+        'serebii-attackdex-move-list',
+        'serebii-itemdex-item',
+        'serebii-itemdex-item-list',
+        'serebii-news',
+        'serebii-pokedex-pokemon',
+        'serebii-pokedex-pokemon-list',
         'serebii-pokemongo-event-detail-community-day',
         'serebii-pokemongo-eggs',
         'serebii-pokemongo-event-categories',
@@ -208355,12 +222906,17 @@ final class Operations
         'serebii-pokemongo-event-detail-incense-day',
         'serebii-pokemongo-event-detail-research-day',
         'serebii-pokemongo-event-detail-max-battle-day',
+        'serebii-pokemongo-pokemon',
+        'serebii-pokemongo-pokemon-list',
         'serebii-pokemongo-raid-bosses',
         'serebii-pokemongo-event-detail-raid-day',
         'serebii-pokemongo-event-detail-real-life',
         'serebii-pokemongo-spotlight-hours',
+        'serebii-pokemongo-team-go-rocket',
         'serebii-pokemongo-event-detail-ticket',
         'serebii-pokemongo-unown-events',
+        'serebii-scarletviolet-tera-raid-events',
+        'serebii-serial-codes',
         'sevennewsau-article',
         'sevennewsau-author',
         'sevennewsau-headlines',
@@ -208453,15 +223009,35 @@ final class Operations
         'skynews-sections',
         'skynews-video',
         'skynews-videos',
+        'skyscanner-carhire-airport-deals',
+        'skyscanner-carhire-autosuggest',
+        'skyscanner-carhire-city-deals',
         'skyscanner-currencies',
+        'skyscanner-drops',
+        'skyscanner-flight-board',
         'skyscanner-flights-explore',
         'skyscanner-flights-options',
         'skyscanner-flights-price-calendar',
         'skyscanner-flights-price-calendar-months',
         'skyscanner-flights-search',
+        'skyscanner-flight-status',
+        'skyscanner-home-feed',
+        'skyscanner-hotels-autosuggest',
+        'skyscanner-hotels-detail',
+        'skyscanner-hotels-options',
+        'skyscanner-hotels-price-insights',
+        'skyscanner-hotels-prices',
+        'skyscanner-hotels-reviews',
+        'skyscanner-hotels-search',
         'skyscanner-locales',
         'skyscanner-markets',
+        'skyscanner-place-entities',
         'skyscanner-places-autosuggest',
+        'skyscanner-savings-generator-destinations',
+        'skyscanner-savings-generator-insights',
+        'skyscanner-savings-generator-months',
+        'skyscanner-savings-generator-origins',
+        'skyscanner-savings-generator-settings',
         'skysports-article',
         'skysports-author',
         'skysports-headlines',
@@ -208616,6 +223192,28 @@ final class Operations
         'sofascore-trending-players',
         'sofascore-venue',
         'sofascore-venue-events',
+        'songkick-artist-calendar',
+        'songkick-artist-gigography',
+        'songkick-leaderboard',
+        'songkick-artist-media',
+        'songkick-artist',
+        'songkick-similar-concerts',
+        'songkick-event',
+        'songkick-festivals',
+        'songkick-festival',
+        'songkick-filters',
+        'songkick-genre-guide',
+        'songkick-livestreams',
+        'songkick-media',
+        'songkick-metros',
+        'songkick-metro-calendar',
+        'songkick-search',
+        'songkick-sitemap',
+        'songkick-sitemap-file',
+        'songkick-suggestions',
+        'songkick-venue-calendar',
+        'songkick-venue-gigography',
+        'songkick-venue',
         'sonic-availability',
         'sonic-categories',
         'sonic-deals',
@@ -208651,6 +223249,7 @@ final class Operations
         'speedrun-categories',
         'speedrun-levels',
         'speedrun-records',
+        'speedrun-game-summary',
         'speedrun-variables',
         'speedrun-game-leaderboard',
         'speedrun-level-leaderboard',
@@ -208662,6 +223261,9 @@ final class Operations
         'speedrun-runs',
         'speedrun-runs-options',
         'speedrun-run',
+        'speedrun-series',
+        'speedrun-series-detail',
+        'speedrun-series-games',
         'sportingnews-article',
         'sportingnews-author',
         'sportingnews-headlines',
@@ -208721,7 +223323,25 @@ final class Operations
         'sportskeeda-wiki-options',
         'sportskeeda-wiki-pages',
         'sportskeeda-wiki-summary',
+        'spothero-airport-search',
+        'spothero-airports',
+        'spothero-airport',
+        'spothero-cities',
+        'spothero-city',
+        'spothero-city-destination',
+        'spothero-destination-categories',
+        'spothero-destinations',
+        'spothero-destination',
+        'spothero-destination-rates',
+        'spothero-events',
+        'spothero-events-nearby',
+        'spothero-events-search',
+        'spothero-event',
+        'spothero-facility',
+        'spothero-facility-monthly',
+        'spothero-facility-transient',
         'spothero-monthly-search',
+        'spothero-search-params',
         'spothero-transient-search',
         'spotify-podcasts-categories',
         'spotify-podcasts-charts',
@@ -209062,7 +223682,6 @@ final class Operations
         'tiktok-video-comments',
         'tiktok-creative-center-filters',
         'tiktok-creative-center-hashtags',
-        'tiktok-creative-center-top-content',
         'tiktok-creative-center-videos',
         'tiktok-explore',
         'tiktok-challenge',
@@ -209399,8 +224018,15 @@ final class Operations
         'web-scrape',
         'web-search',
         'web-techstack',
+        'webtoon-canvas',
+        'webtoon-comment-replies',
+        'webtoon-comments',
+        'webtoon-creator',
+        'webtoon-episode-likes',
+        'webtoon-episodes-feed',
         'webtoon-genre',
         'webtoon-genres',
+        'webtoon-locales',
         'webtoon-originals',
         'webtoon-rankings',
         'webtoon-search',
@@ -209448,18 +224074,32 @@ final class Operations
         'wolt-search-filters',
         'wsj-article',
         'wsj-author',
+        'wta-coaches',
+        'wta-coach',
         'wta-countries',
         'wta-match-states',
+        'wta-player-search',
+        'wta-player',
+        'wta-player-detailed',
+        'wta-player-head-to-head',
+        'wta-player-matches',
+        'wta-player-performance',
+        'wta-player-ranking-history',
+        'wta-player-records',
+        'wta-player-tournament-groups',
+        'wta-player-year',
         'wta-rankings',
         'wta-season-stats-options',
         'wta-season-stats',
         'wta-tournament-seasons',
         'wta-tournaments',
+        'wta-tournament-winners',
         'wta-tournament',
         'wta-tournament-draws',
         'wta-tournament-matches',
         'wta-tournament-order-of-play',
         'wta-tournament-players',
+        'wta-tournament-standings',
         'x-post',
         'x-post-detail',
         'x-profile',
@@ -209790,6 +224430,11 @@ final class OperationId
     public const ALI_EXPRESS_ALIEXPRESS_SEARCH_FILTERS = 'aliexpress-search-filters';
     public const ALI_EXPRESS_ALIEXPRESS_SUGGEST = 'aliexpress-suggest';
     public const ALI_EXPRESS_ALIEXPRESS_TRENDING_SEARCHES = 'aliexpress-trending-searches';
+    public const ALL_RECIPES_ALLRECIPES_CATEGORIES = 'allrecipes-categories';
+    public const ALL_RECIPES_ALLRECIPES_CUISINES = 'allrecipes-cuisines';
+    public const ALL_RECIPES_ALLRECIPES_RECIPE = 'allrecipes-recipe';
+    public const ALL_RECIPES_ALLRECIPES_SEARCH = 'allrecipes-search';
+    public const ALL_RECIPES_ALLRECIPES_TAXONOMY = 'allrecipes-taxonomy';
     public const ALLBIRDS_COLLECTION_PRODUCTS = 'allbirds-collection-products';
     public const ALLBIRDS_COLLECTIONS = 'allbirds-collections';
     public const ALLBIRDS_PAGE = 'allbirds-page';
@@ -209938,11 +224583,13 @@ final class OperationId
     public const AUDIBLE_SEARCH = 'audible-search';
     public const AUDIBLE_SERIES = 'audible-series';
     public const AUTO_SCOUT24_AUTOSCOUT24_DEALER = 'autoscout24-dealer';
+    public const AUTO_SCOUT24_AUTOSCOUT24_FACETS = 'autoscout24-facets';
     public const AUTO_SCOUT24_AUTOSCOUT24_FILTERS = 'autoscout24-filters';
     public const AUTO_SCOUT24_AUTOSCOUT24_LISTING = 'autoscout24-listing';
     public const AUTO_SCOUT24_AUTOSCOUT24_MAKES = 'autoscout24-makes';
     public const AUTO_SCOUT24_AUTOSCOUT24_MODELS = 'autoscout24-models';
     public const AUTO_SCOUT24_AUTOSCOUT24_SEARCH = 'autoscout24-search';
+    public const AUTO_SCOUT24_AUTOSCOUT24_SIMILAR = 'autoscout24-similar';
     public const AUTO_SCOUT24_AUTOSCOUT24_SUGGEST = 'autoscout24-suggest';
     public const AUTOTRADER_DEALER = 'autotrader-dealer';
     public const AUTOTRADER_SEARCH = 'autotrader-search';
@@ -210032,6 +224679,8 @@ final class OperationId
     public const BILLING_ME_PERIODS = 'billing-me-periods';
     public const BILLING_ME_PORTAL = 'billing-me-portal';
     public const BILLING_ME_REJECTIONS = 'billing-me-rejections';
+    public const BILLING_ME_SPEND_CONTROLS = 'billing-me-spend-controls';
+    public const BILLING_ME_SPEND_CONTROLS_UPDATE = 'billing-me-spend-controls-update';
     public const BILLING_ME_SUBSCRIPTION_CHANGE = 'billing-me-subscription-change';
     public const BILLING_ME_SUBSCRIPTION_CHANGE_CANCEL = 'billing-me-subscription-change-cancel';
     public const BILLING_ME_SUBSCRIPTION_PREVIEW = 'billing-me-subscription-preview';
@@ -210123,6 +224772,8 @@ final class OperationId
     public const BOOKING_REVIEWS = 'booking-reviews';
     public const BOOKING_SEARCH = 'booking-search';
     public const BOOKSY_BUSINESS = 'booksy-business';
+    public const BOOKSY_BUSINESS_REVIEW_PHOTOS = 'booksy-business-review-photos';
+    public const BOOKSY_BUSINESS_REVIEWS = 'booksy-business-reviews';
     public const BOOKSY_BUSINESSES = 'booksy-businesses';
     public const BOOKSY_CATEGORIES = 'booksy-categories';
     public const BOOKSY_TREATMENT_HINTS = 'booksy-treatment-hints';
@@ -210411,6 +225062,33 @@ final class OperationId
     public const COURT_LISTENER_COURTLISTENER_COURTS = 'courtlistener-courts';
     public const COURT_LISTENER_COURTLISTENER_PEOPLE = 'courtlistener-people';
     public const COURT_LISTENER_COURTLISTENER_SEARCH = 'courtlistener-search';
+    public const COURTYARD_ACTIVITY = 'courtyard-activity';
+    public const COURTYARD_ASSET = 'courtyard-asset';
+    public const COURTYARD_ASSET_ESTIMATE = 'courtyard-asset-estimate';
+    public const COURTYARD_ASSET_TRANSACTIONS = 'courtyard-asset-transactions';
+    public const COURTYARD_COLLECTION_ATTRIBUTES = 'courtyard-collection-attributes';
+    public const COURTYARD_EVENT = 'courtyard-event';
+    public const COURTYARD_EVENTS = 'courtyard-events';
+    public const COURTYARD_LEADERBOARD = 'courtyard-leaderboard';
+    public const COURTYARD_MARKET = 'courtyard-market';
+    public const COURTYARD_MARKET_FACET_VALUES = 'courtyard-market-facet-values';
+    public const COURTYARD_MARKET_SEARCH = 'courtyard-market-search';
+    public const COURTYARD_OWNERSHIP = 'courtyard-ownership';
+    public const COURTYARD_PACK = 'courtyard-pack';
+    public const COURTYARD_PACK_CATALOG = 'courtyard-pack-catalog';
+    public const COURTYARD_PACK_PULLS = 'courtyard-pack-pulls';
+    public const COURTYARD_PACK_STOCK = 'courtyard-pack-stock';
+    public const COURTYARD_PACKS = 'courtyard-packs';
+    public const COURTYARD_PRICE_CARD = 'courtyard-price-card';
+    public const COURTYARD_PRICE_CATEGORIES = 'courtyard-price-categories';
+    public const COURTYARD_PRICE_CATEGORY = 'courtyard-price-category';
+    public const COURTYARD_PRICE_GUIDE = 'courtyard-price-guide';
+    public const COURTYARD_PRICE_SEARCH = 'courtyard-price-search';
+    public const COURTYARD_PRICE_SET = 'courtyard-price-set';
+    public const COURTYARD_PRICE_SETS = 'courtyard-price-sets';
+    public const COURTYARD_RECENT_PULLS = 'courtyard-recent-pulls';
+    public const COURTYARD_RECENTLY_LISTED = 'courtyard-recently-listed';
+    public const COURTYARD_TRANSACTION = 'courtyard-transaction';
     public const CRAIGSLIST_AREAS = 'craigslist-areas';
     public const CRAIGSLIST_CATEGORIES = 'craigslist-categories';
     public const CRAIGSLIST_CATEGORY_COUNTS = 'craigslist-category-counts';
@@ -210484,6 +225162,36 @@ final class OperationId
     public const CRICINFO_VENUE = 'cricinfo-venue';
     public const CRICINFO_VENUE_MATCHES = 'cricinfo-venue-matches';
     public const CRICINFO_VIDEOS = 'cricinfo-videos';
+    public const CRUNCHYROLL_BROWSE = 'crunchyroll-browse';
+    public const CRUNCHYROLL_BROWSE_INDEX = 'crunchyroll-browse-index';
+    public const CRUNCHYROLL_CATEGORIES = 'crunchyroll-categories';
+    public const CRUNCHYROLL_COLLECTION = 'crunchyroll-collection';
+    public const CRUNCHYROLL_EPISODE = 'crunchyroll-episode';
+    public const CRUNCHYROLL_EPISODES = 'crunchyroll-episodes';
+    public const CRUNCHYROLL_HOME_FEED = 'crunchyroll-home-feed';
+    public const CRUNCHYROLL_LANGUAGES = 'crunchyroll-languages';
+    public const CRUNCHYROLL_MUSIC_ARTIST_CONCERTS = 'crunchyroll-music-artist-concerts';
+    public const CRUNCHYROLL_MUSIC_ARTIST_VIDEOS = 'crunchyroll-music-artist-videos';
+    public const CRUNCHYROLL_MUSIC_ARTISTS = 'crunchyroll-music-artists';
+    public const CRUNCHYROLL_MUSIC_CONCERTS = 'crunchyroll-music-concerts';
+    public const CRUNCHYROLL_MUSIC_FEATURED = 'crunchyroll-music-featured';
+    public const CRUNCHYROLL_MUSIC_FEED = 'crunchyroll-music-feed';
+    public const CRUNCHYROLL_MUSIC_VIDEOS = 'crunchyroll-music-videos';
+    public const CRUNCHYROLL_NEWS = 'crunchyroll-news';
+    public const CRUNCHYROLL_OBJECTS = 'crunchyroll-objects';
+    public const CRUNCHYROLL_PREVIOUS_EPISODE = 'crunchyroll-previous-episode';
+    public const CRUNCHYROLL_RATING = 'crunchyroll-rating';
+    public const CRUNCHYROLL_RELEASE_CALENDAR = 'crunchyroll-release-calendar';
+    public const CRUNCHYROLL_SEARCH = 'crunchyroll-search';
+    public const CRUNCHYROLL_SEASONAL_TAGS = 'crunchyroll-seasonal-tags';
+    public const CRUNCHYROLL_SEASONS = 'crunchyroll-seasons';
+    public const CRUNCHYROLL_SERIES = 'crunchyroll-series';
+    public const CRUNCHYROLL_SERIES_MAPPING = 'crunchyroll-series-mapping';
+    public const CRUNCHYROLL_SIMILAR = 'crunchyroll-similar';
+    public const CRUNCHYROLL_SITEMAP_URLS = 'crunchyroll-sitemap-urls';
+    public const CRUNCHYROLL_SITEMAPS = 'crunchyroll-sitemaps';
+    public const CRUNCHYROLL_SUB_CATEGORIES = 'crunchyroll-sub-categories';
+    public const CRUNCHYROLL_UP_NEXT = 'crunchyroll-up-next';
     public const CTV_NEWS_CTVNEWS_ARTICLE = 'ctvnews-article';
     public const CTV_NEWS_CTVNEWS_AUTHOR = 'ctvnews-author';
     public const CTV_NEWS_CTVNEWS_HEADLINES = 'ctvnews-headlines';
@@ -210739,6 +225447,11 @@ final class OperationId
     public const DISCOGS_MASTER = 'discogs-master';
     public const DISCOGS_RELEASE = 'discogs-release';
     public const DISCOGS_SEARCH = 'discogs-search';
+    public const DISCORD_APP = 'discord-app';
+    public const DISCORD_APP_CATEGORIES = 'discord-app-categories';
+    public const DISCORD_APP_RPC = 'discord-app-rpc';
+    public const DISCORD_APP_SIMILAR = 'discord-app-similar';
+    public const DISCORD_APPS = 'discord-apps';
     public const DISCORD_INVITE = 'discord-invite';
     public const DISCORD_SERVER = 'discord-server';
     public const DISCORD_SERVERS = 'discord-servers';
@@ -210923,6 +225636,7 @@ final class OperationId
     public const FDROID_FDROID_ANTI_FEATURES = 'fdroid-anti-features';
     public const FDROID_FDROID_APP = 'fdroid-app';
     public const FDROID_FDROID_APPS = 'fdroid-apps';
+    public const FDROID_FDROID_BUILD_STATUS = 'fdroid-build-status';
     public const FDROID_FDROID_CATEGORIES = 'fdroid-categories';
     public const FDROID_FDROID_LICENSES = 'fdroid-licenses';
     public const FDROID_FDROID_SEARCH = 'fdroid-search';
@@ -211098,6 +225812,8 @@ final class OperationId
     public const FEVER_FEED = 'fever-feed';
     public const FEVER_FILTERS = 'fever-filters';
     public const FEVER_PLAN = 'fever-plan';
+    public const FEVER_PLAN_PLACES = 'fever-plan-places';
+    public const FEVER_PLAN_SIMILAR = 'fever-plan-similar';
     public const FEVER_PLANS = 'fever-plans';
     public const FEVER_TOP_CITIES = 'fever-top-cities';
     public const FIRST_DIBS_CATEGORIES = 'firstdibs-categories';
@@ -211234,7 +225950,10 @@ final class OperationId
     public const FORMULA1_TEAM_STANDINGS = 'formula1-team-standings';
     public const FORTNITE_ECOSYSTEM_METRIC = 'fortnite-ecosystem-metric';
     public const FORTNITE_ECOSYSTEM_METRICS = 'fortnite-ecosystem-metrics';
+    public const FORTNITE_EMERGENCY_NOTICES = 'fortnite-emergency-notices';
     public const FORTNITE_ENUMS = 'fortnite-enums';
+    public const FORTNITE_GAME_CONTENT = 'fortnite-game-content';
+    public const FORTNITE_GAME_CONTENT_KEYS = 'fortnite-game-content-keys';
     public const FORTNITE_GENRE_RANKINGS = 'fortnite-genre-rankings';
     public const FORTNITE_GENRES = 'fortnite-genres';
     public const FORTNITE_ISLAND = 'fortnite-island';
@@ -211242,6 +225961,10 @@ final class OperationId
     public const FORTNITE_ISLAND_METRICS = 'fortnite-island-metrics';
     public const FORTNITE_ISLAND_RANKINGS = 'fortnite-island-rankings';
     public const FORTNITE_ISLANDS = 'fortnite-islands';
+    public const FORTNITE_NEWS = 'fortnite-news';
+    public const FORTNITE_PLAYLIST_INFO = 'fortnite-playlist-info';
+    public const FORTNITE_SHOP_SECTIONS = 'fortnite-shop-sections';
+    public const FORTNITE_TOURNAMENT_INFO = 'fortnite-tournament-info';
     public const FORTUNE_ARTICLE = 'fortune-article';
     public const FORTUNE_AUTHOR = 'fortune-author';
     public const FORTUNE_COMPANIES = 'fortune-companies';
@@ -211305,9 +226028,11 @@ final class OperationId
     public const FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_NEWS = 'freemalaysiatoday-news';
     public const FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_SECTIONS = 'freemalaysiatoday-sections';
     public const FRESHA_LANDING_VENUES = 'fresha-landing-venues';
+    public const FRESHA_SEARCH_COUNT = 'fresha-search-count';
     public const FRESHA_SEARCH_VENUES = 'fresha-search-venues';
     public const FRESHA_TAXONOMY = 'fresha-taxonomy';
     public const FRESHA_VENUE = 'fresha-venue';
+    public const FRESHA_VENUE_REVIEWS = 'fresha-venue-reviews';
     public const FT_ARTICLE = 'ft-article';
     public const FT_AUTHOR = 'ft-author';
     public const FT_CATEGORIES = 'ft-categories';
@@ -211593,6 +226318,22 @@ final class OperationId
     public const GQ_HEADLINES = 'gq-headlines';
     public const GQ_NEWS = 'gq-news';
     public const GQ_SECTIONS = 'gq-sections';
+    public const GRAB_FOOD_GRABFOOD_CATEGORY = 'grabfood-category';
+    public const GRAB_FOOD_GRABFOOD_CHAIN = 'grabfood-chain';
+    public const GRAB_FOOD_GRABFOOD_COLLECTIONS = 'grabfood-collections';
+    public const GRAB_FOOD_GRABFOOD_COUNTRY = 'grabfood-country';
+    public const GRAB_FOOD_GRABFOOD_CUISINES = 'grabfood-cuisines';
+    public const GRAB_FOOD_GRABFOOD_MERCHANT = 'grabfood-merchant';
+    public const GRAB_FOOD_GRABFOOD_SEARCH = 'grabfood-search';
+    public const GRAB_MART_GRABMART_CATEGORIES = 'grabmart-categories';
+    public const GRAB_MART_GRABMART_CATEGORY = 'grabmart-category';
+    public const GRAB_MART_GRABMART_CITIES = 'grabmart-cities';
+    public const GRAB_MART_GRABMART_HOME = 'grabmart-home';
+    public const GRAB_MART_GRABMART_LOCALES = 'grabmart-locales';
+    public const GRAB_MART_GRABMART_MERCHANT = 'grabmart-merchant';
+    public const GRAB_MART_GRABMART_PRODUCTS = 'grabmart-products';
+    public const GRAB_MART_GRABMART_SHOP = 'grabmart-shop';
+    public const GRAB_MART_GRABMART_SHOPS = 'grabmart-shops';
     public const GRAILED_CATEGORIES = 'grailed-categories';
     public const GRAILED_COLLECTION = 'grailed-collection';
     public const GRAILED_COLLECTIONS = 'grailed-collections';
@@ -211681,7 +226422,27 @@ final class OperationId
     public const HEALTHGRADES_TOP_SEARCHES = 'healthgrades-top-searches';
     public const HEARTHSTONE_CARD = 'hearthstone-card';
     public const HEARTHSTONE_CARDS = 'hearthstone-cards';
+    public const HEARTHSTONE_DECK = 'hearthstone-deck';
     public const HEARTHSTONE_FILTERS = 'hearthstone-filters';
+    public const HEARTHSTONE_LEADERBOARDS = 'hearthstone-leaderboards';
+    public const HEARTHSTONE_NEWS = 'hearthstone-news';
+    public const HEMMINGS_AUCTION = 'hemmings-auction';
+    public const HEMMINGS_CATALOG = 'hemmings-catalog';
+    public const HEMMINGS_DEALER_SHOWROOM = 'hemmings-dealer-showroom';
+    public const HEMMINGS_DEALERS = 'hemmings-dealers';
+    public const HEMMINGS_DEALERS_BY_LOCATION = 'hemmings-dealers-by-location';
+    public const HEMMINGS_FILTERS = 'hemmings-filters';
+    public const HEMMINGS_LISTING = 'hemmings-listing';
+    public const HEMMINGS_METROS = 'hemmings-metros';
+    public const HEMMINGS_PART = 'hemmings-part';
+    public const HEMMINGS_PARTNER_AUCTIONS = 'hemmings-partner-auctions';
+    public const HEMMINGS_PARTS = 'hemmings-parts';
+    public const HEMMINGS_PARTS_FILTERS = 'hemmings-parts-filters';
+    public const HEMMINGS_PRICE_GUIDE = 'hemmings-price-guide';
+    public const HEMMINGS_PRICE_GUIDE_SELECTORS = 'hemmings-price-guide-selectors';
+    public const HEMMINGS_SEARCH = 'hemmings-search';
+    public const HEMMINGS_SOLD_AUCTIONS = 'hemmings-sold-auctions';
+    public const HEMMINGS_SOLD_CLASSIFIEDS = 'hemmings-sold-classifieds';
     public const HERMES_CATEGORIES = 'hermes-categories';
     public const HERMES_CATEGORY = 'hermes-category';
     public const HERMES_PRODUCT = 'hermes-product';
@@ -211700,6 +226461,8 @@ final class OperationId
     public const HLTV_EVENTS = 'hltv-events';
     public const HLTV_MATCH = 'hltv-match';
     public const HLTV_MATCHES = 'hltv-matches';
+    public const HLTV_NEWS = 'hltv-news';
+    public const HLTV_NEWS_ARTICLE = 'hltv-news-article';
     public const HLTV_PLAYER = 'hltv-player';
     public const HLTV_RANKINGS = 'hltv-rankings';
     public const HLTV_RESULTS = 'hltv-results';
@@ -211830,6 +226593,7 @@ final class OperationId
     public const IOL_HEADLINES = 'iol-headlines';
     public const IOL_NEWS = 'iol-news';
     public const IOL_SECTIONS = 'iol-sections';
+    public const IP_INTELLIGENCE_IPINFO_LOOKUP = 'ipinfo-lookup';
     public const IRISH_INDEPENDENT_IRISHINDEPENDENT_ARTICLE = 'irishindependent-article';
     public const IRISH_INDEPENDENT_IRISHINDEPENDENT_AUTHOR = 'irishindependent-author';
     public const IRISH_INDEPENDENT_IRISHINDEPENDENT_HEADLINES = 'irishindependent-headlines';
@@ -211842,7 +226606,10 @@ final class OperationId
     public const IRISH_TIMES_IRISHTIMES_SECTIONS = 'irishtimes-sections';
     public const ITCH_IO_ITCHIO_BROWSE = 'itchio-browse';
     public const ITCH_IO_ITCHIO_BROWSE_OPTIONS = 'itchio-browse-options';
+    public const ITCH_IO_ITCHIO_BUNDLE = 'itchio-bundle';
     public const ITCH_IO_ITCHIO_CATALOG = 'itchio-catalog';
+    public const ITCH_IO_ITCHIO_CREATOR = 'itchio-creator';
+    public const ITCH_IO_ITCHIO_DEVLOGS = 'itchio-devlogs';
     public const ITCH_IO_ITCHIO_JAM_CALENDAR = 'itchio-jam-calendar';
     public const ITCH_IO_ITCHIO_JAMS_BROWSE = 'itchio-jams-browse';
     public const ITCH_IO_ITCHIO_JAMS_ENTRIES = 'itchio-jams-entries';
@@ -211852,6 +226619,11 @@ final class OperationId
     public const ITCH_IO_ITCHIO_JAMS_RESULTS_OPTIONS = 'itchio-jams-results-options';
     public const ITCH_IO_ITCHIO_JAMS_SUBMISSION = 'itchio-jams-submission';
     public const ITCH_IO_ITCHIO_PROJECT = 'itchio-project';
+    public const ITCH_IO_ITCHIO_PROJECT_DATA = 'itchio-project-data';
+    public const ITCH_IO_ITCHIO_PROJECT_DEVLOG = 'itchio-project-devlog';
+    public const ITCH_IO_ITCHIO_SALE = 'itchio-sale';
+    public const ITCH_IO_ITCHIO_SALES = 'itchio-sales';
+    public const ITCH_IO_ITCHIO_SEARCH = 'itchio-search';
     public const ITCH_IO_ITCHIO_TAGS = 'itchio-tags';
     public const ITCH_IO_ITCHIO_TOP_RATED = 'itchio-top-rated';
     public const JCREW_JCREW_CATEGORIES = 'jcrew-categories';
@@ -212050,13 +226822,33 @@ final class OperationId
     public const LEBONCOIN_LISTING = 'leboncoin-listing';
     public const LEBONCOIN_SEARCH = 'leboncoin-search';
     public const LETTERBOXD_FILM = 'letterboxd-film';
+    public const LETTERBOXD_FILM_MEMBERS = 'letterboxd-film-members';
     public const LETTERBOXD_FILM_RATING_HISTOGRAM = 'letterboxd-film-rating-histogram';
     public const LETTERBOXD_FILM_REVIEWS = 'letterboxd-film-reviews';
     public const LETTERBOXD_FILM_SIMILAR = 'letterboxd-film-similar';
     public const LETTERBOXD_MEMBER = 'letterboxd-member';
+    public const LETTERBOXD_MEMBER_FILM_ACTIVITY = 'letterboxd-member-film-activity';
+    public const LETTERBOXD_OPTIONS = 'letterboxd-options';
     public const LETTERBOXD_PERSON = 'letterboxd-person';
     public const LETTERBOXD_POPULAR = 'letterboxd-popular';
     public const LETTERBOXD_SEARCH = 'letterboxd-search';
+    public const LEVELS_FYI_LEVELSFYI_CITIES = 'levelsfyi-cities';
+    public const LEVELS_FYI_LEVELSFYI_COMMUNITIES = 'levelsfyi-communities';
+    public const LEVELS_FYI_LEVELSFYI_COMMUNITY_FEED = 'levelsfyi-community-feed';
+    public const LEVELS_FYI_LEVELSFYI_COMMUNITY_THREAD = 'levelsfyi-community-thread';
+    public const LEVELS_FYI_LEVELSFYI_COMPANIES_BY_LEVEL = 'levelsfyi-companies-by-level';
+    public const LEVELS_FYI_LEVELSFYI_COMPANY = 'levelsfyi-company';
+    public const LEVELS_FYI_LEVELSFYI_COMPANY_DEFAULT_COUNTRY = 'levelsfyi-company-default-country';
+    public const LEVELS_FYI_LEVELSFYI_COMPANY_SEARCH = 'levelsfyi-company-search';
+    public const LEVELS_FYI_LEVELSFYI_CURRENCIES = 'levelsfyi-currencies';
+    public const LEVELS_FYI_LEVELSFYI_FOCUS_TAGS = 'levelsfyi-focus-tags';
+    public const LEVELS_FYI_LEVELSFYI_HISTOGRAM = 'levelsfyi-histogram';
+    public const LEVELS_FYI_LEVELSFYI_JOB_FAMILIES = 'levelsfyi-job-families';
+    public const LEVELS_FYI_LEVELSFYI_JOB_TITLES = 'levelsfyi-job-titles';
+    public const LEVELS_FYI_LEVELSFYI_LOCATIONS = 'levelsfyi-locations';
+    public const LEVELS_FYI_LEVELSFYI_SALARIES = 'levelsfyi-salaries';
+    public const LEVELS_FYI_LEVELSFYI_SITEMAP = 'levelsfyi-sitemap';
+    public const LEVELS_FYI_LEVELSFYI_TOP_COMPANIES = 'levelsfyi-top-companies';
     public const LICHESS_CLOUD_EVAL = 'lichess-cloud-eval';
     public const LICHESS_ENUMS = 'lichess-enums';
     public const LICHESS_PUZZLE = 'lichess-puzzle';
@@ -212076,13 +226868,20 @@ final class OperationId
     public const LIMITLESS_TCG_LIMITLESS_DECKS = 'limitless-decks';
     public const LIMITLESS_TCG_LIMITLESS_FILTERS = 'limitless-filters';
     public const LIMITLESS_TCG_LIMITLESS_GAMES = 'limitless-games';
+    public const LIMITLESS_TCG_LIMITLESS_ONEPIECE_CARD = 'limitless-onepiece-card';
+    public const LIMITLESS_TCG_LIMITLESS_ONEPIECE_CARDS = 'limitless-onepiece-cards';
+    public const LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME = 'limitless-online-metagame';
+    public const LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME_FILTERS = 'limitless-online-metagame-filters';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_PAIRINGS = 'limitless-online-pairings';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_STANDINGS = 'limitless-online-standings';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENT = 'limitless-online-tournament';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENTS = 'limitless-online-tournaments';
     public const LIMITLESS_TCG_LIMITLESS_PLAYER = 'limitless-player';
     public const LIMITLESS_TCG_LIMITLESS_PLAYERS = 'limitless-players';
+    public const LIMITLESS_TCG_LIMITLESS_POCKET_CARD = 'limitless-pocket-card';
+    public const LIMITLESS_TCG_LIMITLESS_POCKET_CARDS = 'limitless-pocket-cards';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT = 'limitless-tournament';
+    public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT_STATISTICS = 'limitless-tournament-statistics';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENTS = 'limitless-tournaments';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENTS_JAPAN = 'limitless-tournaments-japan';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENTS_UPCOMING = 'limitless-tournaments-upcoming';
@@ -212095,6 +226894,7 @@ final class OperationId
     public const LIQUIPEDIA_BACKLINKS = 'liquipedia-backlinks';
     public const LIQUIPEDIA_CATEGORIES = 'liquipedia-categories';
     public const LIQUIPEDIA_CATEGORY_MEMBERS = 'liquipedia-category-members';
+    public const LIQUIPEDIA_EMBEDDEDIN = 'liquipedia-embeddedin';
     public const LIQUIPEDIA_ENUMS = 'liquipedia-enums';
     public const LIQUIPEDIA_LINKS = 'liquipedia-links';
     public const LIQUIPEDIA_PAGE = 'liquipedia-page';
@@ -212103,6 +226903,7 @@ final class OperationId
     public const LIQUIPEDIA_SEARCH = 'liquipedia-search';
     public const LIQUIPEDIA_TAGS = 'liquipedia-tags';
     public const LIQUIPEDIA_WIKIS = 'liquipedia-wikis';
+    public const LIQUIPEDIA_WIKITEXT = 'liquipedia-wikitext';
     public const LIVE_SCIENCE_LIVESCIENCE_ARTICLE = 'livescience-article';
     public const LIVE_SCIENCE_LIVESCIENCE_AUTHOR = 'livescience-author';
     public const LIVE_SCIENCE_LIVESCIENCE_HEADLINES = 'livescience-headlines';
@@ -212156,10 +226957,12 @@ final class OperationId
     public const LUMA_CATEGORIES = 'luma-categories';
     public const LUMA_CATEGORY = 'luma-category';
     public const LUMA_CATEGORY_EVENTS = 'luma-category-events';
+    public const LUMA_DISCOVER = 'luma-discover';
     public const LUMA_EVENT = 'luma-event';
     public const LUMA_PLACE = 'luma-place';
     public const LUMA_PLACE_CALENDARS = 'luma-place-calendars';
     public const LUMA_PLACE_EVENTS = 'luma-place-events';
+    public const LUMA_PLACES = 'luma-places';
     public const MAC_RUMORS_MACRUMORS_ARTICLE = 'macrumors-article';
     public const MAC_RUMORS_MACRUMORS_AUTHOR = 'macrumors-author';
     public const MAC_RUMORS_MACRUMORS_HEADLINES = 'macrumors-headlines';
@@ -212437,11 +227240,16 @@ final class OperationId
     public const MOTO_GP_MOTOGP_EVENTS = 'motogp-events';
     public const MOTO_GP_MOTOGP_LATEST_SESSION = 'motogp-latest-session';
     public const MOTO_GP_MOTOGP_NEXT_LIVE_SESSION = 'motogp-next-live-session';
+    public const MOTO_GP_MOTOGP_RIDER = 'motogp-rider';
+    public const MOTO_GP_MOTOGP_RIDER_STATISTICS = 'motogp-rider-statistics';
+    public const MOTO_GP_MOTOGP_RIDER_STATS = 'motogp-rider-stats';
+    public const MOTO_GP_MOTOGP_RIDERS = 'motogp-riders';
     public const MOTO_GP_MOTOGP_SEASONS = 'motogp-seasons';
     public const MOTO_GP_MOTOGP_SESSIONS = 'motogp-sessions';
     public const MOTO_GP_MOTOGP_STANDINGS = 'motogp-standings';
     public const MOTO_GP_MOTOGP_STANDINGS_FILES = 'motogp-standings-files';
     public const MOTO_GP_MOTOGP_STARTING_GRID = 'motogp-starting-grid';
+    public const MOTO_GP_MOTOGP_TEAMS = 'motogp-teams';
     public const MOTO_GP_MOTOGP_WORLD_STANDINGS = 'motogp-world-standings';
     public const MTGGOLDFISH_ARCHETYPE = 'mtggoldfish-archetype';
     public const MTGGOLDFISH_AUTOCOMPLETE = 'mtggoldfish-autocomplete';
@@ -212459,11 +227267,23 @@ final class OperationId
     public const MTGGOLDFISH_STAPLES = 'mtggoldfish-staples';
     public const MTGGOLDFISH_TOURNAMENT = 'mtggoldfish-tournament';
     public const MTGGOLDFISH_TOURNAMENTS = 'mtggoldfish-tournaments';
+    public const NASCAR_DRIVER_STANDINGS = 'nascar-driver-standings';
+    public const NASCAR_LAP_AVERAGES = 'nascar-lap-averages';
+    public const NASCAR_LAP_NOTES = 'nascar-lap-notes';
+    public const NASCAR_LAP_TIMES = 'nascar-lap-times';
     public const NASCAR_LIVE_FEED = 'nascar-live-feed';
+    public const NASCAR_LIVE_POINTS = 'nascar-live-points';
+    public const NASCAR_LOOP_DATA = 'nascar-loop-data';
+    public const NASCAR_MANUFACTURER_STANDINGS = 'nascar-manufacturer-standings';
+    public const NASCAR_OWNER_STANDINGS = 'nascar-owner-standings';
+    public const NASCAR_PIT_STOPS = 'nascar-pit-stops';
+    public const NASCAR_RACE_LIVE_FEED = 'nascar-race-live-feed';
     public const NASCAR_RACE_WEEKEND = 'nascar-race-weekend';
     public const NASCAR_RACES = 'nascar-races';
+    public const NASCAR_SCHEDULE = 'nascar-schedule';
     public const NASCAR_SEASON_RACES = 'nascar-season-races';
     public const NASCAR_SERIES = 'nascar-series';
+    public const NASCAR_TRACKS = 'nascar-tracks';
     public const NATION_AFRICA_NATIONAFRICA_ARTICLE = 'nationafrica-article';
     public const NATION_AFRICA_NATIONAFRICA_AUTHOR = 'nationafrica-author';
     public const NATION_AFRICA_NATIONAFRICA_HEADLINES = 'nationafrica-headlines';
@@ -212630,11 +227450,31 @@ final class OperationId
     public const NFHS_SPORTS = 'nfhs-sports';
     public const NFHS_STATES = 'nfhs-states';
     public const NFHS_SUGGEST = 'nfhs-suggest';
+    public const NHL_COUNTRIES = 'nhl-countries';
+    public const NHL_DRAFT_PICKS = 'nhl-draft-picks';
+    public const NHL_DRAFT_RANKINGS = 'nhl-draft-rankings';
+    public const NHL_EDGE_GOALIE = 'nhl-edge-goalie';
+    public const NHL_EDGE_SKATER = 'nhl-edge-skater';
+    public const NHL_EDGE_TEAM = 'nhl-edge-team';
     public const NHL_GAMECENTER_BOXSCORE = 'nhl-gamecenter-boxscore';
+    public const NHL_GAMECENTER_LANDING = 'nhl-gamecenter-landing';
     public const NHL_GAMECENTER_PLAY_BY_PLAY = 'nhl-gamecenter-play-by-play';
+    public const NHL_GAMECENTER_RIGHT_RAIL = 'nhl-gamecenter-right-rail';
+    public const NHL_GAMECENTER_SHIFTS = 'nhl-gamecenter-shifts';
+    public const NHL_LEADERS_GOALIES = 'nhl-leaders-goalies';
+    public const NHL_LEADERS_SKATERS = 'nhl-leaders-skaters';
+    public const NHL_PLAYER = 'nhl-player';
+    public const NHL_PLAYER_GAME_LOG = 'nhl-player-game-log';
+    public const NHL_PLAYOFF_BRACKET = 'nhl-playoff-bracket';
+    public const NHL_ROSTER = 'nhl-roster';
+    public const NHL_ROSTER_SEASONS = 'nhl-roster-seasons';
     public const NHL_SCHEDULE = 'nhl-schedule';
+    public const NHL_SCORES = 'nhl-scores';
     public const NHL_SEASONS = 'nhl-seasons';
     public const NHL_STANDINGS = 'nhl-standings';
+    public const NHL_STATS = 'nhl-stats';
+    public const NHL_STATS_CONFIG = 'nhl-stats-config';
+    public const NHL_TEAMS = 'nhl-teams';
     public const NIKE_CATEGORIES = 'nike-categories';
     public const NIKE_PRODUCT = 'nike-product';
     public const NIKE_PRODUCT_AVAILABILITY = 'nike-product-availability';
@@ -212896,9 +227736,16 @@ final class OperationId
     public const PGA_TOUR_PGATOUR_CUP_STANDINGS = 'pgatour-cup-standings';
     public const PGA_TOUR_PGATOUR_CUPS = 'pgatour-cups';
     public const PGA_TOUR_PGATOUR_LEADERBOARD = 'pgatour-leaderboard';
+    public const PGA_TOUR_PGATOUR_PLAYER = 'pgatour-player';
+    public const PGA_TOUR_PGATOUR_PLAYER_CAREER = 'pgatour-player-career';
+    public const PGA_TOUR_PGATOUR_PLAYER_RESULTS = 'pgatour-player-results';
+    public const PGA_TOUR_PGATOUR_PLAYER_STATS = 'pgatour-player-stats';
     public const PGA_TOUR_PGATOUR_PLAYERS = 'pgatour-players';
     public const PGA_TOUR_PGATOUR_SCHEDULE = 'pgatour-schedule';
     public const PGA_TOUR_PGATOUR_SCHEDULE_SEASONS = 'pgatour-schedule-seasons';
+    public const PGA_TOUR_PGATOUR_SCORECARD = 'pgatour-scorecard';
+    public const PGA_TOUR_PGATOUR_SCORECARD_STATS = 'pgatour-scorecard-stats';
+    public const PGA_TOUR_PGATOUR_SHOT_DETAILS = 'pgatour-shot-details';
     public const PGA_TOUR_PGATOUR_STAT_DETAIL = 'pgatour-stat-detail';
     public const PGA_TOUR_PGATOUR_STAT_OPTIONS = 'pgatour-stat-options';
     public const PGA_TOUR_PGATOUR_STATS = 'pgatour-stats';
@@ -212934,6 +227781,12 @@ final class OperationId
     public const PHYS_ORG_PHYSORG_HEADLINES = 'physorg-headlines';
     public const PHYS_ORG_PHYSORG_NEWS = 'physorg-news';
     public const PHYS_ORG_PHYSORG_SECTIONS = 'physorg-sections';
+    public const PINE_DRAMA_PINEDRAMA_BROWSE = 'pinedrama-browse';
+    public const PINE_DRAMA_PINEDRAMA_DRAMA = 'pinedrama-drama';
+    public const PINE_DRAMA_PINEDRAMA_FILTERS = 'pinedrama-filters';
+    public const PINE_DRAMA_PINEDRAMA_HOME = 'pinedrama-home';
+    public const PINE_DRAMA_PINEDRAMA_RECENT = 'pinedrama-recent';
+    public const PINE_DRAMA_PINEDRAMA_SCENES = 'pinedrama-scenes';
     public const PINTEREST_BOARD = 'pinterest-board';
     public const PINTEREST_CATEGORIES = 'pinterest-categories';
     public const PINTEREST_IDEA = 'pinterest-idea';
@@ -212960,6 +227813,7 @@ final class OperationId
     public const PLATFORM7_BREW_NEARBY = '7brew-nearby';
     public const PLATFORM7_BREW_OPTIONS = '7brew-options';
     public const PLATFORM7_BREW_STORE = '7brew-store';
+    public const PLATFORM7_BREW_STORE_REVIEWS = '7brew-store-reviews';
     public const PLAY_STATION_PLAYSTATION_BROWSE = 'playstation-browse';
     public const PLAY_STATION_PLAYSTATION_CATEGORY = 'playstation-category';
     public const PLAY_STATION_PLAYSTATION_CONCEPT = 'playstation-concept';
@@ -213185,6 +228039,17 @@ final class OperationId
     public const RAPPLER_HEADLINES = 'rappler-headlines';
     public const RAPPLER_NEWS = 'rappler-news';
     public const RAPPLER_SECTIONS = 'rappler-sections';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_PROFESSOR_COURSES = 'ratemyprofessors-professor-courses';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_PROFESSOR_DEPARTMENT_FILTERS = 'ratemyprofessors-professor-department-filters';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_PROFESSOR_PROFILE = 'ratemyprofessors-professor-profile';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_PROFESSOR_RATINGS = 'ratemyprofessors-professor-ratings';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_PROFESSOR_SEARCH = 'ratemyprofessors-professor-search';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_RATING_TAGS = 'ratemyprofessors-rating-tags';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_RELATED_PROFESSORS = 'ratemyprofessors-related-professors';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_SCHOOL_DEPARTMENTS = 'ratemyprofessors-school-departments';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_SCHOOL_PROFILE = 'ratemyprofessors-school-profile';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_SCHOOL_RATINGS = 'ratemyprofessors-school-ratings';
+    public const RATE_MY_PROFESSORS_RATEMYPROFESSORS_SCHOOL_SEARCH = 'ratemyprofessors-school-search';
     public const RAW_STORY_RAWSTORY_ARTICLE = 'rawstory-article';
     public const RAW_STORY_RAWSTORY_AUTHOR = 'rawstory-author';
     public const RAW_STORY_RAWSTORY_HEADLINES = 'rawstory-headlines';
@@ -213417,6 +228282,28 @@ final class OperationId
     public const SCREEN_RANT_SCREENRANT_HEADLINES = 'screenrant-headlines';
     public const SCREEN_RANT_SCREENRANT_NEWS = 'screenrant-news';
     public const SCREEN_RANT_SCREENRANT_SECTIONS = 'screenrant-sections';
+    public const SCRYFALL_ADVANCED_FILTERS = 'scryfall-advanced-filters';
+    public const SCRYFALL_AUTOCOMPLETE = 'scryfall-autocomplete';
+    public const SCRYFALL_BULK = 'scryfall-bulk';
+    public const SCRYFALL_BULK_INDEX = 'scryfall-bulk-index';
+    public const SCRYFALL_CARD = 'scryfall-card';
+    public const SCRYFALL_CATALOG = 'scryfall-catalog';
+    public const SCRYFALL_COLLECTION = 'scryfall-collection';
+    public const SCRYFALL_FILTERS = 'scryfall-filters';
+    public const SCRYFALL_MANIFEST = 'scryfall-manifest';
+    public const SCRYFALL_MIGRATION = 'scryfall-migration';
+    public const SCRYFALL_MIGRATIONS = 'scryfall-migrations';
+    public const SCRYFALL_NAMED = 'scryfall-named';
+    public const SCRYFALL_PARSE_MANA = 'scryfall-parse-mana';
+    public const SCRYFALL_PRINTING_TAG = 'scryfall-printing-tag';
+    public const SCRYFALL_RANDOM = 'scryfall-random';
+    public const SCRYFALL_RULINGS = 'scryfall-rulings';
+    public const SCRYFALL_SEARCH = 'scryfall-search';
+    public const SCRYFALL_SET = 'scryfall-set';
+    public const SCRYFALL_SETS = 'scryfall-sets';
+    public const SCRYFALL_SYMBOLOGY = 'scryfall-symbology';
+    public const SCRYFALL_TAGGER_FILTERS = 'scryfall-tagger-filters';
+    public const SCRYFALL_TAGS = 'scryfall-tags';
     public const SEAT_GEEK_SEATGEEK_CATEGORIES = 'seatgeek-categories';
     public const SEAT_GEEK_SEATGEEK_CITIES = 'seatgeek-cities';
     public const SEAT_GEEK_SEATGEEK_EVENT = 'seatgeek-event';
@@ -213452,6 +228339,15 @@ final class OperationId
     public const SEPHORA_SEARCH = 'sephora-search';
     public const SEPHORA_STORES = 'sephora-stores';
     public const SEPHORA_SUGGEST = 'sephora-suggest';
+    public const SEREBII_ABILITYDEX_ABILITY = 'serebii-abilitydex-ability';
+    public const SEREBII_ABILITYDEX_ABILITY_LIST = 'serebii-abilitydex-ability-list';
+    public const SEREBII_ATTACKDEX_MOVE = 'serebii-attackdex-move';
+    public const SEREBII_ATTACKDEX_MOVE_LIST = 'serebii-attackdex-move-list';
+    public const SEREBII_ITEMDEX_ITEM = 'serebii-itemdex-item';
+    public const SEREBII_ITEMDEX_ITEM_LIST = 'serebii-itemdex-item-list';
+    public const SEREBII_NEWS = 'serebii-news';
+    public const SEREBII_POKEDEX_POKEMON = 'serebii-pokedex-pokemon';
+    public const SEREBII_POKEDEX_POKEMON_LIST = 'serebii-pokedex-pokemon-list';
     public const SEREBII_POKEMONGO_EGGS = 'serebii-pokemongo-eggs';
     public const SEREBII_POKEMONGO_EVENT_CATEGORIES = 'serebii-pokemongo-event-categories';
     public const SEREBII_POKEMONGO_EVENT_DETAIL_COMMUNITY_DAY = 'serebii-pokemongo-event-detail-community-day';
@@ -213466,9 +228362,14 @@ final class OperationId
     public const SEREBII_POKEMONGO_EVENT_ONLY_MOVES = 'serebii-pokemongo-event-only-moves';
     public const SEREBII_POKEMONGO_EVENT_ONLY_RESEARCH = 'serebii-pokemongo-event-only-research';
     public const SEREBII_POKEMONGO_EVENTS = 'serebii-pokemongo-events';
+    public const SEREBII_POKEMONGO_POKEMON = 'serebii-pokemongo-pokemon';
+    public const SEREBII_POKEMONGO_POKEMON_LIST = 'serebii-pokemongo-pokemon-list';
     public const SEREBII_POKEMONGO_RAID_BOSSES = 'serebii-pokemongo-raid-bosses';
     public const SEREBII_POKEMONGO_SPOTLIGHT_HOURS = 'serebii-pokemongo-spotlight-hours';
+    public const SEREBII_POKEMONGO_TEAM_GO_ROCKET = 'serebii-pokemongo-team-go-rocket';
     public const SEREBII_POKEMONGO_UNOWN_EVENTS = 'serebii-pokemongo-unown-events';
+    public const SEREBII_SCARLETVIOLET_TERA_RAID_EVENTS = 'serebii-scarletviolet-tera-raid-events';
+    public const SEREBII_SERIAL_CODES = 'serebii-serial-codes';
     public const SEVEN_NEWS_AUSTRALIA_ARTICLE = 'sevennewsau-article';
     public const SEVEN_NEWS_AUSTRALIA_AUTHOR = 'sevennewsau-author';
     public const SEVEN_NEWS_AUSTRALIA_HEADLINES = 'sevennewsau-headlines';
@@ -213579,15 +228480,35 @@ final class OperationId
     public const SKY_SPORTS_SKYSPORTS_HEADLINES = 'skysports-headlines';
     public const SKY_SPORTS_SKYSPORTS_NEWS = 'skysports-news';
     public const SKY_SPORTS_SKYSPORTS_SECTIONS = 'skysports-sections';
+    public const SKYSCANNER_CARHIRE_AIRPORT_DEALS = 'skyscanner-carhire-airport-deals';
+    public const SKYSCANNER_CARHIRE_AUTOSUGGEST = 'skyscanner-carhire-autosuggest';
+    public const SKYSCANNER_CARHIRE_CITY_DEALS = 'skyscanner-carhire-city-deals';
     public const SKYSCANNER_CURRENCIES = 'skyscanner-currencies';
+    public const SKYSCANNER_DROPS = 'skyscanner-drops';
+    public const SKYSCANNER_FLIGHT_BOARD = 'skyscanner-flight-board';
+    public const SKYSCANNER_FLIGHT_STATUS = 'skyscanner-flight-status';
     public const SKYSCANNER_FLIGHTS_EXPLORE = 'skyscanner-flights-explore';
     public const SKYSCANNER_FLIGHTS_OPTIONS = 'skyscanner-flights-options';
     public const SKYSCANNER_FLIGHTS_PRICE_CALENDAR = 'skyscanner-flights-price-calendar';
     public const SKYSCANNER_FLIGHTS_PRICE_CALENDAR_MONTHS = 'skyscanner-flights-price-calendar-months';
     public const SKYSCANNER_FLIGHTS_SEARCH = 'skyscanner-flights-search';
+    public const SKYSCANNER_HOME_FEED = 'skyscanner-home-feed';
+    public const SKYSCANNER_HOTELS_AUTOSUGGEST = 'skyscanner-hotels-autosuggest';
+    public const SKYSCANNER_HOTELS_DETAIL = 'skyscanner-hotels-detail';
+    public const SKYSCANNER_HOTELS_OPTIONS = 'skyscanner-hotels-options';
+    public const SKYSCANNER_HOTELS_PRICE_INSIGHTS = 'skyscanner-hotels-price-insights';
+    public const SKYSCANNER_HOTELS_PRICES = 'skyscanner-hotels-prices';
+    public const SKYSCANNER_HOTELS_REVIEWS = 'skyscanner-hotels-reviews';
+    public const SKYSCANNER_HOTELS_SEARCH = 'skyscanner-hotels-search';
     public const SKYSCANNER_LOCALES = 'skyscanner-locales';
     public const SKYSCANNER_MARKETS = 'skyscanner-markets';
+    public const SKYSCANNER_PLACE_ENTITIES = 'skyscanner-place-entities';
     public const SKYSCANNER_PLACES_AUTOSUGGEST = 'skyscanner-places-autosuggest';
+    public const SKYSCANNER_SAVINGS_GENERATOR_DESTINATIONS = 'skyscanner-savings-generator-destinations';
+    public const SKYSCANNER_SAVINGS_GENERATOR_INSIGHTS = 'skyscanner-savings-generator-insights';
+    public const SKYSCANNER_SAVINGS_GENERATOR_MONTHS = 'skyscanner-savings-generator-months';
+    public const SKYSCANNER_SAVINGS_GENERATOR_ORIGINS = 'skyscanner-savings-generator-origins';
+    public const SKYSCANNER_SAVINGS_GENERATOR_SETTINGS = 'skyscanner-savings-generator-settings';
     public const SLATE_ARTICLE = 'slate-article';
     public const SLATE_CATEGORIES = 'slate-categories';
     public const SLATE_HEADLINES = 'slate-headlines';
@@ -213727,6 +228648,28 @@ final class OperationId
     public const SOFA_SCORE_SOFASCORE_TRENDING_PLAYERS = 'sofascore-trending-players';
     public const SOFA_SCORE_SOFASCORE_VENUE = 'sofascore-venue';
     public const SOFA_SCORE_SOFASCORE_VENUE_EVENTS = 'sofascore-venue-events';
+    public const SONGKICK_ARTIST = 'songkick-artist';
+    public const SONGKICK_ARTIST_CALENDAR = 'songkick-artist-calendar';
+    public const SONGKICK_ARTIST_GIGOGRAPHY = 'songkick-artist-gigography';
+    public const SONGKICK_ARTIST_MEDIA = 'songkick-artist-media';
+    public const SONGKICK_EVENT = 'songkick-event';
+    public const SONGKICK_FESTIVAL = 'songkick-festival';
+    public const SONGKICK_FESTIVALS = 'songkick-festivals';
+    public const SONGKICK_FILTERS = 'songkick-filters';
+    public const SONGKICK_GENRE_GUIDE = 'songkick-genre-guide';
+    public const SONGKICK_LEADERBOARD = 'songkick-leaderboard';
+    public const SONGKICK_LIVESTREAMS = 'songkick-livestreams';
+    public const SONGKICK_MEDIA = 'songkick-media';
+    public const SONGKICK_METRO_CALENDAR = 'songkick-metro-calendar';
+    public const SONGKICK_METROS = 'songkick-metros';
+    public const SONGKICK_SEARCH = 'songkick-search';
+    public const SONGKICK_SIMILAR_CONCERTS = 'songkick-similar-concerts';
+    public const SONGKICK_SITEMAP = 'songkick-sitemap';
+    public const SONGKICK_SITEMAP_FILE = 'songkick-sitemap-file';
+    public const SONGKICK_SUGGESTIONS = 'songkick-suggestions';
+    public const SONGKICK_VENUE = 'songkick-venue';
+    public const SONGKICK_VENUE_CALENDAR = 'songkick-venue-calendar';
+    public const SONGKICK_VENUE_GIGOGRAPHY = 'songkick-venue-gigography';
     public const SONIC_AVAILABILITY = 'sonic-availability';
     public const SONIC_CATEGORIES = 'sonic-categories';
     public const SONIC_DEALS = 'sonic-deals';
@@ -213760,6 +228703,7 @@ final class OperationId
     public const SPEEDRUN_COM_SPEEDRUN_CATEGORY_VARIABLES = 'speedrun-category-variables';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_DETAIL = 'speedrun-game-detail';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_LEADERBOARD = 'speedrun-game-leaderboard';
+    public const SPEEDRUN_COM_SPEEDRUN_GAME_SUMMARY = 'speedrun-game-summary';
     public const SPEEDRUN_COM_SPEEDRUN_GAMES = 'speedrun-games';
     public const SPEEDRUN_COM_SPEEDRUN_LEVEL_CATEGORIES = 'speedrun-level-categories';
     public const SPEEDRUN_COM_SPEEDRUN_LEVEL_DETAIL = 'speedrun-level-detail';
@@ -213772,6 +228716,9 @@ final class OperationId
     public const SPEEDRUN_COM_SPEEDRUN_RUN = 'speedrun-run';
     public const SPEEDRUN_COM_SPEEDRUN_RUNS = 'speedrun-runs';
     public const SPEEDRUN_COM_SPEEDRUN_RUNS_OPTIONS = 'speedrun-runs-options';
+    public const SPEEDRUN_COM_SPEEDRUN_SERIES = 'speedrun-series';
+    public const SPEEDRUN_COM_SPEEDRUN_SERIES_DETAIL = 'speedrun-series-detail';
+    public const SPEEDRUN_COM_SPEEDRUN_SERIES_GAMES = 'speedrun-series-games';
     public const SPEEDRUN_COM_SPEEDRUN_VARIABLES = 'speedrun-variables';
     public const SPORTING_NEWS_SPORTINGNEWS_ARTICLE = 'sportingnews-article';
     public const SPORTING_NEWS_SPORTINGNEWS_AUTHOR = 'sportingnews-author';
@@ -213832,7 +228779,25 @@ final class OperationId
     public const SPORTSKEEDA_WIKI_OPTIONS = 'sportskeeda-wiki-options';
     public const SPORTSKEEDA_WIKI_PAGES = 'sportskeeda-wiki-pages';
     public const SPORTSKEEDA_WIKI_SUMMARY = 'sportskeeda-wiki-summary';
+    public const SPOT_HERO_SPOTHERO_AIRPORT = 'spothero-airport';
+    public const SPOT_HERO_SPOTHERO_AIRPORT_SEARCH = 'spothero-airport-search';
+    public const SPOT_HERO_SPOTHERO_AIRPORTS = 'spothero-airports';
+    public const SPOT_HERO_SPOTHERO_CITIES = 'spothero-cities';
+    public const SPOT_HERO_SPOTHERO_CITY = 'spothero-city';
+    public const SPOT_HERO_SPOTHERO_CITY_DESTINATION = 'spothero-city-destination';
+    public const SPOT_HERO_SPOTHERO_DESTINATION = 'spothero-destination';
+    public const SPOT_HERO_SPOTHERO_DESTINATION_CATEGORIES = 'spothero-destination-categories';
+    public const SPOT_HERO_SPOTHERO_DESTINATION_RATES = 'spothero-destination-rates';
+    public const SPOT_HERO_SPOTHERO_DESTINATIONS = 'spothero-destinations';
+    public const SPOT_HERO_SPOTHERO_EVENT = 'spothero-event';
+    public const SPOT_HERO_SPOTHERO_EVENTS = 'spothero-events';
+    public const SPOT_HERO_SPOTHERO_EVENTS_NEARBY = 'spothero-events-nearby';
+    public const SPOT_HERO_SPOTHERO_EVENTS_SEARCH = 'spothero-events-search';
+    public const SPOT_HERO_SPOTHERO_FACILITY = 'spothero-facility';
+    public const SPOT_HERO_SPOTHERO_FACILITY_MONTHLY = 'spothero-facility-monthly';
+    public const SPOT_HERO_SPOTHERO_FACILITY_TRANSIENT = 'spothero-facility-transient';
     public const SPOT_HERO_SPOTHERO_MONTHLY_SEARCH = 'spothero-monthly-search';
+    public const SPOT_HERO_SPOTHERO_SEARCH_PARAMS = 'spothero-search-params';
     public const SPOT_HERO_SPOTHERO_TRANSIENT_SEARCH = 'spothero-transient-search';
     public const SPOTIFY_ALBUM = 'spotify-album';
     public const SPOTIFY_ALBUM_TRACKS = 'spotify-album-tracks';
@@ -214218,7 +229183,6 @@ final class OperationId
     public const TIKTOK_CHALLENGE_LIST = 'tiktok-challenge-list';
     public const TIKTOK_CREATIVE_CENTER_FILTERS = 'tiktok-creative-center-filters';
     public const TIKTOK_CREATIVE_CENTER_HASHTAGS = 'tiktok-creative-center-hashtags';
-    public const TIKTOK_CREATIVE_CENTER_TOP_CONTENT = 'tiktok-creative-center-top-content';
     public const TIKTOK_CREATIVE_CENTER_VIDEOS = 'tiktok-creative-center-videos';
     public const TIKTOK_EXPLORE = 'tiktok-explore';
     public const TIKTOK_MOBILE_ANCHOR_LIST = 'tiktok-mobile-anchor-list';
@@ -214550,8 +229514,15 @@ final class OperationId
     public const WEB_EXTRACT = 'extract';
     public const WEB_SCRAPE = 'web-scrape';
     public const WEB_TECHSTACK = 'web-techstack';
+    public const WEBTOON_CANVAS = 'webtoon-canvas';
+    public const WEBTOON_COMMENT_REPLIES = 'webtoon-comment-replies';
+    public const WEBTOON_COMMENTS = 'webtoon-comments';
+    public const WEBTOON_CREATOR = 'webtoon-creator';
+    public const WEBTOON_EPISODE_LIKES = 'webtoon-episode-likes';
+    public const WEBTOON_EPISODES_FEED = 'webtoon-episodes-feed';
     public const WEBTOON_GENRE = 'webtoon-genre';
     public const WEBTOON_GENRES = 'webtoon-genres';
+    public const WEBTOON_LOCALES = 'webtoon-locales';
     public const WEBTOON_ORIGINALS = 'webtoon-originals';
     public const WEBTOON_RANKINGS = 'webtoon-rankings';
     public const WEBTOON_SEARCH = 'webtoon-search';
@@ -214597,8 +229568,20 @@ final class OperationId
     public const WOLT_RESTAURANT_MENU_SEARCH = 'wolt-restaurant-menu-search';
     public const WOLT_SEARCH = 'wolt-search';
     public const WOLT_SEARCH_FILTERS = 'wolt-search-filters';
+    public const WTA_COACH = 'wta-coach';
+    public const WTA_COACHES = 'wta-coaches';
     public const WTA_COUNTRIES = 'wta-countries';
     public const WTA_MATCH_STATES = 'wta-match-states';
+    public const WTA_PLAYER = 'wta-player';
+    public const WTA_PLAYER_DETAILED = 'wta-player-detailed';
+    public const WTA_PLAYER_HEAD_TO_HEAD = 'wta-player-head-to-head';
+    public const WTA_PLAYER_MATCHES = 'wta-player-matches';
+    public const WTA_PLAYER_PERFORMANCE = 'wta-player-performance';
+    public const WTA_PLAYER_RANKING_HISTORY = 'wta-player-ranking-history';
+    public const WTA_PLAYER_RECORDS = 'wta-player-records';
+    public const WTA_PLAYER_SEARCH = 'wta-player-search';
+    public const WTA_PLAYER_TOURNAMENT_GROUPS = 'wta-player-tournament-groups';
+    public const WTA_PLAYER_YEAR = 'wta-player-year';
     public const WTA_RANKINGS = 'wta-rankings';
     public const WTA_SEASON_STATS = 'wta-season-stats';
     public const WTA_SEASON_STATS_OPTIONS = 'wta-season-stats-options';
@@ -214608,6 +229591,8 @@ final class OperationId
     public const WTA_TOURNAMENT_ORDER_OF_PLAY = 'wta-tournament-order-of-play';
     public const WTA_TOURNAMENT_PLAYERS = 'wta-tournament-players';
     public const WTA_TOURNAMENT_SEASONS = 'wta-tournament-seasons';
+    public const WTA_TOURNAMENT_STANDINGS = 'wta-tournament-standings';
+    public const WTA_TOURNAMENT_WINNERS = 'wta-tournament-winners';
     public const WTA_TOURNAMENTS = 'wta-tournaments';
     public const XPOST = 'x-post';
     public const XPOST_DETAIL = 'x-post-detail';
