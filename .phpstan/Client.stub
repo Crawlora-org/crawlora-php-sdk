@@ -18,6 +18,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\AliExpressGroup $aliExpress
  * @property-read \Crawlora\Generated\AlJazeeraGroup $alJazeera
  * @property-read \Crawlora\Generated\AllbirdsGroup $allbirds
+ * @property-read \Crawlora\Generated\AllRecipesGroup $allRecipes
  * @property-read \Crawlora\Generated\AltGroup $alt
  * @property-read \Crawlora\Generated\AmazonJobsGroup $amazonJobs
  * @property-read \Crawlora\Generated\AmazonGroup $amazon
@@ -103,9 +104,11 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\CopartGroup $copart
  * @property-read \Crawlora\Generated\CostcoGroup $costco
  * @property-read \Crawlora\Generated\CourtListenerGroup $courtListener
+ * @property-read \Crawlora\Generated\CourtyardGroup $courtyard
  * @property-read \Crawlora\Generated\CraigslistGroup $craigslist
  * @property-read \Crawlora\Generated\CricbuzzGroup $cricbuzz
  * @property-read \Crawlora\Generated\CricinfoGroup $cricinfo
+ * @property-read \Crawlora\Generated\CrunchyrollGroup $crunchyroll
  * @property-read \Crawlora\Generated\CtvNewsGroup $ctvNews
  * @property-read \Crawlora\Generated\CulversGroup $culvers
  * @property-read \Crawlora\Generated\CvsGroup $cvs
@@ -207,6 +210,8 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\GooglePlayGroup $googlePlay
  * @property-read \Crawlora\Generated\GosuGamersGroup $gosuGamers
  * @property-read \Crawlora\Generated\GqGroup $gq
+ * @property-read \Crawlora\Generated\GrabFoodGroup $grabFood
+ * @property-read \Crawlora\Generated\GrabMartGroup $grabMart
  * @property-read \Crawlora\Generated\GrailedGroup $grailed
  * @property-read \Crawlora\Generated\GreystarGroup $greystar
  * @property-read \Crawlora\Generated\GrubhubGroup $grubhub
@@ -217,6 +222,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\HarvardBusinessReviewGroup $harvardBusinessReview
  * @property-read \Crawlora\Generated\HealthgradesGroup $healthgrades
  * @property-read \Crawlora\Generated\HearthstoneGroup $hearthstone
+ * @property-read \Crawlora\Generated\HemmingsGroup $hemmings
  * @property-read \Crawlora\Generated\HermesGroup $hermes
  * @property-read \Crawlora\Generated\HindustanTimesGroup $hindustanTimes
  * @property-read \Crawlora\Generated\HowLongToBeatGroup $howLongToBeat
@@ -244,6 +250,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\InstagramGroup $instagram
  * @property-read \Crawlora\Generated\InvestopediaGroup $investopedia
  * @property-read \Crawlora\Generated\IolGroup $iol
+ * @property-read \Crawlora\Generated\IpIntelligenceGroup $ipIntelligence
  * @property-read \Crawlora\Generated\IrishIndependentGroup $irishIndependent
  * @property-read \Crawlora\Generated\IrishTimesGroup $irishTimes
  * @property-read \Crawlora\Generated\ItchIoGroup $itchIo
@@ -269,6 +276,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\LazadaGroup $lazada
  * @property-read \Crawlora\Generated\LeboncoinGroup $leboncoin
  * @property-read \Crawlora\Generated\LetterboxdGroup $letterboxd
+ * @property-read \Crawlora\Generated\LevelsFyiGroup $levelsFyi
  * @property-read \Crawlora\Generated\LichessGroup $lichess
  * @property-read \Crawlora\Generated\LimitlessTcgGroup $limitlessTcg
  * @property-read \Crawlora\Generated\LinkedInGroup $linkedIn
@@ -361,6 +369,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\PhilstarGroup $philstar
  * @property-read \Crawlora\Generated\PhoneArenaGroup $phoneArena
  * @property-read \Crawlora\Generated\PhysOrgGroup $physOrg
+ * @property-read \Crawlora\Generated\PineDramaGroup $pineDrama
  * @property-read \Crawlora\Generated\MetaGroup $meta
  * @property-read \Crawlora\Generated\PinterestGroup $pinterest
  * @property-read \Crawlora\Generated\PitchBookGroup $pitchBook
@@ -387,6 +396,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\QwantGroup $qwant
  * @property-read \Crawlora\Generated\RaisingCaneSGroup $raisingCaneS
  * @property-read \Crawlora\Generated\RapplerGroup $rappler
+ * @property-read \Crawlora\Generated\RateMyProfessorsGroup $rateMyProfessors
  * @property-read \Crawlora\Generated\RawStoryGroup $rawStory
  * @property-read \Crawlora\Generated\RebagGroup $rebag
  * @property-read \Crawlora\Generated\RedditGroup $reddit
@@ -414,6 +424,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\ScienceAlertGroup $scienceAlert
  * @property-read \Crawlora\Generated\ScmpGroup $scmp
  * @property-read \Crawlora\Generated\ScreenRantGroup $screenRant
+ * @property-read \Crawlora\Generated\ScryfallGroup $scryfall
  * @property-read \Crawlora\Generated\SeatGeekGroup $seatGeek
  * @property-read \Crawlora\Generated\SeattleTimesGroup $seattleTimes
  * @property-read \Crawlora\Generated\SecEdgarGroup $secEdgar
@@ -437,6 +448,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\TheSydneyMorningHeraldGroup $theSydneyMorningHerald
  * @property-read \Crawlora\Generated\SnkrdunkGroup $snkrdunk
  * @property-read \Crawlora\Generated\SofaScoreGroup $sofaScore
+ * @property-read \Crawlora\Generated\SongkickGroup $songkick
  * @property-read \Crawlora\Generated\SonicGroup $sonic
  * @property-read \Crawlora\Generated\SoundCloudGroup $soundCloud
  * @property-read \Crawlora\Generated\SpaceGroup $space
