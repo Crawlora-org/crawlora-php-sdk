@@ -1325,6 +1325,13 @@ abstract class CbsSportsGroup {}
  *   params: string $slug
  * @method mixed chesscomCountry(array $params = [], array $options = []) chesscom-country (GET /chesscom/country/{iso})
  *   params: string $iso
+ * @method mixed chesscomCountryClubs(array $params = [], array $options = []) chesscom-country-clubs (GET /chesscom/country/{iso}/clubs)
+ *   params: string $iso
+ * @method mixed chesscomCountryPlayers(array $params = [], array $options = []) chesscom-country-players (GET /chesscom/country/{iso}/players)
+ *   params: string $iso
+ * @method mixed chesscomEnums(array $params = [], array $options = []) chesscom-enums (GET /chesscom/enums)
+ * @method mixed chesscomLeaderboards(array $params = [], array $options = []) chesscom-leaderboards (GET /chesscom/leaderboards)
+ *   params: 'daily'|'daily960'|'live_rapid'|'live_blitz'|'live_bullet'|'live_bughouse'|'live_blitz960'|'live_threecheck'|'tactics'|'rush'|'battle' $section
  * @method mixed chesscomMatchLive(array $params = [], array $options = []) chesscom-match-live (GET /chesscom/live-match/{id})
  *   params: int $id
  * @method mixed chesscomMatchLiveBoard(array $params = [], array $options = []) chesscom-match-live-board (GET /chesscom/live-match/{id}/{board})
@@ -1361,6 +1368,9 @@ abstract class CbsSportsGroup {}
  *   params: string $username
  * @method mixed chesscomPuzzle(array $params = [], array $options = []) chesscom-puzzle (GET /chesscom/puzzle)
  * @method mixed chesscomPuzzleRandom(array $params = [], array $options = []) chesscom-puzzle-random (GET /chesscom/puzzle/random)
+ * @method mixed chesscomStreamers(array $params = [], array $options = []) chesscom-streamers (GET /chesscom/streamers)
+ * @method mixed chesscomTitled(array $params = [], array $options = []) chesscom-titled (GET /chesscom/titled/{title})
+ *   params: 'GM'|'WGM'|'IM'|'WIM'|'FM'|'WFM'|'NM'|'WNM'|'CM'|'WCM' $title
  * @method mixed chesscomTournament(array $params = [], array $options = []) chesscom-tournament (GET /chesscom/tournament/{slug})
  *   params: string $slug
  * @method mixed chesscomTournamentRound(array $params = [], array $options = []) chesscom-tournament-round (GET /chesscom/tournament/{slug}/{round})
@@ -5765,9 +5775,30 @@ abstract class LetterboxdGroup {}
 abstract class LevelsFyiGroup {}
 
 /**
+ * @method mixed broadcast(array $params = [], array $options = []) lichess-broadcast (GET /lichess/broadcast)
+ *   params: string $id
+ * @method mixed broadcastRound(array $params = [], array $options = []) lichess-broadcast-round (GET /lichess/broadcast/round)
+ *   params: string $id
+ * @method mixed broadcastRoundPgn(array $params = [], array $options = []) lichess-broadcast-round-pgn (GET /lichess/broadcast/round/pgn)
+ *   params: string $id, bool $clocks, bool $comments
+ * @method mixed broadcastsSearch(array $params = [], array $options = []) lichess-broadcasts-search (GET /lichess/broadcasts/search)
+ *   params: string $q, int $page
+ * @method mixed broadcastsTop(array $params = [], array $options = []) lichess-broadcasts-top (GET /lichess/broadcasts/top)
+ *   params: int $page
  * @method mixed cloudEval(array $params = [], array $options = []) lichess-cloud-eval (GET /lichess/cloud-eval)
  *   params: string $fen, int $multiPv, 'standard'|'chess960'|'crazyhouse'|'antichess'|'atomic'|'horde'|'kingOfTheHill'|'racingKings'|'threeCheck'|'fromPosition' $variant
+ * @method mixed crosstable(array $params = [], array $options = []) lichess-crosstable (GET /lichess/crosstable)
+ *   params: string $user1, string $user2
  * @method mixed enums(array $params = [], array $options = []) lichess-enums (GET /lichess/enums)
+ * @method mixed fidePlayer(array $params = [], array $options = []) lichess-fide-player (GET /lichess/fide/player)
+ *   params: int $id
+ * @method mixed fideSearch(array $params = [], array $options = []) lichess-fide-search (GET /lichess/fide/search)
+ *   params: string $q
+ * @method mixed leaderboard(array $params = [], array $options = []) lichess-leaderboard (GET /lichess/leaderboard)
+ *   params: 'ultraBullet'|'bullet'|'blitz'|'rapid'|'classical'|'chess960'|'crazyhouse'|'antichess'|'atomic'|'horde'|'kingOfTheHill'|'racingKings'|'threeCheck' $perfType, int $nb
+ * @method mixed leaderboards(array $params = [], array $options = []) lichess-leaderboards (GET /lichess/leaderboards)
+ * @method mixed openingMasters(array $params = [], array $options = []) lichess-opening-masters (GET /lichess/opening-explorer/masters)
+ *   params: string $fen, string $play, string $since, string $until, int $moves, int $topGames
  * @method mixed puzzle(array $params = [], array $options = []) lichess-puzzle (GET /lichess/puzzle)
  *   params: string $id
  * @method mixed puzzleBatch(array $params = [], array $options = []) lichess-puzzle-batch (GET /lichess/puzzle/batch)
@@ -5779,8 +5810,28 @@ abstract class LevelsFyiGroup {}
  *   params: string $angle, 'easiest'|'easier'|'normal'|'harder'|'hardest' $difficulty, 'white'|'black' $color
  * @method mixed puzzleThemes(array $params = [], array $options = []) lichess-puzzle-themes (GET /lichess/puzzle/themes)
  * @method mixed simuls(array $params = [], array $options = []) lichess-simuls (GET /lichess/simuls)
+ * @method mixed swiss(array $params = [], array $options = []) lichess-swiss (GET /lichess/swiss)
+ *   params: string $id
  * @method mixed tablebase(array $params = [], array $options = []) lichess-tablebase (GET /lichess/tablebase)
  *   params: 'standard'|'atomic'|'antichess' $variant, string $fen, 'never'|'auxiliary'|'always' $dtc
+ * @method mixed teamSwiss(array $params = [], array $options = []) lichess-team-swiss (GET /lichess/team/swiss)
+ *   params: string $teamId, int $max, 'created'|'started'|'finished' $status, string $createdBy, string $name
+ * @method mixed teams(array $params = [], array $options = []) lichess-teams (GET /lichess/teams)
+ *   params: int $page
+ * @method mixed teamsSearch(array $params = [], array $options = []) lichess-teams-search (GET /lichess/teams/search)
+ *   params: string $q, int $page
+ * @method mixed tournament(array $params = [], array $options = []) lichess-tournament (GET /lichess/tournament)
+ *   params: string $id, int $page
+ * @method mixed tournamentResults(array $params = [], array $options = []) lichess-tournament-results (GET /lichess/tournament/results)
+ *   params: string $id, int $nb, bool $sheet
+ * @method mixed tournaments(array $params = [], array $options = []) lichess-tournaments (GET /lichess/tournaments)
+ * @method mixed tvChannels(array $params = [], array $options = []) lichess-tv-channels (GET /lichess/tv/channels)
+ * @method mixed user(array $params = [], array $options = []) lichess-user (GET /lichess/user)
+ *   params: string $username, bool $trophies, bool $profile, bool $rank
+ * @method mixed userPerf(array $params = [], array $options = []) lichess-user-perf (GET /lichess/user/perf)
+ *   params: string $username, 'ultraBullet'|'bullet'|'blitz'|'rapid'|'classical'|'correspondence'|'chess960'|'crazyhouse'|'antichess'|'atomic'|'horde'|'kingOfTheHill'|'racingKings'|'threeCheck' $perf
+ * @method mixed userRatingHistory(array $params = [], array $options = []) lichess-user-rating-history (GET /lichess/user/rating-history)
+ *   params: string $username
  * @method mixed version(array $params = [], array $options = []) lichess-version (GET /lichess/version)
  */
 abstract class LichessGroup {}
@@ -11261,6 +11312,17 @@ abstract class TwitchGroup {}
 abstract class UberEatsGroup {}
 
 /**
+ * @method mixed events(array $params = [], array $options = []) ufc-events (GET /ufc/events)
+ *   params: int $page
+ * @method mixed event(array $params = [], array $options = []) ufc-event (GET /ufc/events/{event})
+ *   params: string $event
+ * @method mixed fight(array $params = [], array $options = []) ufc-fight (GET /ufc/fights/{fight_id})
+ *   params: string $fight_id
+ * @method mixed rankings(array $params = [], array $options = []) ufc-rankings (GET /ufc/rankings)
+ */
+abstract class UfcGroup {}
+
+/**
  * @method mixed statLeaders(array $params = [], array $options = []) ufcstats-stat-leaders (GET /ufcstats/stat-leaders/{category})
  *   params: 'career'|'fight'|'fight-comb'|'round'|'round-comb'|'event' $category, '0'|'1' $fighter_status, 'HW'|'LHW'|'MW'|'WW'|'LW'|'FTW'|'BW'|'FLW'|'WBW'|'WFLW'|'WSW' $weight_class, 'aus'|'bra'|'can'|'chn'|'jpn'|'kor'|'mex'|'nzl'|'rus'|'swe'|'gbr'|'usa' $country
  */
@@ -12848,6 +12910,7 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\TrustpilotGroup $trustpilot
  * @property-read \Crawlora\Generated\TwitchGroup $twitch
  * @property-read \Crawlora\Generated\UberEatsGroup $uberEats
+ * @property-read \Crawlora\Generated\UfcGroup $ufc
  * @property-read \Crawlora\Generated\UfcstatsGroup $ufcstats
  * @property-read \Crawlora\Generated\UltaBeautyGroup $ultaBeauty
  * @property-read \Crawlora\Generated\UpworkGroup $upwork
