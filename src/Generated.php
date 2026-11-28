@@ -6755,6 +6755,8 @@ abstract class TheNationalGroup {}
 abstract class NationalPostGroup {}
 
 /**
+ * @method mixed allTimeLeaders(array $params = [], array $options = []) nba-all-time-leaders (GET /nba/all-time-leaders)
+ *   params: '00' $league_id, 'PerGame'|'Totals' $per_mode, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, int $top_x
  * @method mixed boxScore(array $params = [], array $options = []) nba-box-score (GET /nba/box-score)
  *   params: string $game_id, '00' $league_id, int $start_period, int $end_period
  * @method mixed boxScoreAdvanced(array $params = [], array $options = []) nba-box-score-advanced (GET /nba/box-score-advanced)
@@ -6763,6 +6765,8 @@ abstract class NationalPostGroup {}
  *   params: string $game_id
  * @method mixed boxScoreFourFactors(array $params = [], array $options = []) nba-box-score-four-factors (GET /nba/box-score-four-factors)
  *   params: string $game_id, '00' $league_id, int $start_period, int $end_period
+ * @method mixed boxScoreMatchups(array $params = [], array $options = []) nba-box-score-matchups (GET /nba/box-score-matchups)
+ *   params: string $game_id
  * @method mixed boxScoreMisc(array $params = [], array $options = []) nba-box-score-misc (GET /nba/box-score-misc)
  *   params: string $game_id, '00' $league_id, int $start_period, int $end_period
  * @method mixed boxScorePlayerTrack(array $params = [], array $options = []) nba-box-score-player-track (GET /nba/box-score-player-track)
@@ -6775,13 +6779,25 @@ abstract class NationalPostGroup {}
  *   params: string $game_id, '00' $league_id, int $start_period, int $end_period
  * @method mixed commonAllPlayers(array $params = [], array $options = []) nba-common-all-players (GET /nba/common-all-players)
  *   params: '00' $league_id, string $season, bool $is_only_current_season
+ * @method mixed cupStandings(array $params = [], array $options = []) nba-cup-standings (GET /nba/cup-standings)
+ *   params: '00' $league_id, string $season
  * @method mixed draftCombineAnthro(array $params = [], array $options = []) nba-draft-combine-anthro (GET /nba/draft-combine-anthro)
  *   params: string $season_year, '00' $league_id
+ * @method mixed draftCombineDrills(array $params = [], array $options = []) nba-draft-combine-drills (GET /nba/draft-combine-drills)
+ *   params: string $season_year, '00' $league_id
+ * @method mixed draftCombineSpotShooting(array $params = [], array $options = []) nba-draft-combine-spot-shooting (GET /nba/draft-combine-spot-shooting)
+ *   params: string $season_year, '00' $league_id
+ * @method mixed draftHistory(array $params = [], array $options = []) nba-draft-history (GET /nba/draft-history)
+ *   params: '00' $league_id, string $season, int $team_id, int $round_num, int $round_pick, int $overall_pick, int $top_x, string $college
  * @method mixed enums(array $params = [], array $options = []) nba-enums (GET /nba/enums)
  * @method mixed franchiseHistory(array $params = [], array $options = []) nba-franchise-history (GET /nba/franchise-history)
  *   params: '00' $league_id, int $team_id
  * @method mixed gameDetail(array $params = [], array $options = []) nba-game-detail (GET /nba/game-detail)
  *   params: string $game_id
+ * @method mixed gameFinder(array $params = [], array $options = []) nba-game-finder (GET /nba/game-finder)
+ *   params: 'T'|'P' $player_or_team, '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star'|'PlayIn' $season_type, string $date_from, string $date_to, int $team_id, int $vs_team_id, int $player_id, 'W'|'L' $outcome, 'East'|'West' $conference, 'East'|'West' $vs_conference, 'Atlantic'|'Central'|'Southeast'|'Northwest'|'Pacific'|'Southwest' $division, 'Atlantic'|'Central'|'Southeast'|'Northwest'|'Pacific'|'Southwest' $vs_division, string $draft_year, int $draft_round, int $draft_number, float $gt_pts, float $lt_pts, float $eq_pts, float $gt_ast, float $lt_ast, float $eq_ast, float $gt_reb, float $lt_reb, float $eq_reb, float $gt_oreb, float $lt_oreb, float $eq_oreb, float $gt_dreb, float $lt_dreb, float $eq_dreb, float $gt_stl, float $lt_stl, float $eq_stl, float $gt_blk, float $lt_blk, float $eq_blk, float $gt_tov, float $lt_tov, float $eq_tov, float $gt_pf, float $lt_pf, float $eq_pf, float $gt_minutes, float $lt_minutes, float $eq_minutes, float $gt_fgm, float $lt_fgm, float $eq_fgm, float $gt_fga, float $lt_fga, float $eq_fga, float $gt_fg3m, float $lt_fg3m, float $eq_fg3m, float $gt_fg3a, float $lt_fg3a, float $eq_fg3a, float $gt_ftm, float $lt_ftm, float $eq_ftm, float $gt_fta, float $lt_fta, float $eq_fta, float $gt_dd, float $lt_dd, float $eq_dd, float $gt_td, float $lt_td, float $eq_td, float $gt_fg_pct, float $lt_fg_pct, float $eq_fg_pct, float $gt_fg3_pct, float $lt_fg3_pct, float $eq_fg3_pct, float $gt_ft_pct, float $lt_ft_pct, float $eq_ft_pct
+ * @method mixed gameRotation(array $params = [], array $options = []) nba-game-rotation (GET /nba/game-rotation)
+ *   params: string $game_id, '00' $league_id
  * @method mixed games(array $params = [], array $options = []) nba-games (GET /nba/games)
  * @method mixed homepageLeaders(array $params = [], array $options = []) nba-homepage-leaders (GET /nba/homepage-leaders)
  *   params: '00' $league_id, 'Points'|'Rebounds' $stat_category, 'Team' $player_or_team, string $player_scope, 'Season' $game_scope
@@ -6795,6 +6811,8 @@ abstract class NationalPostGroup {}
  *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode
  * @method mixed leagueGameLog(array $params = [], array $options = []) nba-league-game-log (GET /nba/league-game-log)
  *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'DESC' $direction, 'T' $player_or_team, 'DATE' $sorter
+ * @method mixed leagueLeaders(array $params = [], array $options = []) nba-league-leaders (GET /nba/league-leaders)
+ *   params: 'PTS'|'FGM'|'FGA'|'FG_PCT'|'FG3M'|'FG3A'|'FG3_PCT'|'FTM'|'FTA'|'FT_PCT'|'OREB'|'DREB'|'REB'|'AST'|'STL'|'BLK'|'TOV'|'PF'|'EFF'|'AST_TOV'|'STL_TOV'|'MIN' $stat_category, '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'PlayIn' $season_type, 'Totals'|'PerGame'|'Per48' $per_mode, 'S'|'Rookies'|'RS' $scope, 'Yes'|'No' $active_flag
  * @method mixed lineupShotChart(array $params = [], array $options = []) nba-lineup-shot-chart (GET /nba/lineup-shot-chart)
  *   params: int $team_id, '00' $league_id, string $season, 'Regular Season' $season_type, 'FGA'|'FG_PCT' $context_measure, '5' $group_quantity, int $period
  * @method mixed lineups(array $params = [], array $options = []) nba-lineups (GET /nba/lineups)
