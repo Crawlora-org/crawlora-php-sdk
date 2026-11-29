@@ -16552,6 +16552,26 @@ final class Operations
                     'type' => 'boolean',
                 ],
                 [
+                    'name' => 'has_online_services',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accept_booksy_pay',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accept_booksy_gift_cards',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_traveling_services',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
                     'name' => 'business_ids',
                     'in' => 'query',
                     'type' => 'string',
@@ -70914,6 +70934,71 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fresha-landing-pages' => [
+            'id' => 'fresha-landing-pages',
+            'method' => 'GET',
+            'path' => '/fresha/landing-pages',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'city',
+                        'business_type_city',
+                        'treatment_type_city',
+                        'business_type_country',
+                        'global_business_type',
+                        'global_treatment_type',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'city',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'business_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'treatment_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'fresha-landing-venues' => [
             'id' => 'fresha-landing-venues',
             'method' => 'GET',
@@ -70924,7 +71009,6 @@ final class Operations
                     'name' => 'city',
                     'in' => 'query',
                     'type' => 'string',
-                    'required' => true,
                 ],
                 [
                     'name' => 'business_type',
@@ -70933,6 +71017,16 @@ final class Operations
                 ],
                 [
                     'name' => 'treatment_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'district',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -88991,6 +89085,103 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'hltv-events-archive' => [
+            'id' => 'hltv-events-archive',
+            'method' => 'GET',
+            'path' => '/hltv/events-archive',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'start_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'event_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'MAJOR',
+                        'INTLLAN',
+                        'REGIONALLAN',
+                        'LOCALLAN',
+                        'ONLINE',
+                        'OTHER',
+                    ],
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'CS16',
+                    ],
+                ],
+                [
+                    'name' => 'valve_ranked',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'RANKED',
+                        'UNRANKED',
+                    ],
+                ],
+                [
+                    'name' => 'prize_min',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'prize_max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'require_all_teams',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'require_all_players',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'hltv-match' => [
             'id' => 'hltv-match',
             'method' => 'GET',
@@ -89160,6 +89351,45 @@ final class Operations
                     'name' => 'team',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'opponent',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'best_of',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '3',
+                        '5',
+                    ],
+                ],
+                [
+                    'name' => 'playoff_match_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'GRAND_FINAL',
+                        'PLAYOFFS',
+                        'PRE_PLAYOFF',
+                    ],
+                ],
+                [
+                    'name' => 'valve_ranked',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'RANKED',
+                        'UNRANKED',
+                    ],
                 ],
                 [
                     'name' => 'map',
@@ -102465,6 +102695,44 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'levelsfyi-community-comments' => [
+            'id' => 'levelsfyi-community-comments',
+            'method' => 'GET',
+            'path' => '/levelsfyi/community-comments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'thread_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'DESC',
+                        'ASC',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'levelsfyi-community-feed' => [
             'id' => 'levelsfyi-community-feed',
             'method' => 'GET',
@@ -102479,6 +102747,8 @@ final class Operations
                     'enum' => [
                         'trending',
                         'new',
+                        'relevance',
+                        'topOfLastMonth',
                     ],
                 ],
                 [
@@ -102495,6 +102765,12 @@ final class Operations
                     'name' => 'limit',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+                [
+                    'name' => 'skip_thread_ids',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
                 ],
             ],
             'formParams' => [],
@@ -102748,6 +103024,35 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'levelsfyi-news-stories' => [
+            'id' => 'levelsfyi-news-stories',
+            'method' => 'GET',
+            'path' => '/levelsfyi/news-stories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'levelsfyi-salaries' => [
             'id' => 'levelsfyi-salaries',
@@ -109924,6 +110229,73 @@ final class Operations
                     'name' => 'longitude',
                     'in' => 'query',
                     'type' => 'number',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'luma-user' => [
+            'id' => 'luma-user',
+            'method' => 'GET',
+            'path' => '/luma/user',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'user',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'luma-user-events' => [
+            'id' => 'luma-user-events',
+            'method' => 'GET',
+            'path' => '/luma/user-events',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'user',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'future',
+                        'past',
+                    ],
+                ],
+                [
+                    'name' => 'pagination_limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'pagination_cursor',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
             ],
             'formParams' => [],
@@ -126264,6 +126636,25 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'motogp-team' => [
+            'id' => 'motogp-team',
+            'method' => 'GET',
+            'path' => '/motogp/teams/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'motogp-world-standings' => [
             'id' => 'motogp-world-standings',
             'method' => 'GET',
@@ -126278,6 +126669,7 @@ final class Operations
                     'enum' => [
                         'team',
                         'constructor',
+                        'rider',
                     ],
                 ],
                 [
@@ -127297,6 +127689,26 @@ final class Operations
             'method' => 'GET',
             'path' => '/nascar/standings/drivers/{series}',
             'pathParams' => [
+                'series',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-final-driver-standings' => [
+            'id' => 'nascar-final-driver-standings',
+            'method' => 'GET',
+            'path' => '/nascar/standings/final-drivers/{season}/{series}',
+            'pathParams' => [
+                'season',
                 'series',
             ],
             'queryParams' => [],
@@ -129145,6 +129557,12 @@ final class Operations
                     'enum' => [
                         'Points',
                         'Rebounds',
+                        'Assists',
+                        'Defense',
+                        'Clutch',
+                        'Efficiency',
+                        'Fast Break',
+                        'Scoring Breakdown',
                     ],
                 ],
                 [
@@ -129153,12 +129571,17 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Team',
+                        'Player',
                     ],
                 ],
                 [
                     'name' => 'player_scope',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'All Players',
+                        'Rookies',
+                    ],
                 ],
                 [
                     'name' => 'game_scope',
@@ -129166,6 +129589,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Season',
+                        'Last 10',
+                        'Yesterday',
                     ],
                 ],
             ],
@@ -129215,12 +129640,18 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Season',
+                        'Last 10',
+                        'Yesterday',
                     ],
                 ],
                 [
                     'name' => 'player_scope',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'All Players',
+                        'Rookies',
+                    ],
                 ],
                 [
                     'name' => 'player_or_team',
@@ -129228,6 +129659,7 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Player',
+                        'Team',
                     ],
                 ],
                 [
@@ -129236,6 +129668,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Traditional',
+                        'Advanced',
+                        'Tracking',
                     ],
                 ],
             ],
@@ -129669,6 +130103,9 @@ final class Operations
                     'in' => 'query',
                     'type' => 'integer',
                     'enum' => [
+                        '2',
+                        '3',
+                        '4',
                         '5',
                     ],
                 ],
@@ -129979,6 +130416,12 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Last 5 Minutes',
+                        'Last 4 Minutes',
+                        'Last 3 Minutes',
+                        'Last 2 Minutes',
+                        'Last 1 Minute',
+                        'Last 30 Seconds',
+                        'Last 10 Seconds',
                     ],
                 ],
                 [
@@ -129987,15 +130430,14 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Ahead or Behind',
+                        'Behind or Tied',
+                        'Ahead or Tied',
                     ],
                 ],
                 [
                     'name' => 'point_diff',
                     'in' => 'query',
                     'type' => 'integer',
-                    'enum' => [
-                        '5',
-                    ],
                 ],
             ],
             'formParams' => [],
@@ -130727,6 +131169,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         '00',
+                        '20',
+                        '10',
                     ],
                 ],
                 [
@@ -130743,6 +131187,8 @@ final class Operations
                         'Playoffs',
                         'Pre Season',
                         'All Star',
+                        'PlayIn',
+                        'IST',
                     ],
                 ],
                 [
@@ -130755,7 +131201,7 @@ final class Operations
                         'Misc',
                         'Scoring',
                         'Defense',
-                        'Opponent',
+                        'Usage',
                     ],
                 ],
                 [
@@ -130767,9 +131213,216 @@ final class Operations
                         'Totals',
                         'Per36',
                         'Per48',
+                        'Per40',
+                        'PerMinute',
                         'Per100Possessions',
+                        'Per100Plays',
                         'MinutesPer',
                         'PerPossession',
+                    ],
+                ],
+                [
+                    'name' => 'location',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Home',
+                        'Road',
+                    ],
+                ],
+                [
+                    'name' => 'outcome',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'W',
+                        'L',
+                    ],
+                ],
+                [
+                    'name' => 'season_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Pre All-Star',
+                        'Post All-Star',
+                    ],
+                ],
+                [
+                    'name' => 'game_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'First Half',
+                        'Second Half',
+                        'Overtime',
+                    ],
+                ],
+                [
+                    'name' => 'last_n_games',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'date_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'date_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'vs_conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'vs_division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'opponent_team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'player_position',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'G',
+                        'F',
+                        'C',
+                    ],
+                ],
+                [
+                    'name' => 'starter_bench',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Starters',
+                        'Bench',
+                    ],
+                ],
+                [
+                    'name' => 'player_experience',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Rookie',
+                        'Sophomore',
+                        'Veteran',
+                    ],
+                ],
+                [
+                    'name' => 'plus_minus',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'pace_adjust',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'shot_clock_range',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '24-22',
+                        '22-18 Very Early',
+                        '18-15 Early',
+                        '15-7 Average',
+                        '7-4 Late',
+                        '4-0 Very Late',
+                        'ShotClock Off',
+                    ],
+                ],
+                [
+                    'name' => 'college',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'draft_year',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'draft_pick',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '1st Round',
+                        '2nd Round',
+                        '1st Pick',
+                        'Lottery Pick',
+                        'Undrafted',
                     ],
                 ],
             ],
@@ -130991,6 +131644,10 @@ final class Operations
                     'enum' => [
                         'Overall',
                         '3 Pointers',
+                        '2 Pointers',
+                        'Less Than 6Ft',
+                        'Less Than 10Ft',
+                        'Greater Than 15Ft',
                     ],
                 ],
             ],
@@ -131048,6 +131705,26 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'SpeedDistance',
+                        'Drives',
+                        'Defense',
+                        'CatchShoot',
+                        'Passing',
+                        'Possessions',
+                        'PullUpShot',
+                        'Rebounding',
+                        'Efficiency',
+                        'ElbowTouch',
+                        'PostTouch',
+                        'PaintTouch',
+                    ],
+                ],
+                [
+                    'name' => 'player_or_team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Player',
+                        'Team',
                     ],
                 ],
             ],
@@ -131145,7 +131822,17 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'FGA',
+                        'FGM',
+                        'FG3A',
+                        'FG3M',
                         'FG_PCT',
+                        'FG3_PCT',
+                        'EFG_PCT',
+                        'TS_PCT',
+                        'PTS',
+                        'PTS_FB',
+                        'PTS_OFF_TOV',
+                        'PTS_2ND_CHANCE',
                     ],
                 ],
             ],
@@ -131238,7 +131925,16 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'enum' => [
+                        'Cut',
+                        'Handoff',
                         'Isolation',
+                        'Misc',
+                        'OffScreen',
+                        'Postup',
+                        'PRBallHandler',
+                        'PRRollMan',
+                        'Spotup',
+                        'Transition',
                     ],
                 ],
                 [
@@ -131255,6 +131951,7 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'T',
+                        'P',
                     ],
                 ],
                 [
@@ -131263,6 +131960,7 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'offensive',
+                        'defensive',
                     ],
                 ],
             ],
@@ -132089,6 +132787,11 @@ final class Operations
                     'name' => 'distance_range',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'By Zone',
+                        '5ft Range',
+                        '8ft Range',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -132116,6 +132819,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         '00',
+                        '20',
+                        '10',
                     ],
                 ],
                 [
@@ -132132,6 +132837,8 @@ final class Operations
                         'Playoffs',
                         'Pre Season',
                         'All Star',
+                        'PlayIn',
+                        'IST',
                     ],
                 ],
                 [
@@ -132145,6 +132852,7 @@ final class Operations
                         'Scoring',
                         'Defense',
                         'Opponent',
+                        'Four Factors',
                     ],
                 ],
                 [
@@ -132156,9 +132864,189 @@ final class Operations
                         'Totals',
                         'Per36',
                         'Per48',
+                        'Per40',
+                        'PerMinute',
                         'Per100Possessions',
+                        'Per100Plays',
                         'MinutesPer',
                         'PerPossession',
+                    ],
+                ],
+                [
+                    'name' => 'location',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Home',
+                        'Road',
+                    ],
+                ],
+                [
+                    'name' => 'outcome',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'W',
+                        'L',
+                    ],
+                ],
+                [
+                    'name' => 'season_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Pre All-Star',
+                        'Post All-Star',
+                    ],
+                ],
+                [
+                    'name' => 'game_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'First Half',
+                        'Second Half',
+                        'Overtime',
+                    ],
+                ],
+                [
+                    'name' => 'last_n_games',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'date_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'date_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'vs_conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'vs_division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'opponent_team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'player_position',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'G',
+                        'F',
+                        'C',
+                    ],
+                ],
+                [
+                    'name' => 'starter_bench',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Starters',
+                        'Bench',
+                    ],
+                ],
+                [
+                    'name' => 'player_experience',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Rookie',
+                        'Sophomore',
+                        'Veteran',
+                    ],
+                ],
+                [
+                    'name' => 'plus_minus',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'pace_adjust',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'shot_clock_range',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '24-22',
+                        '22-18 Very Early',
+                        '18-15 Early',
+                        '15-7 Average',
+                        '7-4 Late',
+                        '4-0 Very Late',
+                        'ShotClock Off',
                     ],
                 ],
             ],
@@ -132188,11 +133076,27 @@ final class Operations
                     'required' => true,
                     'enum' => [
                         'PTS',
+                        'FGM',
+                        'FGA',
+                        'FG_PCT',
+                        'FG3M',
+                        'FG3A',
+                        'FG3_PCT',
+                        'FTM',
+                        'FTA',
+                        'FT_PCT',
+                        'OREB',
+                        'DREB',
                         'REB',
                         'AST',
-                        'BLK',
                         'STL',
+                        'BLK',
                         'TOV',
+                        'PF',
+                        'EFF',
+                        'AST_TOV',
+                        'STL_TOV',
+                        'MIN',
                     ],
                 ],
                 [
@@ -132216,7 +133120,7 @@ final class Operations
                         'Regular Season',
                         'Playoffs',
                         'Pre Season',
-                        'All Star',
+                        'PlayIn',
                     ],
                 ],
                 [
@@ -132226,11 +133130,7 @@ final class Operations
                     'enum' => [
                         'PerGame',
                         'Totals',
-                        'Per36',
                         'Per48',
-                        'Per100Possessions',
-                        'MinutesPer',
-                        'PerPossession',
                     ],
                 ],
                 [
@@ -132239,6 +133139,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'S',
+                        'Rookies',
+                        'RS',
                     ],
                 ],
             ],
@@ -134627,6 +135529,113 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nhl-club-schedule' => [
+            'id' => 'nhl-club-schedule',
+            'method' => 'GET',
+            'path' => '/nhl/club-schedule',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'week',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-club-stats' => [
+            'id' => 'nhl-club-stats',
+            'method' => 'GET',
+            'path' => '/nhl/club-stats',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-club-stats-seasons' => [
+            'id' => 'nhl-club-stats-seasons',
+            'method' => 'GET',
+            'path' => '/nhl/club-stats/seasons',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nhl-countries' => [
             'id' => 'nhl-countries',
             'method' => 'GET',
@@ -134738,6 +135747,18 @@ final class Operations
                         '3',
                     ],
                 ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'detail',
+                        'comparison',
+                        '5v5',
+                        'shot-location',
+                        'save-percentage',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -134778,6 +135799,20 @@ final class Operations
                         '3',
                     ],
                 ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'detail',
+                        'comparison',
+                        'shot-speed',
+                        'skating-speed',
+                        'skating-distance',
+                        'zone-time',
+                        'shot-location',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -134816,6 +135851,20 @@ final class Operations
                     'enum' => [
                         '2',
                         '3',
+                    ],
+                ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'detail',
+                        'comparison',
+                        'zone-time',
+                        'shot-speed',
+                        'skating-speed',
+                        'skating-distance',
+                        'shot-location',
                     ],
                 ],
             ],
@@ -134940,6 +135989,32 @@ final class Operations
             'id' => 'nhl-gamecenter-shifts',
             'method' => 'GET',
             'path' => '/nhl/gamecenter/shifts',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-gamecenter-story' => [
+            'id' => 'nhl-gamecenter-story',
+            'method' => 'GET',
+            'path' => '/nhl/gamecenter/story',
             'pathParams' => [],
             'queryParams' => [
                 [
@@ -135135,6 +136210,46 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nhl-players-search' => [
+            'id' => 'nhl-players-search',
+            'method' => 'GET',
+            'path' => '/nhl/players/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'active',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nhl-playoff-bracket' => [
             'id' => 'nhl-playoff-bracket',
             'method' => 'GET',
@@ -135143,6 +136258,32 @@ final class Operations
             'queryParams' => [
                 [
                     'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-prospects' => [
+            'id' => 'nhl-prospects',
+            'method' => 'GET',
+            'path' => '/nhl/prospects',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
@@ -135299,6 +136440,25 @@ final class Operations
                     'type' => 'string',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-standings-seasons' => [
+            'id' => 'nhl-standings-seasons',
+            'method' => 'GET',
+            'path' => '/nhl/standings/seasons',
+            'pathParams' => [],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -145601,6 +146761,35 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'pgatour-hole-by-hole' => [
+            'id' => 'pgatour-hole-by-hole',
+            'method' => 'GET',
+            'path' => '/pgatour/hole-by-hole',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'round',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'pgatour-leaderboard' => [
             'id' => 'pgatour-leaderboard',
             'method' => 'GET',
@@ -145779,6 +146968,76 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'pgatour-priority-rankings' => [
+            'id' => 'pgatour-priority-rankings',
+            'method' => 'GET',
+            'path' => '/pgatour/priority-rankings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tour',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'R',
+                        'S',
+                        'H',
+                        'Y',
+                    ],
+                ],
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-records' => [
+            'id' => 'pgatour-records',
+            'method' => 'GET',
+            'path' => '/pgatour/records',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-record-stat' => [
+            'id' => 'pgatour-record-stat',
+            'method' => 'GET',
+            'path' => '/pgatour/records/{record_id}',
+            'pathParams' => [
+                'record_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'pgatour-schedule' => [
             'id' => 'pgatour-schedule',
             'method' => 'GET',
@@ -145938,6 +147197,23 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'pgatour-signature-standings' => [
+            'id' => 'pgatour-signature-standings',
+            'method' => 'GET',
+            'path' => '/pgatour/signature-standings',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'pgatour-stats' => [
             'id' => 'pgatour-stats',
             'method' => 'GET',
@@ -146040,6 +147316,30 @@ final class Operations
                     'name' => 'year',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-tournament-leaderboard' => [
+            'id' => 'pgatour-tournament-leaderboard',
+            'method' => 'GET',
+            'path' => '/pgatour/tournament-leaderboard',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
                 ],
             ],
             'formParams' => [],
@@ -178738,6 +180038,137 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'speedrun-derived-games' => [
+            'id' => 'speedrun-derived-games',
+            'method' => 'GET',
+            'path' => '/speedrun/games/{id}/derived-games',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'abbreviation',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'released',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'gametype',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'engine',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'developer',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'publisher',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'orderby',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'name.int',
+                        'name.jap',
+                        'abbreviation',
+                        'released',
+                        'created',
+                        'similarity',
+                    ],
+                ],
+                [
+                    'name' => 'direction',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => '_bulk',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'romhack',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'embed',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'categories',
+                        'levels',
+                        'variables',
+                        'platforms',
+                        'regions',
+                        'gametypes',
+                        'genres',
+                        'engines',
+                        'developers',
+                        'publishers',
+                    ],
+                ],
+                [
+                    'name' => 'max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'speedrun-levels' => [
             'id' => 'speedrun-levels',
             'method' => 'GET',
@@ -208453,6 +209884,48 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'wta-match-point-by-point' => [
+            'id' => 'wta-match-point-by-point',
+            'method' => 'GET',
+            'path' => '/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point',
+            'pathParams' => [
+                'group_id',
+                'year',
+                'match_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-match-stats' => [
+            'id' => 'wta-match-stats',
+            'method' => 'GET',
+            'path' => '/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats',
+            'pathParams' => [
+                'group_id',
+                'year',
+                'match_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'wta-tournament-order-of-play' => [
             'id' => 'wta-tournament-order-of-play',
             'method' => 'GET',
@@ -218540,6 +220013,7 @@ final class Operations
             'freemalaysiatodaySections' => 'freemalaysiatoday-sections',
         ],
         'fresha' => [
+            'landingPages' => 'fresha-landing-pages',
             'landingVenues' => 'fresha-landing-venues',
             'searchCount' => 'fresha-search-count',
             'searchVenues' => 'fresha-search-venues',
@@ -219064,6 +220538,7 @@ final class Operations
             'coach' => 'hltv-coach',
             'event' => 'hltv-event',
             'events' => 'hltv-events',
+            'eventsArchive' => 'hltv-events-archive',
             'match_' => 'hltv-match',
             'matches' => 'hltv-matches',
             'news' => 'hltv-news',
@@ -219565,6 +221040,7 @@ final class Operations
         'levelsFyi' => [
             'levelsfyiCities' => 'levelsfyi-cities',
             'levelsfyiCommunities' => 'levelsfyi-communities',
+            'levelsfyiCommunityComments' => 'levelsfyi-community-comments',
             'levelsfyiCommunityFeed' => 'levelsfyi-community-feed',
             'levelsfyiCommunityThread' => 'levelsfyi-community-thread',
             'levelsfyiCompaniesByLevel' => 'levelsfyi-companies-by-level',
@@ -219577,6 +221053,7 @@ final class Operations
             'levelsfyiJobFamilies' => 'levelsfyi-job-families',
             'levelsfyiJobTitles' => 'levelsfyi-job-titles',
             'levelsfyiLocations' => 'levelsfyi-locations',
+            'levelsfyiNewsStories' => 'levelsfyi-news-stories',
             'levelsfyiSalaries' => 'levelsfyi-salaries',
             'levelsfyiSitemap' => 'levelsfyi-sitemap',
             'levelsfyiTopCompanies' => 'levelsfyi-top-companies',
@@ -219766,6 +221243,8 @@ final class Operations
             'placeCalendars' => 'luma-place-calendars',
             'placeEvents' => 'luma-place-events',
             'places' => 'luma-places',
+            'user' => 'luma-user',
+            'userEvents' => 'luma-user-events',
         ],
         'macRumors' => [
             'macrumorsArticle' => 'macrumors-article',
@@ -220101,6 +221580,7 @@ final class Operations
             'motogpStandingsFiles' => 'motogp-standings-files',
             'motogpStartingGrid' => 'motogp-starting-grid',
             'motogpTeams' => 'motogp-teams',
+            'motogpTeam' => 'motogp-team',
             'motogpWorldStandings' => 'motogp-world-standings',
         ],
         'mtggoldfish' => [
@@ -220137,6 +221617,7 @@ final class Operations
             'schedule' => 'nascar-schedule',
             'series' => 'nascar-series',
             'driverStandings' => 'nascar-driver-standings',
+            'finalDriverStandings' => 'nascar-final-driver-standings',
             'manufacturerStandings' => 'nascar-manufacturer-standings',
             'ownerStandings' => 'nascar-owner-standings',
             'tracks' => 'nascar-tracks',
@@ -220338,6 +221819,9 @@ final class Operations
             'suggest' => 'nfhs-suggest',
         ],
         'nhl' => [
+            'clubSchedule' => 'nhl-club-schedule',
+            'clubStats' => 'nhl-club-stats',
+            'clubStatsSeasons' => 'nhl-club-stats-seasons',
             'countries' => 'nhl-countries',
             'draftPicks' => 'nhl-draft-picks',
             'draftRankings' => 'nhl-draft-rankings',
@@ -220349,17 +221833,21 @@ final class Operations
             'gamecenterPlayByPlay' => 'nhl-gamecenter-play-by-play',
             'gamecenterRightRail' => 'nhl-gamecenter-right-rail',
             'gamecenterShifts' => 'nhl-gamecenter-shifts',
+            'gamecenterStory' => 'nhl-gamecenter-story',
             'leadersGoalies' => 'nhl-leaders-goalies',
             'leadersSkaters' => 'nhl-leaders-skaters',
             'player' => 'nhl-player',
             'playerGameLog' => 'nhl-player-game-log',
+            'playersSearch' => 'nhl-players-search',
             'playoffBracket' => 'nhl-playoff-bracket',
+            'prospects' => 'nhl-prospects',
             'roster' => 'nhl-roster',
             'rosterSeasons' => 'nhl-roster-seasons',
             'schedule' => 'nhl-schedule',
             'scores' => 'nhl-scores',
             'seasons' => 'nhl-seasons',
             'standings' => 'nhl-standings',
+            'standingsSeasons' => 'nhl-standings-seasons',
             'stats' => 'nhl-stats',
             'statsConfig' => 'nhl-stats-config',
             'teams' => 'nhl-teams',
@@ -220712,20 +222200,26 @@ final class Operations
             'pgatourCups' => 'pgatour-cups',
             'pgatourCupStandings' => 'pgatour-cup-standings',
             'pgatourCupOptions' => 'pgatour-cup-options',
+            'pgatourHoleByHole' => 'pgatour-hole-by-hole',
             'pgatourLeaderboard' => 'pgatour-leaderboard',
             'pgatourPlayers' => 'pgatour-players',
             'pgatourPlayer' => 'pgatour-player',
             'pgatourPlayerCareer' => 'pgatour-player-career',
             'pgatourPlayerResults' => 'pgatour-player-results',
             'pgatourPlayerStats' => 'pgatour-player-stats',
+            'pgatourPriorityRankings' => 'pgatour-priority-rankings',
+            'pgatourRecords' => 'pgatour-records',
+            'pgatourRecordStat' => 'pgatour-record-stat',
             'pgatourSchedule' => 'pgatour-schedule',
             'pgatourScheduleSeasons' => 'pgatour-schedule-seasons',
             'pgatourScorecard' => 'pgatour-scorecard',
             'pgatourScorecardStats' => 'pgatour-scorecard-stats',
             'pgatourShotDetails' => 'pgatour-shot-details',
+            'pgatourSignatureStandings' => 'pgatour-signature-standings',
             'pgatourStats' => 'pgatour-stats',
             'pgatourStatDetail' => 'pgatour-stat-detail',
             'pgatourStatOptions' => 'pgatour-stat-options',
+            'pgatourTournamentLeaderboard' => 'pgatour-tournament-leaderboard',
             'pgatourTournamentLinks' => 'pgatour-tournament-links',
             'pgatourTournamentBroadcast' => 'pgatour-tournament-broadcast',
             'pgatourTournamentCourseStats' => 'pgatour-tournament-course-stats',
@@ -221836,6 +223330,7 @@ final class Operations
             'speedrunGames' => 'speedrun-games',
             'speedrunGameDetail' => 'speedrun-game-detail',
             'speedrunCategories' => 'speedrun-categories',
+            'speedrunDerivedGames' => 'speedrun-derived-games',
             'speedrunLevels' => 'speedrun-levels',
             'speedrunRecords' => 'speedrun-records',
             'speedrunGameSummary' => 'speedrun-game-summary',
@@ -222893,6 +224388,8 @@ final class Operations
             'tournament' => 'wta-tournament',
             'tournamentDraws' => 'wta-tournament-draws',
             'tournamentMatches' => 'wta-tournament-matches',
+            'matchPointByPoint' => 'wta-match-point-by-point',
+            'matchStats' => 'wta-match-stats',
             'tournamentOrderOfPlay' => 'wta-tournament-order-of-play',
             'tournamentPlayers' => 'wta-tournament-players',
             'tournamentStandings' => 'wta-tournament-standings',
@@ -223183,7 +224680,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5548;
+    public const OPERATION_COUNT = 5572;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -224890,6 +226387,7 @@ final class Operations
         'france24-sections',
         'freemalaysiatoday-news',
         'freemalaysiatoday-sections',
+        'fresha-landing-pages',
         'fresha-landing-venues',
         'fresha-search-count',
         'fresha-search-venues',
@@ -225328,6 +226826,7 @@ final class Operations
         'hltv-coach',
         'hltv-event',
         'hltv-events',
+        'hltv-events-archive',
         'hltv-match',
         'hltv-matches',
         'hltv-news',
@@ -225729,6 +227228,7 @@ final class Operations
         'letterboxd-search',
         'levelsfyi-cities',
         'levelsfyi-communities',
+        'levelsfyi-community-comments',
         'levelsfyi-community-feed',
         'levelsfyi-community-thread',
         'levelsfyi-companies-by-level',
@@ -225741,6 +227241,7 @@ final class Operations
         'levelsfyi-job-families',
         'levelsfyi-job-titles',
         'levelsfyi-locations',
+        'levelsfyi-news-stories',
         'levelsfyi-salaries',
         'levelsfyi-sitemap',
         'levelsfyi-top-companies',
@@ -225908,6 +227409,8 @@ final class Operations
         'luma-place-calendars',
         'luma-place-events',
         'luma-places',
+        'luma-user',
+        'luma-user-events',
         'macrumors-article',
         'macrumors-author',
         'macrumors-headlines',
@@ -226187,6 +227690,7 @@ final class Operations
         'motogp-standings-files',
         'motogp-starting-grid',
         'motogp-teams',
+        'motogp-team',
         'motogp-world-standings',
         'mtggoldfish-archetype',
         'mtggoldfish-autocomplete',
@@ -226219,6 +227723,7 @@ final class Operations
         'nascar-schedule',
         'nascar-series',
         'nascar-driver-standings',
+        'nascar-final-driver-standings',
         'nascar-manufacturer-standings',
         'nascar-owner-standings',
         'nascar-tracks',
@@ -226390,6 +227895,9 @@ final class Operations
         'nfhs-sports',
         'nfhs-states',
         'nfhs-suggest',
+        'nhl-club-schedule',
+        'nhl-club-stats',
+        'nhl-club-stats-seasons',
         'nhl-countries',
         'nhl-draft-picks',
         'nhl-draft-rankings',
@@ -226401,17 +227909,21 @@ final class Operations
         'nhl-gamecenter-play-by-play',
         'nhl-gamecenter-right-rail',
         'nhl-gamecenter-shifts',
+        'nhl-gamecenter-story',
         'nhl-leaders-goalies',
         'nhl-leaders-skaters',
         'nhl-player',
         'nhl-player-game-log',
+        'nhl-players-search',
         'nhl-playoff-bracket',
+        'nhl-prospects',
         'nhl-roster',
         'nhl-roster-seasons',
         'nhl-schedule',
         'nhl-scores',
         'nhl-seasons',
         'nhl-standings',
+        'nhl-standings-seasons',
         'nhl-stats',
         'nhl-stats-config',
         'nhl-teams',
@@ -226700,20 +228212,26 @@ final class Operations
         'pgatour-cups',
         'pgatour-cup-standings',
         'pgatour-cup-options',
+        'pgatour-hole-by-hole',
         'pgatour-leaderboard',
         'pgatour-players',
         'pgatour-player',
         'pgatour-player-career',
         'pgatour-player-results',
         'pgatour-player-stats',
+        'pgatour-priority-rankings',
+        'pgatour-records',
+        'pgatour-record-stat',
         'pgatour-schedule',
         'pgatour-schedule-seasons',
         'pgatour-scorecard',
         'pgatour-scorecard-stats',
         'pgatour-shot-details',
+        'pgatour-signature-standings',
         'pgatour-stats',
         'pgatour-stat-detail',
         'pgatour-stat-options',
+        'pgatour-tournament-leaderboard',
         'pgatour-tournament-links',
         'pgatour-tournament-broadcast',
         'pgatour-tournament-course-stats',
@@ -227646,6 +229164,7 @@ final class Operations
         'speedrun-games',
         'speedrun-game-detail',
         'speedrun-categories',
+        'speedrun-derived-games',
         'speedrun-levels',
         'speedrun-records',
         'speedrun-game-summary',
@@ -228502,6 +230021,8 @@ final class Operations
         'wta-tournament',
         'wta-tournament-draws',
         'wta-tournament-matches',
+        'wta-match-point-by-point',
+        'wta-match-stats',
         'wta-tournament-order-of-play',
         'wta-tournament-players',
         'wta-tournament-standings',
@@ -230447,6 +231968,7 @@ final class OperationId
     public const FRANCE24_FRANCE24_SECTIONS = 'france24-sections';
     public const FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_NEWS = 'freemalaysiatoday-news';
     public const FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_SECTIONS = 'freemalaysiatoday-sections';
+    public const FRESHA_LANDING_PAGES = 'fresha-landing-pages';
     public const FRESHA_LANDING_VENUES = 'fresha-landing-venues';
     public const FRESHA_SEARCH_COUNT = 'fresha-search-count';
     public const FRESHA_SEARCH_VENUES = 'fresha-search-venues';
@@ -230887,6 +232409,7 @@ final class OperationId
     public const HLTV_COACH = 'hltv-coach';
     public const HLTV_EVENT = 'hltv-event';
     public const HLTV_EVENTS = 'hltv-events';
+    public const HLTV_EVENTS_ARCHIVE = 'hltv-events-archive';
     public const HLTV_MATCH = 'hltv-match';
     public const HLTV_MATCHES = 'hltv-matches';
     public const HLTV_NEWS = 'hltv-news';
@@ -231262,6 +232785,7 @@ final class OperationId
     public const LETTERBOXD_SEARCH = 'letterboxd-search';
     public const LEVELS_FYI_LEVELSFYI_CITIES = 'levelsfyi-cities';
     public const LEVELS_FYI_LEVELSFYI_COMMUNITIES = 'levelsfyi-communities';
+    public const LEVELS_FYI_LEVELSFYI_COMMUNITY_COMMENTS = 'levelsfyi-community-comments';
     public const LEVELS_FYI_LEVELSFYI_COMMUNITY_FEED = 'levelsfyi-community-feed';
     public const LEVELS_FYI_LEVELSFYI_COMMUNITY_THREAD = 'levelsfyi-community-thread';
     public const LEVELS_FYI_LEVELSFYI_COMPANIES_BY_LEVEL = 'levelsfyi-companies-by-level';
@@ -231274,6 +232798,7 @@ final class OperationId
     public const LEVELS_FYI_LEVELSFYI_JOB_FAMILIES = 'levelsfyi-job-families';
     public const LEVELS_FYI_LEVELSFYI_JOB_TITLES = 'levelsfyi-job-titles';
     public const LEVELS_FYI_LEVELSFYI_LOCATIONS = 'levelsfyi-locations';
+    public const LEVELS_FYI_LEVELSFYI_NEWS_STORIES = 'levelsfyi-news-stories';
     public const LEVELS_FYI_LEVELSFYI_SALARIES = 'levelsfyi-salaries';
     public const LEVELS_FYI_LEVELSFYI_SITEMAP = 'levelsfyi-sitemap';
     public const LEVELS_FYI_LEVELSFYI_TOP_COMPANIES = 'levelsfyi-top-companies';
@@ -231440,6 +232965,8 @@ final class OperationId
     public const LUMA_PLACE_CALENDARS = 'luma-place-calendars';
     public const LUMA_PLACE_EVENTS = 'luma-place-events';
     public const LUMA_PLACES = 'luma-places';
+    public const LUMA_USER = 'luma-user';
+    public const LUMA_USER_EVENTS = 'luma-user-events';
     public const MAC_RUMORS_MACRUMORS_ARTICLE = 'macrumors-article';
     public const MAC_RUMORS_MACRUMORS_AUTHOR = 'macrumors-author';
     public const MAC_RUMORS_MACRUMORS_HEADLINES = 'macrumors-headlines';
@@ -231726,6 +233253,7 @@ final class OperationId
     public const MOTO_GP_MOTOGP_STANDINGS = 'motogp-standings';
     public const MOTO_GP_MOTOGP_STANDINGS_FILES = 'motogp-standings-files';
     public const MOTO_GP_MOTOGP_STARTING_GRID = 'motogp-starting-grid';
+    public const MOTO_GP_MOTOGP_TEAM = 'motogp-team';
     public const MOTO_GP_MOTOGP_TEAMS = 'motogp-teams';
     public const MOTO_GP_MOTOGP_WORLD_STANDINGS = 'motogp-world-standings';
     public const MTGGOLDFISH_ARCHETYPE = 'mtggoldfish-archetype';
@@ -231747,6 +233275,7 @@ final class OperationId
     public const MTGGOLDFISH_TOURNAMENT = 'mtggoldfish-tournament';
     public const MTGGOLDFISH_TOURNAMENTS = 'mtggoldfish-tournaments';
     public const NASCAR_DRIVER_STANDINGS = 'nascar-driver-standings';
+    public const NASCAR_FINAL_DRIVER_STANDINGS = 'nascar-final-driver-standings';
     public const NASCAR_LAP_AVERAGES = 'nascar-lap-averages';
     public const NASCAR_LAP_NOTES = 'nascar-lap-notes';
     public const NASCAR_LAP_TIMES = 'nascar-lap-times';
@@ -231940,6 +233469,9 @@ final class OperationId
     public const NFHS_SPORTS = 'nfhs-sports';
     public const NFHS_STATES = 'nfhs-states';
     public const NFHS_SUGGEST = 'nfhs-suggest';
+    public const NHL_CLUB_SCHEDULE = 'nhl-club-schedule';
+    public const NHL_CLUB_STATS = 'nhl-club-stats';
+    public const NHL_CLUB_STATS_SEASONS = 'nhl-club-stats-seasons';
     public const NHL_COUNTRIES = 'nhl-countries';
     public const NHL_DRAFT_PICKS = 'nhl-draft-picks';
     public const NHL_DRAFT_RANKINGS = 'nhl-draft-rankings';
@@ -231951,17 +233483,21 @@ final class OperationId
     public const NHL_GAMECENTER_PLAY_BY_PLAY = 'nhl-gamecenter-play-by-play';
     public const NHL_GAMECENTER_RIGHT_RAIL = 'nhl-gamecenter-right-rail';
     public const NHL_GAMECENTER_SHIFTS = 'nhl-gamecenter-shifts';
+    public const NHL_GAMECENTER_STORY = 'nhl-gamecenter-story';
     public const NHL_LEADERS_GOALIES = 'nhl-leaders-goalies';
     public const NHL_LEADERS_SKATERS = 'nhl-leaders-skaters';
     public const NHL_PLAYER = 'nhl-player';
     public const NHL_PLAYER_GAME_LOG = 'nhl-player-game-log';
+    public const NHL_PLAYERS_SEARCH = 'nhl-players-search';
     public const NHL_PLAYOFF_BRACKET = 'nhl-playoff-bracket';
+    public const NHL_PROSPECTS = 'nhl-prospects';
     public const NHL_ROSTER = 'nhl-roster';
     public const NHL_ROSTER_SEASONS = 'nhl-roster-seasons';
     public const NHL_SCHEDULE = 'nhl-schedule';
     public const NHL_SCORES = 'nhl-scores';
     public const NHL_SEASONS = 'nhl-seasons';
     public const NHL_STANDINGS = 'nhl-standings';
+    public const NHL_STANDINGS_SEASONS = 'nhl-standings-seasons';
     public const NHL_STATS = 'nhl-stats';
     public const NHL_STATS_CONFIG = 'nhl-stats-config';
     public const NHL_TEAMS = 'nhl-teams';
@@ -232230,23 +233766,29 @@ final class OperationId
     public const PGA_TOUR_PGATOUR_CUP_OPTIONS = 'pgatour-cup-options';
     public const PGA_TOUR_PGATOUR_CUP_STANDINGS = 'pgatour-cup-standings';
     public const PGA_TOUR_PGATOUR_CUPS = 'pgatour-cups';
+    public const PGA_TOUR_PGATOUR_HOLE_BY_HOLE = 'pgatour-hole-by-hole';
     public const PGA_TOUR_PGATOUR_LEADERBOARD = 'pgatour-leaderboard';
     public const PGA_TOUR_PGATOUR_PLAYER = 'pgatour-player';
     public const PGA_TOUR_PGATOUR_PLAYER_CAREER = 'pgatour-player-career';
     public const PGA_TOUR_PGATOUR_PLAYER_RESULTS = 'pgatour-player-results';
     public const PGA_TOUR_PGATOUR_PLAYER_STATS = 'pgatour-player-stats';
     public const PGA_TOUR_PGATOUR_PLAYERS = 'pgatour-players';
+    public const PGA_TOUR_PGATOUR_PRIORITY_RANKINGS = 'pgatour-priority-rankings';
+    public const PGA_TOUR_PGATOUR_RECORD_STAT = 'pgatour-record-stat';
+    public const PGA_TOUR_PGATOUR_RECORDS = 'pgatour-records';
     public const PGA_TOUR_PGATOUR_SCHEDULE = 'pgatour-schedule';
     public const PGA_TOUR_PGATOUR_SCHEDULE_SEASONS = 'pgatour-schedule-seasons';
     public const PGA_TOUR_PGATOUR_SCORECARD = 'pgatour-scorecard';
     public const PGA_TOUR_PGATOUR_SCORECARD_STATS = 'pgatour-scorecard-stats';
     public const PGA_TOUR_PGATOUR_SHOT_DETAILS = 'pgatour-shot-details';
+    public const PGA_TOUR_PGATOUR_SIGNATURE_STANDINGS = 'pgatour-signature-standings';
     public const PGA_TOUR_PGATOUR_STAT_DETAIL = 'pgatour-stat-detail';
     public const PGA_TOUR_PGATOUR_STAT_OPTIONS = 'pgatour-stat-options';
     public const PGA_TOUR_PGATOUR_STATS = 'pgatour-stats';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_BROADCAST = 'pgatour-tournament-broadcast';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_COURSE_STATS = 'pgatour-tournament-course-stats';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_FIELD = 'pgatour-tournament-field';
+    public const PGA_TOUR_PGATOUR_TOURNAMENT_LEADERBOARD = 'pgatour-tournament-leaderboard';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_LINKS = 'pgatour-tournament-links';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_OVERVIEW = 'pgatour-tournament-overview';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_PAST_RESULTS = 'pgatour-tournament-past-results';
@@ -233197,6 +234739,7 @@ final class OperationId
     public const SPEEDRUN_COM_SPEEDRUN_CATEGORY_DETAIL = 'speedrun-category-detail';
     public const SPEEDRUN_COM_SPEEDRUN_CATEGORY_RECORDS = 'speedrun-category-records';
     public const SPEEDRUN_COM_SPEEDRUN_CATEGORY_VARIABLES = 'speedrun-category-variables';
+    public const SPEEDRUN_COM_SPEEDRUN_DERIVED_GAMES = 'speedrun-derived-games';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_DETAIL = 'speedrun-game-detail';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_LEADERBOARD = 'speedrun-game-leaderboard';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_SUMMARY = 'speedrun-game-summary';
@@ -234073,7 +235616,9 @@ final class OperationId
     public const WTA_COACH = 'wta-coach';
     public const WTA_COACHES = 'wta-coaches';
     public const WTA_COUNTRIES = 'wta-countries';
+    public const WTA_MATCH_POINT_BY_POINT = 'wta-match-point-by-point';
     public const WTA_MATCH_STATES = 'wta-match-states';
+    public const WTA_MATCH_STATS = 'wta-match-stats';
     public const WTA_PLAYER = 'wta-player';
     public const WTA_PLAYER_DETAILED = 'wta-player-detailed';
     public const WTA_PLAYER_HEAD_TO_HEAD = 'wta-player-head-to-head';
