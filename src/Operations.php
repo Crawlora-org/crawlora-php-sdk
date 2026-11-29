@@ -7871,6 +7871,68 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'aptoide-stores' => [
+            'id' => 'aptoide-stores',
+            'method' => 'GET',
+            'path' => '/aptoide/stores',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'desc',
+                        'asc',
+                    ],
+                ],
+                [
+                    'name' => 'featured',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'aptoide-updates' => [
+            'id' => 'aptoide-updates',
+            'method' => 'POST',
+            'path' => '/aptoide/updates',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'body',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'aptoide-versions' => [
             'id' => 'aptoide-versions',
             'method' => 'GET',
@@ -86659,6 +86721,83 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'hemmings-clubs' => [
+            'id' => 'hemmings-clubs',
+            'method' => 'GET',
+            'path' => '/hemmings/clubs',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'model',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'state',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'club_name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'order_by',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'clubname',
+                        'city',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hemmings-club' => [
+            'id' => 'hemmings-club',
+            'method' => 'GET',
+            'path' => '/hemmings/clubs/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'club_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'hemmings-dealers' => [
             'id' => 'hemmings-dealers',
             'method' => 'GET',
@@ -86724,6 +86863,167 @@ final class Operations
             'path' => '/hemmings/dealers/showroom',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-events' => [
+            'id' => 'hemmings-events',
+            'method' => 'GET',
+            'path' => '/hemmings/events',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'start_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'auction',
+                        'car show',
+                        'convention',
+                        'flea market',
+                        'other',
+                        'swap meet',
+                        'toy show',
+                        'truck show',
+                    ],
+                ],
+                [
+                    'name' => 'state',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Mid-Atlantic',
+                        'Midwest',
+                        'New England',
+                        'South',
+                        'Southwest',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'date',
+                        'state',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hemmings-events-filters' => [
+            'id' => 'hemmings-events-filters',
+            'method' => 'GET',
+            'path' => '/hemmings/events/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'start_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'auction',
+                        'car show',
+                        'convention',
+                        'flea market',
+                        'other',
+                        'swap meet',
+                        'toy show',
+                        'truck show',
+                    ],
+                ],
+                [
+                    'name' => 'state',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Mid-Atlantic',
+                        'Midwest',
+                        'New England',
+                        'South',
+                        'Southwest',
+                        'West',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-event' => [
+            'id' => 'hemmings-event',
+            'method' => 'GET',
+            'path' => '/hemmings/events/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'listing_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -87040,6 +87340,132 @@ final class Operations
             'path' => '/hemmings/metros',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-museums' => [
+            'id' => 'hemmings-museums',
+            'method' => 'GET',
+            'path' => '/hemmings/museums',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'state',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hemmings-museums-filters' => [
+            'id' => 'hemmings-museums-filters',
+            'method' => 'GET',
+            'path' => '/hemmings/museums/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'make',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'state',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hemmings-museum' => [
+            'id' => 'hemmings-museum',
+            'method' => 'GET',
+            'path' => '/hemmings/museums/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'museum_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -130899,6 +131325,56 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'netshort-hot' => [
+            'id' => 'netshort-hot',
+            'method' => 'GET',
+            'path' => '/netshort/hot',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'ar',
+                        'cn',
+                        'de',
+                        'es',
+                        'fr',
+                        'hi',
+                        'id',
+                        'it',
+                        'ja',
+                        'ko',
+                        'ms',
+                        'pt',
+                        'th',
+                        'tr',
+                        'vi',
+                        'zh',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'netshort-label' => [
             'id' => 'netshort-label',
             'method' => 'GET',
@@ -130986,6 +131462,35 @@ final class Operations
                 'ApiKeyAuth',
             ],
             'paginatable' => true,
+        ],
+        'netshort-popular-labels' => [
+            'id' => 'netshort-popular-labels',
+            'method' => 'GET',
+            'path' => '/netshort/popular-labels',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en_US',
+                        'ja_JP',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
         ],
         'netshort-search' => [
             'id' => 'netshort-search',
@@ -142808,6 +143313,122 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'peacock-sitemap-urls' => [
+            'id' => 'peacock-sitemap-urls',
+            'method' => 'GET',
+            'path' => '/peacock/sitemap-urls',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'sitemap',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'peacock-sitemaps' => [
+            'id' => 'peacock-sitemaps',
+            'method' => 'GET',
+            'path' => '/peacock/sitemaps',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'peacock-sports' => [
+            'id' => 'peacock-sports',
+            'method' => 'GET',
+            'path' => '/peacock/sports',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'league',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '24',
+                        '30',
+                        '100',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'peacock-sports-leagues' => [
+            'id' => 'peacock-sports-leagues',
+            'method' => 'GET',
+            'path' => '/peacock/sports/leagues',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'peacock-title' => [
             'id' => 'peacock-title',
             'method' => 'GET',
@@ -142821,6 +143442,25 @@ final class Operations
                     'required' => true,
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'peacock-vod-channels' => [
+            'id' => 'peacock-vod-channels',
+            'method' => 'GET',
+            'path' => '/peacock/vod-channels',
+            'pathParams' => [],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -213596,6 +214236,79 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'zedge-creator' => [
+            'id' => 'zedge-creator',
+            'method' => 'GET',
+            'path' => '/zedge/creator',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'zedge-creator-items' => [
+            'id' => 'zedge-creator-items',
+            'method' => 'GET',
+            'path' => '/zedge/creator/items',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'content_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'wallpaper',
+                        'live_wallpaper',
+                        'ringtone',
+                        'notification_sound',
+                    ],
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'next',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'next',
+            ],
+        ],
         'zedge-creators' => [
             'id' => 'zedge-creators',
             'method' => 'GET',
@@ -214295,6 +215008,8 @@ final class Operations
             'search' => 'aptoide-search',
             'similar' => 'aptoide-similar',
             'store' => 'aptoide-store',
+            'stores' => 'aptoide-stores',
+            'updates' => 'aptoide-updates',
             'versions' => 'aptoide-versions',
         ],
         'arbys' => [
@@ -216565,14 +217280,22 @@ final class Operations
             'partnerAuctions' => 'hemmings-partner-auctions',
             'soldAuctions' => 'hemmings-sold-auctions',
             'catalog' => 'hemmings-catalog',
+            'clubs' => 'hemmings-clubs',
+            'club' => 'hemmings-club',
             'dealers' => 'hemmings-dealers',
             'dealersByLocation' => 'hemmings-dealers-by-location',
             'dealerShowroom' => 'hemmings-dealer-showroom',
+            'events' => 'hemmings-events',
+            'eventsFilters' => 'hemmings-events-filters',
+            'event' => 'hemmings-event',
             'filters' => 'hemmings-filters',
             'listing' => 'hemmings-listing',
             'search' => 'hemmings-search',
             'soldClassifieds' => 'hemmings-sold-classifieds',
             'metros' => 'hemmings-metros',
+            'museums' => 'hemmings-museums',
+            'museumsFilters' => 'hemmings-museums-filters',
+            'museum' => 'hemmings-museum',
             'partsFilters' => 'hemmings-parts-filters',
             'part' => 'hemmings-part',
             'parts' => 'hemmings-parts',
@@ -217783,8 +218506,10 @@ final class Operations
             'netshortBrowse' => 'netshort-browse',
             'netshortGenres' => 'netshort-genres',
             'netshortHome' => 'netshort-home',
+            'netshortHot' => 'netshort-hot',
             'netshortLabel' => 'netshort-label',
             'netshortPlots' => 'netshort-plots',
+            'netshortPopularLabels' => 'netshort-popular-labels',
             'netshortSearch' => 'netshort-search',
             'netshortTitle' => 'netshort-title',
             'netshortToplist' => 'netshort-toplist',
@@ -218198,7 +218923,12 @@ final class Operations
             'genres' => 'peacock-genres',
             'page' => 'peacock-page',
             'season' => 'peacock-season',
+            'sitemapUrls' => 'peacock-sitemap-urls',
+            'sitemaps' => 'peacock-sitemaps',
+            'sports' => 'peacock-sports',
+            'sportsLeagues' => 'peacock-sports-leagues',
             'title' => 'peacock-title',
+            'vodChannels' => 'peacock-vod-channels',
         ],
         'people' => [
             'article' => 'people-article',
@@ -220665,6 +221395,8 @@ final class Operations
         'zedge' => [
             'browse' => 'zedge-browse',
             'categories' => 'zedge-categories',
+            'creator' => 'zedge-creator',
+            'creatorItems' => 'zedge-creator-items',
             'creators' => 'zedge-creators',
             'item' => 'zedge-item',
             'tags' => 'zedge-tags',
@@ -220685,7 +221417,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5492;
+    public const OPERATION_COUNT = 5511;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -220900,6 +221632,8 @@ final class Operations
         'aptoide-search',
         'aptoide-similar',
         'aptoide-store',
+        'aptoide-stores',
+        'aptoide-updates',
         'aptoide-versions',
         'arbys-categories',
         'arbys-directory',
@@ -222781,14 +223515,22 @@ final class Operations
         'hemmings-partner-auctions',
         'hemmings-sold-auctions',
         'hemmings-catalog',
+        'hemmings-clubs',
+        'hemmings-club',
         'hemmings-dealers',
         'hemmings-dealers-by-location',
         'hemmings-dealer-showroom',
+        'hemmings-events',
+        'hemmings-events-filters',
+        'hemmings-event',
         'hemmings-filters',
         'hemmings-listing',
         'hemmings-search',
         'hemmings-sold-classifieds',
         'hemmings-metros',
+        'hemmings-museums',
+        'hemmings-museums-filters',
+        'hemmings-museum',
         'hemmings-parts-filters',
         'hemmings-part',
         'hemmings-parts',
@@ -223795,8 +224537,10 @@ final class Operations
         'netshort-browse',
         'netshort-genres',
         'netshort-home',
+        'netshort-hot',
         'netshort-label',
         'netshort-plots',
+        'netshort-popular-labels',
         'netshort-search',
         'netshort-title',
         'netshort-toplist',
@@ -224136,7 +224880,12 @@ final class Operations
         'peacock-genres',
         'peacock-page',
         'peacock-season',
+        'peacock-sitemap-urls',
+        'peacock-sitemaps',
+        'peacock-sports',
+        'peacock-sports-leagues',
         'peacock-title',
+        'peacock-vod-channels',
         'people-article',
         'people-author',
         'people-headlines',
@@ -226168,6 +226917,8 @@ final class Operations
         'zdnet-sections',
         'zedge-browse',
         'zedge-categories',
+        'zedge-creator',
+        'zedge-creator-items',
         'zedge-creators',
         'zedge-item',
         'zedge-tags',
@@ -226413,6 +227164,8 @@ final class OperationId
     public const APTOIDE_SEARCH = 'aptoide-search';
     public const APTOIDE_SIMILAR = 'aptoide-similar';
     public const APTOIDE_STORE = 'aptoide-store';
+    public const APTOIDE_STORES = 'aptoide-stores';
+    public const APTOIDE_UPDATES = 'aptoide-updates';
     public const APTOIDE_VERSIONS = 'aptoide-versions';
     public const ARBYS_CATEGORIES = 'arbys-categories';
     public const ARBYS_DIRECTORY = 'arbys-directory';
@@ -228287,12 +229040,20 @@ final class OperationId
     public const HEARTHSTONE_NEWS = 'hearthstone-news';
     public const HEMMINGS_AUCTION = 'hemmings-auction';
     public const HEMMINGS_CATALOG = 'hemmings-catalog';
+    public const HEMMINGS_CLUB = 'hemmings-club';
+    public const HEMMINGS_CLUBS = 'hemmings-clubs';
     public const HEMMINGS_DEALER_SHOWROOM = 'hemmings-dealer-showroom';
     public const HEMMINGS_DEALERS = 'hemmings-dealers';
     public const HEMMINGS_DEALERS_BY_LOCATION = 'hemmings-dealers-by-location';
+    public const HEMMINGS_EVENT = 'hemmings-event';
+    public const HEMMINGS_EVENTS = 'hemmings-events';
+    public const HEMMINGS_EVENTS_FILTERS = 'hemmings-events-filters';
     public const HEMMINGS_FILTERS = 'hemmings-filters';
     public const HEMMINGS_LISTING = 'hemmings-listing';
     public const HEMMINGS_METROS = 'hemmings-metros';
+    public const HEMMINGS_MUSEUM = 'hemmings-museum';
+    public const HEMMINGS_MUSEUMS = 'hemmings-museums';
+    public const HEMMINGS_MUSEUMS_FILTERS = 'hemmings-museums-filters';
     public const HEMMINGS_PART = 'hemmings-part';
     public const HEMMINGS_PARTNER_AUCTIONS = 'hemmings-partner-auctions';
     public const HEMMINGS_PARTS = 'hemmings-parts';
@@ -229274,8 +230035,10 @@ final class OperationId
     public const NET_SHORT_NETSHORT_BROWSE = 'netshort-browse';
     public const NET_SHORT_NETSHORT_GENRES = 'netshort-genres';
     public const NET_SHORT_NETSHORT_HOME = 'netshort-home';
+    public const NET_SHORT_NETSHORT_HOT = 'netshort-hot';
     public const NET_SHORT_NETSHORT_LABEL = 'netshort-label';
     public const NET_SHORT_NETSHORT_PLOTS = 'netshort-plots';
+    public const NET_SHORT_NETSHORT_POPULAR_LABELS = 'netshort-popular-labels';
     public const NET_SHORT_NETSHORT_SEARCH = 'netshort-search';
     public const NET_SHORT_NETSHORT_TITLE = 'netshort-title';
     public const NET_SHORT_NETSHORT_TOPLIST = 'netshort-toplist';
@@ -229610,7 +230373,12 @@ final class OperationId
     public const PEACOCK_GENRES = 'peacock-genres';
     public const PEACOCK_PAGE = 'peacock-page';
     public const PEACOCK_SEASON = 'peacock-season';
+    public const PEACOCK_SITEMAP_URLS = 'peacock-sitemap-urls';
+    public const PEACOCK_SITEMAPS = 'peacock-sitemaps';
+    public const PEACOCK_SPORTS = 'peacock-sports';
+    public const PEACOCK_SPORTS_LEAGUES = 'peacock-sports-leagues';
     public const PEACOCK_TITLE = 'peacock-title';
+    public const PEACOCK_VOD_CHANNELS = 'peacock-vod-channels';
     public const PEOPLE_ARTICLE = 'people-article';
     public const PEOPLE_AUTHOR = 'people-author';
     public const PEOPLE_HEADLINES = 'people-headlines';
@@ -231703,6 +232471,8 @@ final class OperationId
     public const ZDNET_SECTIONS = 'zdnet-sections';
     public const ZEDGE_BROWSE = 'zedge-browse';
     public const ZEDGE_CATEGORIES = 'zedge-categories';
+    public const ZEDGE_CREATOR = 'zedge-creator';
+    public const ZEDGE_CREATOR_ITEMS = 'zedge-creator-items';
     public const ZEDGE_CREATORS = 'zedge-creators';
     public const ZEDGE_ITEM = 'zedge-item';
     public const ZEDGE_TAGS = 'zedge-tags';

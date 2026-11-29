@@ -510,6 +510,10 @@ abstract class AppStoreGroup {}
  *   params: string $package, int $app_id, int $offset, int $limit
  * @method mixed store(array $params = [], array $options = []) aptoide-store (GET /aptoide/store)
  *   params: string $store, 'latest'|'added'|'downloads'|'rating'|'trending7d'|'trending30d'|'trending90d' $sort, 'asc'|'desc' $order, int $offset, int $limit
+ * @method mixed stores(array $params = [], array $options = []) aptoide-stores (GET /aptoide/stores)
+ *   params: 'desc'|'asc' $order, bool $featured, int $offset, int $limit
+ * @method mixed updates(array $params = [], array $options = []) aptoide-updates (POST /aptoide/updates)
+ *   params: array $body
  * @method mixed versions(array $params = [], array $options = []) aptoide-versions (GET /aptoide/versions)
  *   params: string $package, int $app_id, string $store, int $offset, int $limit
  */
@@ -4731,11 +4735,21 @@ abstract class HearthstoneGroup {}
  * @method mixed soldAuctions(array $params = [], array $options = []) hemmings-sold-auctions (GET /hemmings/auctions/sold)
  * @method mixed catalog(array $params = [], array $options = []) hemmings-catalog (GET /hemmings/catalog)
  *   params: string $make, string $model
+ * @method mixed clubs(array $params = [], array $options = []) hemmings-clubs (GET /hemmings/clubs)
+ *   params: string $make, string $model, string $state, string $club_name, 'clubname'|'city' $order_by, int $page
+ * @method mixed club(array $params = [], array $options = []) hemmings-club (GET /hemmings/clubs/lookup)
+ *   params: string $club_id
  * @method mixed dealers(array $params = [], array $options = []) hemmings-dealers (GET /hemmings/dealers)
  *   params: int $page, 'title__asc'|'title__desc'|'inventory_count__desc'|'inventory_count__asc' $order_by
  * @method mixed dealersByLocation(array $params = [], array $options = []) hemmings-dealers-by-location (GET /hemmings/dealers/by-location)
  *   params: string $location
  * @method mixed dealerShowroom(array $params = [], array $options = []) hemmings-dealer-showroom (GET /hemmings/dealers/showroom)
+ * @method mixed events(array $params = [], array $options = []) hemmings-events (GET /hemmings/events)
+ *   params: string $start_date, string $end_date, 'auction'|'car show'|'convention'|'flea market'|'other'|'swap meet'|'toy show'|'truck show' $category, string $state, 'Mid-Atlantic'|'Midwest'|'New England'|'South'|'Southwest'|'West' $region, 'date'|'state' $sort, int $page
+ * @method mixed eventsFilters(array $params = [], array $options = []) hemmings-events-filters (GET /hemmings/events/filters)
+ *   params: string $start_date, string $end_date, 'auction'|'car show'|'convention'|'flea market'|'other'|'swap meet'|'toy show'|'truck show' $category, string $state, 'Mid-Atlantic'|'Midwest'|'New England'|'South'|'Southwest'|'West' $region
+ * @method mixed event(array $params = [], array $options = []) hemmings-event (GET /hemmings/events/lookup)
+ *   params: string $listing_id
  * @method mixed filters(array $params = [], array $options = []) hemmings-filters (GET /hemmings/listings/filters)
  *   params: string $metro, string $browse_category, string $dealer, string $make, string $model
  * @method mixed listing(array $params = [], array $options = []) hemmings-listing (GET /hemmings/listings/lookup)
@@ -4744,6 +4758,12 @@ abstract class HearthstoneGroup {}
  *   params: string $metro, string $browse_category, string $dealer, int $auction_id, string $q, string $make, string $model, int $year, int $min_year, int $max_year, int $min_price, int $max_price, array<'exotics'|'classics'|'muscle-cars'|'trucks-suv'|'motorcycles'|'performance-cars'|'restomods-customs'> $category, array<'auto'|'manual'> $transmission_type, array<'private_seller'|'dealer'> $seller_type, array<'excellent'|'fair'|'good'|'mint'|'project'> $condition, array<'auction'|'hemmings_auctions_only'|'hemmings_auctions_no_reserve'|'hemmings_auctions_reserve_met'|'classified'|'make_offer'> $listing_type, array<'available'|'sold'> $listing_status, array<string> $country, string $zip, '10'|'50'|'100'|'250'|'500'|'1500' $distance, bool $images_only, bool $prices_only, 'recommended'|'most_popular'|'newest'|'oldest'|'price_asc'|'price_desc'|'year_asc'|'year_desc' $sort, int $page, '30'|'60'|'90' $per_page
  * @method mixed soldClassifieds(array $params = [], array $options = []) hemmings-sold-classifieds (GET /hemmings/listings/sold)
  * @method mixed metros(array $params = [], array $options = []) hemmings-metros (GET /hemmings/metros)
+ * @method mixed museums(array $params = [], array $options = []) hemmings-museums (GET /hemmings/museums)
+ *   params: string $keyword, string $name, string $make, string $state, string $country, string $region, int $page
+ * @method mixed museumsFilters(array $params = [], array $options = []) hemmings-museums-filters (GET /hemmings/museums/filters)
+ *   params: string $keyword, string $name, string $make, string $state, string $country, string $region
+ * @method mixed museum(array $params = [], array $options = []) hemmings-museum (GET /hemmings/museums/lookup)
+ *   params: string $museum_id
  * @method mixed partsFilters(array $params = [], array $options = []) hemmings-parts-filters (GET /hemmings/parts/filters)
  *   params: string $q, string $category, string $sub_category, string $make, string $model, string $listing_seller_id, 'dealer'|'private_seller' $seller_type, 'New'|'New Old Stock'|'Refurbished'|'Used' $condition, bool $is_buynow
  * @method mixed part(array $params = [], array $options = []) hemmings-part (GET /hemmings/parts/lookup)
@@ -7008,10 +7028,14 @@ abstract class NdtvGroup {}
  *   params: 'en'|'ar'|'cn'|'de'|'es'|'fr'|'hi'|'id'|'it'|'ja'|'ko'|'ms'|'pt'|'th'|'tr'|'vi'|'zh' $language
  * @method mixed netshortHome(array $params = [], array $options = []) netshort-home (GET /netshort/home)
  *   params: 'en'|'ar'|'cn'|'de'|'es'|'fr'|'hi'|'id'|'it'|'ja'|'ko'|'ms'|'pt'|'th'|'tr'|'vi'|'zh' $language
+ * @method mixed netshortHot(array $params = [], array $options = []) netshort-hot (GET /netshort/hot)
+ *   params: 'en'|'ar'|'cn'|'de'|'es'|'fr'|'hi'|'id'|'it'|'ja'|'ko'|'ms'|'pt'|'th'|'tr'|'vi'|'zh' $language, int $page
  * @method mixed netshortLabel(array $params = [], array $options = []) netshort-label (GET /netshort/label)
  *   params: string $label_id, string $name, int $page
  * @method mixed netshortPlots(array $params = [], array $options = []) netshort-plots (GET /netshort/plots)
  *   params: 'en'|'ar'|'cn'|'de'|'es'|'fr'|'hi'|'id'|'it'|'ja'|'ko'|'ms'|'pt'|'th'|'tr'|'vi'|'zh' $language, int $page
+ * @method mixed netshortPopularLabels(array $params = [], array $options = []) netshort-popular-labels (GET /netshort/popular-labels)
+ *   params: 'en_US'|'ja_JP' $language
  * @method mixed netshortSearch(array $params = [], array $options = []) netshort-search (GET /netshort/search)
  *   params: string $query, int $page, int $page_size, 'en_US'|'ja_JP' $language
  * @method mixed netshortTitle(array $params = [], array $options = []) netshort-title (GET /netshort/title)
@@ -7780,8 +7804,15 @@ abstract class PcmagGroup {}
  *   params: string $slug
  * @method mixed season(array $params = [], array $options = []) peacock-season (GET /peacock/season)
  *   params: string $slug, int $season
+ * @method mixed sitemapUrls(array $params = [], array $options = []) peacock-sitemap-urls (GET /peacock/sitemap-urls)
+ *   params: string $sitemap, int $page, int $per_page
+ * @method mixed sitemaps(array $params = [], array $options = []) peacock-sitemaps (GET /peacock/sitemaps)
+ * @method mixed sports(array $params = [], array $options = []) peacock-sports (GET /peacock/sports)
+ *   params: string $league, int $page, '24'|'30'|'100' $per_page
+ * @method mixed sportsLeagues(array $params = [], array $options = []) peacock-sports-leagues (GET /peacock/sports/leagues)
  * @method mixed title(array $params = [], array $options = []) peacock-title (GET /peacock/title)
  *   params: string $slug
+ * @method mixed vodChannels(array $params = [], array $options = []) peacock-vod-channels (GET /peacock/vod-channels)
  */
 abstract class PeacockGroup {}
 
@@ -12356,6 +12387,10 @@ abstract class ZdnetGroup {}
  *   params: 'wallpaper'|'ringtone'|'notification_sound' $item_type, string $categories, string $tags, string $colors, 'relevant'|'newest'|'popular'|'price_asc'|'price_desc' $sort, 'free'|'paid' $price, int $min_price, int $max_price, int $min_duration, int $max_duration, 'any'|'premium'|'ugc' $profile_type, int $size, string $next
  * @method mixed categories(array $params = [], array $options = []) zedge-categories (GET /zedge/categories)
  *   params: 'wallpaper'|'ringtone'|'notification_sound' $item_type
+ * @method mixed creator(array $params = [], array $options = []) zedge-creator (GET /zedge/creator)
+ *   params: string $id
+ * @method mixed creatorItems(array $params = [], array $options = []) zedge-creator-items (GET /zedge/creator/items)
+ *   params: string $id, 'wallpaper'|'live_wallpaper'|'ringtone'|'notification_sound' $content_type, int $size, string $next
  * @method mixed creators(array $params = [], array $options = []) zedge-creators (GET /zedge/creators)
  *   params: string $keyword, int $size, string $next
  * @method mixed item(array $params = [], array $options = []) zedge-item (GET /zedge/item)
