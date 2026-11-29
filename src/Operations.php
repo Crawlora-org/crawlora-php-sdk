@@ -28239,6 +28239,23 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'copart-todays-auctions' => [
+            'id' => 'copart-todays-auctions',
+            'method' => 'GET',
+            'path' => '/copart/todays-auctions',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'costco-categories' => [
             'id' => 'costco-categories',
             'method' => 'GET',
@@ -29306,6 +29323,51 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'courtyard-user' => [
+            'id' => 'courtyard-user',
+            'method' => 'GET',
+            'path' => '/courtyard/user',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'user',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'wallet_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'internal',
+                        'external',
+                        'both',
+                    ],
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'craigslist-areas' => [
             'id' => 'craigslist-areas',
             'method' => 'GET',
@@ -29502,6 +29564,110 @@ final class Operations
                     'in' => 'query',
                     'type' => 'number',
                     'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'craigslist-new-postings' => [
+            'id' => 'craigslist-new-postings',
+            'method' => 'GET',
+            'path' => '/craigslist/new-postings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'area',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'bbb',
+                        'ccc',
+                        'eee',
+                        'ggg',
+                        'hhh',
+                        'jjj',
+                        'rrr',
+                        'sss',
+                    ],
+                ],
+                [
+                    'name' => 'date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'days_ago',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'craigslist-new-postings-index' => [
+            'id' => 'craigslist-new-postings-index',
+            'method' => 'GET',
+            'path' => '/craigslist/new-postings/index',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'days_ago',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'area',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'bbb',
+                        'ccc',
+                        'eee',
+                        'ggg',
+                        'hhh',
+                        'jjj',
+                        'rrr',
+                        'sss',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -124898,6 +125064,35 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'mtggoldfish-card-decks' => [
+            'id' => 'mtggoldfish-card-decks',
+            'method' => 'GET',
+            'path' => '/mtggoldfish/card-decks',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'card_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'formats',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'mtggoldfish-deck' => [
             'id' => 'mtggoldfish-deck',
             'method' => 'GET',
@@ -170827,6 +171022,73 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'snkrdunk-market' => [
+            'id' => 'snkrdunk-market',
+            'method' => 'GET',
+            'path' => '/snkrdunk/market',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'department',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sneakers',
+                        'streetwear',
+                    ],
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'hottest',
+                        'underRetail',
+                        'newDrop',
+                        'priceDown',
+                        'releaseCalendar',
+                        'all',
+                    ],
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'USD',
+                        'JPY',
+                        'SGD',
+                        'AUD',
+                        'NZD',
+                        'HKD',
+                        'KRW',
+                        'THB',
+                        'CAD',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'snkrdunk-product' => [
             'id' => 'snkrdunk-product',
             'method' => 'GET',
@@ -215653,6 +215915,7 @@ final class Operations
             'lotImages' => 'copart-lot-images',
             'search' => 'copart-search',
             'suggest' => 'copart-suggest',
+            'todaysAuctions' => 'copart-todays-auctions',
         ],
         'costco' => [
             'categories' => 'costco-categories',
@@ -215695,6 +215958,7 @@ final class Operations
             'priceSet' => 'courtyard-price-set',
             'priceSets' => 'courtyard-price-sets',
             'recentPulls' => 'courtyard-recent-pulls',
+            'user' => 'courtyard-user',
         ],
         'craigslist' => [
             'areas' => 'craigslist-areas',
@@ -215703,6 +215967,8 @@ final class Operations
             'categoryFilters' => 'craigslist-category-filters',
             'likelyCategories' => 'craigslist-likely-categories',
             'locations' => 'craigslist-locations',
+            'newPostings' => 'craigslist-new-postings',
+            'newPostingsIndex' => 'craigslist-new-postings-index',
             'posting' => 'craigslist-posting',
             'search' => 'craigslist-search',
             'suggest' => 'craigslist-suggest',
@@ -218346,6 +218612,7 @@ final class Operations
             'archetype' => 'mtggoldfish-archetype',
             'autocomplete' => 'mtggoldfish-autocomplete',
             'card' => 'mtggoldfish-card',
+            'cardDecks' => 'mtggoldfish-card-decks',
             'deck' => 'mtggoldfish-deck',
             'deckSearch' => 'mtggoldfish-deck-search',
             'filters' => 'mtggoldfish-filters',
@@ -219881,6 +220148,7 @@ final class Operations
             'brands' => 'snkrdunk-brands',
             'categories' => 'snkrdunk-categories',
             'filters' => 'snkrdunk-filters',
+            'market' => 'snkrdunk-market',
             'product' => 'snkrdunk-product',
             'productListings' => 'snkrdunk-product-listings',
             'priceChart' => 'snkrdunk-price-chart',
@@ -221417,7 +221685,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5511;
+    public const OPERATION_COUNT = 5517;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -222134,6 +222402,7 @@ final class Operations
         'copart-lot-images',
         'copart-search',
         'copart-suggest',
+        'copart-todays-auctions',
         'costco-categories',
         'costco-product',
         'costco-product-availability',
@@ -222170,12 +222439,15 @@ final class Operations
         'courtyard-price-set',
         'courtyard-price-sets',
         'courtyard-recent-pulls',
+        'courtyard-user',
         'craigslist-areas',
         'craigslist-categories',
         'craigslist-category-counts',
         'craigslist-category-filters',
         'craigslist-likely-categories',
         'craigslist-locations',
+        'craigslist-new-postings',
+        'craigslist-new-postings-index',
         'craigslist-posting',
         'craigslist-search',
         'craigslist-suggest',
@@ -224393,6 +224665,7 @@ final class Operations
         'mtggoldfish-archetype',
         'mtggoldfish-autocomplete',
         'mtggoldfish-card',
+        'mtggoldfish-card-decks',
         'mtggoldfish-deck',
         'mtggoldfish-deck-search',
         'mtggoldfish-filters',
@@ -225668,6 +225941,7 @@ final class Operations
         'snkrdunk-brands',
         'snkrdunk-categories',
         'snkrdunk-filters',
+        'snkrdunk-market',
         'snkrdunk-product',
         'snkrdunk-product-listings',
         'snkrdunk-price-chart',
@@ -227665,6 +227939,7 @@ final class OperationId
     public const COPART_LOT_IMAGES = 'copart-lot-images';
     public const COPART_SEARCH = 'copart-search';
     public const COPART_SUGGEST = 'copart-suggest';
+    public const COPART_TODAYS_AUCTIONS = 'copart-todays-auctions';
     public const COSTCO_CATEGORIES = 'costco-categories';
     public const COSTCO_PRODUCT = 'costco-product';
     public const COSTCO_PRODUCT_AVAILABILITY = 'costco-product-availability';
@@ -227701,12 +227976,15 @@ final class OperationId
     public const COURTYARD_RECENT_PULLS = 'courtyard-recent-pulls';
     public const COURTYARD_RECENTLY_LISTED = 'courtyard-recently-listed';
     public const COURTYARD_TRANSACTION = 'courtyard-transaction';
+    public const COURTYARD_USER = 'courtyard-user';
     public const CRAIGSLIST_AREAS = 'craigslist-areas';
     public const CRAIGSLIST_CATEGORIES = 'craigslist-categories';
     public const CRAIGSLIST_CATEGORY_COUNTS = 'craigslist-category-counts';
     public const CRAIGSLIST_CATEGORY_FILTERS = 'craigslist-category-filters';
     public const CRAIGSLIST_LIKELY_CATEGORIES = 'craigslist-likely-categories';
     public const CRAIGSLIST_LOCATIONS = 'craigslist-locations';
+    public const CRAIGSLIST_NEW_POSTINGS = 'craigslist-new-postings';
+    public const CRAIGSLIST_NEW_POSTINGS_INDEX = 'craigslist-new-postings-index';
     public const CRAIGSLIST_POSTING = 'craigslist-posting';
     public const CRAIGSLIST_SEARCH = 'craigslist-search';
     public const CRAIGSLIST_SUGGEST = 'craigslist-suggest';
@@ -229896,6 +230174,7 @@ final class OperationId
     public const MTGGOLDFISH_ARCHETYPE = 'mtggoldfish-archetype';
     public const MTGGOLDFISH_AUTOCOMPLETE = 'mtggoldfish-autocomplete';
     public const MTGGOLDFISH_CARD = 'mtggoldfish-card';
+    public const MTGGOLDFISH_CARD_DECKS = 'mtggoldfish-card-decks';
     public const MTGGOLDFISH_DECK = 'mtggoldfish-deck';
     public const MTGGOLDFISH_DECK_SEARCH = 'mtggoldfish-deck-search';
     public const MTGGOLDFISH_FILTERS = 'mtggoldfish-filters';
@@ -231184,6 +231463,7 @@ final class OperationId
     public const SNKRDUNK_BRANDS = 'snkrdunk-brands';
     public const SNKRDUNK_CATEGORIES = 'snkrdunk-categories';
     public const SNKRDUNK_FILTERS = 'snkrdunk-filters';
+    public const SNKRDUNK_MARKET = 'snkrdunk-market';
     public const SNKRDUNK_PRICE_CHART = 'snkrdunk-price-chart';
     public const SNKRDUNK_PRODUCT = 'snkrdunk-product';
     public const SNKRDUNK_PRODUCT_LISTINGS = 'snkrdunk-product-listings';
