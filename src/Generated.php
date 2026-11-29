@@ -1028,6 +1028,8 @@ abstract class BookingGroup {}
  *   params: 'ar'|'au'|'br'|'ca'|'cl'|'co'|'de'|'es'|'fr'|'gb'|'ie'|'it'|'mx'|'nl'|'pl'|'pt'|'us'|'za' $country
  * @method mixed treatmentHints(array $params = [], array $options = []) booksy-treatment-hints (GET /booksy/treatment-hints)
  *   params: string $query, 'ar'|'au'|'br'|'ca'|'cl'|'co'|'de'|'es'|'fr'|'gb'|'ie'|'it'|'mx'|'nl'|'pl'|'pt'|'us'|'za' $country
+ * @method mixed treatments(array $params = [], array $options = []) booksy-treatments (GET /booksy/treatments)
+ *   params: int $category, int $limit, 'ar'|'au'|'br'|'ca'|'cl'|'co'|'de'|'es'|'fr'|'gb'|'ie'|'it'|'mx'|'nl'|'pl'|'pt'|'us'|'za' $country
  */
 abstract class BooksyGroup {}
 

@@ -16785,6 +16785,61 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'booksy-treatments' => [
+            'id' => 'booksy-treatments',
+            'method' => 'GET',
+            'path' => '/booksy/treatments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'au',
+                        'br',
+                        'ca',
+                        'cl',
+                        'co',
+                        'de',
+                        'es',
+                        'fr',
+                        'gb',
+                        'ie',
+                        'it',
+                        'mx',
+                        'nl',
+                        'pl',
+                        'pt',
+                        'us',
+                        'za',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'boots-search' => [
             'id' => 'boots-search',
             'method' => 'GET',
@@ -219259,6 +219314,7 @@ final class Operations
             'businesses' => 'booksy-businesses',
             'categories' => 'booksy-categories',
             'treatmentHints' => 'booksy-treatment-hints',
+            'treatments' => 'booksy-treatments',
         ],
         'boots' => [
             'search' => 'boots-search',
@@ -225470,7 +225526,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5590;
+    public const OPERATION_COUNT = 5591;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -225906,6 +225962,7 @@ final class Operations
         'booksy-businesses',
         'booksy-categories',
         'booksy-treatment-hints',
+        'booksy-treatments',
         'boots-search',
         'boots-suggest',
         'bostonglobe-news',
@@ -231517,6 +231574,7 @@ final class OperationId
     public const BOOKSY_BUSINESSES = 'booksy-businesses';
     public const BOOKSY_CATEGORIES = 'booksy-categories';
     public const BOOKSY_TREATMENT_HINTS = 'booksy-treatment-hints';
+    public const BOOKSY_TREATMENTS = 'booksy-treatments';
     public const BOOTS_SEARCH = 'boots-search';
     public const BOOTS_SUGGEST = 'boots-suggest';
     public const BOSTON_GLOBE_BOSTONGLOBE_NEWS = 'bostonglobe-news';
