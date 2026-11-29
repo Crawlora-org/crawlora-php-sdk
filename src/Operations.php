@@ -7497,6 +7497,11 @@ final class Operations
                     'type' => 'string',
                 ],
                 [
+                    'name' => 'vercode',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
                     'name' => 'store',
                     'in' => 'query',
                     'type' => 'string',
@@ -7648,6 +7653,16 @@ final class Operations
                     ],
                 ],
                 [
+                    'name' => 'added_min',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'added_max',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
                     'name' => 'offset',
                     'in' => 'query',
                     'type' => 'integer',
@@ -7703,6 +7718,15 @@ final class Operations
                     ],
                 ],
                 [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
                     'name' => 'offset',
                     'in' => 'query',
                     'type' => 'integer',
@@ -7750,6 +7774,11 @@ final class Operations
                     'name' => 'trusted',
                     'in' => 'query',
                     'type' => 'boolean',
+                ],
+                [
+                    'name' => 'store',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
                 [
                     'name' => 'offset',
@@ -7847,6 +7876,16 @@ final class Operations
                         'asc',
                         'desc',
                     ],
+                ],
+                [
+                    'name' => 'added_min',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'added_max',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
                 [
                     'name' => 'offset',
@@ -21487,28 +21526,6 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'chesscom-player-live-games-base-time' => [
-            'id' => 'chesscom-player-live-games-base-time',
-            'method' => 'GET',
-            'path' => '/chesscom/player/{username}/games/live/{base_time}',
-            'pathParams' => [
-                'username',
-                'base_time',
-            ],
-            'queryParams' => [],
-            'formParams' => [],
-            'bodyParam' => null,
-            'bodyRequired' => false,
-            'consumes' => [
-                'application/json',
-            ],
-            'produces' => [
-                'application/json',
-            ],
-            'security' => [
-                'ApiKeyAuth',
-            ],
-        ],
         'chesscom-player-live-games' => [
             'id' => 'chesscom-player-live-games',
             'method' => 'GET',
@@ -29517,6 +29534,30 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'craigslist-hubs' => [
+            'id' => 'craigslist-hubs',
+            'method' => 'GET',
+            'path' => '/craigslist/hubs',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'area',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'craigslist-likely-categories' => [
             'id' => 'craigslist-likely-categories',
             'method' => 'GET',
@@ -29551,6 +29592,36 @@ final class Operations
             'id' => 'craigslist-locations',
             'method' => 'GET',
             'path' => '/craigslist/locations',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'lat',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'lon',
+                    'in' => 'query',
+                    'type' => 'number',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'craigslist-nearby-postal' => [
+            'id' => 'craigslist-nearby-postal',
+            'method' => 'GET',
+            'path' => '/craigslist/nearby-postal',
             'pathParams' => [],
             'queryParams' => [
                 [
@@ -102806,6 +102877,100 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'lichess-broadcast-pgn' => [
+            'id' => 'lichess-broadcast-pgn',
+            'method' => 'GET',
+            'path' => '/lichess/broadcast/pgn',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'comments',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-broadcast-player' => [
+            'id' => 'lichess-broadcast-player',
+            'method' => 'GET',
+            'path' => '/lichess/broadcast/player',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'playerId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-broadcast-players' => [
+            'id' => 'lichess-broadcast-players',
+            'method' => 'GET',
+            'path' => '/lichess/broadcast/players',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'lichess-broadcast-round' => [
             'id' => 'lichess-broadcast-round',
             'method' => 'GET',
@@ -102867,6 +103032,99 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'lichess-broadcast-teams' => [
+            'id' => 'lichess-broadcast-teams',
+            'method' => 'GET',
+            'path' => '/lichess/broadcast/teams',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-broadcasts' => [
+            'id' => 'lichess-broadcasts',
+            'method' => 'GET',
+            'path' => '/lichess/broadcasts',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'nb',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'live',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'html',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-broadcasts-by-user' => [
+            'id' => 'lichess-broadcasts-by-user',
+            'method' => 'GET',
+            'path' => '/lichess/broadcasts/by-user',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'username',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'lichess-broadcasts-search' => [
             'id' => 'lichess-broadcasts-search',
@@ -103051,6 +103309,32 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'lichess-fide-ratings' => [
+            'id' => 'lichess-fide-ratings',
+            'method' => 'GET',
+            'path' => '/lichess/fide/ratings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'lichess-fide-search' => [
             'id' => 'lichess-fide-search',
             'method' => 'GET',
@@ -103062,6 +103346,77 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-game' => [
+            'id' => 'lichess-game',
+            'method' => 'GET',
+            'path' => '/lichess/game',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'moves',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'pgnInJson',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'tags',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'evals',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accuracy',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'opening',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'literate',
+                    'in' => 'query',
+                    'type' => 'boolean',
                 ],
             ],
             'formParams' => [],
@@ -103178,6 +103533,62 @@ final class Operations
                     'name' => 'topGames',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-player-autocomplete' => [
+            'id' => 'lichess-player-autocomplete',
+            'method' => 'GET',
+            'path' => '/lichess/player/autocomplete',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'term',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'object',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'names',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'tour',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'swiss',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'teacher',
+                    'in' => 'query',
+                    'type' => 'boolean',
                 ],
             ],
             'formParams' => [],
@@ -103400,10 +103811,292 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'lichess-streamers' => [
+            'id' => 'lichess-streamers',
+            'method' => 'GET',
+            'path' => '/lichess/streamers',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-studies' => [
+            'id' => 'lichess-studies',
+            'method' => 'GET',
+            'path' => '/lichess/studies',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'username',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'topics',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-study-chapter-pgn' => [
+            'id' => 'lichess-study-chapter-pgn',
+            'method' => 'GET',
+            'path' => '/lichess/study/chapter/pgn',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'studyId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'chapterId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'comments',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'variations',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'orientation',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-study-pgn' => [
+            'id' => 'lichess-study-pgn',
+            'method' => 'GET',
+            'path' => '/lichess/study/pgn',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'studyId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'comments',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'variations',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'orientation',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'lichess-swiss' => [
             'id' => 'lichess-swiss',
             'method' => 'GET',
             'path' => '/lichess/swiss',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-swiss-games' => [
+            'id' => 'lichess-swiss-games',
+            'method' => 'GET',
+            'path' => '/lichess/swiss/games',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'moves',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'pgnInJson',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'tags',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'evals',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accuracy',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'opening',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-swiss-results' => [
+            'id' => 'lichess-swiss-results',
+            'method' => 'GET',
+            'path' => '/lichess/swiss/results',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'nb',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-swiss-trf' => [
+            'id' => 'lichess-swiss-trf',
+            'method' => 'GET',
+            'path' => '/lichess/swiss/trf',
             'pathParams' => [],
             'queryParams' => [
                 [
@@ -103458,6 +104151,83 @@ final class Operations
                         'auxiliary',
                         'always',
                     ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-team' => [
+            'id' => 'lichess-team',
+            'method' => 'GET',
+            'path' => '/lichess/team',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'teamId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-team-arena' => [
+            'id' => 'lichess-team-arena',
+            'method' => 'GET',
+            'path' => '/lichess/team/arena',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'teamId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'created',
+                        'started',
+                        'finished',
+                    ],
+                ],
+                [
+                    'name' => 'createdBy',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
             ],
             'formParams' => [],
@@ -103614,6 +104384,78 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'lichess-tournament-games' => [
+            'id' => 'lichess-tournament-games',
+            'method' => 'GET',
+            'path' => '/lichess/tournament/games',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'moves',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'pgnInJson',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'tags',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'evals',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accuracy',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'opening',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'lichess-tournament-results' => [
             'id' => 'lichess-tournament-results',
             'method' => 'GET',
@@ -103635,6 +104477,32 @@ final class Operations
                     'name' => 'sheet',
                     'in' => 'query',
                     'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-tournament-teams' => [
+            'id' => 'lichess-tournament-teams',
+            'method' => 'GET',
+            'path' => '/lichess/tournament/teams',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
                 ],
             ],
             'formParams' => [],
@@ -103688,6 +104556,80 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'lichess-tv-games' => [
+            'id' => 'lichess-tv-games',
+            'method' => 'GET',
+            'path' => '/lichess/tv/games',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'channel',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'best',
+                        'bot',
+                        'blitz',
+                        'racingKings',
+                        'ultraBullet',
+                        'bullet',
+                        'classical',
+                        'threeCheck',
+                        'antichess',
+                        'computer',
+                        'horde',
+                        'rapid',
+                        'atomic',
+                        'crazyhouse',
+                        'chess960',
+                        'kingOfTheHill',
+                    ],
+                ],
+                [
+                    'name' => 'nb',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'moves',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'pgnInJson',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'tags',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'opening',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'lichess-user' => [
             'id' => 'lichess-user',
             'method' => 'GET',
@@ -103714,6 +104656,258 @@ final class Operations
                     'name' => 'rank',
                     'in' => 'query',
                     'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-user-activity' => [
+            'id' => 'lichess-user-activity',
+            'method' => 'GET',
+            'path' => '/lichess/user/activity',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'username',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-user-current-game' => [
+            'id' => 'lichess-user-current-game',
+            'method' => 'GET',
+            'path' => '/lichess/user/current-game',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'username',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'moves',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'pgnInJson',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'tags',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'evals',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accuracy',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'opening',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'literate',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-user-games' => [
+            'id' => 'lichess-user-games',
+            'method' => 'GET',
+            'path' => '/lichess/user/games',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'username',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'since',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'until',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'vs',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'rated',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'perfType',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ultraBullet',
+                        'bullet',
+                        'blitz',
+                        'rapid',
+                        'classical',
+                        'correspondence',
+                        'chess960',
+                        'crazyhouse',
+                        'antichess',
+                        'atomic',
+                        'horde',
+                        'kingOfTheHill',
+                        'racingKings',
+                        'threeCheck',
+                    ],
+                ],
+                [
+                    'name' => 'color',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'white',
+                        'black',
+                    ],
+                ],
+                [
+                    'name' => 'analysed',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'moves',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'pgnInJson',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'tags',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'clocks',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'evals',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accuracy',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'opening',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'ongoing',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'finished',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'literate',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'lastFen',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'dateAsc',
+                        'dateDesc',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -103788,6 +104982,124 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-user-tournaments-created' => [
+            'id' => 'lichess-user-tournaments-created',
+            'method' => 'GET',
+            'path' => '/lichess/user/tournaments/created',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'username',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'nb',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'created',
+                        'started',
+                        'finished',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-user-tournaments-played' => [
+            'id' => 'lichess-user-tournaments-played',
+            'method' => 'GET',
+            'path' => '/lichess/user/tournaments/played',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'username',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'nb',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'performance',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'lichess-users-status' => [
+            'id' => 'lichess-users-status',
+            'method' => 'GET',
+            'path' => '/lichess/users/status',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'withSignal',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'withGameIds',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'withGameMetas',
+                    'in' => 'query',
+                    'type' => 'boolean',
                 ],
             ],
             'formParams' => [],
@@ -125134,6 +126446,11 @@ final class Operations
             'pathParams' => [],
             'queryParams' => [
                 [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
                     'name' => 'name',
                     'in' => 'query',
                     'type' => 'string',
@@ -125491,6 +126808,66 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'mtggoldfish-search' => [
+            'id' => 'mtggoldfish-search',
+            'method' => 'GET',
+            'path' => '/mtggoldfish/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'mode',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'cards',
+                        'printings',
+                        'decks',
+                        'tournaments',
+                    ],
+                ],
+                [
+                    'name' => 'sort_by',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'name',
+                        'set',
+                        'rarity',
+                    ],
+                ],
+                [
+                    'name' => 'sort_direction',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'mtggoldfish-set' => [
             'id' => 'mtggoldfish-set',
@@ -131670,7 +133047,22 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'en_US',
+                        'zh_TW',
                         'ja_JP',
+                        'ko_KR',
+                        'es_ES',
+                        'th_TH',
+                        'id_ID',
+                        'pt_PT',
+                        'zh_CN',
+                        'it_IT',
+                        'de_DE',
+                        'fr_FR',
+                        'tr_TR',
+                        'ms_MY',
+                        'ar_AE',
+                        'vi_VN',
+                        'hi_IN',
                     ],
                 ],
             ],
@@ -131715,7 +133107,22 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'en_US',
+                        'zh_TW',
                         'ja_JP',
+                        'ko_KR',
+                        'es_ES',
+                        'th_TH',
+                        'id_ID',
+                        'pt_PT',
+                        'zh_CN',
+                        'it_IT',
+                        'de_DE',
+                        'fr_FR',
+                        'tr_TR',
+                        'ms_MY',
+                        'ar_AE',
+                        'vi_VN',
+                        'hi_IN',
                     ],
                 ],
             ],
@@ -171035,6 +172442,7 @@ final class Operations
                     'enum' => [
                         'sneakers',
                         'streetwear',
+                        'trading-cards',
                     ],
                 ],
                 [
@@ -199518,6 +200926,65 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'ufc-athletes' => [
+            'id' => 'ufc-athletes',
+            'method' => 'GET',
+            'path' => '/ufc/athletes',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'search',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'ufc-athlete' => [
+            'id' => 'ufc-athlete',
+            'method' => 'GET',
+            'path' => '/ufc/athletes/{slug}',
+            'pathParams' => [
+                'slug',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'ufc-events' => [
             'id' => 'ufc-events',
             'method' => 'GET',
@@ -215723,7 +217190,6 @@ final class Operations
             'chesscomPlayerGameMonth' => 'chesscom-player-game-month',
             'chesscomPlayerGameMonthPgn' => 'chesscom-player-game-month-pgn',
             'chesscomPlayerGameArchives' => 'chesscom-player-game-archives',
-            'chesscomPlayerLiveGamesBaseTime' => 'chesscom-player-live-games-base-time',
             'chesscomPlayerLiveGames' => 'chesscom-player-live-games',
             'chesscomPlayerGamesToMove' => 'chesscom-player-games-to-move',
             'chesscomPlayerIsOnline' => 'chesscom-player-is-online',
@@ -215965,8 +217431,10 @@ final class Operations
             'categories' => 'craigslist-categories',
             'categoryCounts' => 'craigslist-category-counts',
             'categoryFilters' => 'craigslist-category-filters',
+            'hubs' => 'craigslist-hubs',
             'likelyCategories' => 'craigslist-likely-categories',
             'locations' => 'craigslist-locations',
+            'nearbyPostal' => 'craigslist-nearby-postal',
             'newPostings' => 'craigslist-new-postings',
             'newPostingsIndex' => 'craigslist-new-postings-index',
             'posting' => 'craigslist-posting',
@@ -218115,18 +219583,27 @@ final class Operations
         ],
         'lichess' => [
             'broadcast' => 'lichess-broadcast',
+            'broadcastPgn' => 'lichess-broadcast-pgn',
+            'broadcastPlayer' => 'lichess-broadcast-player',
+            'broadcastPlayers' => 'lichess-broadcast-players',
             'broadcastRound' => 'lichess-broadcast-round',
             'broadcastRoundPgn' => 'lichess-broadcast-round-pgn',
+            'broadcastTeams' => 'lichess-broadcast-teams',
+            'broadcasts' => 'lichess-broadcasts',
+            'broadcastsByUser' => 'lichess-broadcasts-by-user',
             'broadcastsSearch' => 'lichess-broadcasts-search',
             'broadcastsTop' => 'lichess-broadcasts-top',
             'cloudEval' => 'lichess-cloud-eval',
             'crosstable' => 'lichess-crosstable',
             'enums' => 'lichess-enums',
             'fidePlayer' => 'lichess-fide-player',
+            'fideRatings' => 'lichess-fide-ratings',
             'fideSearch' => 'lichess-fide-search',
+            'game' => 'lichess-game',
             'leaderboard' => 'lichess-leaderboard',
             'leaderboards' => 'lichess-leaderboards',
             'openingMasters' => 'lichess-opening-masters',
+            'playerAutocomplete' => 'lichess-player-autocomplete',
             'puzzle' => 'lichess-puzzle',
             'puzzleBatch' => 'lichess-puzzle-batch',
             'puzzleDaily' => 'lichess-puzzle-daily',
@@ -218134,18 +219611,36 @@ final class Operations
             'puzzleNext' => 'lichess-puzzle-next',
             'puzzleThemes' => 'lichess-puzzle-themes',
             'simuls' => 'lichess-simuls',
+            'streamers' => 'lichess-streamers',
+            'studies' => 'lichess-studies',
+            'studyChapterPgn' => 'lichess-study-chapter-pgn',
+            'studyPgn' => 'lichess-study-pgn',
             'swiss' => 'lichess-swiss',
+            'swissGames' => 'lichess-swiss-games',
+            'swissResults' => 'lichess-swiss-results',
+            'swissTrf' => 'lichess-swiss-trf',
             'tablebase' => 'lichess-tablebase',
+            'team' => 'lichess-team',
+            'teamArena' => 'lichess-team-arena',
             'teamSwiss' => 'lichess-team-swiss',
             'teams' => 'lichess-teams',
             'teamsSearch' => 'lichess-teams-search',
             'tournament' => 'lichess-tournament',
+            'tournamentGames' => 'lichess-tournament-games',
             'tournamentResults' => 'lichess-tournament-results',
+            'tournamentTeams' => 'lichess-tournament-teams',
             'tournaments' => 'lichess-tournaments',
             'tvChannels' => 'lichess-tv-channels',
+            'tvGames' => 'lichess-tv-games',
             'user' => 'lichess-user',
+            'userActivity' => 'lichess-user-activity',
+            'userCurrentGame' => 'lichess-user-current-game',
+            'userGames' => 'lichess-user-games',
             'userPerf' => 'lichess-user-perf',
             'userRatingHistory' => 'lichess-user-rating-history',
+            'userTournamentsCreated' => 'lichess-user-tournaments-created',
+            'userTournamentsPlayed' => 'lichess-user-tournaments-played',
+            'usersStatus' => 'lichess-users-status',
             'version' => 'lichess-version',
         ],
         'limitlessTcg' => [
@@ -218621,6 +220116,7 @@ final class Operations
             'priceHistory' => 'mtggoldfish-price-history',
             'priceIndex' => 'mtggoldfish-price-index',
             'priceList' => 'mtggoldfish-price-list',
+            'search' => 'mtggoldfish-search',
             'set' => 'mtggoldfish-set',
             'sets' => 'mtggoldfish-sets',
             'staples' => 'mtggoldfish-staples',
@@ -221095,6 +222591,8 @@ final class Operations
             'ubereatsStoreReviews' => 'ubereats-store-reviews',
         ],
         'ufc' => [
+            'athletes' => 'ufc-athletes',
+            'athlete' => 'ufc-athlete',
             'events' => 'ufc-events',
             'event' => 'ufc-event',
             'fight' => 'ufc-fight',
@@ -221685,7 +223183,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5517;
+    public const OPERATION_COUNT = 5548;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -222253,7 +223751,6 @@ final class Operations
         'chesscom-player-game-month',
         'chesscom-player-game-month-pgn',
         'chesscom-player-game-archives',
-        'chesscom-player-live-games-base-time',
         'chesscom-player-live-games',
         'chesscom-player-games-to-move',
         'chesscom-player-is-online',
@@ -222444,8 +223941,10 @@ final class Operations
         'craigslist-categories',
         'craigslist-category-counts',
         'craigslist-category-filters',
+        'craigslist-hubs',
         'craigslist-likely-categories',
         'craigslist-locations',
+        'craigslist-nearby-postal',
         'craigslist-new-postings',
         'craigslist-new-postings-index',
         'craigslist-posting',
@@ -224246,18 +225745,27 @@ final class Operations
         'levelsfyi-sitemap',
         'levelsfyi-top-companies',
         'lichess-broadcast',
+        'lichess-broadcast-pgn',
+        'lichess-broadcast-player',
+        'lichess-broadcast-players',
         'lichess-broadcast-round',
         'lichess-broadcast-round-pgn',
+        'lichess-broadcast-teams',
+        'lichess-broadcasts',
+        'lichess-broadcasts-by-user',
         'lichess-broadcasts-search',
         'lichess-broadcasts-top',
         'lichess-cloud-eval',
         'lichess-crosstable',
         'lichess-enums',
         'lichess-fide-player',
+        'lichess-fide-ratings',
         'lichess-fide-search',
+        'lichess-game',
         'lichess-leaderboard',
         'lichess-leaderboards',
         'lichess-opening-masters',
+        'lichess-player-autocomplete',
         'lichess-puzzle',
         'lichess-puzzle-batch',
         'lichess-puzzle-daily',
@@ -224265,18 +225773,36 @@ final class Operations
         'lichess-puzzle-next',
         'lichess-puzzle-themes',
         'lichess-simuls',
+        'lichess-streamers',
+        'lichess-studies',
+        'lichess-study-chapter-pgn',
+        'lichess-study-pgn',
         'lichess-swiss',
+        'lichess-swiss-games',
+        'lichess-swiss-results',
+        'lichess-swiss-trf',
         'lichess-tablebase',
+        'lichess-team',
+        'lichess-team-arena',
         'lichess-team-swiss',
         'lichess-teams',
         'lichess-teams-search',
         'lichess-tournament',
+        'lichess-tournament-games',
         'lichess-tournament-results',
+        'lichess-tournament-teams',
         'lichess-tournaments',
         'lichess-tv-channels',
+        'lichess-tv-games',
         'lichess-user',
+        'lichess-user-activity',
+        'lichess-user-current-game',
+        'lichess-user-games',
         'lichess-user-perf',
         'lichess-user-rating-history',
+        'lichess-user-tournaments-created',
+        'lichess-user-tournaments-played',
+        'lichess-users-status',
         'lichess-version',
         'limitless-card',
         'limitless-cards',
@@ -224674,6 +226200,7 @@ final class Operations
         'mtggoldfish-price-history',
         'mtggoldfish-price-index',
         'mtggoldfish-price-list',
+        'mtggoldfish-search',
         'mtggoldfish-set',
         'mtggoldfish-sets',
         'mtggoldfish-staples',
@@ -226736,6 +228263,8 @@ final class Operations
         'ubereats-store',
         'ubereats-store-menu',
         'ubereats-store-reviews',
+        'ufc-athletes',
+        'ufc-athlete',
         'ufc-events',
         'ufc-event',
         'ufc-fight',
@@ -227794,7 +229323,6 @@ final class OperationId
     public const CHESS_COM_CHESSCOM_PLAYER_GAMES_TO_MOVE = 'chesscom-player-games-to-move';
     public const CHESS_COM_CHESSCOM_PLAYER_IS_ONLINE = 'chesscom-player-is-online';
     public const CHESS_COM_CHESSCOM_PLAYER_LIVE_GAMES = 'chesscom-player-live-games';
-    public const CHESS_COM_CHESSCOM_PLAYER_LIVE_GAMES_BASE_TIME = 'chesscom-player-live-games-base-time';
     public const CHESS_COM_CHESSCOM_PLAYER_MATCHES = 'chesscom-player-matches';
     public const CHESS_COM_CHESSCOM_PLAYER_STATS = 'chesscom-player-stats';
     public const CHESS_COM_CHESSCOM_PLAYER_TOURNAMENTS = 'chesscom-player-tournaments';
@@ -227981,8 +229509,10 @@ final class OperationId
     public const CRAIGSLIST_CATEGORIES = 'craigslist-categories';
     public const CRAIGSLIST_CATEGORY_COUNTS = 'craigslist-category-counts';
     public const CRAIGSLIST_CATEGORY_FILTERS = 'craigslist-category-filters';
+    public const CRAIGSLIST_HUBS = 'craigslist-hubs';
     public const CRAIGSLIST_LIKELY_CATEGORIES = 'craigslist-likely-categories';
     public const CRAIGSLIST_LOCATIONS = 'craigslist-locations';
+    public const CRAIGSLIST_NEARBY_POSTAL = 'craigslist-nearby-postal';
     public const CRAIGSLIST_NEW_POSTINGS = 'craigslist-new-postings';
     public const CRAIGSLIST_NEW_POSTINGS_INDEX = 'craigslist-new-postings-index';
     public const CRAIGSLIST_POSTING = 'craigslist-posting';
@@ -229748,18 +231278,27 @@ final class OperationId
     public const LEVELS_FYI_LEVELSFYI_SITEMAP = 'levelsfyi-sitemap';
     public const LEVELS_FYI_LEVELSFYI_TOP_COMPANIES = 'levelsfyi-top-companies';
     public const LICHESS_BROADCAST = 'lichess-broadcast';
+    public const LICHESS_BROADCAST_PGN = 'lichess-broadcast-pgn';
+    public const LICHESS_BROADCAST_PLAYER = 'lichess-broadcast-player';
+    public const LICHESS_BROADCAST_PLAYERS = 'lichess-broadcast-players';
     public const LICHESS_BROADCAST_ROUND = 'lichess-broadcast-round';
     public const LICHESS_BROADCAST_ROUND_PGN = 'lichess-broadcast-round-pgn';
+    public const LICHESS_BROADCAST_TEAMS = 'lichess-broadcast-teams';
+    public const LICHESS_BROADCASTS = 'lichess-broadcasts';
+    public const LICHESS_BROADCASTS_BY_USER = 'lichess-broadcasts-by-user';
     public const LICHESS_BROADCASTS_SEARCH = 'lichess-broadcasts-search';
     public const LICHESS_BROADCASTS_TOP = 'lichess-broadcasts-top';
     public const LICHESS_CLOUD_EVAL = 'lichess-cloud-eval';
     public const LICHESS_CROSSTABLE = 'lichess-crosstable';
     public const LICHESS_ENUMS = 'lichess-enums';
     public const LICHESS_FIDE_PLAYER = 'lichess-fide-player';
+    public const LICHESS_FIDE_RATINGS = 'lichess-fide-ratings';
     public const LICHESS_FIDE_SEARCH = 'lichess-fide-search';
+    public const LICHESS_GAME = 'lichess-game';
     public const LICHESS_LEADERBOARD = 'lichess-leaderboard';
     public const LICHESS_LEADERBOARDS = 'lichess-leaderboards';
     public const LICHESS_OPENING_MASTERS = 'lichess-opening-masters';
+    public const LICHESS_PLAYER_AUTOCOMPLETE = 'lichess-player-autocomplete';
     public const LICHESS_PUZZLE = 'lichess-puzzle';
     public const LICHESS_PUZZLE_BATCH = 'lichess-puzzle-batch';
     public const LICHESS_PUZZLE_DAILY = 'lichess-puzzle-daily';
@@ -229767,18 +231306,36 @@ final class OperationId
     public const LICHESS_PUZZLE_NEXT = 'lichess-puzzle-next';
     public const LICHESS_PUZZLE_THEMES = 'lichess-puzzle-themes';
     public const LICHESS_SIMULS = 'lichess-simuls';
+    public const LICHESS_STREAMERS = 'lichess-streamers';
+    public const LICHESS_STUDIES = 'lichess-studies';
+    public const LICHESS_STUDY_CHAPTER_PGN = 'lichess-study-chapter-pgn';
+    public const LICHESS_STUDY_PGN = 'lichess-study-pgn';
     public const LICHESS_SWISS = 'lichess-swiss';
+    public const LICHESS_SWISS_GAMES = 'lichess-swiss-games';
+    public const LICHESS_SWISS_RESULTS = 'lichess-swiss-results';
+    public const LICHESS_SWISS_TRF = 'lichess-swiss-trf';
     public const LICHESS_TABLEBASE = 'lichess-tablebase';
+    public const LICHESS_TEAM = 'lichess-team';
+    public const LICHESS_TEAM_ARENA = 'lichess-team-arena';
     public const LICHESS_TEAM_SWISS = 'lichess-team-swiss';
     public const LICHESS_TEAMS = 'lichess-teams';
     public const LICHESS_TEAMS_SEARCH = 'lichess-teams-search';
     public const LICHESS_TOURNAMENT = 'lichess-tournament';
+    public const LICHESS_TOURNAMENT_GAMES = 'lichess-tournament-games';
     public const LICHESS_TOURNAMENT_RESULTS = 'lichess-tournament-results';
+    public const LICHESS_TOURNAMENT_TEAMS = 'lichess-tournament-teams';
     public const LICHESS_TOURNAMENTS = 'lichess-tournaments';
     public const LICHESS_TV_CHANNELS = 'lichess-tv-channels';
+    public const LICHESS_TV_GAMES = 'lichess-tv-games';
     public const LICHESS_USER = 'lichess-user';
+    public const LICHESS_USER_ACTIVITY = 'lichess-user-activity';
+    public const LICHESS_USER_CURRENT_GAME = 'lichess-user-current-game';
+    public const LICHESS_USER_GAMES = 'lichess-user-games';
     public const LICHESS_USER_PERF = 'lichess-user-perf';
     public const LICHESS_USER_RATING_HISTORY = 'lichess-user-rating-history';
+    public const LICHESS_USER_TOURNAMENTS_CREATED = 'lichess-user-tournaments-created';
+    public const LICHESS_USER_TOURNAMENTS_PLAYED = 'lichess-user-tournaments-played';
+    public const LICHESS_USERS_STATUS = 'lichess-users-status';
     public const LICHESS_VERSION = 'lichess-version';
     public const LIMITLESS_TCG_LIMITLESS_CARD = 'limitless-card';
     public const LIMITLESS_TCG_LIMITLESS_CARDS = 'limitless-cards';
@@ -230183,6 +231740,7 @@ final class OperationId
     public const MTGGOLDFISH_PRICE_HISTORY = 'mtggoldfish-price-history';
     public const MTGGOLDFISH_PRICE_INDEX = 'mtggoldfish-price-index';
     public const MTGGOLDFISH_PRICE_LIST = 'mtggoldfish-price-list';
+    public const MTGGOLDFISH_SEARCH = 'mtggoldfish-search';
     public const MTGGOLDFISH_SET = 'mtggoldfish-set';
     public const MTGGOLDFISH_SETS = 'mtggoldfish-sets';
     public const MTGGOLDFISH_STAPLES = 'mtggoldfish-staples';
@@ -232302,6 +233860,8 @@ final class OperationId
     public const UBER_EATS_UBEREATS_STORE = 'ubereats-store';
     public const UBER_EATS_UBEREATS_STORE_MENU = 'ubereats-store-menu';
     public const UBER_EATS_UBEREATS_STORE_REVIEWS = 'ubereats-store-reviews';
+    public const UFC_ATHLETE = 'ufc-athlete';
+    public const UFC_ATHLETES = 'ufc-athletes';
     public const UFC_EVENT = 'ufc-event';
     public const UFC_EVENTS = 'ufc-events';
     public const UFC_FIGHT = 'ufc-fight';
