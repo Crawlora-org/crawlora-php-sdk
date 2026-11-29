@@ -951,6 +951,14 @@ abstract class BlueskyGroup {}
 abstract class Bo3Group {}
 
 /**
+ * @method mixed boardgamegeekBlog(array $params = [], array $options = []) boardgamegeek-blog (GET /boardgamegeek/blog/{id})
+ *   params: string $id
+ * @method mixed boardgamegeekBlogpost(array $params = [], array $options = []) boardgamegeek-blogpost (GET /boardgamegeek/blogpost/{id})
+ *   params: string $id
+ * @method mixed boardgamegeekBlogposts(array $params = [], array $options = []) boardgamegeek-blogposts (GET /boardgamegeek/blogposts)
+ *   params: 'recent'|'hot' $sort, int $bloggerid
+ * @method mixed boardgamegeekBlogs(array $params = [], array $options = []) boardgamegeek-blogs (GET /boardgamegeek/blogs)
+ *   params: 'active'|'recent' $sort, int $pageid
  * @method mixed boardgamegeekCardsets(array $params = [], array $options = []) boardgamegeek-cardsets (GET /boardgamegeek/cardsets/{id})
  *   params: string $id
  * @method mixed boardgamegeekEntity(array $params = [], array $options = []) boardgamegeek-entity (GET /boardgamegeek/entity/{type}/{id})
@@ -2923,7 +2931,7 @@ abstract class ENewsGroup {}
 
 /**
  * @method mixed epicgamesFreePromotions(array $params = [], array $options = []) epicgames-free-promotions (GET /epicgames/free-promotions)
- *   params: string $locale, string $country, string $allowCountries
+ *   params: string $locale, string $country
  */
 abstract class EpicGamesStoreGroup {}
 
@@ -3976,6 +3984,9 @@ abstract class FussballDeGroup {}
 /**
  * @method mixed futggFc27CampaignSquads(array $params = [], array $options = []) futgg-fc27-campaign-squads (GET /futgg/fc27/campaign-squads)
  * @method mixed futggFc27Catalog(array $params = [], array $options = []) futgg-fc27-catalog (GET /futgg/fc27/catalog)
+ * @method mixed futggFc27CheapestByRating(array $params = [], array $options = []) futgg-fc27-cheapest-by-rating (GET /futgg/fc27/cheapest-by-rating)
+ *   params: 'ps5'|'pc' $platform, int $nation_id, int $league_id, int $club_id, int $rarity_id, array<int> $rarity_squad_id, array<int> $excluded_rarity_squad_id, array<'0'|'3'|'5'|'7'|'10'|'12'|'14'|'16'|'18'|'23'|'25'|'27'> $positions, array<'1'|'2'> $foot, array<'1'|'2'> $gender, array<'1'|'2'|'3'|'4'|'5'|'6'|'7'|'8'|'9'|'10'> $body_types, array<'1'|'2'|'3'> $accelerate_types, string $name, array<'1'|'2'|'3'|'4'|'5'> $skill_moves, array<'1'|'2'|'3'|'4'|'5'> $weak_foot, array<'1'|'2'> $holographic_type, 'true'|'only' $show_holographics, int $overall__gte, int $overall__lte, int $grading_score__gte, int $grading_score__lte, int $price__gte, int $price__lte, int $number_of_positions__gte, int $number_of_positions__lte, int $playstyles_count__gte, int $playstyles_count__lte, int $playstyles_plus_count__gte, int $playstyles_plus_count__lte, int $role_plus_count__gte, int $role_plus_count__lte, int $role_plus_plus_count__gte, int $role_plus_plus_count__lte, int $pc_price__gte, int $pc_price__lte
+ * @method mixed futggFc27CheapestPricePerRating(array $params = [], array $options = []) futgg-fc27-cheapest-price-per-rating (GET /futgg/fc27/cheapest-price-per-rating)
  * @method mixed futggFc27ChemistryStyleRoles(array $params = [], array $options = []) futgg-fc27-chemistry-style-roles (GET /futgg/fc27/chemistry-style-roles)
  * @method mixed futggFc27Definitions(array $params = [], array $options = []) futgg-fc27-definitions (GET /futgg/fc27/definitions)
  *   params: string $ids
@@ -4011,6 +4022,9 @@ abstract class FussballDeGroup {}
  *   params: 'ps5'|'pc' $platform, 'yes' $extinct, int $before
  * @method mixed futggFc27Prices(array $params = [], array $options = []) futgg-fc27-prices (GET /futgg/fc27/prices)
  *   params: 'player-prices-ps5'|'player-prices-pc'|'player-prices-ps5-dyn'|'player-prices-pc-dyn' $dataset
+ * @method mixed futggFc27RecentChanges(array $params = [], array $options = []) futgg-fc27-recent-changes (GET /futgg/fc27/recent-changes)
+ *   params: int $page
+ * @method mixed futggFc27Rush(array $params = [], array $options = []) futgg-fc27-rush (GET /futgg/fc27/rush)
  * @method mixed futggFc27SbcCategories(array $params = [], array $options = []) futgg-fc27-sbc-categories (GET /futgg/fc27/sbc/categories)
  * @method mixed futggFc27SbcSets(array $params = [], array $options = []) futgg-fc27-sbc-sets (GET /futgg/fc27/sbc/sets)
  *   params: int $page, int $page_size, 'players'|'upgrades'|'challenges'|'foundations' $category_slug, string $search, bool $expired_only, bool $expiring_soon, bool $no_pagination
@@ -5636,6 +5650,8 @@ abstract class KickstarterGroup {}
  * @method mixed attractionsSuggest(array $params = [], array $options = []) klook-attractions-suggest (GET /klook/attractions/suggest)
  *   params: string $query, int $limit
  * @method mixed categories(array $params = [], array $options = []) klook-categories (GET /klook/categories)
+ * @method mixed cities(array $params = [], array $options = []) klook-cities (GET /klook/cities)
+ *   params: 'city'|'country' $scope, string $query, int $page, int $per_page
  * @method mixed destinations(array $params = [], array $options = []) klook-destinations (GET /klook/destinations)
  * @method mixed hot(array $params = [], array $options = []) klook-hot (GET /klook/hot)
  * @method mixed interests(array $params = [], array $options = []) klook-interests (GET /klook/interests)
@@ -6666,6 +6682,10 @@ abstract class ModaOperandiGroup {}
  *   params: string $id
  * @method mixed projectDisclosures(array $params = [], array $options = []) modrinth-project-disclosures (GET /modrinth/project/{id}/disclosures)
  *   params: string $id
+ * @method mixed projectMembers(array $params = [], array $options = []) modrinth-project-members (GET /modrinth/project/{id}/members)
+ *   params: string $id
+ * @method mixed projectOrganization(array $params = [], array $options = []) modrinth-project-organization (GET /modrinth/project/{id}/organization)
+ *   params: string $id
  * @method mixed projectVersions(array $params = [], array $options = []) modrinth-project-versions (GET /modrinth/project/{id}/version)
  *   params: string $id, string $loaders, string $game_versions, bool $featured, bool $include_changelog
  * @method mixed projectVersion(array $params = [], array $options = []) modrinth-project-version (GET /modrinth/project/{id}/version/{number})
@@ -6681,8 +6701,20 @@ abstract class ModaOperandiGroup {}
  *   params: string $id
  * @method mixed tags(array $params = [], array $options = []) modrinth-tags (GET /modrinth/tag/{type})
  *   params: 'category'|'loader'|'game_version'|'license'|'donation_platform'|'report_type'|'project_type'|'side_type' $type
+ * @method mixed teamMembers(array $params = [], array $options = []) modrinth-team-members (GET /modrinth/team/{id}/members)
+ *   params: string $id
+ * @method mixed teams(array $params = [], array $options = []) modrinth-teams (GET /modrinth/teams)
+ *   params: string $ids
  * @method mixed forgeUpdates(array $params = [], array $options = []) modrinth-forge-updates (GET /modrinth/updates/{id}/forge_updates.json)
  *   params: string $id, 'include'|'only' $neoforge
+ * @method mixed user(array $params = [], array $options = []) modrinth-user (GET /modrinth/user/{id})
+ *   params: string $id
+ * @method mixed userCollections(array $params = [], array $options = []) modrinth-user-collections (GET /modrinth/user/{id}/collections)
+ *   params: string $id
+ * @method mixed userProjects(array $params = [], array $options = []) modrinth-user-projects (GET /modrinth/user/{id}/projects)
+ *   params: string $id
+ * @method mixed users(array $params = [], array $options = []) modrinth-users (GET /modrinth/users)
+ *   params: string $ids
  * @method mixed searchV3(array $params = [], array $options = []) modrinth-search-v3 (GET /modrinth/v3/search)
  *   params: string $query, 'relevance'|'downloads'|'follows'|'newest'|'updated'|'date_created'|'date_modified'|'minecraft_java_server.verified_plays_2w'|'minecraft_java_server.ping.data.players_online' $index, int $offset, int $limit, string $new_filters, string $facets, string $filters, string $version
  * @method mixed searchV3Body(array $params = [], array $options = []) modrinth-search-v3-body (POST /modrinth/v3/search)
