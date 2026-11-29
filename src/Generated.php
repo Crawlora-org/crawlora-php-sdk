@@ -495,21 +495,21 @@ abstract class AppStoreGroup {}
 
 /**
  * @method mixed app(array $params = [], array $options = []) aptoide-app (GET /aptoide/app)
- *   params: string $package, int $app_id, string $md5, string $store, 'en_US'|'ar_SA'|'bg_BG'|'bn_BD'|'de_DE'|'el_GR'|'es_ES'|'fa_IR'|'fr_FR'|'hi_IN'|'hu_HU'|'id_ID'|'it_IT'|'mr_IN'|'ms_MY'|'my_MM'|'nl_NL'|'pa_IN'|'pl_PL'|'pt_BR'|'pt_PT'|'ro_RO'|'ru_RU'|'sr_CS'|'th_TH'|'tr_TR'|'vi_VN'|'zh_CN'|'es_MX'|'ja_JP'|'ko_KR'|'uk_UA' $language
+ *   params: string $package, int $app_id, string $md5, int $vercode, string $store, 'en_US'|'ar_SA'|'bg_BG'|'bn_BD'|'de_DE'|'el_GR'|'es_ES'|'fa_IR'|'fr_FR'|'hi_IN'|'hu_HU'|'id_ID'|'it_IT'|'mr_IN'|'ms_MY'|'my_MM'|'nl_NL'|'pa_IN'|'pl_PL'|'pt_BR'|'pt_PT'|'ro_RO'|'ru_RU'|'sr_CS'|'th_TH'|'tr_TR'|'vi_VN'|'zh_CN'|'es_MX'|'ja_JP'|'ko_KR'|'uk_UA' $language
  * @method mixed categories(array $params = [], array $options = []) aptoide-categories (GET /aptoide/categories)
  *   params: 'applications'|'games' $type
  * @method mixed collections(array $params = [], array $options = []) aptoide-collections (GET /aptoide/collections)
  *   params: int $offset, int $limit
  * @method mixed list_(array $params = [], array $options = []) aptoide-list (GET /aptoide/list)
- *   params: string $category, string $collection, 'latest'|'added'|'downloads'|'rating'|'trending7d'|'trending30d'|'trending90d' $sort, 'asc'|'desc' $order, int $offset, int $limit
+ *   params: string $category, string $collection, 'latest'|'added'|'downloads'|'rating'|'trending7d'|'trending30d'|'trending90d' $sort, 'asc'|'desc' $order, string $added_min, string $added_max, int $offset, int $limit
  * @method mixed reviews(array $params = [], array $options = []) aptoide-reviews (GET /aptoide/reviews)
- *   params: string $package, 'reviews'|'comments' $source, 'relevance'|'latest'|'points'|'rating' $sort, int $offset, int $limit
+ *   params: string $package, 'reviews'|'comments' $source, 'relevance'|'latest'|'points'|'rating' $sort, 'asc'|'desc' $order, int $offset, int $limit
  * @method mixed search(array $params = [], array $options = []) aptoide-search (GET /aptoide/search)
- *   params: string $query, 'apps'|'stores' $type, bool $trusted, int $offset, int $limit
+ *   params: string $query, 'apps'|'stores' $type, bool $trusted, string $store, int $offset, int $limit
  * @method mixed similar(array $params = [], array $options = []) aptoide-similar (GET /aptoide/similar)
  *   params: string $package, int $app_id, int $offset, int $limit
  * @method mixed store(array $params = [], array $options = []) aptoide-store (GET /aptoide/store)
- *   params: string $store, 'latest'|'added'|'downloads'|'rating'|'trending7d'|'trending30d'|'trending90d' $sort, 'asc'|'desc' $order, int $offset, int $limit
+ *   params: string $store, 'latest'|'added'|'downloads'|'rating'|'trending7d'|'trending30d'|'trending90d' $sort, 'asc'|'desc' $order, string $added_min, string $added_max, int $offset, int $limit
  * @method mixed stores(array $params = [], array $options = []) aptoide-stores (GET /aptoide/stores)
  *   params: 'desc'|'asc' $order, bool $featured, int $offset, int $limit
  * @method mixed updates(array $params = [], array $options = []) aptoide-updates (POST /aptoide/updates)
@@ -1356,8 +1356,6 @@ abstract class CbsSportsGroup {}
  *   params: string $username, string $year, string $month
  * @method mixed chesscomPlayerGameArchives(array $params = [], array $options = []) chesscom-player-game-archives (GET /chesscom/player/{username}/games/archives)
  *   params: string $username
- * @method mixed chesscomPlayerLiveGamesBaseTime(array $params = [], array $options = []) chesscom-player-live-games-base-time (GET /chesscom/player/{username}/games/live/{base_time})
- *   params: string $username, int $base_time
  * @method mixed chesscomPlayerLiveGames(array $params = [], array $options = []) chesscom-player-live-games (GET /chesscom/player/{username}/games/live/{base_time}/{increment})
  *   params: string $username, int $base_time, int $increment
  * @method mixed chesscomPlayerGamesToMove(array $params = [], array $options = []) chesscom-player-games-to-move (GET /chesscom/player/{username}/games/to-move)
@@ -1807,9 +1805,13 @@ abstract class CourtyardGroup {}
  *   params: string $area, string $q, string $postal, float $lat, float $lon, int $search_distance, string $subarea
  * @method mixed categoryFilters(array $params = [], array $options = []) craigslist-category-filters (GET /craigslist/category-filters)
  *   params: string $category, string $area
+ * @method mixed hubs(array $params = [], array $options = []) craigslist-hubs (GET /craigslist/hubs)
+ *   params: string $area
  * @method mixed likelyCategories(array $params = [], array $options = []) craigslist-likely-categories (GET /craigslist/likely-categories)
  *   params: string $area, string $q
  * @method mixed locations(array $params = [], array $options = []) craigslist-locations (GET /craigslist/locations)
+ *   params: float $lat, float $lon
+ * @method mixed nearbyPostal(array $params = [], array $options = []) craigslist-nearby-postal (GET /craigslist/nearby-postal)
  *   params: float $lat, float $lon
  * @method mixed newPostings(array $params = [], array $options = []) craigslist-new-postings (GET /craigslist/new-postings)
  *   params: string $area, 'bbb'|'ccc'|'eee'|'ggg'|'hhh'|'jjj'|'rrr'|'sss' $section, string $date, int $days_ago, int $limit, int $offset
@@ -5804,10 +5806,22 @@ abstract class LevelsFyiGroup {}
 /**
  * @method mixed broadcast(array $params = [], array $options = []) lichess-broadcast (GET /lichess/broadcast)
  *   params: string $id
+ * @method mixed broadcastPgn(array $params = [], array $options = []) lichess-broadcast-pgn (GET /lichess/broadcast/pgn)
+ *   params: string $id, bool $clocks, bool $comments
+ * @method mixed broadcastPlayer(array $params = [], array $options = []) lichess-broadcast-player (GET /lichess/broadcast/player)
+ *   params: string $id, string $playerId
+ * @method mixed broadcastPlayers(array $params = [], array $options = []) lichess-broadcast-players (GET /lichess/broadcast/players)
+ *   params: string $id
  * @method mixed broadcastRound(array $params = [], array $options = []) lichess-broadcast-round (GET /lichess/broadcast/round)
  *   params: string $id
  * @method mixed broadcastRoundPgn(array $params = [], array $options = []) lichess-broadcast-round-pgn (GET /lichess/broadcast/round/pgn)
  *   params: string $id, bool $clocks, bool $comments
+ * @method mixed broadcastTeams(array $params = [], array $options = []) lichess-broadcast-teams (GET /lichess/broadcast/teams)
+ *   params: string $id
+ * @method mixed broadcasts(array $params = [], array $options = []) lichess-broadcasts (GET /lichess/broadcasts)
+ *   params: int $nb, bool $live, bool $html
+ * @method mixed broadcastsByUser(array $params = [], array $options = []) lichess-broadcasts-by-user (GET /lichess/broadcasts/by-user)
+ *   params: string $username, int $page
  * @method mixed broadcastsSearch(array $params = [], array $options = []) lichess-broadcasts-search (GET /lichess/broadcasts/search)
  *   params: string $q, int $page
  * @method mixed broadcastsTop(array $params = [], array $options = []) lichess-broadcasts-top (GET /lichess/broadcasts/top)
@@ -5819,13 +5833,19 @@ abstract class LevelsFyiGroup {}
  * @method mixed enums(array $params = [], array $options = []) lichess-enums (GET /lichess/enums)
  * @method mixed fidePlayer(array $params = [], array $options = []) lichess-fide-player (GET /lichess/fide/player)
  *   params: int $id
+ * @method mixed fideRatings(array $params = [], array $options = []) lichess-fide-ratings (GET /lichess/fide/ratings)
+ *   params: int $id
  * @method mixed fideSearch(array $params = [], array $options = []) lichess-fide-search (GET /lichess/fide/search)
  *   params: string $q
+ * @method mixed game(array $params = [], array $options = []) lichess-game (GET /lichess/game)
+ *   params: string $id, bool $moves, bool $pgnInJson, bool $tags, bool $clocks, bool $evals, bool $accuracy, bool $opening, bool $division, bool $literate
  * @method mixed leaderboard(array $params = [], array $options = []) lichess-leaderboard (GET /lichess/leaderboard)
  *   params: 'ultraBullet'|'bullet'|'blitz'|'rapid'|'classical'|'chess960'|'crazyhouse'|'antichess'|'atomic'|'horde'|'kingOfTheHill'|'racingKings'|'threeCheck' $perfType, int $nb
  * @method mixed leaderboards(array $params = [], array $options = []) lichess-leaderboards (GET /lichess/leaderboards)
  * @method mixed openingMasters(array $params = [], array $options = []) lichess-opening-masters (GET /lichess/opening-explorer/masters)
  *   params: string $fen, string $play, string $since, string $until, int $moves, int $topGames
+ * @method mixed playerAutocomplete(array $params = [], array $options = []) lichess-player-autocomplete (GET /lichess/player/autocomplete)
+ *   params: string $term, bool $object, bool $names, string $team, string $tour, string $swiss, bool $teacher
  * @method mixed puzzle(array $params = [], array $options = []) lichess-puzzle (GET /lichess/puzzle)
  *   params: string $id
  * @method mixed puzzleBatch(array $params = [], array $options = []) lichess-puzzle-batch (GET /lichess/puzzle/batch)
@@ -5837,10 +5857,27 @@ abstract class LevelsFyiGroup {}
  *   params: string $angle, 'easiest'|'easier'|'normal'|'harder'|'hardest' $difficulty, 'white'|'black' $color
  * @method mixed puzzleThemes(array $params = [], array $options = []) lichess-puzzle-themes (GET /lichess/puzzle/themes)
  * @method mixed simuls(array $params = [], array $options = []) lichess-simuls (GET /lichess/simuls)
+ * @method mixed streamers(array $params = [], array $options = []) lichess-streamers (GET /lichess/streamers)
+ * @method mixed studies(array $params = [], array $options = []) lichess-studies (GET /lichess/studies)
+ *   params: string $username, bool $topics, int $max
+ * @method mixed studyChapterPgn(array $params = [], array $options = []) lichess-study-chapter-pgn (GET /lichess/study/chapter/pgn)
+ *   params: string $studyId, string $chapterId, bool $clocks, bool $comments, bool $variations, bool $orientation
+ * @method mixed studyPgn(array $params = [], array $options = []) lichess-study-pgn (GET /lichess/study/pgn)
+ *   params: string $studyId, bool $clocks, bool $comments, bool $variations, bool $orientation
  * @method mixed swiss(array $params = [], array $options = []) lichess-swiss (GET /lichess/swiss)
+ *   params: string $id
+ * @method mixed swissGames(array $params = [], array $options = []) lichess-swiss-games (GET /lichess/swiss/games)
+ *   params: string $id, string $player, bool $moves, bool $pgnInJson, bool $tags, bool $clocks, bool $evals, bool $accuracy, bool $opening, bool $division
+ * @method mixed swissResults(array $params = [], array $options = []) lichess-swiss-results (GET /lichess/swiss/results)
+ *   params: string $id, int $nb
+ * @method mixed swissTrf(array $params = [], array $options = []) lichess-swiss-trf (GET /lichess/swiss/trf)
  *   params: string $id
  * @method mixed tablebase(array $params = [], array $options = []) lichess-tablebase (GET /lichess/tablebase)
  *   params: 'standard'|'atomic'|'antichess' $variant, string $fen, 'never'|'auxiliary'|'always' $dtc
+ * @method mixed team(array $params = [], array $options = []) lichess-team (GET /lichess/team)
+ *   params: string $teamId
+ * @method mixed teamArena(array $params = [], array $options = []) lichess-team-arena (GET /lichess/team/arena)
+ *   params: string $teamId, int $max, 'created'|'started'|'finished' $status, string $createdBy, string $name
  * @method mixed teamSwiss(array $params = [], array $options = []) lichess-team-swiss (GET /lichess/team/swiss)
  *   params: string $teamId, int $max, 'created'|'started'|'finished' $status, string $createdBy, string $name
  * @method mixed teams(array $params = [], array $options = []) lichess-teams (GET /lichess/teams)
@@ -5849,16 +5886,34 @@ abstract class LevelsFyiGroup {}
  *   params: string $q, int $page
  * @method mixed tournament(array $params = [], array $options = []) lichess-tournament (GET /lichess/tournament)
  *   params: string $id, int $page
+ * @method mixed tournamentGames(array $params = [], array $options = []) lichess-tournament-games (GET /lichess/tournament/games)
+ *   params: string $id, string $player, bool $moves, bool $pgnInJson, bool $tags, bool $clocks, bool $evals, bool $accuracy, bool $opening, bool $division
  * @method mixed tournamentResults(array $params = [], array $options = []) lichess-tournament-results (GET /lichess/tournament/results)
  *   params: string $id, int $nb, bool $sheet
+ * @method mixed tournamentTeams(array $params = [], array $options = []) lichess-tournament-teams (GET /lichess/tournament/teams)
+ *   params: string $id
  * @method mixed tournaments(array $params = [], array $options = []) lichess-tournaments (GET /lichess/tournaments)
  * @method mixed tvChannels(array $params = [], array $options = []) lichess-tv-channels (GET /lichess/tv/channels)
+ * @method mixed tvGames(array $params = [], array $options = []) lichess-tv-games (GET /lichess/tv/games)
+ *   params: 'best'|'bot'|'blitz'|'racingKings'|'ultraBullet'|'bullet'|'classical'|'threeCheck'|'antichess'|'computer'|'horde'|'rapid'|'atomic'|'crazyhouse'|'chess960'|'kingOfTheHill' $channel, int $nb, bool $moves, bool $pgnInJson, bool $tags, bool $clocks, bool $opening
  * @method mixed user(array $params = [], array $options = []) lichess-user (GET /lichess/user)
  *   params: string $username, bool $trophies, bool $profile, bool $rank
+ * @method mixed userActivity(array $params = [], array $options = []) lichess-user-activity (GET /lichess/user/activity)
+ *   params: string $username
+ * @method mixed userCurrentGame(array $params = [], array $options = []) lichess-user-current-game (GET /lichess/user/current-game)
+ *   params: string $username, bool $moves, bool $pgnInJson, bool $tags, bool $clocks, bool $evals, bool $accuracy, bool $opening, bool $division, bool $literate
+ * @method mixed userGames(array $params = [], array $options = []) lichess-user-games (GET /lichess/user/games)
+ *   params: string $username, int $max, int $since, int $until, string $vs, bool $rated, 'ultraBullet'|'bullet'|'blitz'|'rapid'|'classical'|'correspondence'|'chess960'|'crazyhouse'|'antichess'|'atomic'|'horde'|'kingOfTheHill'|'racingKings'|'threeCheck' $perfType, 'white'|'black' $color, bool $analysed, bool $moves, bool $pgnInJson, bool $tags, bool $clocks, bool $evals, bool $accuracy, bool $opening, bool $division, bool $ongoing, bool $finished, bool $literate, bool $lastFen, 'dateAsc'|'dateDesc' $sort
  * @method mixed userPerf(array $params = [], array $options = []) lichess-user-perf (GET /lichess/user/perf)
  *   params: string $username, 'ultraBullet'|'bullet'|'blitz'|'rapid'|'classical'|'correspondence'|'chess960'|'crazyhouse'|'antichess'|'atomic'|'horde'|'kingOfTheHill'|'racingKings'|'threeCheck' $perf
  * @method mixed userRatingHistory(array $params = [], array $options = []) lichess-user-rating-history (GET /lichess/user/rating-history)
  *   params: string $username
+ * @method mixed userTournamentsCreated(array $params = [], array $options = []) lichess-user-tournaments-created (GET /lichess/user/tournaments/created)
+ *   params: string $username, int $nb, 'created'|'started'|'finished' $status
+ * @method mixed userTournamentsPlayed(array $params = [], array $options = []) lichess-user-tournaments-played (GET /lichess/user/tournaments/played)
+ *   params: string $username, int $nb, bool $performance
+ * @method mixed usersStatus(array $params = [], array $options = []) lichess-users-status (GET /lichess/users/status)
+ *   params: string $ids, bool $withSignal, bool $withGameIds, bool $withGameMetas
  * @method mixed version(array $params = [], array $options = []) lichess-version (GET /lichess/version)
  */
 abstract class LichessGroup {}
@@ -6740,7 +6795,7 @@ abstract class MotoGpGroup {}
  * @method mixed deck(array $params = [], array $options = []) mtggoldfish-deck (GET /mtggoldfish/deck)
  *   params: string $id, 'paper'|'online'|'arena' $type
  * @method mixed deckSearch(array $params = [], array $options = []) mtggoldfish-deck-search (GET /mtggoldfish/deck-search)
- *   params: string $name, 'standard'|'modern'|'pioneer'|'historic'|'explorer'|'timeless'|'alchemy'|'pauper'|'legacy'|'vintage'|'penny_dreadful'|'premodern'|'duel_commander'|'commander'|'brawl'|'arena_singleton'|'gladiator'|'artisan_historic'|'cascade'|'oathbreaker'|'canadian_highlander'|'old_school'|'no_banned_list_modern'|'frontier'|'tiny_leaders'|'limited'|'block'|'free_form' $format, string $types, string $player, string $date_from, string $date_to, string $card, int $card_quantity, 'maindeck'|'sideboard'|'commander' $card_board, string $card2, int $card2_quantity, 'maindeck'|'sideboard'|'commander' $card2_board, int $page
+ *   params: string $query, string $name, 'standard'|'modern'|'pioneer'|'historic'|'explorer'|'timeless'|'alchemy'|'pauper'|'legacy'|'vintage'|'penny_dreadful'|'premodern'|'duel_commander'|'commander'|'brawl'|'arena_singleton'|'gladiator'|'artisan_historic'|'cascade'|'oathbreaker'|'canadian_highlander'|'old_school'|'no_banned_list_modern'|'frontier'|'tiny_leaders'|'limited'|'block'|'free_form' $format, string $types, string $player, string $date_from, string $date_to, string $card, int $card_quantity, 'maindeck'|'sideboard'|'commander' $card_board, string $card2, int $card2_quantity, 'maindeck'|'sideboard'|'commander' $card2_board, int $page
  * @method mixed filters(array $params = [], array $options = []) mtggoldfish-filters (GET /mtggoldfish/filters)
  * @method mixed metagame(array $params = [], array $options = []) mtggoldfish-metagame (GET /mtggoldfish/metagame)
  *   params: 'standard'|'modern'|'pioneer'|'historic'|'explorer'|'timeless'|'alchemy'|'pauper'|'legacy'|'vintage'|'penny_dreadful'|'premodern'|'duel_commander'|'commander'|'brawl' $format, int $page
@@ -6752,6 +6807,8 @@ abstract class MotoGpGroup {}
  *   params: 'WOE_EOE'|'pioneer'|'modern'|'legacy'|'vintage'|'PAUPER'|'RESERVED_LIST' $index, 'paper'|'online' $type
  * @method mixed priceList(array $params = [], array $options = []) mtggoldfish-price-list (GET /mtggoldfish/price-list)
  *   params: 'standard'|'pioneer'|'modern_one'|'modern_two'|'legacy_one'|'legacy_two'|'special'|'boosters' $list, 'paper'|'online' $type
+ * @method mixed search(array $params = [], array $options = []) mtggoldfish-search (GET /mtggoldfish/search)
+ *   params: string $query, 'cards'|'printings'|'decks'|'tournaments' $mode, 'name'|'set'|'rarity' $sort_by, 'asc'|'desc' $sort_direction, int $page
  * @method mixed set(array $params = [], array $options = []) mtggoldfish-set (GET /mtggoldfish/set)
  *   params: string $set, string $subset
  * @method mixed sets(array $params = [], array $options = []) mtggoldfish-sets (GET /mtggoldfish/sets)
@@ -7044,9 +7101,9 @@ abstract class NdtvGroup {}
  * @method mixed netshortPlots(array $params = [], array $options = []) netshort-plots (GET /netshort/plots)
  *   params: 'en'|'ar'|'cn'|'de'|'es'|'fr'|'hi'|'id'|'it'|'ja'|'ko'|'ms'|'pt'|'th'|'tr'|'vi'|'zh' $language, int $page
  * @method mixed netshortPopularLabels(array $params = [], array $options = []) netshort-popular-labels (GET /netshort/popular-labels)
- *   params: 'en_US'|'ja_JP' $language
+ *   params: 'en_US'|'zh_TW'|'ja_JP'|'ko_KR'|'es_ES'|'th_TH'|'id_ID'|'pt_PT'|'zh_CN'|'it_IT'|'de_DE'|'fr_FR'|'tr_TR'|'ms_MY'|'ar_AE'|'vi_VN'|'hi_IN' $language
  * @method mixed netshortSearch(array $params = [], array $options = []) netshort-search (GET /netshort/search)
- *   params: string $query, int $page, int $page_size, 'en_US'|'ja_JP' $language
+ *   params: string $query, int $page, int $page_size, 'en_US'|'zh_TW'|'ja_JP'|'ko_KR'|'es_ES'|'th_TH'|'id_ID'|'pt_PT'|'zh_CN'|'it_IT'|'de_DE'|'fr_FR'|'tr_TR'|'ms_MY'|'ar_AE'|'vi_VN'|'hi_IN' $language
  * @method mixed netshortTitle(array $params = [], array $options = []) netshort-title (GET /netshort/title)
  *   params: string $title_id, string $slug
  * @method mixed netshortToplist(array $params = [], array $options = []) netshort-toplist (GET /netshort/toplist)
@@ -9586,7 +9643,7 @@ abstract class TheSydneyMorningHeraldGroup {}
  *   params: string $q
  * @method mixed filters(array $params = [], array $options = []) snkrdunk-filters (GET /snkrdunk/filters)
  * @method mixed market(array $params = [], array $options = []) snkrdunk-market (GET /snkrdunk/market)
- *   params: 'sneakers'|'streetwear' $department, 'hottest'|'underRetail'|'newDrop'|'priceDown'|'releaseCalendar'|'all' $type, 'USD'|'JPY'|'SGD'|'AUD'|'NZD'|'HKD'|'KRW'|'THB'|'CAD' $currency, string $country, int $page
+ *   params: 'sneakers'|'streetwear'|'trading-cards' $department, 'hottest'|'underRetail'|'newDrop'|'priceDown'|'releaseCalendar'|'all' $type, 'USD'|'JPY'|'SGD'|'AUD'|'NZD'|'HKD'|'KRW'|'THB'|'CAD' $currency, string $country, int $page
  * @method mixed product(array $params = [], array $options = []) snkrdunk-product (GET /snkrdunk/product)
  *   params: string $code
  * @method mixed productListings(array $params = [], array $options = []) snkrdunk-product-listings (GET /snkrdunk/product/listings)
@@ -11354,6 +11411,10 @@ abstract class TwitchGroup {}
 abstract class UberEatsGroup {}
 
 /**
+ * @method mixed athletes(array $params = [], array $options = []) ufc-athletes (GET /ufc/athletes)
+ *   params: int $page, string $search
+ * @method mixed athlete(array $params = [], array $options = []) ufc-athlete (GET /ufc/athletes/{slug})
+ *   params: string $slug, int $page
  * @method mixed events(array $params = [], array $options = []) ufc-events (GET /ufc/events)
  *   params: int $page
  * @method mixed event(array $params = [], array $options = []) ufc-event (GET /ufc/events/{event})
