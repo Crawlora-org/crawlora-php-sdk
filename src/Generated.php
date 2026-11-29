@@ -6304,6 +6304,8 @@ abstract class MashableGroup {}
  *   params: string $zipCode, string $searchText, int $maxDistance, string $allSeasonId, string $sportSeasonId, bool $searchByState, string $searchCity, bool $includeDeleted, bool $historicalOnly, bool $publishedOnly, int $startFrom
  * @method mixed maxprepsScoreboard(array $params = [], array $options = []) maxpreps-scoreboard (GET /maxpreps/scoreboard)
  *   params: 'National'|'State'|'Section'|'StateDivision'|'Association'|'League'|'DMA' $context, string $id, string $genderSport, 'Varsity'|'JV'|'Freshman' $level, bool $excludeTbaDate, int $nationalTeamCount
+ * @method mixed maxprepsSeasonBrackets(array $params = [], array $options = []) maxpreps-season-brackets (GET /maxpreps/season-brackets)
+ *   params: 'AL'|'AK'|'AZ'|'AR'|'CA'|'CO'|'CT'|'DE'|'FL'|'GA'|'HI'|'ID'|'IL'|'IN'|'IA'|'KS'|'KY'|'LA'|'ME'|'MD'|'MA'|'MI'|'MN'|'MS'|'MO'|'MT'|'NE'|'NV'|'NH'|'NJ'|'NM'|'NY'|'NC'|'ND'|'OH'|'OK'|'OR'|'PA'|'RI'|'SC'|'SD'|'TN'|'TX'|'UT'|'VT'|'VA'|'WA'|'DC'|'WV'|'WI'|'WY'|'NN'|'PS' $stateCode, string $sportSeasonId
  * @method mixed maxprepsSeasonNavigation(array $params = [], array $options = []) maxpreps-season-navigation (GET /maxpreps/season-navigation)
  *   params: string $allSeasonId, string $season
  * @method mixed maxprepsSports(array $params = [], array $options = []) maxpreps-sports (GET /maxpreps/sports)
@@ -6319,6 +6321,10 @@ abstract class MashableGroup {}
  * @method mixed maxprepsTeamRosterSummary(array $params = [], array $options = []) maxpreps-team-roster-summary (GET /maxpreps/team-roster-summary)
  *   params: string $teamId, string $sportSeasonId
  * @method mixed maxprepsTeamSchedule(array $params = [], array $options = []) maxpreps-team-schedule (GET /maxpreps/team-schedule)
+ *   params: string $teamId, string $sportSeasonId
+ * @method mixed maxprepsTeamSeasonGameStats(array $params = [], array $options = []) maxpreps-team-season-game-stats (GET /maxpreps/team-season-game-stats)
+ *   params: string $teamId, string $sportSeasonId
+ * @method mixed maxprepsTeamSeasonStats(array $params = [], array $options = []) maxpreps-team-season-stats (GET /maxpreps/team-season-stats)
  *   params: string $teamId, string $sportSeasonId
  * @method mixed maxprepsTeamStatLeaders(array $params = [], array $options = []) maxpreps-team-stat-leaders (GET /maxpreps/team-stat-leaders)
  *   params: string $teamId, string $sportSeasonId
