@@ -3009,6 +3009,32 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'allrecipes-author' => [
+            'id' => 'allrecipes-author',
+            'method' => 'GET',
+            'path' => '/allrecipes/author',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'allrecipes-categories' => [
             'id' => 'allrecipes-categories',
             'method' => 'GET',
@@ -3073,17 +3099,53 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'allrecipes-search' => [
-            'id' => 'allrecipes-search',
+        'allrecipes-reviews' => [
+            'id' => 'allrecipes-reviews',
             'method' => 'GET',
-            'path' => '/allrecipes/search',
+            'path' => '/allrecipes/reviews',
             'pathParams' => [],
             'queryParams' => [
                 [
-                    'name' => 'q',
+                    'name' => 'doc_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'url',
                     'in' => 'query',
                     'type' => 'string',
-                    'required' => true,
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newest',
+                        'oldest',
+                        'most_helpful',
+                        'most_positive',
+                        'least_positive',
+                    ],
+                ],
+                [
+                    'name' => 'stars',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'with_photo',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
             ],
             'formParams' => [],
@@ -3098,6 +3160,42 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'allrecipes-search' => [
+            'id' => 'allrecipes-search',
+            'method' => 'GET',
+            'path' => '/allrecipes/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'allrecipes-taxonomy' => [
             'id' => 'allrecipes-taxonomy',
@@ -49668,6 +49766,78 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'discord-app-collections' => [
+            'id' => 'discord-app-collections',
+            'method' => 'GET',
+            'path' => '/discord/app-collections',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'surface',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                    ],
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'id',
+                        'da',
+                        'de',
+                        'en-GB',
+                        'en-US',
+                        'es-ES',
+                        'es-419',
+                        'fr',
+                        'hr',
+                        'it',
+                        'lt',
+                        'hu',
+                        'nl',
+                        'no',
+                        'pl',
+                        'pt-BR',
+                        'ro',
+                        'fi',
+                        'sv-SE',
+                        'vi',
+                        'tr',
+                        'cs',
+                        'el',
+                        'bg',
+                        'ru',
+                        'uk',
+                        'hi',
+                        'th',
+                        'zh-CN',
+                        'ja',
+                        'zh-TW',
+                        'ko',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'discord-app-rpc' => [
             'id' => 'discord-app-rpc',
             'method' => 'GET',
@@ -49921,6 +50091,54 @@ final class Operations
                 'ApiKeyAuth',
             ],
             'paginatable' => true,
+        ],
+        'discord-template' => [
+            'id' => 'discord-template',
+            'method' => 'GET',
+            'path' => '/discord/template',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'code',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'discord-widget' => [
+            'id' => 'discord-widget',
+            'method' => 'GET',
+            'path' => '/discord/widget',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'guild_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
         ],
         'dollartree-blog-article' => [
             'id' => 'dollartree-blog-article',
@@ -86489,6 +86707,12 @@ final class Operations
             'pathParams' => [],
             'queryParams' => [
                 [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                ],
+                [
                     'name' => 'page',
                     'in' => 'query',
                     'type' => 'integer',
@@ -86548,6 +86772,12 @@ final class Operations
                     'name' => 'gameMode',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'arena',
+                        'battlegrounds',
+                        'duels',
+                        'mercenaries',
+                    ],
                 ],
                 [
                     'name' => 'collectible',
@@ -86568,35 +86798,22 @@ final class Operations
                     'name' => 'filterLocale',
                     'in' => 'query',
                     'type' => 'string',
-                ],
-                [
-                    'name' => 'deckcode',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'cardSetId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'spellSchoolId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'rarityId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'cardTypeId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
+                    'enum' => [
+                        'de-de',
+                        'en-gb',
+                        'en-us',
+                        'es-es',
+                        'es-mx',
+                        'fr-fr',
+                        'it-it',
+                        'ja-jp',
+                        'ko-kr',
+                        'pl-pl',
+                        'pt-br',
+                        'ru-ru',
+                        'th-th',
+                        'zh-tw',
+                    ],
                 ],
                 [
                     'name' => 'manaCost',
@@ -86612,12 +86829,6 @@ final class Operations
                 ],
                 [
                     'name' => 'health',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'armor',
                     'in' => 'query',
                     'collectionFormat' => 'csv',
                     'type' => 'array',
@@ -86649,11 +86860,6 @@ final class Operations
                     'type' => 'string',
                 ],
                 [
-                    'name' => 'deckFormat',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
                     'name' => 'tier',
                     'in' => 'query',
                     'collectionFormat' => 'csv',
@@ -86672,25 +86878,25 @@ final class Operations
                     'name' => 'mercenaryRole',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'caster',
+                        'fighter',
+                        'tank',
+                    ],
                 ],
                 [
                     'name' => 'mercenaryFaction',
                     'in' => 'query',
                     'type' => 'string',
-                ],
-                [
-                    'name' => 'viewMode',
-                    'in' => 'query',
-                    'type' => 'string',
                     'enum' => [
-                        'grid',
-                        'table',
+                        'alliance',
+                        'horde',
+                        'empire',
+                        'explorer',
+                        'legion',
+                        'pirate',
+                        'scourge',
                     ],
-                ],
-                [
-                    'name' => 'cardBackCategory',
-                    'in' => 'query',
-                    'type' => 'string',
                 ],
                 [
                     'name' => 'spellSchool',
@@ -86701,16 +86907,23 @@ final class Operations
                     'name' => 'faction',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'grimy_goons',
+                        'jade_lotus',
+                        'kabal',
+                        'zerg',
+                        'terran',
+                        'protoss',
+                    ],
                 ],
                 [
                     'name' => 'bgGameMode',
                     'in' => 'query',
                     'type' => 'string',
-                ],
-                [
-                    'name' => 'zilliaxMod',
-                    'in' => 'query',
-                    'type' => 'boolean',
+                    'enum' => [
+                        'solos',
+                        'duos',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -105485,6 +105698,50 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'limitless-card-page' => [
+            'id' => 'limitless-card-page',
+            'method' => 'GET',
+            'path' => '/limitless/card/page',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'number',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'source',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'global',
+                        'japan',
+                    ],
+                ],
+                [
+                    'name' => 'all_formats',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'limitless-cards' => [
             'id' => 'limitless-cards',
             'method' => 'GET',
@@ -105587,6 +105844,66 @@ final class Operations
                     'name' => 'format',
                     'in' => 'query',
                     'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-deck-cards' => [
+            'id' => 'limitless-deck-cards',
+            'method' => 'GET',
+            'path' => '/limitless/deck/cards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'variant',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'de',
+                        'fr',
+                        'it',
+                        'es',
+                        'la',
+                        'pt',
+                    ],
+                ],
+                [
+                    'name' => 'mode',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'regular',
+                        'bling',
+                        'cheapest',
+                        'chaos',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -106100,6 +106417,30 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'limitless-online-organizer' => [
+            'id' => 'limitless-online-organizer',
+            'method' => 'GET',
+            'path' => '/limitless/online/organizer',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'limitless-online-pairings' => [
             'id' => 'limitless-online-pairings',
             'method' => 'GET',
@@ -106123,6 +106464,111 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'limitless-online-schedule' => [
+            'id' => 'limitless-online-schedule',
+            'method' => 'GET',
+            'path' => '/limitless/online/schedule',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'upcoming',
+                        'ongoing',
+                        'completed',
+                    ],
+                ],
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'PTCG',
+                        'VGC',
+                        'OP',
+                        'DCG',
+                        'FW',
+                        'DBS',
+                        'BSS',
+                        'GUNDAM',
+                        'LORCANA',
+                        'SWU',
+                        'RB',
+                        'POCKET',
+                        'PGO',
+                        'other',
+                    ],
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'PTCGL',
+                        'PTCGO',
+                        'SIM',
+                        'CAM',
+                        'SWITCH',
+                        'PB',
+                        'TTS',
+                    ],
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'online',
+                        'irl',
+                        '3v3',
+                        'featured',
+                        'special',
+                        'multideck',
+                    ],
+                ],
+                [
+                    'name' => 'time',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '25',
+                        '50',
+                        '100',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'limitless-online-standings' => [
             'id' => 'limitless-online-standings',
@@ -106557,6 +107003,71 @@ final class Operations
                         'masters',
                         'seniors',
                         'juniors',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-tournament-cards' => [
+            'id' => 'limitless-tournament-cards',
+            'method' => 'GET',
+            'path' => '/limitless/tournament/cards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'masters',
+                        'seniors',
+                        'juniors',
+                    ],
+                ],
+                [
+                    'name' => 'deck',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'de',
+                        'fr',
+                        'it',
+                        'es',
+                        'la',
+                        'pt',
+                    ],
+                ],
+                [
+                    'name' => 'mode',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'regular',
+                        'bling',
+                        'cheapest',
+                        'chaos',
                     ],
                 ],
             ],
@@ -183584,7 +184095,24 @@ final class Operations
                     'name' => 'destination_id',
                     'in' => 'query',
                     'type' => 'integer',
-                    'required' => true,
+                ],
+                [
+                    'name' => 'city',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'ordering',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'starts',
+                        '-starts',
+                        'ends',
+                        '-ends',
+                        'title',
+                        '-title',
+                    ],
                 ],
                 [
                     'name' => 'starts',
@@ -183690,6 +184218,11 @@ final class Operations
                     'in' => 'query',
                     'type' => 'integer',
                 ],
+                [
+                    'name' => 'ends',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -183721,10 +184254,83 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'spothero-event-details' => [
+            'id' => 'spothero-event-details',
+            'method' => 'GET',
+            'path' => '/spothero/events/{id}/details',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-facilities-lookup' => [
+            'id' => 'spothero-facilities-lookup',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'spothero-facility' => [
             'id' => 'spothero-facility',
             'method' => 'GET',
             'path' => '/spothero/facilities/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-facility-details' => [
+            'id' => 'spothero-facility-details',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/{id}/details',
             'pathParams' => [
                 'id',
             ],
@@ -183764,6 +184370,32 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'spothero-facility-reviews' => [
+            'id' => 'spothero-facility-reviews',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/{id}/reviews',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'spothero-facility-transient' => [
             'id' => 'spothero-facility-transient',
@@ -183874,6 +184506,83 @@ final class Operations
                     'type' => 'string',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-performers' => [
+            'id' => 'spothero-performers',
+            'method' => 'GET',
+            'path' => '/spothero/performers',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'spothero-performers-search' => [
+            'id' => 'spothero-performers-search',
+            'method' => 'GET',
+            'path' => '/spothero/performers/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-performer' => [
+            'id' => 'spothero-performer',
+            'method' => 'GET',
+            'path' => '/spothero/performers/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -207779,6 +208488,60 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'webtoon-search-suggest' => [
+            'id' => 'webtoon-search-suggest',
+            'method' => 'GET',
+            'path' => '/webtoon/search-suggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
+                    ],
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'display',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
         'webtoon-series' => [
             'id' => 'webtoon-series',
             'method' => 'GET',
@@ -207803,6 +208566,15 @@ final class Operations
                     'enum' => [
                         'originals',
                         'canvas',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newest',
+                        'oldest',
                     ],
                 ],
             ],
@@ -218063,9 +218835,11 @@ final class Operations
             'store' => 'allbirds-store',
         ],
         'allRecipes' => [
+            'allrecipesAuthor' => 'allrecipes-author',
             'allrecipesCategories' => 'allrecipes-categories',
             'allrecipesCuisines' => 'allrecipes-cuisines',
             'allrecipesRecipe' => 'allrecipes-recipe',
+            'allrecipesReviews' => 'allrecipes-reviews',
             'allrecipesSearch' => 'allrecipes-search',
             'allrecipesTaxonomy' => 'allrecipes-taxonomy',
         ],
@@ -219329,12 +220103,15 @@ final class Operations
         'discord' => [
             'app' => 'discord-app',
             'appCategories' => 'discord-app-categories',
+            'appCollections' => 'discord-app-collections',
             'appRpc' => 'discord-app-rpc',
             'appSimilar' => 'discord-app-similar',
             'apps' => 'discord-apps',
             'invite' => 'discord-invite',
             'server' => 'discord-server',
             'servers' => 'discord-servers',
+            'template' => 'discord-template',
+            'widget' => 'discord-widget',
         ],
         'dollarTree' => [
             'dollartreeBlogArticle' => 'dollartree-blog-article',
@@ -221122,8 +221899,10 @@ final class Operations
         ],
         'limitlessTcg' => [
             'limitlessCard' => 'limitless-card',
+            'limitlessCardPage' => 'limitless-card-page',
             'limitlessCards' => 'limitless-cards',
             'limitlessDeck' => 'limitless-deck',
+            'limitlessDeckCards' => 'limitless-deck-cards',
             'limitlessDecklist' => 'limitless-decklist',
             'limitlessDecklists' => 'limitless-decklists',
             'limitlessDecks' => 'limitless-decks',
@@ -221133,7 +221912,9 @@ final class Operations
             'limitlessOnepieceCards' => 'limitless-onepiece-cards',
             'limitlessOnlineMetagame' => 'limitless-online-metagame',
             'limitlessOnlineMetagameFilters' => 'limitless-online-metagame-filters',
+            'limitlessOnlineOrganizer' => 'limitless-online-organizer',
             'limitlessOnlinePairings' => 'limitless-online-pairings',
+            'limitlessOnlineSchedule' => 'limitless-online-schedule',
             'limitlessOnlineStandings' => 'limitless-online-standings',
             'limitlessOnlineTournament' => 'limitless-online-tournament',
             'limitlessOnlineTournaments' => 'limitless-online-tournaments',
@@ -221142,6 +221923,7 @@ final class Operations
             'limitlessPocketCard' => 'limitless-pocket-card',
             'limitlessPocketCards' => 'limitless-pocket-cards',
             'limitlessTournament' => 'limitless-tournament',
+            'limitlessTournamentCards' => 'limitless-tournament-cards',
             'limitlessTournamentStatistics' => 'limitless-tournament-statistics',
             'limitlessTournaments' => 'limitless-tournaments',
             'limitlessTournamentsJapan' => 'limitless-tournaments-japan',
@@ -223429,10 +224211,17 @@ final class Operations
             'spotheroEventsNearby' => 'spothero-events-nearby',
             'spotheroEventsSearch' => 'spothero-events-search',
             'spotheroEvent' => 'spothero-event',
+            'spotheroEventDetails' => 'spothero-event-details',
+            'spotheroFacilitiesLookup' => 'spothero-facilities-lookup',
             'spotheroFacility' => 'spothero-facility',
+            'spotheroFacilityDetails' => 'spothero-facility-details',
             'spotheroFacilityMonthly' => 'spothero-facility-monthly',
+            'spotheroFacilityReviews' => 'spothero-facility-reviews',
             'spotheroFacilityTransient' => 'spothero-facility-transient',
             'spotheroMonthlySearch' => 'spothero-monthly-search',
+            'spotheroPerformers' => 'spothero-performers',
+            'spotheroPerformersSearch' => 'spothero-performers-search',
+            'spotheroPerformer' => 'spothero-performer',
             'spotheroSearchParams' => 'spothero-search-params',
             'spotheroTransientSearch' => 'spothero-transient-search',
         ],
@@ -224303,6 +225092,7 @@ final class Operations
             'originals' => 'webtoon-originals',
             'rankings' => 'webtoon-rankings',
             'search' => 'webtoon-search',
+            'searchSuggest' => 'webtoon-search-suggest',
             'series' => 'webtoon-series',
         ],
         'wendys' => [
@@ -224680,7 +225470,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5572;
+    public const OPERATION_COUNT = 5590;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -224776,9 +225566,11 @@ final class Operations
         'allbirds-sitemap-urls',
         'allbirds-sitemaps',
         'allbirds-store',
+        'allrecipes-author',
         'allrecipes-categories',
         'allrecipes-cuisines',
         'allrecipes-recipe',
+        'allrecipes-reviews',
         'allrecipes-search',
         'allrecipes-taxonomy',
         'alt-asset',
@@ -225811,12 +226603,15 @@ final class Operations
         'discogs-search',
         'discord-app',
         'discord-app-categories',
+        'discord-app-collections',
         'discord-app-rpc',
         'discord-app-similar',
         'discord-apps',
         'discord-invite',
         'discord-server',
         'discord-servers',
+        'discord-template',
+        'discord-widget',
         'dollartree-blog-article',
         'dollartree-categories',
         'dollartree-price',
@@ -227306,8 +228101,10 @@ final class Operations
         'lichess-users-status',
         'lichess-version',
         'limitless-card',
+        'limitless-card-page',
         'limitless-cards',
         'limitless-deck',
+        'limitless-deck-cards',
         'limitless-decklist',
         'limitless-decklists',
         'limitless-decks',
@@ -227317,7 +228114,9 @@ final class Operations
         'limitless-onepiece-cards',
         'limitless-online-metagame',
         'limitless-online-metagame-filters',
+        'limitless-online-organizer',
         'limitless-online-pairings',
+        'limitless-online-schedule',
         'limitless-online-standings',
         'limitless-online-tournament',
         'limitless-online-tournaments',
@@ -227326,6 +228125,7 @@ final class Operations
         'limitless-pocket-card',
         'limitless-pocket-cards',
         'limitless-tournament',
+        'limitless-tournament-cards',
         'limitless-tournament-statistics',
         'limitless-tournaments',
         'limitless-tournaments-japan',
@@ -229255,10 +230055,17 @@ final class Operations
         'spothero-events-nearby',
         'spothero-events-search',
         'spothero-event',
+        'spothero-event-details',
+        'spothero-facilities-lookup',
         'spothero-facility',
+        'spothero-facility-details',
         'spothero-facility-monthly',
+        'spothero-facility-reviews',
         'spothero-facility-transient',
         'spothero-monthly-search',
+        'spothero-performers',
+        'spothero-performers-search',
+        'spothero-performer',
         'spothero-search-params',
         'spothero-transient-search',
         'spotify-podcasts-categories',
@@ -229954,6 +230761,7 @@ final class Operations
         'webtoon-originals',
         'webtoon-rankings',
         'webtoon-search',
+        'webtoon-search-suggest',
         'webtoon-series',
         'wendys-categories',
         'wendys-directory',
@@ -230358,9 +231166,11 @@ final class OperationId
     public const ALI_EXPRESS_ALIEXPRESS_SEARCH_FILTERS = 'aliexpress-search-filters';
     public const ALI_EXPRESS_ALIEXPRESS_SUGGEST = 'aliexpress-suggest';
     public const ALI_EXPRESS_ALIEXPRESS_TRENDING_SEARCHES = 'aliexpress-trending-searches';
+    public const ALL_RECIPES_ALLRECIPES_AUTHOR = 'allrecipes-author';
     public const ALL_RECIPES_ALLRECIPES_CATEGORIES = 'allrecipes-categories';
     public const ALL_RECIPES_ALLRECIPES_CUISINES = 'allrecipes-cuisines';
     public const ALL_RECIPES_ALLRECIPES_RECIPE = 'allrecipes-recipe';
+    public const ALL_RECIPES_ALLRECIPES_REVIEWS = 'allrecipes-reviews';
     public const ALL_RECIPES_ALLRECIPES_SEARCH = 'allrecipes-search';
     public const ALL_RECIPES_ALLRECIPES_TAXONOMY = 'allrecipes-taxonomy';
     public const ALLBIRDS_COLLECTION_PRODUCTS = 'allbirds-collection-products';
@@ -231390,12 +232200,15 @@ final class OperationId
     public const DISCOGS_SEARCH = 'discogs-search';
     public const DISCORD_APP = 'discord-app';
     public const DISCORD_APP_CATEGORIES = 'discord-app-categories';
+    public const DISCORD_APP_COLLECTIONS = 'discord-app-collections';
     public const DISCORD_APP_RPC = 'discord-app-rpc';
     public const DISCORD_APP_SIMILAR = 'discord-app-similar';
     public const DISCORD_APPS = 'discord-apps';
     public const DISCORD_INVITE = 'discord-invite';
     public const DISCORD_SERVER = 'discord-server';
     public const DISCORD_SERVERS = 'discord-servers';
+    public const DISCORD_TEMPLATE = 'discord-template';
+    public const DISCORD_WIDGET = 'discord-widget';
     public const DOLLAR_TREE_DOLLARTREE_BLOG_ARTICLE = 'dollartree-blog-article';
     public const DOLLAR_TREE_DOLLARTREE_CATEGORIES = 'dollartree-categories';
     public const DOLLAR_TREE_DOLLARTREE_KEYWORD_TYPEAHEAD = 'dollartree-keyword-typeahead';
@@ -232863,8 +233676,10 @@ final class OperationId
     public const LICHESS_USERS_STATUS = 'lichess-users-status';
     public const LICHESS_VERSION = 'lichess-version';
     public const LIMITLESS_TCG_LIMITLESS_CARD = 'limitless-card';
+    public const LIMITLESS_TCG_LIMITLESS_CARD_PAGE = 'limitless-card-page';
     public const LIMITLESS_TCG_LIMITLESS_CARDS = 'limitless-cards';
     public const LIMITLESS_TCG_LIMITLESS_DECK = 'limitless-deck';
+    public const LIMITLESS_TCG_LIMITLESS_DECK_CARDS = 'limitless-deck-cards';
     public const LIMITLESS_TCG_LIMITLESS_DECKLIST = 'limitless-decklist';
     public const LIMITLESS_TCG_LIMITLESS_DECKLISTS = 'limitless-decklists';
     public const LIMITLESS_TCG_LIMITLESS_DECKS = 'limitless-decks';
@@ -232874,7 +233689,9 @@ final class OperationId
     public const LIMITLESS_TCG_LIMITLESS_ONEPIECE_CARDS = 'limitless-onepiece-cards';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME = 'limitless-online-metagame';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME_FILTERS = 'limitless-online-metagame-filters';
+    public const LIMITLESS_TCG_LIMITLESS_ONLINE_ORGANIZER = 'limitless-online-organizer';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_PAIRINGS = 'limitless-online-pairings';
+    public const LIMITLESS_TCG_LIMITLESS_ONLINE_SCHEDULE = 'limitless-online-schedule';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_STANDINGS = 'limitless-online-standings';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENT = 'limitless-online-tournament';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENTS = 'limitless-online-tournaments';
@@ -232883,6 +233700,7 @@ final class OperationId
     public const LIMITLESS_TCG_LIMITLESS_POCKET_CARD = 'limitless-pocket-card';
     public const LIMITLESS_TCG_LIMITLESS_POCKET_CARDS = 'limitless-pocket-cards';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT = 'limitless-tournament';
+    public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT_CARDS = 'limitless-tournament-cards';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT_STATISTICS = 'limitless-tournament-statistics';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENTS = 'limitless-tournaments';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENTS_JAPAN = 'limitless-tournaments-japan';
@@ -234829,13 +235647,20 @@ final class OperationId
     public const SPOT_HERO_SPOTHERO_DESTINATION_RATES = 'spothero-destination-rates';
     public const SPOT_HERO_SPOTHERO_DESTINATIONS = 'spothero-destinations';
     public const SPOT_HERO_SPOTHERO_EVENT = 'spothero-event';
+    public const SPOT_HERO_SPOTHERO_EVENT_DETAILS = 'spothero-event-details';
     public const SPOT_HERO_SPOTHERO_EVENTS = 'spothero-events';
     public const SPOT_HERO_SPOTHERO_EVENTS_NEARBY = 'spothero-events-nearby';
     public const SPOT_HERO_SPOTHERO_EVENTS_SEARCH = 'spothero-events-search';
+    public const SPOT_HERO_SPOTHERO_FACILITIES_LOOKUP = 'spothero-facilities-lookup';
     public const SPOT_HERO_SPOTHERO_FACILITY = 'spothero-facility';
+    public const SPOT_HERO_SPOTHERO_FACILITY_DETAILS = 'spothero-facility-details';
     public const SPOT_HERO_SPOTHERO_FACILITY_MONTHLY = 'spothero-facility-monthly';
+    public const SPOT_HERO_SPOTHERO_FACILITY_REVIEWS = 'spothero-facility-reviews';
     public const SPOT_HERO_SPOTHERO_FACILITY_TRANSIENT = 'spothero-facility-transient';
     public const SPOT_HERO_SPOTHERO_MONTHLY_SEARCH = 'spothero-monthly-search';
+    public const SPOT_HERO_SPOTHERO_PERFORMER = 'spothero-performer';
+    public const SPOT_HERO_SPOTHERO_PERFORMERS = 'spothero-performers';
+    public const SPOT_HERO_SPOTHERO_PERFORMERS_SEARCH = 'spothero-performers-search';
     public const SPOT_HERO_SPOTHERO_SEARCH_PARAMS = 'spothero-search-params';
     public const SPOT_HERO_SPOTHERO_TRANSIENT_SEARCH = 'spothero-transient-search';
     public const SPOTIFY_ALBUM = 'spotify-album';
@@ -235571,6 +236396,7 @@ final class OperationId
     public const WEBTOON_ORIGINALS = 'webtoon-originals';
     public const WEBTOON_RANKINGS = 'webtoon-rankings';
     public const WEBTOON_SEARCH = 'webtoon-search';
+    public const WEBTOON_SEARCH_SUGGEST = 'webtoon-search-suggest';
     public const WEBTOON_SERIES = 'webtoon-series';
     public const WENDYS_CATEGORIES = 'wendys-categories';
     public const WENDYS_DIRECTORY = 'wendys-directory';

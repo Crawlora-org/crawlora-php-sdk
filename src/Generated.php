@@ -228,12 +228,16 @@ abstract class AlJazeeraGroup {}
 abstract class AllbirdsGroup {}
 
 /**
+ * @method mixed allrecipesAuthor(array $params = [], array $options = []) allrecipes-author (GET /allrecipes/author)
+ *   params: string $url
  * @method mixed allrecipesCategories(array $params = [], array $options = []) allrecipes-categories (GET /allrecipes/categories)
  * @method mixed allrecipesCuisines(array $params = [], array $options = []) allrecipes-cuisines (GET /allrecipes/cuisines)
  * @method mixed allrecipesRecipe(array $params = [], array $options = []) allrecipes-recipe (GET /allrecipes/recipe)
  *   params: string $url
+ * @method mixed allrecipesReviews(array $params = [], array $options = []) allrecipes-reviews (GET /allrecipes/reviews)
+ *   params: int $doc_id, string $url, 'newest'|'oldest'|'most_helpful'|'most_positive'|'least_positive' $sort, string $stars, bool $with_photo, int $limit, string $cursor
  * @method mixed allrecipesSearch(array $params = [], array $options = []) allrecipes-search (GET /allrecipes/search)
- *   params: string $q
+ *   params: string $q, int $offset
  * @method mixed allrecipesTaxonomy(array $params = [], array $options = []) allrecipes-taxonomy (GET /allrecipes/taxonomy)
  *   params: string $url
  */
@@ -2611,6 +2615,8 @@ abstract class DiscogsGroup {}
  *   params: string $app_id, bool $with_localizations
  * @method mixed appCategories(array $params = [], array $options = []) discord-app-categories (GET /discord/app-categories)
  *   params: 'id'|'da'|'de'|'en-GB'|'en-US'|'es-ES'|'es-419'|'fr'|'hr'|'it'|'lt'|'hu'|'nl'|'no'|'pl'|'pt-BR'|'ro'|'fi'|'sv-SE'|'vi'|'tr'|'cs'|'el'|'bg'|'ru'|'uk'|'hi'|'th'|'zh-CN'|'ja'|'zh-TW'|'ko' $locale
+ * @method mixed appCollections(array $params = [], array $options = []) discord-app-collections (GET /discord/app-collections)
+ *   params: '1'|'2'|'3' $surface, int $platform, 'id'|'da'|'de'|'en-GB'|'en-US'|'es-ES'|'es-419'|'fr'|'hr'|'it'|'lt'|'hu'|'nl'|'no'|'pl'|'pt-BR'|'ro'|'fi'|'sv-SE'|'vi'|'tr'|'cs'|'el'|'bg'|'ru'|'uk'|'hi'|'th'|'zh-CN'|'ja'|'zh-TW'|'ko' $locale
  * @method mixed appRpc(array $params = [], array $options = []) discord-app-rpc (GET /discord/app-rpc)
  *   params: string $app_id
  * @method mixed appSimilar(array $params = [], array $options = []) discord-app-similar (GET /discord/app-similar)
@@ -2623,6 +2629,10 @@ abstract class DiscogsGroup {}
  *   params: string $guild_id
  * @method mixed servers(array $params = [], array $options = []) discord-servers (GET /discord/servers)
  *   params: 'all'|'gaming'|'music'|'education'|'science_tech'|'entertainment' $category, string $query, int $offset
+ * @method mixed template(array $params = [], array $options = []) discord-template (GET /discord/template)
+ *   params: string $code
+ * @method mixed widget(array $params = [], array $options = []) discord-widget (GET /discord/widget)
+ *   params: string $guild_id
  */
 abstract class DiscordGroup {}
 
@@ -4728,7 +4738,7 @@ abstract class HealthgradesGroup {}
  * @method mixed card(array $params = [], array $options = []) hearthstone-card (GET /hearthstone/card)
  *   params: string $id
  * @method mixed cards(array $params = [], array $options = []) hearthstone-cards (GET /hearthstone/cards)
- *   params: int $page, int $pageSize, 'de_DE'|'en_GB'|'en_US'|'es_ES'|'es_MX'|'fr_FR'|'it_IT'|'ja_JP'|'ko_KR'|'pl_PL'|'pt_BR'|'ru_RU'|'th_TH'|'zh_TW'|'zh_CN' $locale, string $class, string $set, string $sort, 'asc'|'desc' $order, string $gameMode, array<'0'|'1'> $collectible, string $textFilter, string $filterLocale, string $deckcode, array<int> $cardSetId, array<int> $spellSchoolId, array<int> $rarityId, array<int> $cardTypeId, array<string> $manaCost, array<string> $attack, array<string> $health, array<string> $armor, string $rarity, array<string> $type, string $bgCardType, string $keyword, string $minionType, string $deckFormat, array<'1'|'2'|'3'|'4'|'5'|'6'|'7'> $tier, string $mercenaryRole, string $mercenaryFaction, 'grid'|'table' $viewMode, string $cardBackCategory, string $spellSchool, string $faction, string $bgGameMode, bool $zilliaxMod
+ *   params: array<string> $ids, int $page, int $pageSize, 'de_DE'|'en_GB'|'en_US'|'es_ES'|'es_MX'|'fr_FR'|'it_IT'|'ja_JP'|'ko_KR'|'pl_PL'|'pt_BR'|'ru_RU'|'th_TH'|'zh_TW'|'zh_CN' $locale, string $class, string $set, string $sort, 'asc'|'desc' $order, 'arena'|'battlegrounds'|'duels'|'mercenaries' $gameMode, array<'0'|'1'> $collectible, string $textFilter, 'de-de'|'en-gb'|'en-us'|'es-es'|'es-mx'|'fr-fr'|'it-it'|'ja-jp'|'ko-kr'|'pl-pl'|'pt-br'|'ru-ru'|'th-th'|'zh-tw' $filterLocale, array<string> $manaCost, array<string> $attack, array<string> $health, string $rarity, array<string> $type, string $bgCardType, string $keyword, string $minionType, array<'1'|'2'|'3'|'4'|'5'|'6'|'7'> $tier, 'caster'|'fighter'|'tank' $mercenaryRole, 'alliance'|'horde'|'empire'|'explorer'|'legion'|'pirate'|'scourge' $mercenaryFaction, string $spellSchool, 'grimy_goons'|'jade_lotus'|'kabal'|'zerg'|'terran'|'protoss' $faction, 'solos'|'duos' $bgGameMode
  * @method mixed deck(array $params = [], array $options = []) hearthstone-deck (GET /hearthstone/deck)
  *   params: string $code, array<string> $ids, 'wild'|'standard' $format, string $hero, string $sideboardCards, 'de_DE'|'en_GB'|'en_US'|'es_ES'|'es_MX'|'fr_FR'|'it_IT'|'ja_JP'|'ko_KR'|'pl_PL'|'pt_BR'|'ru_RU'|'th_TH'|'zh_TW' $locale
  * @method mixed filters(array $params = [], array $options = []) hearthstone-filters (GET /hearthstone/filters)
@@ -5929,10 +5939,14 @@ abstract class LichessGroup {}
 /**
  * @method mixed limitlessCard(array $params = [], array $options = []) limitless-card (GET /limitless/card)
  *   params: string $set, string $number, 'en'|'de'|'fr'|'it'|'es'|'la'|'pt'|'jp'|'jp-en' $lang
+ * @method mixed limitlessCardPage(array $params = [], array $options = []) limitless-card-page (GET /limitless/card/page)
+ *   params: string $set, string $number, 'global'|'japan' $source, bool $all_formats
  * @method mixed limitlessCards(array $params = [], array $options = []) limitless-cards (GET /limitless/cards)
  *   params: string $q, 'en'|'de'|'fr'|'it'|'es'|'la'|'pt'|'jp'|'jp-en'|'all' $lang, 'prints'|'cards'|'text' $unique, 'set'|'name'|'type'|'usd'|'eur'|'pokedex'|'rarity' $sort, int $page, '25'|'50'|'100' $per_page
  * @method mixed limitlessDeck(array $params = [], array $options = []) limitless-deck (GET /limitless/deck)
  *   params: string $id, string $variant, string $format
+ * @method mixed limitlessDeckCards(array $params = [], array $options = []) limitless-deck-cards (GET /limitless/deck/cards)
+ *   params: string $id, string $variant, string $format, 'en'|'jp'|'de'|'fr'|'it'|'es'|'la'|'pt' $lang, 'regular'|'bling'|'cheapest'|'chaos' $mode
  * @method mixed limitlessDecklist(array $params = [], array $options = []) limitless-decklist (GET /limitless/decklist)
  *   params: string $id, 'global'|'japan' $source, 'en'|'jp'|'de'|'fr'|'it'|'es'|'la'|'pt' $lang, 'regular'|'bling'|'cheapest'|'chaos' $mode
  * @method mixed limitlessDecklists(array $params = [], array $options = []) limitless-decklists (GET /limitless/decklists)
@@ -5949,8 +5963,12 @@ abstract class LichessGroup {}
  *   params: 'PTCG'|'OP'|'DCG'|'POCKET' $game, string $format, string $set, string $rotation, bool $combine
  * @method mixed limitlessOnlineMetagameFilters(array $params = [], array $options = []) limitless-online-metagame-filters (GET /limitless/online/metagame/filters)
  *   params: 'PTCG'|'OP'|'DCG'|'POCKET' $game, string $format
+ * @method mixed limitlessOnlineOrganizer(array $params = [], array $options = []) limitless-online-organizer (GET /limitless/online/organizer)
+ *   params: int $id
  * @method mixed limitlessOnlinePairings(array $params = [], array $options = []) limitless-online-pairings (GET /limitless/online/pairings)
  *   params: string $id
+ * @method mixed limitlessOnlineSchedule(array $params = [], array $options = []) limitless-online-schedule (GET /limitless/online/schedule)
+ *   params: 'upcoming'|'ongoing'|'completed' $status, array<'PTCG'|'VGC'|'OP'|'DCG'|'FW'|'DBS'|'BSS'|'GUNDAM'|'LORCANA'|'SWU'|'RB'|'POCKET'|'PGO'|'other'> $game, string $format, array<'PTCGL'|'PTCGO'|'SIM'|'CAM'|'SWITCH'|'PB'|'TTS'> $platform, array<'online'|'irl'|'3v3'|'featured'|'special'|'multideck'> $type, string $time, int $page, '25'|'50'|'100' $per_page
  * @method mixed limitlessOnlineStandings(array $params = [], array $options = []) limitless-online-standings (GET /limitless/online/standings)
  *   params: string $id
  * @method mixed limitlessOnlineTournament(array $params = [], array $options = []) limitless-online-tournament (GET /limitless/online/tournament)
@@ -5967,6 +5985,8 @@ abstract class LichessGroup {}
  *   params: string $q, 'prints'|'cards' $unique, 'set'|'name'|'type'|'rarity'|'pokedex' $sort, int $page, '25'|'50'|'100' $per_page
  * @method mixed limitlessTournament(array $params = [], array $options = []) limitless-tournament (GET /limitless/tournament)
  *   params: string $id, 'global'|'japan' $source, 'masters'|'seniors'|'juniors' $division
+ * @method mixed limitlessTournamentCards(array $params = [], array $options = []) limitless-tournament-cards (GET /limitless/tournament/cards)
+ *   params: string $id, 'masters'|'seniors'|'juniors' $division, string $deck, 'en'|'jp'|'de'|'fr'|'it'|'es'|'la'|'pt' $lang, 'regular'|'bling'|'cheapest'|'chaos' $mode
  * @method mixed limitlessTournamentStatistics(array $params = [], array $options = []) limitless-tournament-statistics (GET /limitless/tournament/statistics)
  *   params: string $id, 'masters'|'seniors'|'juniors' $division
  * @method mixed limitlessTournaments(array $params = [], array $options = []) limitless-tournaments (GET /limitless/tournaments)
@@ -10230,21 +10250,35 @@ abstract class SportskeedaGroup {}
  * @method mixed spotheroDestinationRates(array $params = [], array $options = []) spothero-destination-rates (GET /spothero/destinations/{id}/rates)
  *   params: int $id
  * @method mixed spotheroEvents(array $params = [], array $options = []) spothero-events (GET /spothero/events)
- *   params: int $destination_id, string $starts, string $ends, int $page, int $page_size
+ *   params: int $destination_id, string $city, 'starts'|'-starts'|'ends'|'-ends'|'title'|'-title' $ordering, string $starts, string $ends, int $page, int $page_size
  * @method mixed spotheroEventsNearby(array $params = [], array $options = []) spothero-events-nearby (GET /spothero/events/nearby)
  *   params: string $lat, string $lon, 'us'|'ca' $country, int $limit
  * @method mixed spotheroEventsSearch(array $params = [], array $options = []) spothero-events-search (GET /spothero/events/search)
- *   params: string $query, string $lat, string $lon, int $limit
+ *   params: string $query, string $lat, string $lon, int $limit, string $ends
  * @method mixed spotheroEvent(array $params = [], array $options = []) spothero-event (GET /spothero/events/{id})
  *   params: int $id
+ * @method mixed spotheroEventDetails(array $params = [], array $options = []) spothero-event-details (GET /spothero/events/{id}/details)
+ *   params: int $id
+ * @method mixed spotheroFacilitiesLookup(array $params = [], array $options = []) spothero-facilities-lookup (GET /spothero/facilities/lookup)
+ *   params: string $ids, int $page, int $page_size
  * @method mixed spotheroFacility(array $params = [], array $options = []) spothero-facility (GET /spothero/facilities/{id})
+ *   params: int $id
+ * @method mixed spotheroFacilityDetails(array $params = [], array $options = []) spothero-facility-details (GET /spothero/facilities/{id}/details)
  *   params: int $id
  * @method mixed spotheroFacilityMonthly(array $params = [], array $options = []) spothero-facility-monthly (GET /spothero/facilities/{id}/monthly)
  *   params: int $id, string $starts
+ * @method mixed spotheroFacilityReviews(array $params = [], array $options = []) spothero-facility-reviews (GET /spothero/facilities/{id}/reviews)
+ *   params: int $id, int $page
  * @method mixed spotheroFacilityTransient(array $params = [], array $options = []) spothero-facility-transient (GET /spothero/facilities/{id}/transient)
  *   params: int $id, string $starts, string $ends, bool $oversize
  * @method mixed spotheroMonthlySearch(array $params = [], array $options = []) spothero-monthly-search (GET /spothero/monthly-search)
  *   params: string $lat, string $lon, string $starts, int $page_size, 'true'|'false' $oversize, int $max_distance_meters, 'true'|'false' $include_walking_distance, 'true'|'false' $show_unavailable, 'relevance' $sort_by, string $after
+ * @method mixed spotheroPerformers(array $params = [], array $options = []) spothero-performers (GET /spothero/performers)
+ *   params: int $page, int $page_size
+ * @method mixed spotheroPerformersSearch(array $params = [], array $options = []) spothero-performers-search (GET /spothero/performers/search)
+ *   params: string $query, int $limit
+ * @method mixed spotheroPerformer(array $params = [], array $options = []) spothero-performer (GET /spothero/performers/{id})
+ *   params: int $id
  * @method mixed spotheroSearchParams(array $params = [], array $options = []) spothero-search-params (GET /spothero/search-params)
  *   params: string $query, string $lat, string $lon, bool $monthly, string $starts, string $ends
  * @method mixed spotheroTransientSearch(array $params = [], array $options = []) spothero-transient-search (GET /spothero/transient-search)
@@ -11848,8 +11882,10 @@ abstract class WccftechGroup {}
  *   params: 'trending'|'popular'|'originals'|'canvas' $tab, 'en'|'zh-hant'|'th'|'id'|'es'|'fr'|'de' $language
  * @method mixed search(array $params = [], array $options = []) webtoon-search (GET /webtoon/search)
  *   params: string $keyword, 'all'|'originals'|'canvas' $scope, int $page, 'en'|'zh-hant'|'th'|'id'|'es'|'fr'|'de' $language
+ * @method mixed searchSuggest(array $params = [], array $options = []) webtoon-search-suggest (GET /webtoon/search-suggest)
+ *   params: string $keyword, 'en'|'zh-hant'|'th'|'id'|'es'|'fr'|'de' $language, int $start, int $display
  * @method mixed series(array $params = [], array $options = []) webtoon-series (GET /webtoon/series)
- *   params: int $title_no, int $page, 'originals'|'canvas' $type
+ *   params: int $title_no, int $page, 'originals'|'canvas' $type, 'newest'|'oldest' $sort
  */
 abstract class WebtoonGroup {}
 
