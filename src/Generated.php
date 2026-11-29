@@ -1713,6 +1713,7 @@ abstract class WebGroup {}
  *   params: string $query, array<string> $make, array<string> $model, array<string> $model_group, array<string> $year, array<string> $engine, array<string> $transmission, array<string> $fuel, array<string> $drive, array<string> $cylinders, array<string> $body_style, array<string> $yard, array<string> $auction_name, array<string> $sale_date, array<string> $featured, array<string> $title, array<string> $damage, array<string> $vehicle_type, array<string> $source, array<string> $odometer_band, 'last-24-hours'|'last-7-days' $newly_added, bool $wholesale, int $year_from, int $year_to, int $odometer_min, int $odometer_max, string $sale_date_from, string $sale_date_to, float $autograde_min, float $autograde_max, array<'green'|'yellow'|'red'> $sale_light, float $latitude, float $longitude, '25'|'50'|'75'|'100'|'125'|'150'|'175'|'200' $radius_miles, 'auction_date'|'odometer'|'year'|'make'|'model'|'item_number'|'buy_it_now'|'current_bid'|'sale_light'|'damage' $sort, 'asc'|'desc' $sort_order, int $page, int $size
  * @method mixed suggest(array $params = [], array $options = []) copart-suggest (GET /copart/suggest)
  *   params: string $query
+ * @method mixed todaysAuctions(array $params = [], array $options = []) copart-todays-auctions (GET /copart/todays-auctions)
  */
 abstract class CopartGroup {}
 
@@ -1792,6 +1793,8 @@ abstract class CourtListenerGroup {}
  *   params: string $category, int $page
  * @method mixed recentPulls(array $params = [], array $options = []) courtyard-recent-pulls (GET /courtyard/pulls/recent)
  *   params: int $limit, 'lqip' $image_metadata, array<string> $vending_machine_ids
+ * @method mixed user(array $params = [], array $options = []) courtyard-user (GET /courtyard/user)
+ *   params: string $user, 'internal'|'external'|'both' $wallet_type, int $offset, int $limit
  */
 abstract class CourtyardGroup {}
 
@@ -1808,6 +1811,10 @@ abstract class CourtyardGroup {}
  *   params: string $area, string $q
  * @method mixed locations(array $params = [], array $options = []) craigslist-locations (GET /craigslist/locations)
  *   params: float $lat, float $lon
+ * @method mixed newPostings(array $params = [], array $options = []) craigslist-new-postings (GET /craigslist/new-postings)
+ *   params: string $area, 'bbb'|'ccc'|'eee'|'ggg'|'hhh'|'jjj'|'rrr'|'sss' $section, string $date, int $days_ago, int $limit, int $offset
+ * @method mixed newPostingsIndex(array $params = [], array $options = []) craigslist-new-postings-index (GET /craigslist/new-postings/index)
+ *   params: int $days_ago, string $area, 'bbb'|'ccc'|'eee'|'ggg'|'hhh'|'jjj'|'rrr'|'sss' $section
  * @method mixed posting(array $params = [], array $options = []) craigslist-posting (GET /craigslist/posting)
  *   params: string $url, string $slug, string $uuid
  * @method mixed search(array $params = [], array $options = []) craigslist-search (GET /craigslist/search)
@@ -6728,6 +6735,8 @@ abstract class MotoGpGroup {}
  *   params: string $q
  * @method mixed card(array $params = [], array $options = []) mtggoldfish-card (GET /mtggoldfish/card)
  *   params: string $path
+ * @method mixed cardDecks(array $params = [], array $options = []) mtggoldfish-card-decks (GET /mtggoldfish/card-decks)
+ *   params: string $card_id, string $formats
  * @method mixed deck(array $params = [], array $options = []) mtggoldfish-deck (GET /mtggoldfish/deck)
  *   params: string $id, 'paper'|'online'|'arena' $type
  * @method mixed deckSearch(array $params = [], array $options = []) mtggoldfish-deck-search (GET /mtggoldfish/deck-search)
@@ -9576,6 +9585,8 @@ abstract class TheSydneyMorningHeraldGroup {}
  * @method mixed categories(array $params = [], array $options = []) snkrdunk-categories (GET /snkrdunk/categories)
  *   params: string $q
  * @method mixed filters(array $params = [], array $options = []) snkrdunk-filters (GET /snkrdunk/filters)
+ * @method mixed market(array $params = [], array $options = []) snkrdunk-market (GET /snkrdunk/market)
+ *   params: 'sneakers'|'streetwear' $department, 'hottest'|'underRetail'|'newDrop'|'priceDown'|'releaseCalendar'|'all' $type, 'USD'|'JPY'|'SGD'|'AUD'|'NZD'|'HKD'|'KRW'|'THB'|'CAD' $currency, string $country, int $page
  * @method mixed product(array $params = [], array $options = []) snkrdunk-product (GET /snkrdunk/product)
  *   params: string $code
  * @method mixed productListings(array $params = [], array $options = []) snkrdunk-product-listings (GET /snkrdunk/product/listings)
