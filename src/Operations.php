@@ -3009,6 +3009,32 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'allrecipes-author' => [
+            'id' => 'allrecipes-author',
+            'method' => 'GET',
+            'path' => '/allrecipes/author',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'allrecipes-categories' => [
             'id' => 'allrecipes-categories',
             'method' => 'GET',
@@ -3073,17 +3099,53 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'allrecipes-search' => [
-            'id' => 'allrecipes-search',
+        'allrecipes-reviews' => [
+            'id' => 'allrecipes-reviews',
             'method' => 'GET',
-            'path' => '/allrecipes/search',
+            'path' => '/allrecipes/reviews',
             'pathParams' => [],
             'queryParams' => [
                 [
-                    'name' => 'q',
+                    'name' => 'doc_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'url',
                     'in' => 'query',
                     'type' => 'string',
-                    'required' => true,
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newest',
+                        'oldest',
+                        'most_helpful',
+                        'most_positive',
+                        'least_positive',
+                    ],
+                ],
+                [
+                    'name' => 'stars',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'with_photo',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
             ],
             'formParams' => [],
@@ -3098,6 +3160,42 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'allrecipes-search' => [
+            'id' => 'allrecipes-search',
+            'method' => 'GET',
+            'path' => '/allrecipes/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'allrecipes-taxonomy' => [
             'id' => 'allrecipes-taxonomy',
@@ -16548,6 +16646,26 @@ final class Operations
                 ],
                 [
                     'name' => 'has_special_offers',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_online_services',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accept_booksy_pay',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'accept_booksy_gift_cards',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_traveling_services',
                     'in' => 'query',
                     'type' => 'boolean',
                 ],
@@ -49648,6 +49766,78 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'discord-app-collections' => [
+            'id' => 'discord-app-collections',
+            'method' => 'GET',
+            'path' => '/discord/app-collections',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'surface',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                    ],
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'id',
+                        'da',
+                        'de',
+                        'en-GB',
+                        'en-US',
+                        'es-ES',
+                        'es-419',
+                        'fr',
+                        'hr',
+                        'it',
+                        'lt',
+                        'hu',
+                        'nl',
+                        'no',
+                        'pl',
+                        'pt-BR',
+                        'ro',
+                        'fi',
+                        'sv-SE',
+                        'vi',
+                        'tr',
+                        'cs',
+                        'el',
+                        'bg',
+                        'ru',
+                        'uk',
+                        'hi',
+                        'th',
+                        'zh-CN',
+                        'ja',
+                        'zh-TW',
+                        'ko',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'discord-app-rpc' => [
             'id' => 'discord-app-rpc',
             'method' => 'GET',
@@ -49901,6 +50091,54 @@ final class Operations
                 'ApiKeyAuth',
             ],
             'paginatable' => true,
+        ],
+        'discord-template' => [
+            'id' => 'discord-template',
+            'method' => 'GET',
+            'path' => '/discord/template',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'code',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'discord-widget' => [
+            'id' => 'discord-widget',
+            'method' => 'GET',
+            'path' => '/discord/widget',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'guild_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
         ],
         'dollartree-blog-article' => [
             'id' => 'dollartree-blog-article',
@@ -70914,6 +71152,71 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fresha-landing-pages' => [
+            'id' => 'fresha-landing-pages',
+            'method' => 'GET',
+            'path' => '/fresha/landing-pages',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'city',
+                        'business_type_city',
+                        'treatment_type_city',
+                        'business_type_country',
+                        'global_business_type',
+                        'global_treatment_type',
+                    ],
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'city',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'business_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'treatment_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'fresha-landing-venues' => [
             'id' => 'fresha-landing-venues',
             'method' => 'GET',
@@ -70924,7 +71227,6 @@ final class Operations
                     'name' => 'city',
                     'in' => 'query',
                     'type' => 'string',
-                    'required' => true,
                 ],
                 [
                     'name' => 'business_type',
@@ -70933,6 +71235,16 @@ final class Operations
                 ],
                 [
                     'name' => 'treatment_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'district',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -86395,6 +86707,12 @@ final class Operations
             'pathParams' => [],
             'queryParams' => [
                 [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                ],
+                [
                     'name' => 'page',
                     'in' => 'query',
                     'type' => 'integer',
@@ -86454,6 +86772,12 @@ final class Operations
                     'name' => 'gameMode',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'arena',
+                        'battlegrounds',
+                        'duels',
+                        'mercenaries',
+                    ],
                 ],
                 [
                     'name' => 'collectible',
@@ -86474,35 +86798,22 @@ final class Operations
                     'name' => 'filterLocale',
                     'in' => 'query',
                     'type' => 'string',
-                ],
-                [
-                    'name' => 'deckcode',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'cardSetId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'spellSchoolId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'rarityId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'cardTypeId',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
+                    'enum' => [
+                        'de-de',
+                        'en-gb',
+                        'en-us',
+                        'es-es',
+                        'es-mx',
+                        'fr-fr',
+                        'it-it',
+                        'ja-jp',
+                        'ko-kr',
+                        'pl-pl',
+                        'pt-br',
+                        'ru-ru',
+                        'th-th',
+                        'zh-tw',
+                    ],
                 ],
                 [
                     'name' => 'manaCost',
@@ -86518,12 +86829,6 @@ final class Operations
                 ],
                 [
                     'name' => 'health',
-                    'in' => 'query',
-                    'collectionFormat' => 'csv',
-                    'type' => 'array',
-                ],
-                [
-                    'name' => 'armor',
                     'in' => 'query',
                     'collectionFormat' => 'csv',
                     'type' => 'array',
@@ -86555,11 +86860,6 @@ final class Operations
                     'type' => 'string',
                 ],
                 [
-                    'name' => 'deckFormat',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
                     'name' => 'tier',
                     'in' => 'query',
                     'collectionFormat' => 'csv',
@@ -86578,25 +86878,25 @@ final class Operations
                     'name' => 'mercenaryRole',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'caster',
+                        'fighter',
+                        'tank',
+                    ],
                 ],
                 [
                     'name' => 'mercenaryFaction',
                     'in' => 'query',
                     'type' => 'string',
-                ],
-                [
-                    'name' => 'viewMode',
-                    'in' => 'query',
-                    'type' => 'string',
                     'enum' => [
-                        'grid',
-                        'table',
+                        'alliance',
+                        'horde',
+                        'empire',
+                        'explorer',
+                        'legion',
+                        'pirate',
+                        'scourge',
                     ],
-                ],
-                [
-                    'name' => 'cardBackCategory',
-                    'in' => 'query',
-                    'type' => 'string',
                 ],
                 [
                     'name' => 'spellSchool',
@@ -86607,16 +86907,23 @@ final class Operations
                     'name' => 'faction',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'grimy_goons',
+                        'jade_lotus',
+                        'kabal',
+                        'zerg',
+                        'terran',
+                        'protoss',
+                    ],
                 ],
                 [
                     'name' => 'bgGameMode',
                     'in' => 'query',
                     'type' => 'string',
-                ],
-                [
-                    'name' => 'zilliaxMod',
-                    'in' => 'query',
-                    'type' => 'boolean',
+                    'enum' => [
+                        'solos',
+                        'duos',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -88991,6 +89298,103 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'hltv-events-archive' => [
+            'id' => 'hltv-events-archive',
+            'method' => 'GET',
+            'path' => '/hltv/events-archive',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'start_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'event_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'MAJOR',
+                        'INTLLAN',
+                        'REGIONALLAN',
+                        'LOCALLAN',
+                        'ONLINE',
+                        'OTHER',
+                    ],
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'CS16',
+                    ],
+                ],
+                [
+                    'name' => 'valve_ranked',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'RANKED',
+                        'UNRANKED',
+                    ],
+                ],
+                [
+                    'name' => 'prize_min',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'prize_max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'require_all_teams',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'require_all_players',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'hltv-match' => [
             'id' => 'hltv-match',
             'method' => 'GET',
@@ -89160,6 +89564,45 @@ final class Operations
                     'name' => 'team',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'opponent',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'best_of',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '3',
+                        '5',
+                    ],
+                ],
+                [
+                    'name' => 'playoff_match_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'GRAND_FINAL',
+                        'PLAYOFFS',
+                        'PRE_PLAYOFF',
+                    ],
+                ],
+                [
+                    'name' => 'valve_ranked',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'RANKED',
+                        'UNRANKED',
+                    ],
                 ],
                 [
                     'name' => 'map',
@@ -102465,6 +102908,44 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'levelsfyi-community-comments' => [
+            'id' => 'levelsfyi-community-comments',
+            'method' => 'GET',
+            'path' => '/levelsfyi/community-comments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'thread_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'DESC',
+                        'ASC',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'levelsfyi-community-feed' => [
             'id' => 'levelsfyi-community-feed',
             'method' => 'GET',
@@ -102479,6 +102960,8 @@ final class Operations
                     'enum' => [
                         'trending',
                         'new',
+                        'relevance',
+                        'topOfLastMonth',
                     ],
                 ],
                 [
@@ -102495,6 +102978,12 @@ final class Operations
                     'name' => 'limit',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+                [
+                    'name' => 'skip_thread_ids',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
                 ],
             ],
             'formParams' => [],
@@ -102748,6 +103237,35 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'levelsfyi-news-stories' => [
+            'id' => 'levelsfyi-news-stories',
+            'method' => 'GET',
+            'path' => '/levelsfyi/news-stories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'levelsfyi-salaries' => [
             'id' => 'levelsfyi-salaries',
@@ -105180,6 +105698,50 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'limitless-card-page' => [
+            'id' => 'limitless-card-page',
+            'method' => 'GET',
+            'path' => '/limitless/card/page',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'number',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'source',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'global',
+                        'japan',
+                    ],
+                ],
+                [
+                    'name' => 'all_formats',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'limitless-cards' => [
             'id' => 'limitless-cards',
             'method' => 'GET',
@@ -105282,6 +105844,66 @@ final class Operations
                     'name' => 'format',
                     'in' => 'query',
                     'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-deck-cards' => [
+            'id' => 'limitless-deck-cards',
+            'method' => 'GET',
+            'path' => '/limitless/deck/cards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'variant',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'de',
+                        'fr',
+                        'it',
+                        'es',
+                        'la',
+                        'pt',
+                    ],
+                ],
+                [
+                    'name' => 'mode',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'regular',
+                        'bling',
+                        'cheapest',
+                        'chaos',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -105795,6 +106417,30 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'limitless-online-organizer' => [
+            'id' => 'limitless-online-organizer',
+            'method' => 'GET',
+            'path' => '/limitless/online/organizer',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'limitless-online-pairings' => [
             'id' => 'limitless-online-pairings',
             'method' => 'GET',
@@ -105818,6 +106464,111 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'limitless-online-schedule' => [
+            'id' => 'limitless-online-schedule',
+            'method' => 'GET',
+            'path' => '/limitless/online/schedule',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'upcoming',
+                        'ongoing',
+                        'completed',
+                    ],
+                ],
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'PTCG',
+                        'VGC',
+                        'OP',
+                        'DCG',
+                        'FW',
+                        'DBS',
+                        'BSS',
+                        'GUNDAM',
+                        'LORCANA',
+                        'SWU',
+                        'RB',
+                        'POCKET',
+                        'PGO',
+                        'other',
+                    ],
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'PTCGL',
+                        'PTCGO',
+                        'SIM',
+                        'CAM',
+                        'SWITCH',
+                        'PB',
+                        'TTS',
+                    ],
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'online',
+                        'irl',
+                        '3v3',
+                        'featured',
+                        'special',
+                        'multideck',
+                    ],
+                ],
+                [
+                    'name' => 'time',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '25',
+                        '50',
+                        '100',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'limitless-online-standings' => [
             'id' => 'limitless-online-standings',
@@ -106252,6 +107003,71 @@ final class Operations
                         'masters',
                         'seniors',
                         'juniors',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'limitless-tournament-cards' => [
+            'id' => 'limitless-tournament-cards',
+            'method' => 'GET',
+            'path' => '/limitless/tournament/cards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'masters',
+                        'seniors',
+                        'juniors',
+                    ],
+                ],
+                [
+                    'name' => 'deck',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'de',
+                        'fr',
+                        'it',
+                        'es',
+                        'la',
+                        'pt',
+                    ],
+                ],
+                [
+                    'name' => 'mode',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'regular',
+                        'bling',
+                        'cheapest',
+                        'chaos',
                     ],
                 ],
             ],
@@ -109924,6 +110740,73 @@ final class Operations
                     'name' => 'longitude',
                     'in' => 'query',
                     'type' => 'number',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'luma-user' => [
+            'id' => 'luma-user',
+            'method' => 'GET',
+            'path' => '/luma/user',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'user',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'luma-user-events' => [
+            'id' => 'luma-user-events',
+            'method' => 'GET',
+            'path' => '/luma/user-events',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'user',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'future',
+                        'past',
+                    ],
+                ],
+                [
+                    'name' => 'pagination_limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'pagination_cursor',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
             ],
             'formParams' => [],
@@ -126264,6 +127147,25 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'motogp-team' => [
+            'id' => 'motogp-team',
+            'method' => 'GET',
+            'path' => '/motogp/teams/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'motogp-world-standings' => [
             'id' => 'motogp-world-standings',
             'method' => 'GET',
@@ -126278,6 +127180,7 @@ final class Operations
                     'enum' => [
                         'team',
                         'constructor',
+                        'rider',
                     ],
                 ],
                 [
@@ -127297,6 +128200,26 @@ final class Operations
             'method' => 'GET',
             'path' => '/nascar/standings/drivers/{series}',
             'pathParams' => [
+                'series',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nascar-final-driver-standings' => [
+            'id' => 'nascar-final-driver-standings',
+            'method' => 'GET',
+            'path' => '/nascar/standings/final-drivers/{season}/{series}',
+            'pathParams' => [
+                'season',
                 'series',
             ],
             'queryParams' => [],
@@ -129145,6 +130068,12 @@ final class Operations
                     'enum' => [
                         'Points',
                         'Rebounds',
+                        'Assists',
+                        'Defense',
+                        'Clutch',
+                        'Efficiency',
+                        'Fast Break',
+                        'Scoring Breakdown',
                     ],
                 ],
                 [
@@ -129153,12 +130082,17 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Team',
+                        'Player',
                     ],
                 ],
                 [
                     'name' => 'player_scope',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'All Players',
+                        'Rookies',
+                    ],
                 ],
                 [
                     'name' => 'game_scope',
@@ -129166,6 +130100,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Season',
+                        'Last 10',
+                        'Yesterday',
                     ],
                 ],
             ],
@@ -129215,12 +130151,18 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Season',
+                        'Last 10',
+                        'Yesterday',
                     ],
                 ],
                 [
                     'name' => 'player_scope',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'All Players',
+                        'Rookies',
+                    ],
                 ],
                 [
                     'name' => 'player_or_team',
@@ -129228,6 +130170,7 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Player',
+                        'Team',
                     ],
                 ],
                 [
@@ -129236,6 +130179,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Traditional',
+                        'Advanced',
+                        'Tracking',
                     ],
                 ],
             ],
@@ -129669,6 +130614,9 @@ final class Operations
                     'in' => 'query',
                     'type' => 'integer',
                     'enum' => [
+                        '2',
+                        '3',
+                        '4',
                         '5',
                     ],
                 ],
@@ -129979,6 +130927,12 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Last 5 Minutes',
+                        'Last 4 Minutes',
+                        'Last 3 Minutes',
+                        'Last 2 Minutes',
+                        'Last 1 Minute',
+                        'Last 30 Seconds',
+                        'Last 10 Seconds',
                     ],
                 ],
                 [
@@ -129987,15 +130941,14 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'Ahead or Behind',
+                        'Behind or Tied',
+                        'Ahead or Tied',
                     ],
                 ],
                 [
                     'name' => 'point_diff',
                     'in' => 'query',
                     'type' => 'integer',
-                    'enum' => [
-                        '5',
-                    ],
                 ],
             ],
             'formParams' => [],
@@ -130727,6 +131680,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         '00',
+                        '20',
+                        '10',
                     ],
                 ],
                 [
@@ -130743,6 +131698,8 @@ final class Operations
                         'Playoffs',
                         'Pre Season',
                         'All Star',
+                        'PlayIn',
+                        'IST',
                     ],
                 ],
                 [
@@ -130755,7 +131712,7 @@ final class Operations
                         'Misc',
                         'Scoring',
                         'Defense',
-                        'Opponent',
+                        'Usage',
                     ],
                 ],
                 [
@@ -130767,9 +131724,216 @@ final class Operations
                         'Totals',
                         'Per36',
                         'Per48',
+                        'Per40',
+                        'PerMinute',
                         'Per100Possessions',
+                        'Per100Plays',
                         'MinutesPer',
                         'PerPossession',
+                    ],
+                ],
+                [
+                    'name' => 'location',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Home',
+                        'Road',
+                    ],
+                ],
+                [
+                    'name' => 'outcome',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'W',
+                        'L',
+                    ],
+                ],
+                [
+                    'name' => 'season_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Pre All-Star',
+                        'Post All-Star',
+                    ],
+                ],
+                [
+                    'name' => 'game_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'First Half',
+                        'Second Half',
+                        'Overtime',
+                    ],
+                ],
+                [
+                    'name' => 'last_n_games',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'date_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'date_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'vs_conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'vs_division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'opponent_team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'player_position',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'G',
+                        'F',
+                        'C',
+                    ],
+                ],
+                [
+                    'name' => 'starter_bench',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Starters',
+                        'Bench',
+                    ],
+                ],
+                [
+                    'name' => 'player_experience',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Rookie',
+                        'Sophomore',
+                        'Veteran',
+                    ],
+                ],
+                [
+                    'name' => 'plus_minus',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'pace_adjust',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'shot_clock_range',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '24-22',
+                        '22-18 Very Early',
+                        '18-15 Early',
+                        '15-7 Average',
+                        '7-4 Late',
+                        '4-0 Very Late',
+                        'ShotClock Off',
+                    ],
+                ],
+                [
+                    'name' => 'college',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'draft_year',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'draft_pick',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '1st Round',
+                        '2nd Round',
+                        '1st Pick',
+                        'Lottery Pick',
+                        'Undrafted',
                     ],
                 ],
             ],
@@ -130991,6 +132155,10 @@ final class Operations
                     'enum' => [
                         'Overall',
                         '3 Pointers',
+                        '2 Pointers',
+                        'Less Than 6Ft',
+                        'Less Than 10Ft',
+                        'Greater Than 15Ft',
                     ],
                 ],
             ],
@@ -131048,6 +132216,26 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'SpeedDistance',
+                        'Drives',
+                        'Defense',
+                        'CatchShoot',
+                        'Passing',
+                        'Possessions',
+                        'PullUpShot',
+                        'Rebounding',
+                        'Efficiency',
+                        'ElbowTouch',
+                        'PostTouch',
+                        'PaintTouch',
+                    ],
+                ],
+                [
+                    'name' => 'player_or_team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Player',
+                        'Team',
                     ],
                 ],
             ],
@@ -131145,7 +132333,17 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'FGA',
+                        'FGM',
+                        'FG3A',
+                        'FG3M',
                         'FG_PCT',
+                        'FG3_PCT',
+                        'EFG_PCT',
+                        'TS_PCT',
+                        'PTS',
+                        'PTS_FB',
+                        'PTS_OFF_TOV',
+                        'PTS_2ND_CHANCE',
                     ],
                 ],
             ],
@@ -131238,7 +132436,16 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'enum' => [
+                        'Cut',
+                        'Handoff',
                         'Isolation',
+                        'Misc',
+                        'OffScreen',
+                        'Postup',
+                        'PRBallHandler',
+                        'PRRollMan',
+                        'Spotup',
+                        'Transition',
                     ],
                 ],
                 [
@@ -131255,6 +132462,7 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'T',
+                        'P',
                     ],
                 ],
                 [
@@ -131263,6 +132471,7 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'offensive',
+                        'defensive',
                     ],
                 ],
             ],
@@ -132089,6 +133298,11 @@ final class Operations
                     'name' => 'distance_range',
                     'in' => 'query',
                     'type' => 'string',
+                    'enum' => [
+                        'By Zone',
+                        '5ft Range',
+                        '8ft Range',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -132116,6 +133330,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         '00',
+                        '20',
+                        '10',
                     ],
                 ],
                 [
@@ -132132,6 +133348,8 @@ final class Operations
                         'Playoffs',
                         'Pre Season',
                         'All Star',
+                        'PlayIn',
+                        'IST',
                     ],
                 ],
                 [
@@ -132145,6 +133363,7 @@ final class Operations
                         'Scoring',
                         'Defense',
                         'Opponent',
+                        'Four Factors',
                     ],
                 ],
                 [
@@ -132156,9 +133375,189 @@ final class Operations
                         'Totals',
                         'Per36',
                         'Per48',
+                        'Per40',
+                        'PerMinute',
                         'Per100Possessions',
+                        'Per100Plays',
                         'MinutesPer',
                         'PerPossession',
+                    ],
+                ],
+                [
+                    'name' => 'location',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Home',
+                        'Road',
+                    ],
+                ],
+                [
+                    'name' => 'outcome',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'W',
+                        'L',
+                    ],
+                ],
+                [
+                    'name' => 'season_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Pre All-Star',
+                        'Post All-Star',
+                    ],
+                ],
+                [
+                    'name' => 'game_segment',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'First Half',
+                        'Second Half',
+                        'Overtime',
+                    ],
+                ],
+                [
+                    'name' => 'last_n_games',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'date_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'date_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'vs_conference',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'East',
+                        'West',
+                    ],
+                ],
+                [
+                    'name' => 'division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'vs_division',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Atlantic',
+                        'Central',
+                        'Southeast',
+                        'Northwest',
+                        'Pacific',
+                        'Southwest',
+                    ],
+                ],
+                [
+                    'name' => 'team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'opponent_team_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'player_position',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'G',
+                        'F',
+                        'C',
+                    ],
+                ],
+                [
+                    'name' => 'starter_bench',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Starters',
+                        'Bench',
+                    ],
+                ],
+                [
+                    'name' => 'player_experience',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Rookie',
+                        'Sophomore',
+                        'Veteran',
+                    ],
+                ],
+                [
+                    'name' => 'plus_minus',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'pace_adjust',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Y',
+                        'N',
+                    ],
+                ],
+                [
+                    'name' => 'shot_clock_range',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '24-22',
+                        '22-18 Very Early',
+                        '18-15 Early',
+                        '15-7 Average',
+                        '7-4 Late',
+                        '4-0 Very Late',
+                        'ShotClock Off',
                     ],
                 ],
             ],
@@ -132188,11 +133587,27 @@ final class Operations
                     'required' => true,
                     'enum' => [
                         'PTS',
+                        'FGM',
+                        'FGA',
+                        'FG_PCT',
+                        'FG3M',
+                        'FG3A',
+                        'FG3_PCT',
+                        'FTM',
+                        'FTA',
+                        'FT_PCT',
+                        'OREB',
+                        'DREB',
                         'REB',
                         'AST',
-                        'BLK',
                         'STL',
+                        'BLK',
                         'TOV',
+                        'PF',
+                        'EFF',
+                        'AST_TOV',
+                        'STL_TOV',
+                        'MIN',
                     ],
                 ],
                 [
@@ -132216,7 +133631,7 @@ final class Operations
                         'Regular Season',
                         'Playoffs',
                         'Pre Season',
-                        'All Star',
+                        'PlayIn',
                     ],
                 ],
                 [
@@ -132226,11 +133641,7 @@ final class Operations
                     'enum' => [
                         'PerGame',
                         'Totals',
-                        'Per36',
                         'Per48',
-                        'Per100Possessions',
-                        'MinutesPer',
-                        'PerPossession',
                     ],
                 ],
                 [
@@ -132239,6 +133650,8 @@ final class Operations
                     'type' => 'string',
                     'enum' => [
                         'S',
+                        'Rookies',
+                        'RS',
                     ],
                 ],
             ],
@@ -134627,6 +136040,113 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nhl-club-schedule' => [
+            'id' => 'nhl-club-schedule',
+            'method' => 'GET',
+            'path' => '/nhl/club-schedule',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'week',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-club-stats' => [
+            'id' => 'nhl-club-stats',
+            'method' => 'GET',
+            'path' => '/nhl/club-stats',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'season',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'game_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '2',
+                        '3',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-club-stats-seasons' => [
+            'id' => 'nhl-club-stats-seasons',
+            'method' => 'GET',
+            'path' => '/nhl/club-stats/seasons',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nhl-countries' => [
             'id' => 'nhl-countries',
             'method' => 'GET',
@@ -134738,6 +136258,18 @@ final class Operations
                         '3',
                     ],
                 ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'detail',
+                        'comparison',
+                        '5v5',
+                        'shot-location',
+                        'save-percentage',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -134778,6 +136310,20 @@ final class Operations
                         '3',
                     ],
                 ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'detail',
+                        'comparison',
+                        'shot-speed',
+                        'skating-speed',
+                        'skating-distance',
+                        'zone-time',
+                        'shot-location',
+                    ],
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -134816,6 +136362,20 @@ final class Operations
                     'enum' => [
                         '2',
                         '3',
+                    ],
+                ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'detail',
+                        'comparison',
+                        'zone-time',
+                        'shot-speed',
+                        'skating-speed',
+                        'skating-distance',
+                        'shot-location',
                     ],
                 ],
             ],
@@ -134940,6 +136500,32 @@ final class Operations
             'id' => 'nhl-gamecenter-shifts',
             'method' => 'GET',
             'path' => '/nhl/gamecenter/shifts',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-gamecenter-story' => [
+            'id' => 'nhl-gamecenter-story',
+            'method' => 'GET',
+            'path' => '/nhl/gamecenter/story',
             'pathParams' => [],
             'queryParams' => [
                 [
@@ -135135,6 +136721,46 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'nhl-players-search' => [
+            'id' => 'nhl-players-search',
+            'method' => 'GET',
+            'path' => '/nhl/players/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'active',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'true',
+                        'false',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'nhl-playoff-bracket' => [
             'id' => 'nhl-playoff-bracket',
             'method' => 'GET',
@@ -135143,6 +136769,32 @@ final class Operations
             'queryParams' => [
                 [
                     'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-prospects' => [
+            'id' => 'nhl-prospects',
+            'method' => 'GET',
+            'path' => '/nhl/prospects',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'team',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
@@ -135299,6 +136951,25 @@ final class Operations
                     'type' => 'string',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'nhl-standings-seasons' => [
+            'id' => 'nhl-standings-seasons',
+            'method' => 'GET',
+            'path' => '/nhl/standings/seasons',
+            'pathParams' => [],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -145601,6 +147272,35 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'pgatour-hole-by-hole' => [
+            'id' => 'pgatour-hole-by-hole',
+            'method' => 'GET',
+            'path' => '/pgatour/hole-by-hole',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'round',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'pgatour-leaderboard' => [
             'id' => 'pgatour-leaderboard',
             'method' => 'GET',
@@ -145779,6 +147479,76 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'pgatour-priority-rankings' => [
+            'id' => 'pgatour-priority-rankings',
+            'method' => 'GET',
+            'path' => '/pgatour/priority-rankings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tour',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'R',
+                        'S',
+                        'H',
+                        'Y',
+                    ],
+                ],
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-records' => [
+            'id' => 'pgatour-records',
+            'method' => 'GET',
+            'path' => '/pgatour/records',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-record-stat' => [
+            'id' => 'pgatour-record-stat',
+            'method' => 'GET',
+            'path' => '/pgatour/records/{record_id}',
+            'pathParams' => [
+                'record_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'pgatour-schedule' => [
             'id' => 'pgatour-schedule',
             'method' => 'GET',
@@ -145938,6 +147708,23 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'pgatour-signature-standings' => [
+            'id' => 'pgatour-signature-standings',
+            'method' => 'GET',
+            'path' => '/pgatour/signature-standings',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'pgatour-stats' => [
             'id' => 'pgatour-stats',
             'method' => 'GET',
@@ -146040,6 +147827,30 @@ final class Operations
                     'name' => 'year',
                     'in' => 'query',
                     'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'pgatour-tournament-leaderboard' => [
+            'id' => 'pgatour-tournament-leaderboard',
+            'method' => 'GET',
+            'path' => '/pgatour/tournament-leaderboard',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tournament_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
                 ],
             ],
             'formParams' => [],
@@ -178738,6 +180549,137 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'speedrun-derived-games' => [
+            'id' => 'speedrun-derived-games',
+            'method' => 'GET',
+            'path' => '/speedrun/games/{id}/derived-games',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'abbreviation',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'released',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'gametype',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'engine',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'developer',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'publisher',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'orderby',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'name.int',
+                        'name.jap',
+                        'abbreviation',
+                        'released',
+                        'created',
+                        'similarity',
+                    ],
+                ],
+                [
+                    'name' => 'direction',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => '_bulk',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'romhack',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'embed',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                    'enum' => [
+                        'categories',
+                        'levels',
+                        'variables',
+                        'platforms',
+                        'regions',
+                        'gametypes',
+                        'genres',
+                        'engines',
+                        'developers',
+                        'publishers',
+                    ],
+                ],
+                [
+                    'name' => 'max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'speedrun-levels' => [
             'id' => 'speedrun-levels',
             'method' => 'GET',
@@ -182153,7 +184095,24 @@ final class Operations
                     'name' => 'destination_id',
                     'in' => 'query',
                     'type' => 'integer',
-                    'required' => true,
+                ],
+                [
+                    'name' => 'city',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'ordering',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'starts',
+                        '-starts',
+                        'ends',
+                        '-ends',
+                        'title',
+                        '-title',
+                    ],
                 ],
                 [
                     'name' => 'starts',
@@ -182259,6 +184218,11 @@ final class Operations
                     'in' => 'query',
                     'type' => 'integer',
                 ],
+                [
+                    'name' => 'ends',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
             ],
             'formParams' => [],
             'bodyParam' => null,
@@ -182290,10 +184254,83 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'spothero-event-details' => [
+            'id' => 'spothero-event-details',
+            'method' => 'GET',
+            'path' => '/spothero/events/{id}/details',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-facilities-lookup' => [
+            'id' => 'spothero-facilities-lookup',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'spothero-facility' => [
             'id' => 'spothero-facility',
             'method' => 'GET',
             'path' => '/spothero/facilities/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-facility-details' => [
+            'id' => 'spothero-facility-details',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/{id}/details',
             'pathParams' => [
                 'id',
             ],
@@ -182333,6 +184370,32 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'spothero-facility-reviews' => [
+            'id' => 'spothero-facility-reviews',
+            'method' => 'GET',
+            'path' => '/spothero/facilities/{id}/reviews',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'spothero-facility-transient' => [
             'id' => 'spothero-facility-transient',
@@ -182443,6 +184506,83 @@ final class Operations
                     'type' => 'string',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-performers' => [
+            'id' => 'spothero-performers',
+            'method' => 'GET',
+            'path' => '/spothero/performers',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'spothero-performers-search' => [
+            'id' => 'spothero-performers-search',
+            'method' => 'GET',
+            'path' => '/spothero/performers/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'query',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'spothero-performer' => [
+            'id' => 'spothero-performer',
+            'method' => 'GET',
+            'path' => '/spothero/performers/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -206348,6 +208488,60 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'webtoon-search-suggest' => [
+            'id' => 'webtoon-search-suggest',
+            'method' => 'GET',
+            'path' => '/webtoon/search-suggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'zh-hant',
+                        'th',
+                        'id',
+                        'es',
+                        'fr',
+                        'de',
+                    ],
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'display',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
         'webtoon-series' => [
             'id' => 'webtoon-series',
             'method' => 'GET',
@@ -206372,6 +208566,15 @@ final class Operations
                     'enum' => [
                         'originals',
                         'canvas',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'newest',
+                        'oldest',
                     ],
                 ],
             ],
@@ -208442,6 +210645,48 @@ final class Operations
                     'type' => 'string',
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-match-point-by-point' => [
+            'id' => 'wta-match-point-by-point',
+            'method' => 'GET',
+            'path' => '/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point',
+            'pathParams' => [
+                'group_id',
+                'year',
+                'match_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'wta-match-stats' => [
+            'id' => 'wta-match-stats',
+            'method' => 'GET',
+            'path' => '/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats',
+            'pathParams' => [
+                'group_id',
+                'year',
+                'match_id',
+            ],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -216590,9 +218835,11 @@ final class Operations
             'store' => 'allbirds-store',
         ],
         'allRecipes' => [
+            'allrecipesAuthor' => 'allrecipes-author',
             'allrecipesCategories' => 'allrecipes-categories',
             'allrecipesCuisines' => 'allrecipes-cuisines',
             'allrecipesRecipe' => 'allrecipes-recipe',
+            'allrecipesReviews' => 'allrecipes-reviews',
             'allrecipesSearch' => 'allrecipes-search',
             'allrecipesTaxonomy' => 'allrecipes-taxonomy',
         ],
@@ -217856,12 +220103,15 @@ final class Operations
         'discord' => [
             'app' => 'discord-app',
             'appCategories' => 'discord-app-categories',
+            'appCollections' => 'discord-app-collections',
             'appRpc' => 'discord-app-rpc',
             'appSimilar' => 'discord-app-similar',
             'apps' => 'discord-apps',
             'invite' => 'discord-invite',
             'server' => 'discord-server',
             'servers' => 'discord-servers',
+            'template' => 'discord-template',
+            'widget' => 'discord-widget',
         ],
         'dollarTree' => [
             'dollartreeBlogArticle' => 'dollartree-blog-article',
@@ -218540,6 +220790,7 @@ final class Operations
             'freemalaysiatodaySections' => 'freemalaysiatoday-sections',
         ],
         'fresha' => [
+            'landingPages' => 'fresha-landing-pages',
             'landingVenues' => 'fresha-landing-venues',
             'searchCount' => 'fresha-search-count',
             'searchVenues' => 'fresha-search-venues',
@@ -219064,6 +221315,7 @@ final class Operations
             'coach' => 'hltv-coach',
             'event' => 'hltv-event',
             'events' => 'hltv-events',
+            'eventsArchive' => 'hltv-events-archive',
             'match_' => 'hltv-match',
             'matches' => 'hltv-matches',
             'news' => 'hltv-news',
@@ -219565,6 +221817,7 @@ final class Operations
         'levelsFyi' => [
             'levelsfyiCities' => 'levelsfyi-cities',
             'levelsfyiCommunities' => 'levelsfyi-communities',
+            'levelsfyiCommunityComments' => 'levelsfyi-community-comments',
             'levelsfyiCommunityFeed' => 'levelsfyi-community-feed',
             'levelsfyiCommunityThread' => 'levelsfyi-community-thread',
             'levelsfyiCompaniesByLevel' => 'levelsfyi-companies-by-level',
@@ -219577,6 +221830,7 @@ final class Operations
             'levelsfyiJobFamilies' => 'levelsfyi-job-families',
             'levelsfyiJobTitles' => 'levelsfyi-job-titles',
             'levelsfyiLocations' => 'levelsfyi-locations',
+            'levelsfyiNewsStories' => 'levelsfyi-news-stories',
             'levelsfyiSalaries' => 'levelsfyi-salaries',
             'levelsfyiSitemap' => 'levelsfyi-sitemap',
             'levelsfyiTopCompanies' => 'levelsfyi-top-companies',
@@ -219645,8 +221899,10 @@ final class Operations
         ],
         'limitlessTcg' => [
             'limitlessCard' => 'limitless-card',
+            'limitlessCardPage' => 'limitless-card-page',
             'limitlessCards' => 'limitless-cards',
             'limitlessDeck' => 'limitless-deck',
+            'limitlessDeckCards' => 'limitless-deck-cards',
             'limitlessDecklist' => 'limitless-decklist',
             'limitlessDecklists' => 'limitless-decklists',
             'limitlessDecks' => 'limitless-decks',
@@ -219656,7 +221912,9 @@ final class Operations
             'limitlessOnepieceCards' => 'limitless-onepiece-cards',
             'limitlessOnlineMetagame' => 'limitless-online-metagame',
             'limitlessOnlineMetagameFilters' => 'limitless-online-metagame-filters',
+            'limitlessOnlineOrganizer' => 'limitless-online-organizer',
             'limitlessOnlinePairings' => 'limitless-online-pairings',
+            'limitlessOnlineSchedule' => 'limitless-online-schedule',
             'limitlessOnlineStandings' => 'limitless-online-standings',
             'limitlessOnlineTournament' => 'limitless-online-tournament',
             'limitlessOnlineTournaments' => 'limitless-online-tournaments',
@@ -219665,6 +221923,7 @@ final class Operations
             'limitlessPocketCard' => 'limitless-pocket-card',
             'limitlessPocketCards' => 'limitless-pocket-cards',
             'limitlessTournament' => 'limitless-tournament',
+            'limitlessTournamentCards' => 'limitless-tournament-cards',
             'limitlessTournamentStatistics' => 'limitless-tournament-statistics',
             'limitlessTournaments' => 'limitless-tournaments',
             'limitlessTournamentsJapan' => 'limitless-tournaments-japan',
@@ -219766,6 +222025,8 @@ final class Operations
             'placeCalendars' => 'luma-place-calendars',
             'placeEvents' => 'luma-place-events',
             'places' => 'luma-places',
+            'user' => 'luma-user',
+            'userEvents' => 'luma-user-events',
         ],
         'macRumors' => [
             'macrumorsArticle' => 'macrumors-article',
@@ -220101,6 +222362,7 @@ final class Operations
             'motogpStandingsFiles' => 'motogp-standings-files',
             'motogpStartingGrid' => 'motogp-starting-grid',
             'motogpTeams' => 'motogp-teams',
+            'motogpTeam' => 'motogp-team',
             'motogpWorldStandings' => 'motogp-world-standings',
         ],
         'mtggoldfish' => [
@@ -220137,6 +222399,7 @@ final class Operations
             'schedule' => 'nascar-schedule',
             'series' => 'nascar-series',
             'driverStandings' => 'nascar-driver-standings',
+            'finalDriverStandings' => 'nascar-final-driver-standings',
             'manufacturerStandings' => 'nascar-manufacturer-standings',
             'ownerStandings' => 'nascar-owner-standings',
             'tracks' => 'nascar-tracks',
@@ -220338,6 +222601,9 @@ final class Operations
             'suggest' => 'nfhs-suggest',
         ],
         'nhl' => [
+            'clubSchedule' => 'nhl-club-schedule',
+            'clubStats' => 'nhl-club-stats',
+            'clubStatsSeasons' => 'nhl-club-stats-seasons',
             'countries' => 'nhl-countries',
             'draftPicks' => 'nhl-draft-picks',
             'draftRankings' => 'nhl-draft-rankings',
@@ -220349,17 +222615,21 @@ final class Operations
             'gamecenterPlayByPlay' => 'nhl-gamecenter-play-by-play',
             'gamecenterRightRail' => 'nhl-gamecenter-right-rail',
             'gamecenterShifts' => 'nhl-gamecenter-shifts',
+            'gamecenterStory' => 'nhl-gamecenter-story',
             'leadersGoalies' => 'nhl-leaders-goalies',
             'leadersSkaters' => 'nhl-leaders-skaters',
             'player' => 'nhl-player',
             'playerGameLog' => 'nhl-player-game-log',
+            'playersSearch' => 'nhl-players-search',
             'playoffBracket' => 'nhl-playoff-bracket',
+            'prospects' => 'nhl-prospects',
             'roster' => 'nhl-roster',
             'rosterSeasons' => 'nhl-roster-seasons',
             'schedule' => 'nhl-schedule',
             'scores' => 'nhl-scores',
             'seasons' => 'nhl-seasons',
             'standings' => 'nhl-standings',
+            'standingsSeasons' => 'nhl-standings-seasons',
             'stats' => 'nhl-stats',
             'statsConfig' => 'nhl-stats-config',
             'teams' => 'nhl-teams',
@@ -220712,20 +222982,26 @@ final class Operations
             'pgatourCups' => 'pgatour-cups',
             'pgatourCupStandings' => 'pgatour-cup-standings',
             'pgatourCupOptions' => 'pgatour-cup-options',
+            'pgatourHoleByHole' => 'pgatour-hole-by-hole',
             'pgatourLeaderboard' => 'pgatour-leaderboard',
             'pgatourPlayers' => 'pgatour-players',
             'pgatourPlayer' => 'pgatour-player',
             'pgatourPlayerCareer' => 'pgatour-player-career',
             'pgatourPlayerResults' => 'pgatour-player-results',
             'pgatourPlayerStats' => 'pgatour-player-stats',
+            'pgatourPriorityRankings' => 'pgatour-priority-rankings',
+            'pgatourRecords' => 'pgatour-records',
+            'pgatourRecordStat' => 'pgatour-record-stat',
             'pgatourSchedule' => 'pgatour-schedule',
             'pgatourScheduleSeasons' => 'pgatour-schedule-seasons',
             'pgatourScorecard' => 'pgatour-scorecard',
             'pgatourScorecardStats' => 'pgatour-scorecard-stats',
             'pgatourShotDetails' => 'pgatour-shot-details',
+            'pgatourSignatureStandings' => 'pgatour-signature-standings',
             'pgatourStats' => 'pgatour-stats',
             'pgatourStatDetail' => 'pgatour-stat-detail',
             'pgatourStatOptions' => 'pgatour-stat-options',
+            'pgatourTournamentLeaderboard' => 'pgatour-tournament-leaderboard',
             'pgatourTournamentLinks' => 'pgatour-tournament-links',
             'pgatourTournamentBroadcast' => 'pgatour-tournament-broadcast',
             'pgatourTournamentCourseStats' => 'pgatour-tournament-course-stats',
@@ -221836,6 +224112,7 @@ final class Operations
             'speedrunGames' => 'speedrun-games',
             'speedrunGameDetail' => 'speedrun-game-detail',
             'speedrunCategories' => 'speedrun-categories',
+            'speedrunDerivedGames' => 'speedrun-derived-games',
             'speedrunLevels' => 'speedrun-levels',
             'speedrunRecords' => 'speedrun-records',
             'speedrunGameSummary' => 'speedrun-game-summary',
@@ -221934,10 +224211,17 @@ final class Operations
             'spotheroEventsNearby' => 'spothero-events-nearby',
             'spotheroEventsSearch' => 'spothero-events-search',
             'spotheroEvent' => 'spothero-event',
+            'spotheroEventDetails' => 'spothero-event-details',
+            'spotheroFacilitiesLookup' => 'spothero-facilities-lookup',
             'spotheroFacility' => 'spothero-facility',
+            'spotheroFacilityDetails' => 'spothero-facility-details',
             'spotheroFacilityMonthly' => 'spothero-facility-monthly',
+            'spotheroFacilityReviews' => 'spothero-facility-reviews',
             'spotheroFacilityTransient' => 'spothero-facility-transient',
             'spotheroMonthlySearch' => 'spothero-monthly-search',
+            'spotheroPerformers' => 'spothero-performers',
+            'spotheroPerformersSearch' => 'spothero-performers-search',
+            'spotheroPerformer' => 'spothero-performer',
             'spotheroSearchParams' => 'spothero-search-params',
             'spotheroTransientSearch' => 'spothero-transient-search',
         ],
@@ -222808,6 +225092,7 @@ final class Operations
             'originals' => 'webtoon-originals',
             'rankings' => 'webtoon-rankings',
             'search' => 'webtoon-search',
+            'searchSuggest' => 'webtoon-search-suggest',
             'series' => 'webtoon-series',
         ],
         'wendys' => [
@@ -222893,6 +225178,8 @@ final class Operations
             'tournament' => 'wta-tournament',
             'tournamentDraws' => 'wta-tournament-draws',
             'tournamentMatches' => 'wta-tournament-matches',
+            'matchPointByPoint' => 'wta-match-point-by-point',
+            'matchStats' => 'wta-match-stats',
             'tournamentOrderOfPlay' => 'wta-tournament-order-of-play',
             'tournamentPlayers' => 'wta-tournament-players',
             'tournamentStandings' => 'wta-tournament-standings',
@@ -223183,7 +225470,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5548;
+    public const OPERATION_COUNT = 5590;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -223279,9 +225566,11 @@ final class Operations
         'allbirds-sitemap-urls',
         'allbirds-sitemaps',
         'allbirds-store',
+        'allrecipes-author',
         'allrecipes-categories',
         'allrecipes-cuisines',
         'allrecipes-recipe',
+        'allrecipes-reviews',
         'allrecipes-search',
         'allrecipes-taxonomy',
         'alt-asset',
@@ -224314,12 +226603,15 @@ final class Operations
         'discogs-search',
         'discord-app',
         'discord-app-categories',
+        'discord-app-collections',
         'discord-app-rpc',
         'discord-app-similar',
         'discord-apps',
         'discord-invite',
         'discord-server',
         'discord-servers',
+        'discord-template',
+        'discord-widget',
         'dollartree-blog-article',
         'dollartree-categories',
         'dollartree-price',
@@ -224890,6 +227182,7 @@ final class Operations
         'france24-sections',
         'freemalaysiatoday-news',
         'freemalaysiatoday-sections',
+        'fresha-landing-pages',
         'fresha-landing-venues',
         'fresha-search-count',
         'fresha-search-venues',
@@ -225328,6 +227621,7 @@ final class Operations
         'hltv-coach',
         'hltv-event',
         'hltv-events',
+        'hltv-events-archive',
         'hltv-match',
         'hltv-matches',
         'hltv-news',
@@ -225729,6 +228023,7 @@ final class Operations
         'letterboxd-search',
         'levelsfyi-cities',
         'levelsfyi-communities',
+        'levelsfyi-community-comments',
         'levelsfyi-community-feed',
         'levelsfyi-community-thread',
         'levelsfyi-companies-by-level',
@@ -225741,6 +228036,7 @@ final class Operations
         'levelsfyi-job-families',
         'levelsfyi-job-titles',
         'levelsfyi-locations',
+        'levelsfyi-news-stories',
         'levelsfyi-salaries',
         'levelsfyi-sitemap',
         'levelsfyi-top-companies',
@@ -225805,8 +228101,10 @@ final class Operations
         'lichess-users-status',
         'lichess-version',
         'limitless-card',
+        'limitless-card-page',
         'limitless-cards',
         'limitless-deck',
+        'limitless-deck-cards',
         'limitless-decklist',
         'limitless-decklists',
         'limitless-decks',
@@ -225816,7 +228114,9 @@ final class Operations
         'limitless-onepiece-cards',
         'limitless-online-metagame',
         'limitless-online-metagame-filters',
+        'limitless-online-organizer',
         'limitless-online-pairings',
+        'limitless-online-schedule',
         'limitless-online-standings',
         'limitless-online-tournament',
         'limitless-online-tournaments',
@@ -225825,6 +228125,7 @@ final class Operations
         'limitless-pocket-card',
         'limitless-pocket-cards',
         'limitless-tournament',
+        'limitless-tournament-cards',
         'limitless-tournament-statistics',
         'limitless-tournaments',
         'limitless-tournaments-japan',
@@ -225908,6 +228209,8 @@ final class Operations
         'luma-place-calendars',
         'luma-place-events',
         'luma-places',
+        'luma-user',
+        'luma-user-events',
         'macrumors-article',
         'macrumors-author',
         'macrumors-headlines',
@@ -226187,6 +228490,7 @@ final class Operations
         'motogp-standings-files',
         'motogp-starting-grid',
         'motogp-teams',
+        'motogp-team',
         'motogp-world-standings',
         'mtggoldfish-archetype',
         'mtggoldfish-autocomplete',
@@ -226219,6 +228523,7 @@ final class Operations
         'nascar-schedule',
         'nascar-series',
         'nascar-driver-standings',
+        'nascar-final-driver-standings',
         'nascar-manufacturer-standings',
         'nascar-owner-standings',
         'nascar-tracks',
@@ -226390,6 +228695,9 @@ final class Operations
         'nfhs-sports',
         'nfhs-states',
         'nfhs-suggest',
+        'nhl-club-schedule',
+        'nhl-club-stats',
+        'nhl-club-stats-seasons',
         'nhl-countries',
         'nhl-draft-picks',
         'nhl-draft-rankings',
@@ -226401,17 +228709,21 @@ final class Operations
         'nhl-gamecenter-play-by-play',
         'nhl-gamecenter-right-rail',
         'nhl-gamecenter-shifts',
+        'nhl-gamecenter-story',
         'nhl-leaders-goalies',
         'nhl-leaders-skaters',
         'nhl-player',
         'nhl-player-game-log',
+        'nhl-players-search',
         'nhl-playoff-bracket',
+        'nhl-prospects',
         'nhl-roster',
         'nhl-roster-seasons',
         'nhl-schedule',
         'nhl-scores',
         'nhl-seasons',
         'nhl-standings',
+        'nhl-standings-seasons',
         'nhl-stats',
         'nhl-stats-config',
         'nhl-teams',
@@ -226700,20 +229012,26 @@ final class Operations
         'pgatour-cups',
         'pgatour-cup-standings',
         'pgatour-cup-options',
+        'pgatour-hole-by-hole',
         'pgatour-leaderboard',
         'pgatour-players',
         'pgatour-player',
         'pgatour-player-career',
         'pgatour-player-results',
         'pgatour-player-stats',
+        'pgatour-priority-rankings',
+        'pgatour-records',
+        'pgatour-record-stat',
         'pgatour-schedule',
         'pgatour-schedule-seasons',
         'pgatour-scorecard',
         'pgatour-scorecard-stats',
         'pgatour-shot-details',
+        'pgatour-signature-standings',
         'pgatour-stats',
         'pgatour-stat-detail',
         'pgatour-stat-options',
+        'pgatour-tournament-leaderboard',
         'pgatour-tournament-links',
         'pgatour-tournament-broadcast',
         'pgatour-tournament-course-stats',
@@ -227646,6 +229964,7 @@ final class Operations
         'speedrun-games',
         'speedrun-game-detail',
         'speedrun-categories',
+        'speedrun-derived-games',
         'speedrun-levels',
         'speedrun-records',
         'speedrun-game-summary',
@@ -227736,10 +230055,17 @@ final class Operations
         'spothero-events-nearby',
         'spothero-events-search',
         'spothero-event',
+        'spothero-event-details',
+        'spothero-facilities-lookup',
         'spothero-facility',
+        'spothero-facility-details',
         'spothero-facility-monthly',
+        'spothero-facility-reviews',
         'spothero-facility-transient',
         'spothero-monthly-search',
+        'spothero-performers',
+        'spothero-performers-search',
+        'spothero-performer',
         'spothero-search-params',
         'spothero-transient-search',
         'spotify-podcasts-categories',
@@ -228435,6 +230761,7 @@ final class Operations
         'webtoon-originals',
         'webtoon-rankings',
         'webtoon-search',
+        'webtoon-search-suggest',
         'webtoon-series',
         'wendys-categories',
         'wendys-directory',
@@ -228502,6 +230829,8 @@ final class Operations
         'wta-tournament',
         'wta-tournament-draws',
         'wta-tournament-matches',
+        'wta-match-point-by-point',
+        'wta-match-stats',
         'wta-tournament-order-of-play',
         'wta-tournament-players',
         'wta-tournament-standings',
@@ -228837,9 +231166,11 @@ final class OperationId
     public const ALI_EXPRESS_ALIEXPRESS_SEARCH_FILTERS = 'aliexpress-search-filters';
     public const ALI_EXPRESS_ALIEXPRESS_SUGGEST = 'aliexpress-suggest';
     public const ALI_EXPRESS_ALIEXPRESS_TRENDING_SEARCHES = 'aliexpress-trending-searches';
+    public const ALL_RECIPES_ALLRECIPES_AUTHOR = 'allrecipes-author';
     public const ALL_RECIPES_ALLRECIPES_CATEGORIES = 'allrecipes-categories';
     public const ALL_RECIPES_ALLRECIPES_CUISINES = 'allrecipes-cuisines';
     public const ALL_RECIPES_ALLRECIPES_RECIPE = 'allrecipes-recipe';
+    public const ALL_RECIPES_ALLRECIPES_REVIEWS = 'allrecipes-reviews';
     public const ALL_RECIPES_ALLRECIPES_SEARCH = 'allrecipes-search';
     public const ALL_RECIPES_ALLRECIPES_TAXONOMY = 'allrecipes-taxonomy';
     public const ALLBIRDS_COLLECTION_PRODUCTS = 'allbirds-collection-products';
@@ -229869,12 +232200,15 @@ final class OperationId
     public const DISCOGS_SEARCH = 'discogs-search';
     public const DISCORD_APP = 'discord-app';
     public const DISCORD_APP_CATEGORIES = 'discord-app-categories';
+    public const DISCORD_APP_COLLECTIONS = 'discord-app-collections';
     public const DISCORD_APP_RPC = 'discord-app-rpc';
     public const DISCORD_APP_SIMILAR = 'discord-app-similar';
     public const DISCORD_APPS = 'discord-apps';
     public const DISCORD_INVITE = 'discord-invite';
     public const DISCORD_SERVER = 'discord-server';
     public const DISCORD_SERVERS = 'discord-servers';
+    public const DISCORD_TEMPLATE = 'discord-template';
+    public const DISCORD_WIDGET = 'discord-widget';
     public const DOLLAR_TREE_DOLLARTREE_BLOG_ARTICLE = 'dollartree-blog-article';
     public const DOLLAR_TREE_DOLLARTREE_CATEGORIES = 'dollartree-categories';
     public const DOLLAR_TREE_DOLLARTREE_KEYWORD_TYPEAHEAD = 'dollartree-keyword-typeahead';
@@ -230447,6 +232781,7 @@ final class OperationId
     public const FRANCE24_FRANCE24_SECTIONS = 'france24-sections';
     public const FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_NEWS = 'freemalaysiatoday-news';
     public const FREE_MALAYSIA_TODAY_FREEMALAYSIATODAY_SECTIONS = 'freemalaysiatoday-sections';
+    public const FRESHA_LANDING_PAGES = 'fresha-landing-pages';
     public const FRESHA_LANDING_VENUES = 'fresha-landing-venues';
     public const FRESHA_SEARCH_COUNT = 'fresha-search-count';
     public const FRESHA_SEARCH_VENUES = 'fresha-search-venues';
@@ -230887,6 +233222,7 @@ final class OperationId
     public const HLTV_COACH = 'hltv-coach';
     public const HLTV_EVENT = 'hltv-event';
     public const HLTV_EVENTS = 'hltv-events';
+    public const HLTV_EVENTS_ARCHIVE = 'hltv-events-archive';
     public const HLTV_MATCH = 'hltv-match';
     public const HLTV_MATCHES = 'hltv-matches';
     public const HLTV_NEWS = 'hltv-news';
@@ -231262,6 +233598,7 @@ final class OperationId
     public const LETTERBOXD_SEARCH = 'letterboxd-search';
     public const LEVELS_FYI_LEVELSFYI_CITIES = 'levelsfyi-cities';
     public const LEVELS_FYI_LEVELSFYI_COMMUNITIES = 'levelsfyi-communities';
+    public const LEVELS_FYI_LEVELSFYI_COMMUNITY_COMMENTS = 'levelsfyi-community-comments';
     public const LEVELS_FYI_LEVELSFYI_COMMUNITY_FEED = 'levelsfyi-community-feed';
     public const LEVELS_FYI_LEVELSFYI_COMMUNITY_THREAD = 'levelsfyi-community-thread';
     public const LEVELS_FYI_LEVELSFYI_COMPANIES_BY_LEVEL = 'levelsfyi-companies-by-level';
@@ -231274,6 +233611,7 @@ final class OperationId
     public const LEVELS_FYI_LEVELSFYI_JOB_FAMILIES = 'levelsfyi-job-families';
     public const LEVELS_FYI_LEVELSFYI_JOB_TITLES = 'levelsfyi-job-titles';
     public const LEVELS_FYI_LEVELSFYI_LOCATIONS = 'levelsfyi-locations';
+    public const LEVELS_FYI_LEVELSFYI_NEWS_STORIES = 'levelsfyi-news-stories';
     public const LEVELS_FYI_LEVELSFYI_SALARIES = 'levelsfyi-salaries';
     public const LEVELS_FYI_LEVELSFYI_SITEMAP = 'levelsfyi-sitemap';
     public const LEVELS_FYI_LEVELSFYI_TOP_COMPANIES = 'levelsfyi-top-companies';
@@ -231338,8 +233676,10 @@ final class OperationId
     public const LICHESS_USERS_STATUS = 'lichess-users-status';
     public const LICHESS_VERSION = 'lichess-version';
     public const LIMITLESS_TCG_LIMITLESS_CARD = 'limitless-card';
+    public const LIMITLESS_TCG_LIMITLESS_CARD_PAGE = 'limitless-card-page';
     public const LIMITLESS_TCG_LIMITLESS_CARDS = 'limitless-cards';
     public const LIMITLESS_TCG_LIMITLESS_DECK = 'limitless-deck';
+    public const LIMITLESS_TCG_LIMITLESS_DECK_CARDS = 'limitless-deck-cards';
     public const LIMITLESS_TCG_LIMITLESS_DECKLIST = 'limitless-decklist';
     public const LIMITLESS_TCG_LIMITLESS_DECKLISTS = 'limitless-decklists';
     public const LIMITLESS_TCG_LIMITLESS_DECKS = 'limitless-decks';
@@ -231349,7 +233689,9 @@ final class OperationId
     public const LIMITLESS_TCG_LIMITLESS_ONEPIECE_CARDS = 'limitless-onepiece-cards';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME = 'limitless-online-metagame';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_METAGAME_FILTERS = 'limitless-online-metagame-filters';
+    public const LIMITLESS_TCG_LIMITLESS_ONLINE_ORGANIZER = 'limitless-online-organizer';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_PAIRINGS = 'limitless-online-pairings';
+    public const LIMITLESS_TCG_LIMITLESS_ONLINE_SCHEDULE = 'limitless-online-schedule';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_STANDINGS = 'limitless-online-standings';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENT = 'limitless-online-tournament';
     public const LIMITLESS_TCG_LIMITLESS_ONLINE_TOURNAMENTS = 'limitless-online-tournaments';
@@ -231358,6 +233700,7 @@ final class OperationId
     public const LIMITLESS_TCG_LIMITLESS_POCKET_CARD = 'limitless-pocket-card';
     public const LIMITLESS_TCG_LIMITLESS_POCKET_CARDS = 'limitless-pocket-cards';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT = 'limitless-tournament';
+    public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT_CARDS = 'limitless-tournament-cards';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENT_STATISTICS = 'limitless-tournament-statistics';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENTS = 'limitless-tournaments';
     public const LIMITLESS_TCG_LIMITLESS_TOURNAMENTS_JAPAN = 'limitless-tournaments-japan';
@@ -231440,6 +233783,8 @@ final class OperationId
     public const LUMA_PLACE_CALENDARS = 'luma-place-calendars';
     public const LUMA_PLACE_EVENTS = 'luma-place-events';
     public const LUMA_PLACES = 'luma-places';
+    public const LUMA_USER = 'luma-user';
+    public const LUMA_USER_EVENTS = 'luma-user-events';
     public const MAC_RUMORS_MACRUMORS_ARTICLE = 'macrumors-article';
     public const MAC_RUMORS_MACRUMORS_AUTHOR = 'macrumors-author';
     public const MAC_RUMORS_MACRUMORS_HEADLINES = 'macrumors-headlines';
@@ -231726,6 +234071,7 @@ final class OperationId
     public const MOTO_GP_MOTOGP_STANDINGS = 'motogp-standings';
     public const MOTO_GP_MOTOGP_STANDINGS_FILES = 'motogp-standings-files';
     public const MOTO_GP_MOTOGP_STARTING_GRID = 'motogp-starting-grid';
+    public const MOTO_GP_MOTOGP_TEAM = 'motogp-team';
     public const MOTO_GP_MOTOGP_TEAMS = 'motogp-teams';
     public const MOTO_GP_MOTOGP_WORLD_STANDINGS = 'motogp-world-standings';
     public const MTGGOLDFISH_ARCHETYPE = 'mtggoldfish-archetype';
@@ -231747,6 +234093,7 @@ final class OperationId
     public const MTGGOLDFISH_TOURNAMENT = 'mtggoldfish-tournament';
     public const MTGGOLDFISH_TOURNAMENTS = 'mtggoldfish-tournaments';
     public const NASCAR_DRIVER_STANDINGS = 'nascar-driver-standings';
+    public const NASCAR_FINAL_DRIVER_STANDINGS = 'nascar-final-driver-standings';
     public const NASCAR_LAP_AVERAGES = 'nascar-lap-averages';
     public const NASCAR_LAP_NOTES = 'nascar-lap-notes';
     public const NASCAR_LAP_TIMES = 'nascar-lap-times';
@@ -231940,6 +234287,9 @@ final class OperationId
     public const NFHS_SPORTS = 'nfhs-sports';
     public const NFHS_STATES = 'nfhs-states';
     public const NFHS_SUGGEST = 'nfhs-suggest';
+    public const NHL_CLUB_SCHEDULE = 'nhl-club-schedule';
+    public const NHL_CLUB_STATS = 'nhl-club-stats';
+    public const NHL_CLUB_STATS_SEASONS = 'nhl-club-stats-seasons';
     public const NHL_COUNTRIES = 'nhl-countries';
     public const NHL_DRAFT_PICKS = 'nhl-draft-picks';
     public const NHL_DRAFT_RANKINGS = 'nhl-draft-rankings';
@@ -231951,17 +234301,21 @@ final class OperationId
     public const NHL_GAMECENTER_PLAY_BY_PLAY = 'nhl-gamecenter-play-by-play';
     public const NHL_GAMECENTER_RIGHT_RAIL = 'nhl-gamecenter-right-rail';
     public const NHL_GAMECENTER_SHIFTS = 'nhl-gamecenter-shifts';
+    public const NHL_GAMECENTER_STORY = 'nhl-gamecenter-story';
     public const NHL_LEADERS_GOALIES = 'nhl-leaders-goalies';
     public const NHL_LEADERS_SKATERS = 'nhl-leaders-skaters';
     public const NHL_PLAYER = 'nhl-player';
     public const NHL_PLAYER_GAME_LOG = 'nhl-player-game-log';
+    public const NHL_PLAYERS_SEARCH = 'nhl-players-search';
     public const NHL_PLAYOFF_BRACKET = 'nhl-playoff-bracket';
+    public const NHL_PROSPECTS = 'nhl-prospects';
     public const NHL_ROSTER = 'nhl-roster';
     public const NHL_ROSTER_SEASONS = 'nhl-roster-seasons';
     public const NHL_SCHEDULE = 'nhl-schedule';
     public const NHL_SCORES = 'nhl-scores';
     public const NHL_SEASONS = 'nhl-seasons';
     public const NHL_STANDINGS = 'nhl-standings';
+    public const NHL_STANDINGS_SEASONS = 'nhl-standings-seasons';
     public const NHL_STATS = 'nhl-stats';
     public const NHL_STATS_CONFIG = 'nhl-stats-config';
     public const NHL_TEAMS = 'nhl-teams';
@@ -232230,23 +234584,29 @@ final class OperationId
     public const PGA_TOUR_PGATOUR_CUP_OPTIONS = 'pgatour-cup-options';
     public const PGA_TOUR_PGATOUR_CUP_STANDINGS = 'pgatour-cup-standings';
     public const PGA_TOUR_PGATOUR_CUPS = 'pgatour-cups';
+    public const PGA_TOUR_PGATOUR_HOLE_BY_HOLE = 'pgatour-hole-by-hole';
     public const PGA_TOUR_PGATOUR_LEADERBOARD = 'pgatour-leaderboard';
     public const PGA_TOUR_PGATOUR_PLAYER = 'pgatour-player';
     public const PGA_TOUR_PGATOUR_PLAYER_CAREER = 'pgatour-player-career';
     public const PGA_TOUR_PGATOUR_PLAYER_RESULTS = 'pgatour-player-results';
     public const PGA_TOUR_PGATOUR_PLAYER_STATS = 'pgatour-player-stats';
     public const PGA_TOUR_PGATOUR_PLAYERS = 'pgatour-players';
+    public const PGA_TOUR_PGATOUR_PRIORITY_RANKINGS = 'pgatour-priority-rankings';
+    public const PGA_TOUR_PGATOUR_RECORD_STAT = 'pgatour-record-stat';
+    public const PGA_TOUR_PGATOUR_RECORDS = 'pgatour-records';
     public const PGA_TOUR_PGATOUR_SCHEDULE = 'pgatour-schedule';
     public const PGA_TOUR_PGATOUR_SCHEDULE_SEASONS = 'pgatour-schedule-seasons';
     public const PGA_TOUR_PGATOUR_SCORECARD = 'pgatour-scorecard';
     public const PGA_TOUR_PGATOUR_SCORECARD_STATS = 'pgatour-scorecard-stats';
     public const PGA_TOUR_PGATOUR_SHOT_DETAILS = 'pgatour-shot-details';
+    public const PGA_TOUR_PGATOUR_SIGNATURE_STANDINGS = 'pgatour-signature-standings';
     public const PGA_TOUR_PGATOUR_STAT_DETAIL = 'pgatour-stat-detail';
     public const PGA_TOUR_PGATOUR_STAT_OPTIONS = 'pgatour-stat-options';
     public const PGA_TOUR_PGATOUR_STATS = 'pgatour-stats';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_BROADCAST = 'pgatour-tournament-broadcast';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_COURSE_STATS = 'pgatour-tournament-course-stats';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_FIELD = 'pgatour-tournament-field';
+    public const PGA_TOUR_PGATOUR_TOURNAMENT_LEADERBOARD = 'pgatour-tournament-leaderboard';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_LINKS = 'pgatour-tournament-links';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_OVERVIEW = 'pgatour-tournament-overview';
     public const PGA_TOUR_PGATOUR_TOURNAMENT_PAST_RESULTS = 'pgatour-tournament-past-results';
@@ -233197,6 +235557,7 @@ final class OperationId
     public const SPEEDRUN_COM_SPEEDRUN_CATEGORY_DETAIL = 'speedrun-category-detail';
     public const SPEEDRUN_COM_SPEEDRUN_CATEGORY_RECORDS = 'speedrun-category-records';
     public const SPEEDRUN_COM_SPEEDRUN_CATEGORY_VARIABLES = 'speedrun-category-variables';
+    public const SPEEDRUN_COM_SPEEDRUN_DERIVED_GAMES = 'speedrun-derived-games';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_DETAIL = 'speedrun-game-detail';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_LEADERBOARD = 'speedrun-game-leaderboard';
     public const SPEEDRUN_COM_SPEEDRUN_GAME_SUMMARY = 'speedrun-game-summary';
@@ -233286,13 +235647,20 @@ final class OperationId
     public const SPOT_HERO_SPOTHERO_DESTINATION_RATES = 'spothero-destination-rates';
     public const SPOT_HERO_SPOTHERO_DESTINATIONS = 'spothero-destinations';
     public const SPOT_HERO_SPOTHERO_EVENT = 'spothero-event';
+    public const SPOT_HERO_SPOTHERO_EVENT_DETAILS = 'spothero-event-details';
     public const SPOT_HERO_SPOTHERO_EVENTS = 'spothero-events';
     public const SPOT_HERO_SPOTHERO_EVENTS_NEARBY = 'spothero-events-nearby';
     public const SPOT_HERO_SPOTHERO_EVENTS_SEARCH = 'spothero-events-search';
+    public const SPOT_HERO_SPOTHERO_FACILITIES_LOOKUP = 'spothero-facilities-lookup';
     public const SPOT_HERO_SPOTHERO_FACILITY = 'spothero-facility';
+    public const SPOT_HERO_SPOTHERO_FACILITY_DETAILS = 'spothero-facility-details';
     public const SPOT_HERO_SPOTHERO_FACILITY_MONTHLY = 'spothero-facility-monthly';
+    public const SPOT_HERO_SPOTHERO_FACILITY_REVIEWS = 'spothero-facility-reviews';
     public const SPOT_HERO_SPOTHERO_FACILITY_TRANSIENT = 'spothero-facility-transient';
     public const SPOT_HERO_SPOTHERO_MONTHLY_SEARCH = 'spothero-monthly-search';
+    public const SPOT_HERO_SPOTHERO_PERFORMER = 'spothero-performer';
+    public const SPOT_HERO_SPOTHERO_PERFORMERS = 'spothero-performers';
+    public const SPOT_HERO_SPOTHERO_PERFORMERS_SEARCH = 'spothero-performers-search';
     public const SPOT_HERO_SPOTHERO_SEARCH_PARAMS = 'spothero-search-params';
     public const SPOT_HERO_SPOTHERO_TRANSIENT_SEARCH = 'spothero-transient-search';
     public const SPOTIFY_ALBUM = 'spotify-album';
@@ -234028,6 +236396,7 @@ final class OperationId
     public const WEBTOON_ORIGINALS = 'webtoon-originals';
     public const WEBTOON_RANKINGS = 'webtoon-rankings';
     public const WEBTOON_SEARCH = 'webtoon-search';
+    public const WEBTOON_SEARCH_SUGGEST = 'webtoon-search-suggest';
     public const WEBTOON_SERIES = 'webtoon-series';
     public const WENDYS_CATEGORIES = 'wendys-categories';
     public const WENDYS_DIRECTORY = 'wendys-directory';
@@ -234073,7 +236442,9 @@ final class OperationId
     public const WTA_COACH = 'wta-coach';
     public const WTA_COACHES = 'wta-coaches';
     public const WTA_COUNTRIES = 'wta-countries';
+    public const WTA_MATCH_POINT_BY_POINT = 'wta-match-point-by-point';
     public const WTA_MATCH_STATES = 'wta-match-states';
+    public const WTA_MATCH_STATS = 'wta-match-stats';
     public const WTA_PLAYER = 'wta-player';
     public const WTA_PLAYER_DETAILED = 'wta-player-detailed';
     public const WTA_PLAYER_HEAD_TO_HEAD = 'wta-player-head-to-head';

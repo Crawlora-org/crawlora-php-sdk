@@ -228,12 +228,16 @@ abstract class AlJazeeraGroup {}
 abstract class AllbirdsGroup {}
 
 /**
+ * @method mixed allrecipesAuthor(array $params = [], array $options = []) allrecipes-author (GET /allrecipes/author)
+ *   params: string $url
  * @method mixed allrecipesCategories(array $params = [], array $options = []) allrecipes-categories (GET /allrecipes/categories)
  * @method mixed allrecipesCuisines(array $params = [], array $options = []) allrecipes-cuisines (GET /allrecipes/cuisines)
  * @method mixed allrecipesRecipe(array $params = [], array $options = []) allrecipes-recipe (GET /allrecipes/recipe)
  *   params: string $url
+ * @method mixed allrecipesReviews(array $params = [], array $options = []) allrecipes-reviews (GET /allrecipes/reviews)
+ *   params: int $doc_id, string $url, 'newest'|'oldest'|'most_helpful'|'most_positive'|'least_positive' $sort, string $stars, bool $with_photo, int $limit, string $cursor
  * @method mixed allrecipesSearch(array $params = [], array $options = []) allrecipes-search (GET /allrecipes/search)
- *   params: string $q
+ *   params: string $q, int $offset
  * @method mixed allrecipesTaxonomy(array $params = [], array $options = []) allrecipes-taxonomy (GET /allrecipes/taxonomy)
  *   params: string $url
  */
@@ -1019,7 +1023,7 @@ abstract class BookingGroup {}
  * @method mixed businessReviews(array $params = [], array $options = []) booksy-business-reviews (GET /booksy/business-reviews)
  *   params: int $id, 'ar'|'au'|'br'|'ca'|'cl'|'co'|'de'|'es'|'fr'|'gb'|'ie'|'it'|'mx'|'nl'|'pl'|'pt'|'us'|'za' $country, int $page, int $page_size, 'newest'|'oldest'|'highest_rated'|'lowest_rated' $sort, string $rating, string $staffer_ids
  * @method mixed businesses(array $params = [], array $options = []) booksy-businesses (GET /booksy/businesses)
- *   params: 'ar'|'au'|'br'|'ca'|'cl'|'co'|'de'|'es'|'fr'|'gb'|'ie'|'it'|'mx'|'nl'|'pl'|'pt'|'us'|'za' $country, int $page, int $page_size, int $category, int $treatment, string $query, int $location_id, string $location_name, 'distance'|'score'|'top_rated'|'by_ids' $sort_order, 'M'|'F'|'R' $gender, bool $open_now, bool $has_special_offers, string $business_ids
+ *   params: 'ar'|'au'|'br'|'ca'|'cl'|'co'|'de'|'es'|'fr'|'gb'|'ie'|'it'|'mx'|'nl'|'pl'|'pt'|'us'|'za' $country, int $page, int $page_size, int $category, int $treatment, string $query, int $location_id, string $location_name, 'distance'|'score'|'top_rated'|'by_ids' $sort_order, 'M'|'F'|'R' $gender, bool $open_now, bool $has_special_offers, bool $has_online_services, bool $accept_booksy_pay, bool $accept_booksy_gift_cards, bool $has_traveling_services, string $business_ids
  * @method mixed categories(array $params = [], array $options = []) booksy-categories (GET /booksy/categories)
  *   params: 'ar'|'au'|'br'|'ca'|'cl'|'co'|'de'|'es'|'fr'|'gb'|'ie'|'it'|'mx'|'nl'|'pl'|'pt'|'us'|'za' $country
  * @method mixed treatmentHints(array $params = [], array $options = []) booksy-treatment-hints (GET /booksy/treatment-hints)
@@ -2611,6 +2615,8 @@ abstract class DiscogsGroup {}
  *   params: string $app_id, bool $with_localizations
  * @method mixed appCategories(array $params = [], array $options = []) discord-app-categories (GET /discord/app-categories)
  *   params: 'id'|'da'|'de'|'en-GB'|'en-US'|'es-ES'|'es-419'|'fr'|'hr'|'it'|'lt'|'hu'|'nl'|'no'|'pl'|'pt-BR'|'ro'|'fi'|'sv-SE'|'vi'|'tr'|'cs'|'el'|'bg'|'ru'|'uk'|'hi'|'th'|'zh-CN'|'ja'|'zh-TW'|'ko' $locale
+ * @method mixed appCollections(array $params = [], array $options = []) discord-app-collections (GET /discord/app-collections)
+ *   params: '1'|'2'|'3' $surface, int $platform, 'id'|'da'|'de'|'en-GB'|'en-US'|'es-ES'|'es-419'|'fr'|'hr'|'it'|'lt'|'hu'|'nl'|'no'|'pl'|'pt-BR'|'ro'|'fi'|'sv-SE'|'vi'|'tr'|'cs'|'el'|'bg'|'ru'|'uk'|'hi'|'th'|'zh-CN'|'ja'|'zh-TW'|'ko' $locale
  * @method mixed appRpc(array $params = [], array $options = []) discord-app-rpc (GET /discord/app-rpc)
  *   params: string $app_id
  * @method mixed appSimilar(array $params = [], array $options = []) discord-app-similar (GET /discord/app-similar)
@@ -2623,6 +2629,10 @@ abstract class DiscogsGroup {}
  *   params: string $guild_id
  * @method mixed servers(array $params = [], array $options = []) discord-servers (GET /discord/servers)
  *   params: 'all'|'gaming'|'music'|'education'|'science_tech'|'entertainment' $category, string $query, int $offset
+ * @method mixed template(array $params = [], array $options = []) discord-template (GET /discord/template)
+ *   params: string $code
+ * @method mixed widget(array $params = [], array $options = []) discord-widget (GET /discord/widget)
+ *   params: string $guild_id
  */
 abstract class DiscordGroup {}
 
@@ -3872,8 +3882,10 @@ abstract class France24Group {}
 abstract class FreeMalaysiaTodayGroup {}
 
 /**
+ * @method mixed landingPages(array $params = [], array $options = []) fresha-landing-pages (GET /fresha/landing-pages)
+ *   params: 'city'|'business_type_city'|'treatment_type_city'|'business_type_country'|'global_business_type'|'global_treatment_type' $kind, string $country, string $city, string $business_type, string $treatment_type, int $limit, int $offset
  * @method mixed landingVenues(array $params = [], array $options = []) fresha-landing-venues (GET /fresha/landing-venues)
- *   params: string $city, string $business_type, string $treatment_type
+ *   params: string $city, string $business_type, string $treatment_type, string $district, string $country
  * @method mixed searchCount(array $params = [], array $options = []) fresha-search-count (GET /fresha/search-count)
  *   params: string $query, float $latitude, float $longitude, float $min_price, float $max_price, float $distance_max_km, string $service_gender, string $awards, string $treatment_category_id, string $treatment_tag_id, string $treatment_type_id, bool $verified_only, bool $has_deals, bool $has_group_appointments, string $availability_date, string $availability_start_time_from, string $availability_start_time_to, string $availability_time_zone
  * @method mixed searchVenues(array $params = [], array $options = []) fresha-search-venues (GET /fresha/search-venues)
@@ -4726,7 +4738,7 @@ abstract class HealthgradesGroup {}
  * @method mixed card(array $params = [], array $options = []) hearthstone-card (GET /hearthstone/card)
  *   params: string $id
  * @method mixed cards(array $params = [], array $options = []) hearthstone-cards (GET /hearthstone/cards)
- *   params: int $page, int $pageSize, 'de_DE'|'en_GB'|'en_US'|'es_ES'|'es_MX'|'fr_FR'|'it_IT'|'ja_JP'|'ko_KR'|'pl_PL'|'pt_BR'|'ru_RU'|'th_TH'|'zh_TW'|'zh_CN' $locale, string $class, string $set, string $sort, 'asc'|'desc' $order, string $gameMode, array<'0'|'1'> $collectible, string $textFilter, string $filterLocale, string $deckcode, array<int> $cardSetId, array<int> $spellSchoolId, array<int> $rarityId, array<int> $cardTypeId, array<string> $manaCost, array<string> $attack, array<string> $health, array<string> $armor, string $rarity, array<string> $type, string $bgCardType, string $keyword, string $minionType, string $deckFormat, array<'1'|'2'|'3'|'4'|'5'|'6'|'7'> $tier, string $mercenaryRole, string $mercenaryFaction, 'grid'|'table' $viewMode, string $cardBackCategory, string $spellSchool, string $faction, string $bgGameMode, bool $zilliaxMod
+ *   params: array<string> $ids, int $page, int $pageSize, 'de_DE'|'en_GB'|'en_US'|'es_ES'|'es_MX'|'fr_FR'|'it_IT'|'ja_JP'|'ko_KR'|'pl_PL'|'pt_BR'|'ru_RU'|'th_TH'|'zh_TW'|'zh_CN' $locale, string $class, string $set, string $sort, 'asc'|'desc' $order, 'arena'|'battlegrounds'|'duels'|'mercenaries' $gameMode, array<'0'|'1'> $collectible, string $textFilter, 'de-de'|'en-gb'|'en-us'|'es-es'|'es-mx'|'fr-fr'|'it-it'|'ja-jp'|'ko-kr'|'pl-pl'|'pt-br'|'ru-ru'|'th-th'|'zh-tw' $filterLocale, array<string> $manaCost, array<string> $attack, array<string> $health, string $rarity, array<string> $type, string $bgCardType, string $keyword, string $minionType, array<'1'|'2'|'3'|'4'|'5'|'6'|'7'> $tier, 'caster'|'fighter'|'tank' $mercenaryRole, 'alliance'|'horde'|'empire'|'explorer'|'legion'|'pirate'|'scourge' $mercenaryFaction, string $spellSchool, 'grimy_goons'|'jade_lotus'|'kabal'|'zerg'|'terran'|'protoss' $faction, 'solos'|'duos' $bgGameMode
  * @method mixed deck(array $params = [], array $options = []) hearthstone-deck (GET /hearthstone/deck)
  *   params: string $code, array<string> $ids, 'wild'|'standard' $format, string $hero, string $sideboardCards, 'de_DE'|'en_GB'|'en_US'|'es_ES'|'es_MX'|'fr_FR'|'it_IT'|'ja_JP'|'ko_KR'|'pl_PL'|'pt_BR'|'ru_RU'|'th_TH'|'zh_TW' $locale
  * @method mixed filters(array $params = [], array $options = []) hearthstone-filters (GET /hearthstone/filters)
@@ -4836,6 +4848,8 @@ abstract class HowLongToBeatGroup {}
  * @method mixed event(array $params = [], array $options = []) hltv-event (GET /hltv/event)
  *   params: int $id, string $slug
  * @method mixed events(array $params = [], array $options = []) hltv-events (GET /hltv/events)
+ * @method mixed eventsArchive(array $params = [], array $options = []) hltv-events-archive (GET /hltv/events-archive)
+ *   params: string $start_date, string $end_date, array<'MAJOR'|'INTLLAN'|'REGIONALLAN'|'LOCALLAN'|'ONLINE'|'OTHER'> $event_type, 'CS16' $game_type, 'RANKED'|'UNRANKED' $valve_ranked, int $prize_min, int $prize_max, array<int> $team, bool $require_all_teams, array<int> $player, bool $require_all_players, int $offset
  * @method mixed match_(array $params = [], array $options = []) hltv-match (GET /hltv/match)
  *   params: int $id, string $slug
  * @method mixed matches(array $params = [], array $options = []) hltv-matches (GET /hltv/matches)
@@ -4847,7 +4861,7 @@ abstract class HowLongToBeatGroup {}
  * @method mixed rankings(array $params = [], array $options = []) hltv-rankings (GET /hltv/rankings)
  *   params: string $date, string $country
  * @method mixed results(array $params = [], array $options = []) hltv-results (GET /hltv/results)
- *   params: int $offset, int $event, int $team, string $map, '1'|'2'|'3'|'4'|'5' $stars
+ *   params: int $offset, int $event, int $team, int $player, int $opponent, '1'|'3'|'5' $best_of, 'GRAND_FINAL'|'PLAYOFFS'|'PRE_PLAYOFF' $playoff_match_type, 'RANKED'|'UNRANKED' $valve_ranked, string $map, '1'|'2'|'3'|'4'|'5' $stars
  * @method mixed search(array $params = [], array $options = []) hltv-search (GET /hltv/search)
  *   params: string $query
  * @method mixed team(array $params = [], array $options = []) hltv-team (GET /hltv/team)
@@ -5774,8 +5788,10 @@ abstract class LetterboxdGroup {}
  * @method mixed levelsfyiCities(array $params = [], array $options = []) levelsfyi-cities (GET /levelsfyi/cities)
  *   params: string $query
  * @method mixed levelsfyiCommunities(array $params = [], array $options = []) levelsfyi-communities (GET /levelsfyi/communities)
+ * @method mixed levelsfyiCommunityComments(array $params = [], array $options = []) levelsfyi-community-comments (GET /levelsfyi/community-comments)
+ *   params: int $thread_id, 'DESC'|'ASC' $order, int $limit
  * @method mixed levelsfyiCommunityFeed(array $params = [], array $options = []) levelsfyi-community-feed (GET /levelsfyi/community-feed)
- *   params: 'trending'|'new' $type, int $community_id, string $search, int $limit
+ *   params: 'trending'|'new'|'relevance'|'topOfLastMonth' $type, int $community_id, string $search, int $limit, array<int> $skip_thread_ids
  * @method mixed levelsfyiCommunityThread(array $params = [], array $options = []) levelsfyi-community-thread (GET /levelsfyi/community-thread)
  *   params: int $id
  * @method mixed levelsfyiCompaniesByLevel(array $params = [], array $options = []) levelsfyi-companies-by-level (GET /levelsfyi/companies-by-level)
@@ -5794,6 +5810,8 @@ abstract class LetterboxdGroup {}
  * @method mixed levelsfyiJobTitles(array $params = [], array $options = []) levelsfyi-job-titles (GET /levelsfyi/job-titles)
  * @method mixed levelsfyiLocations(array $params = [], array $options = []) levelsfyi-locations (GET /levelsfyi/locations)
  *   params: string $slugs
+ * @method mixed levelsfyiNewsStories(array $params = [], array $options = []) levelsfyi-news-stories (GET /levelsfyi/news-stories)
+ *   params: int $limit, int $offset
  * @method mixed levelsfyiSalaries(array $params = [], array $options = []) levelsfyi-salaries (GET /levelsfyi/salaries)
  *   params: string $job_family_slug, string $country_ids, string $currency, string $company_slug, string $focus_tag_slug, int $limit
  * @method mixed levelsfyiSitemap(array $params = [], array $options = []) levelsfyi-sitemap (GET /levelsfyi/sitemap)
@@ -5921,10 +5939,14 @@ abstract class LichessGroup {}
 /**
  * @method mixed limitlessCard(array $params = [], array $options = []) limitless-card (GET /limitless/card)
  *   params: string $set, string $number, 'en'|'de'|'fr'|'it'|'es'|'la'|'pt'|'jp'|'jp-en' $lang
+ * @method mixed limitlessCardPage(array $params = [], array $options = []) limitless-card-page (GET /limitless/card/page)
+ *   params: string $set, string $number, 'global'|'japan' $source, bool $all_formats
  * @method mixed limitlessCards(array $params = [], array $options = []) limitless-cards (GET /limitless/cards)
  *   params: string $q, 'en'|'de'|'fr'|'it'|'es'|'la'|'pt'|'jp'|'jp-en'|'all' $lang, 'prints'|'cards'|'text' $unique, 'set'|'name'|'type'|'usd'|'eur'|'pokedex'|'rarity' $sort, int $page, '25'|'50'|'100' $per_page
  * @method mixed limitlessDeck(array $params = [], array $options = []) limitless-deck (GET /limitless/deck)
  *   params: string $id, string $variant, string $format
+ * @method mixed limitlessDeckCards(array $params = [], array $options = []) limitless-deck-cards (GET /limitless/deck/cards)
+ *   params: string $id, string $variant, string $format, 'en'|'jp'|'de'|'fr'|'it'|'es'|'la'|'pt' $lang, 'regular'|'bling'|'cheapest'|'chaos' $mode
  * @method mixed limitlessDecklist(array $params = [], array $options = []) limitless-decklist (GET /limitless/decklist)
  *   params: string $id, 'global'|'japan' $source, 'en'|'jp'|'de'|'fr'|'it'|'es'|'la'|'pt' $lang, 'regular'|'bling'|'cheapest'|'chaos' $mode
  * @method mixed limitlessDecklists(array $params = [], array $options = []) limitless-decklists (GET /limitless/decklists)
@@ -5941,8 +5963,12 @@ abstract class LichessGroup {}
  *   params: 'PTCG'|'OP'|'DCG'|'POCKET' $game, string $format, string $set, string $rotation, bool $combine
  * @method mixed limitlessOnlineMetagameFilters(array $params = [], array $options = []) limitless-online-metagame-filters (GET /limitless/online/metagame/filters)
  *   params: 'PTCG'|'OP'|'DCG'|'POCKET' $game, string $format
+ * @method mixed limitlessOnlineOrganizer(array $params = [], array $options = []) limitless-online-organizer (GET /limitless/online/organizer)
+ *   params: int $id
  * @method mixed limitlessOnlinePairings(array $params = [], array $options = []) limitless-online-pairings (GET /limitless/online/pairings)
  *   params: string $id
+ * @method mixed limitlessOnlineSchedule(array $params = [], array $options = []) limitless-online-schedule (GET /limitless/online/schedule)
+ *   params: 'upcoming'|'ongoing'|'completed' $status, array<'PTCG'|'VGC'|'OP'|'DCG'|'FW'|'DBS'|'BSS'|'GUNDAM'|'LORCANA'|'SWU'|'RB'|'POCKET'|'PGO'|'other'> $game, string $format, array<'PTCGL'|'PTCGO'|'SIM'|'CAM'|'SWITCH'|'PB'|'TTS'> $platform, array<'online'|'irl'|'3v3'|'featured'|'special'|'multideck'> $type, string $time, int $page, '25'|'50'|'100' $per_page
  * @method mixed limitlessOnlineStandings(array $params = [], array $options = []) limitless-online-standings (GET /limitless/online/standings)
  *   params: string $id
  * @method mixed limitlessOnlineTournament(array $params = [], array $options = []) limitless-online-tournament (GET /limitless/online/tournament)
@@ -5959,6 +5985,8 @@ abstract class LichessGroup {}
  *   params: string $q, 'prints'|'cards' $unique, 'set'|'name'|'type'|'rarity'|'pokedex' $sort, int $page, '25'|'50'|'100' $per_page
  * @method mixed limitlessTournament(array $params = [], array $options = []) limitless-tournament (GET /limitless/tournament)
  *   params: string $id, 'global'|'japan' $source, 'masters'|'seniors'|'juniors' $division
+ * @method mixed limitlessTournamentCards(array $params = [], array $options = []) limitless-tournament-cards (GET /limitless/tournament/cards)
+ *   params: string $id, 'masters'|'seniors'|'juniors' $division, string $deck, 'en'|'jp'|'de'|'fr'|'it'|'es'|'la'|'pt' $lang, 'regular'|'bling'|'cheapest'|'chaos' $mode
  * @method mixed limitlessTournamentStatistics(array $params = [], array $options = []) limitless-tournament-statistics (GET /limitless/tournament/statistics)
  *   params: string $id, 'masters'|'seniors'|'juniors' $division
  * @method mixed limitlessTournaments(array $params = [], array $options = []) limitless-tournaments (GET /limitless/tournaments)
@@ -6149,6 +6177,10 @@ abstract class LululemonGroup {}
  *   params: string $place_slug, string $query, int $pagination_limit, string $pagination_cursor
  * @method mixed places(array $params = [], array $options = []) luma-places (GET /luma/places)
  *   params: float $latitude, float $longitude
+ * @method mixed user(array $params = [], array $options = []) luma-user (GET /luma/user)
+ *   params: string $user
+ * @method mixed userEvents(array $params = [], array $options = []) luma-user-events (GET /luma/user-events)
+ *   params: string $user, 'future'|'past' $period, int $pagination_limit, string $pagination_cursor
  */
 abstract class LumaGroup {}
 
@@ -6778,8 +6810,10 @@ abstract class TheMotleyFoolGroup {}
  *   params: int $season_year, string $shortname, string $category_name
  * @method mixed motogpTeams(array $params = [], array $options = []) motogp-teams (GET /motogp/teams)
  *   params: int $season_year, string $category_uuid
+ * @method mixed motogpTeam(array $params = [], array $options = []) motogp-team (GET /motogp/teams/{id})
+ *   params: string $id
  * @method mixed motogpWorldStandings(array $params = [], array $options = []) motogp-world-standings (GET /motogp/world-standings)
- *   params: 'team'|'constructor' $type, string $season_uuid, string $category_uuid
+ *   params: 'team'|'constructor'|'rider' $type, string $season_uuid, string $category_uuid
  */
 abstract class MotoGpGroup {}
 
@@ -6845,6 +6879,8 @@ abstract class MtggoldfishGroup {}
  *   params: int $season
  * @method mixed driverStandings(array $params = [], array $options = []) nascar-driver-standings (GET /nascar/standings/drivers/{series})
  *   params: int $series
+ * @method mixed finalDriverStandings(array $params = [], array $options = []) nascar-final-driver-standings (GET /nascar/standings/final-drivers/{season}/{series})
+ *   params: int $season, int $series
  * @method mixed manufacturerStandings(array $params = [], array $options = []) nascar-manufacturer-standings (GET /nascar/standings/manufacturers/{season}/{series})
  *   params: int $season, int $series
  * @method mixed ownerStandings(array $params = [], array $options = []) nascar-owner-standings (GET /nascar/standings/owners/{season}/{series})
@@ -6937,9 +6973,9 @@ abstract class NationalPostGroup {}
  *   params: string $game_id, '00' $league_id
  * @method mixed games(array $params = [], array $options = []) nba-games (GET /nba/games)
  * @method mixed homepageLeaders(array $params = [], array $options = []) nba-homepage-leaders (GET /nba/homepage-leaders)
- *   params: '00' $league_id, 'Points'|'Rebounds' $stat_category, 'Team' $player_or_team, string $player_scope, 'Season' $game_scope
+ *   params: '00' $league_id, 'Points'|'Rebounds'|'Assists'|'Defense'|'Clutch'|'Efficiency'|'Fast Break'|'Scoring Breakdown' $stat_category, 'Team'|'Player' $player_or_team, 'All Players'|'Rookies' $player_scope, 'Season'|'Last 10'|'Yesterday' $game_scope
  * @method mixed homepageV2(array $params = [], array $options = []) nba-homepage-v2 (GET /nba/homepage-v2)
- *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'Season' $game_scope, string $player_scope, 'Player' $player_or_team, 'Traditional' $stat_type
+ *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'Season'|'Last 10'|'Yesterday' $game_scope, 'All Players'|'Rookies' $player_scope, 'Player'|'Team' $player_or_team, 'Traditional'|'Advanced'|'Tracking' $stat_type
  * @method mixed hustlePlayer(array $params = [], array $options = []) nba-hustle-player (GET /nba/hustle-player)
  *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'PerGame' $per_mode
  * @method mixed hustleStats(array $params = [], array $options = []) nba-hustle-stats (GET /nba/hustle-stats)
@@ -6953,7 +6989,7 @@ abstract class NationalPostGroup {}
  * @method mixed lineupShotChart(array $params = [], array $options = []) nba-lineup-shot-chart (GET /nba/lineup-shot-chart)
  *   params: int $team_id, '00' $league_id, string $season, 'Regular Season' $season_type, 'FGA'|'FG_PCT' $context_measure, '5' $group_quantity, int $period
  * @method mixed lineups(array $params = [], array $options = []) nba-lineups (GET /nba/lineups)
- *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'Base' $measure_type, 'PerGame' $per_mode, '5' $group_quantity
+ *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'Base' $measure_type, 'PerGame' $per_mode, '2'|'3'|'4'|'5' $group_quantity
  * @method mixed news(array $params = [], array $options = []) nba-news (GET /nba/news)
  * @method mixed oppPtShot(array $params = [], array $options = []) nba-opp-pt-shot (GET /nba/opp-pt-shot)
  *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode
@@ -6966,7 +7002,7 @@ abstract class NationalPostGroup {}
  * @method mixed playerCareerStats(array $params = [], array $options = []) nba-player-career-stats (GET /nba/player-career-stats)
  *   params: int $player_id, 'PerGame' $per_mode, '00' $league_id
  * @method mixed playerClutch(array $params = [], array $options = []) nba-player-clutch (GET /nba/player-clutch)
- *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Opponent' $measure_type, 'Last 5 Minutes' $clutch_time, 'Ahead or Behind' $ahead_behind, '5' $point_diff
+ *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Opponent' $measure_type, 'Last 5 Minutes'|'Last 4 Minutes'|'Last 3 Minutes'|'Last 2 Minutes'|'Last 1 Minute'|'Last 30 Seconds'|'Last 10 Seconds' $clutch_time, 'Ahead or Behind'|'Behind or Tied'|'Ahead or Tied' $ahead_behind, int $point_diff
  * @method mixed playerCompare(array $params = [], array $options = []) nba-player-compare (GET /nba/player-compare)
  *   params: array<string> $player_ids, array<string> $vs_player_ids, '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Opponent' $measure_type
  * @method mixed playerDashByClutch(array $params = [], array $options = []) nba-player-dash-by-clutch (GET /nba/player-dash-by-clutch)
@@ -6992,7 +7028,7 @@ abstract class NationalPostGroup {}
  * @method mixed playerPtShot(array $params = [], array $options = []) nba-player-pt-shot (GET /nba/player-pt-shot)
  *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode
  * @method mixed playerStats(array $params = [], array $options = []) nba-player-stats (GET /nba/player-stats)
- *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Opponent' $measure_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode
+ *   params: '00'|'20'|'10' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star'|'PlayIn'|'IST' $season_type, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Usage' $measure_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per40'|'PerMinute'|'Per100Possessions'|'Per100Plays'|'MinutesPer'|'PerPossession' $per_mode, 'Home'|'Road' $location, 'W'|'L' $outcome, 'Pre All-Star'|'Post All-Star' $season_segment, 'First Half'|'Second Half'|'Overtime' $game_segment, int $last_n_games, int $month, int $period, string $date_from, string $date_to, 'East'|'West' $conference, 'East'|'West' $vs_conference, 'Atlantic'|'Central'|'Southeast'|'Northwest'|'Pacific'|'Southwest' $division, 'Atlantic'|'Central'|'Southeast'|'Northwest'|'Pacific'|'Southwest' $vs_division, int $team_id, int $opponent_team_id, 'G'|'F'|'C' $player_position, 'Starters'|'Bench' $starter_bench, 'Rookie'|'Sophomore'|'Veteran' $player_experience, 'Y'|'N' $plus_minus, 'Y'|'N' $pace_adjust, '24-22'|'22-18 Very Early'|'18-15 Early'|'15-7 Average'|'7-4 Late'|'4-0 Very Late'|'ShotClock Off' $shot_clock_range, string $college, string $country, string $draft_year, '1st Round'|'2nd Round'|'1st Pick'|'Lottery Pick'|'Undrafted' $draft_pick
  * @method mixed playerStreakFinder(array $params = [], array $options = []) nba-player-streak-finder (GET /nba/player-streak-finder)
  *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, int $player_id, int $min_games
  * @method mixed players(array $params = [], array $options = []) nba-players (GET /nba/players)
@@ -7002,17 +7038,17 @@ abstract class NationalPostGroup {}
  * @method mixed playoffSeries(array $params = [], array $options = []) nba-playoff-series (GET /nba/playoff-series)
  *   params: '00' $league_id, string $season
  * @method mixed ptDefend(array $params = [], array $options = []) nba-pt-defend (GET /nba/pt-defend)
- *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'PerGame' $per_mode, 'Overall'|'3 Pointers' $defense_category
+ *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'PerGame' $per_mode, 'Overall'|'3 Pointers'|'2 Pointers'|'Less Than 6Ft'|'Less Than 10Ft'|'Greater Than 15Ft' $defense_category
  * @method mixed ptStats(array $params = [], array $options = []) nba-pt-stats (GET /nba/pt-stats)
- *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'PerGame' $per_mode, 'SpeedDistance' $pt_measure_type
+ *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'PerGame' $per_mode, 'SpeedDistance'|'Drives'|'Defense'|'CatchShoot'|'Passing'|'Possessions'|'PullUpShot'|'Rebounding'|'Efficiency'|'ElbowTouch'|'PostTouch'|'PaintTouch' $pt_measure_type, 'Player'|'Team' $player_or_team
  * @method mixed scoreboard(array $params = [], array $options = []) nba-scoreboard (GET /nba/scoreboard)
  *   params: '00' $league_id, string $game_date, int $day_offset
  * @method mixed shotChart(array $params = [], array $options = []) nba-shot-chart (GET /nba/shot-chart)
- *   params: int $player_id, int $team_id, '00' $league_id, string $season, 'Regular Season' $season_type, 'FGA'|'FG_PCT' $context_measure
+ *   params: int $player_id, int $team_id, '00' $league_id, string $season, 'Regular Season' $season_type, 'FGA'|'FGM'|'FG3A'|'FG3M'|'FG_PCT'|'FG3_PCT'|'EFG_PCT'|'TS_PCT'|'PTS'|'PTS_FB'|'PTS_OFF_TOV'|'PTS_2ND_CHANCE' $context_measure
  * @method mixed standings(array $params = [], array $options = []) nba-standings (GET /nba/standings)
  *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type
  * @method mixed synergyPlayTypes(array $params = [], array $options = []) nba-synergy-play-types (GET /nba/synergy-play-types)
- *   params: '00' $league_id, string $season_year, 'Regular Season' $season_type, 'Isolation' $play_type, 'PerGame' $per_mode, 'T' $player_or_team, 'offensive' $type_grouping
+ *   params: '00' $league_id, string $season_year, 'Regular Season' $season_type, 'Cut'|'Handoff'|'Isolation'|'Misc'|'OffScreen'|'Postup'|'PRBallHandler'|'PRRollMan'|'Spotup'|'Transition' $play_type, 'PerGame' $per_mode, 'T'|'P' $player_or_team, 'offensive'|'defensive' $type_grouping
  * @method mixed teamDashByClutch(array $params = [], array $options = []) nba-team-dash-by-clutch (GET /nba/team-dash-by-clutch)
  *   params: int $team_id, '00' $league_id, string $season, 'Regular Season' $season_type, 'PerGame' $per_mode, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Opponent' $measure_type
  * @method mixed teamDashByGameSplits(array $params = [], array $options = []) nba-team-dash-by-game-splits (GET /nba/team-dash-by-game-splits)
@@ -7040,11 +7076,11 @@ abstract class NationalPostGroup {}
  * @method mixed teamRoster(array $params = [], array $options = []) nba-team-roster (GET /nba/team-roster)
  *   params: int $team_id, '00' $league_id, string $season
  * @method mixed teamShotLocations(array $params = [], array $options = []) nba-team-shot-locations (GET /nba/team-shot-locations)
- *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'Base' $measure_type, 'PerGame' $per_mode, string $distance_range
+ *   params: '00' $league_id, string $season, 'Regular Season' $season_type, 'Base' $measure_type, 'PerGame' $per_mode, 'By Zone'|'5ft Range'|'8ft Range' $distance_range
  * @method mixed teamStats(array $params = [], array $options = []) nba-team-stats (GET /nba/team-stats)
- *   params: '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Opponent' $measure_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode
+ *   params: '00'|'20'|'10' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star'|'PlayIn'|'IST' $season_type, 'Base'|'Advanced'|'Misc'|'Scoring'|'Defense'|'Opponent'|'Four Factors' $measure_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per40'|'PerMinute'|'Per100Possessions'|'Per100Plays'|'MinutesPer'|'PerPossession' $per_mode, 'Home'|'Road' $location, 'W'|'L' $outcome, 'Pre All-Star'|'Post All-Star' $season_segment, 'First Half'|'Second Half'|'Overtime' $game_segment, int $last_n_games, int $month, int $period, string $date_from, string $date_to, 'East'|'West' $conference, 'East'|'West' $vs_conference, 'Atlantic'|'Central'|'Southeast'|'Northwest'|'Pacific'|'Southwest' $division, 'Atlantic'|'Central'|'Southeast'|'Northwest'|'Pacific'|'Southwest' $vs_division, int $team_id, int $opponent_team_id, 'G'|'F'|'C' $player_position, 'Starters'|'Bench' $starter_bench, 'Rookie'|'Sophomore'|'Veteran' $player_experience, 'Y'|'N' $plus_minus, 'Y'|'N' $pace_adjust, '24-22'|'22-18 Very Early'|'18-15 Early'|'15-7 Average'|'7-4 Late'|'4-0 Very Late'|'ShotClock Off' $shot_clock_range
  * @method mixed teamStatsLeaders(array $params = [], array $options = []) nba-team-stats-leaders (GET /nba/team-stats-leaders)
- *   params: 'PTS'|'REB'|'AST'|'BLK'|'STL'|'TOV' $stat_category, '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'All Star' $season_type, 'PerGame'|'Totals'|'Per36'|'Per48'|'Per100Possessions'|'MinutesPer'|'PerPossession' $per_mode, 'S' $scope
+ *   params: 'PTS'|'FGM'|'FGA'|'FG_PCT'|'FG3M'|'FG3A'|'FG3_PCT'|'FTM'|'FTA'|'FT_PCT'|'OREB'|'DREB'|'REB'|'AST'|'STL'|'BLK'|'TOV'|'PF'|'EFF'|'AST_TOV'|'STL_TOV'|'MIN' $stat_category, '00' $league_id, string $season, 'Regular Season'|'Playoffs'|'Pre Season'|'PlayIn' $season_type, 'PerGame'|'Totals'|'Per48' $per_mode, 'S'|'Rookies'|'RS' $scope
  * @method mixed teamYears(array $params = [], array $options = []) nba-team-years (GET /nba/team-years)
  *   params: '00' $league_id
  */
@@ -7217,17 +7253,23 @@ abstract class TheNewYorkerGroup {}
 abstract class NfhsGroup {}
 
 /**
+ * @method mixed clubSchedule(array $params = [], array $options = []) nhl-club-schedule (GET /nhl/club-schedule)
+ *   params: string $team, string $season, string $month, string $week
+ * @method mixed clubStats(array $params = [], array $options = []) nhl-club-stats (GET /nhl/club-stats)
+ *   params: string $team, string $season, '2'|'3' $game_type
+ * @method mixed clubStatsSeasons(array $params = [], array $options = []) nhl-club-stats-seasons (GET /nhl/club-stats/seasons)
+ *   params: string $team
  * @method mixed countries(array $params = [], array $options = []) nhl-countries (GET /nhl/countries)
  * @method mixed draftPicks(array $params = [], array $options = []) nhl-draft-picks (GET /nhl/draft/picks)
  *   params: string $year, string $round
  * @method mixed draftRankings(array $params = [], array $options = []) nhl-draft-rankings (GET /nhl/draft/rankings)
  *   params: string $year, '1'|'2'|'3'|'4' $category
  * @method mixed edgeGoalie(array $params = [], array $options = []) nhl-edge-goalie (GET /nhl/edge/goalie)
- *   params: string $player_id, string $season, '2'|'3' $game_type
+ *   params: string $player_id, string $season, '2'|'3' $game_type, 'detail'|'comparison'|'5v5'|'shot-location'|'save-percentage' $section
  * @method mixed edgeSkater(array $params = [], array $options = []) nhl-edge-skater (GET /nhl/edge/skater)
- *   params: string $player_id, string $season, '2'|'3' $game_type
+ *   params: string $player_id, string $season, '2'|'3' $game_type, 'detail'|'comparison'|'shot-speed'|'skating-speed'|'skating-distance'|'zone-time'|'shot-location' $section
  * @method mixed edgeTeam(array $params = [], array $options = []) nhl-edge-team (GET /nhl/edge/team)
- *   params: string $team_id, string $season, '2'|'3' $game_type
+ *   params: string $team_id, string $season, '2'|'3' $game_type, 'detail'|'comparison'|'zone-time'|'shot-speed'|'skating-speed'|'skating-distance'|'shot-location' $section
  * @method mixed gamecenterBoxscore(array $params = [], array $options = []) nhl-gamecenter-boxscore (GET /nhl/gamecenter/boxscore)
  *   params: string $game_id
  * @method mixed gamecenterLanding(array $params = [], array $options = []) nhl-gamecenter-landing (GET /nhl/gamecenter/landing)
@@ -7238,6 +7280,8 @@ abstract class NfhsGroup {}
  *   params: string $game_id
  * @method mixed gamecenterShifts(array $params = [], array $options = []) nhl-gamecenter-shifts (GET /nhl/gamecenter/shifts)
  *   params: string $game_id
+ * @method mixed gamecenterStory(array $params = [], array $options = []) nhl-gamecenter-story (GET /nhl/gamecenter/story)
+ *   params: string $game_id
  * @method mixed leadersGoalies(array $params = [], array $options = []) nhl-leaders-goalies (GET /nhl/leaders/goalies)
  *   params: string $season, '2'|'3' $game_type, array<'goalsAgainstAverage'|'savePctg'|'shutouts'|'wins'> $categories, int $limit
  * @method mixed leadersSkaters(array $params = [], array $options = []) nhl-leaders-skaters (GET /nhl/leaders/skaters)
@@ -7246,8 +7290,12 @@ abstract class NfhsGroup {}
  *   params: string $player_id
  * @method mixed playerGameLog(array $params = [], array $options = []) nhl-player-game-log (GET /nhl/player/game-log)
  *   params: string $player_id, string $season, '2'|'3' $game_type
+ * @method mixed playersSearch(array $params = [], array $options = []) nhl-players-search (GET /nhl/players/search)
+ *   params: string $q, int $limit, 'true'|'false' $active
  * @method mixed playoffBracket(array $params = [], array $options = []) nhl-playoff-bracket (GET /nhl/playoff-bracket)
  *   params: string $year
+ * @method mixed prospects(array $params = [], array $options = []) nhl-prospects (GET /nhl/prospects)
+ *   params: string $team
  * @method mixed roster(array $params = [], array $options = []) nhl-roster (GET /nhl/roster)
  *   params: string $team, string $season
  * @method mixed rosterSeasons(array $params = [], array $options = []) nhl-roster-seasons (GET /nhl/roster/seasons)
@@ -7259,6 +7307,7 @@ abstract class NfhsGroup {}
  * @method mixed seasons(array $params = [], array $options = []) nhl-seasons (GET /nhl/seasons)
  * @method mixed standings(array $params = [], array $options = []) nhl-standings (GET /nhl/standings)
  *   params: string $date
+ * @method mixed standingsSeasons(array $params = [], array $options = []) nhl-standings-seasons (GET /nhl/standings/seasons)
  * @method mixed stats(array $params = [], array $options = []) nhl-stats (GET /nhl/stats)
  *   params: 'skater'|'goalie'|'team' $entity, string $report, 'season'|'game' $report_type, bool $aggregate, string $season_from, string $season_to, '2'|'3' $game_type, 'C'|'L'|'R'|'D'|'F' $position, string $nationality, 'L'|'R' $shoots_catches, string $franchise_id, string $team_id, string $player_id, bool $rookie, bool $active, 'H'|'R' $home_road, string $opponent_franchise_id, string $date_from, string $date_to, 'W'|'L'|'O' $decision, array<string> $filter, array<string> $sort, int $start, int $limit
  * @method mixed statsConfig(array $params = [], array $options = []) nhl-stats-config (GET /nhl/stats/config)
@@ -7916,6 +7965,8 @@ abstract class PetSmartGroup {}
  *   params: string $cup_id, int $year, 'THROUGH_EVENT'|'EVENT_ONLY' $query_type, string $tournament_id
  * @method mixed pgatourCupOptions(array $params = [], array $options = []) pgatour-cup-options (GET /pgatour/cups/{cup_id}/options)
  *   params: string $cup_id, int $year
+ * @method mixed pgatourHoleByHole(array $params = [], array $options = []) pgatour-hole-by-hole (GET /pgatour/hole-by-hole)
+ *   params: string $tournament_id, int $round
  * @method mixed pgatourLeaderboard(array $params = [], array $options = []) pgatour-leaderboard (GET /pgatour/leaderboard)
  *   params: 'R'|'S'|'H'|'Y' $tour
  * @method mixed pgatourPlayers(array $params = [], array $options = []) pgatour-players (GET /pgatour/players)
@@ -7928,6 +7979,11 @@ abstract class PetSmartGroup {}
  *   params: string $player_id, 'season'|'tournament'|'course'|'majors'|'career' $type, string $tour, string $season, string $tournament_id, string $course_id
  * @method mixed pgatourPlayerStats(array $params = [], array $options = []) pgatour-player-stats (GET /pgatour/players/{player_id}/stats)
  *   params: string $player_id, string $tour, string $season
+ * @method mixed pgatourPriorityRankings(array $params = [], array $options = []) pgatour-priority-rankings (GET /pgatour/priority-rankings)
+ *   params: 'R'|'S'|'H'|'Y' $tour, int $year
+ * @method mixed pgatourRecords(array $params = [], array $options = []) pgatour-records (GET /pgatour/records)
+ * @method mixed pgatourRecordStat(array $params = [], array $options = []) pgatour-record-stat (GET /pgatour/records/{record_id})
+ *   params: string $record_id
  * @method mixed pgatourSchedule(array $params = [], array $options = []) pgatour-schedule (GET /pgatour/schedule)
  *   params: 'R'|'S'|'H'|'Y' $tour, int $season
  * @method mixed pgatourScheduleSeasons(array $params = [], array $options = []) pgatour-schedule-seasons (GET /pgatour/schedule/seasons)
@@ -7938,12 +7994,15 @@ abstract class PetSmartGroup {}
  *   params: string $tournament_id, string $player_id
  * @method mixed pgatourShotDetails(array $params = [], array $options = []) pgatour-shot-details (GET /pgatour/shot-details)
  *   params: string $tournament_id, string $player_id, int $round
+ * @method mixed pgatourSignatureStandings(array $params = [], array $options = []) pgatour-signature-standings (GET /pgatour/signature-standings)
  * @method mixed pgatourStats(array $params = [], array $options = []) pgatour-stats (GET /pgatour/stats)
  *   params: 'R'|'S'|'H'|'Y' $tour
  * @method mixed pgatourStatDetail(array $params = [], array $options = []) pgatour-stat-detail (GET /pgatour/stats/{stat_id})
  *   params: string $stat_id, 'R'|'S'|'H'|'Y' $tour, int $year, 'THROUGH_EVENT'|'EVENT_ONLY' $query_type, string $tournament_id
  * @method mixed pgatourStatOptions(array $params = [], array $options = []) pgatour-stat-options (GET /pgatour/stats/{stat_id}/options)
  *   params: string $stat_id, 'R'|'S'|'H'|'Y' $tour, int $year
+ * @method mixed pgatourTournamentLeaderboard(array $params = [], array $options = []) pgatour-tournament-leaderboard (GET /pgatour/tournament-leaderboard)
+ *   params: string $tournament_id
  * @method mixed pgatourTournamentLinks(array $params = [], array $options = []) pgatour-tournament-links (GET /pgatour/tournament-links)
  * @method mixed pgatourTournamentBroadcast(array $params = [], array $options = []) pgatour-tournament-broadcast (GET /pgatour/tournaments/{year}/{slug}/{id}/broadcast)
  *   params: string $year, string $slug, string $id
@@ -10013,6 +10072,8 @@ abstract class SparkFunGroup {}
  *   params: string $id, array<'categories'|'levels'|'variables'|'platforms'|'regions'|'gametypes'|'genres'|'engines'|'developers'|'publishers'> $embed
  * @method mixed speedrunCategories(array $params = [], array $options = []) speedrun-categories (GET /speedrun/games/{id}/categories)
  *   params: string $id, bool $miscellaneous, 'name'|'miscellaneous'|'pos' $orderby, 'asc'|'desc' $direction, array<'game'|'variables'> $embed
+ * @method mixed speedrunDerivedGames(array $params = [], array $options = []) speedrun-derived-games (GET /speedrun/games/{id}/derived-games)
+ *   params: string $id, string $name, string $abbreviation, int $released, string $platform, string $region, string $gametype, string $genre, string $engine, string $developer, string $publisher, 'name.int'|'name.jap'|'abbreviation'|'released'|'created'|'similarity' $orderby, 'asc'|'desc' $direction, bool $_bulk, bool $romhack, array<'categories'|'levels'|'variables'|'platforms'|'regions'|'gametypes'|'genres'|'engines'|'developers'|'publishers'> $embed, int $max, int $offset
  * @method mixed speedrunLevels(array $params = [], array $options = []) speedrun-levels (GET /speedrun/games/{id}/levels)
  *   params: string $id, 'name'|'pos' $orderby, 'asc'|'desc' $direction, array<'categories'|'variables'> $embed
  * @method mixed speedrunRecords(array $params = [], array $options = []) speedrun-records (GET /speedrun/games/{id}/records)
@@ -10189,21 +10250,35 @@ abstract class SportskeedaGroup {}
  * @method mixed spotheroDestinationRates(array $params = [], array $options = []) spothero-destination-rates (GET /spothero/destinations/{id}/rates)
  *   params: int $id
  * @method mixed spotheroEvents(array $params = [], array $options = []) spothero-events (GET /spothero/events)
- *   params: int $destination_id, string $starts, string $ends, int $page, int $page_size
+ *   params: int $destination_id, string $city, 'starts'|'-starts'|'ends'|'-ends'|'title'|'-title' $ordering, string $starts, string $ends, int $page, int $page_size
  * @method mixed spotheroEventsNearby(array $params = [], array $options = []) spothero-events-nearby (GET /spothero/events/nearby)
  *   params: string $lat, string $lon, 'us'|'ca' $country, int $limit
  * @method mixed spotheroEventsSearch(array $params = [], array $options = []) spothero-events-search (GET /spothero/events/search)
- *   params: string $query, string $lat, string $lon, int $limit
+ *   params: string $query, string $lat, string $lon, int $limit, string $ends
  * @method mixed spotheroEvent(array $params = [], array $options = []) spothero-event (GET /spothero/events/{id})
  *   params: int $id
+ * @method mixed spotheroEventDetails(array $params = [], array $options = []) spothero-event-details (GET /spothero/events/{id}/details)
+ *   params: int $id
+ * @method mixed spotheroFacilitiesLookup(array $params = [], array $options = []) spothero-facilities-lookup (GET /spothero/facilities/lookup)
+ *   params: string $ids, int $page, int $page_size
  * @method mixed spotheroFacility(array $params = [], array $options = []) spothero-facility (GET /spothero/facilities/{id})
+ *   params: int $id
+ * @method mixed spotheroFacilityDetails(array $params = [], array $options = []) spothero-facility-details (GET /spothero/facilities/{id}/details)
  *   params: int $id
  * @method mixed spotheroFacilityMonthly(array $params = [], array $options = []) spothero-facility-monthly (GET /spothero/facilities/{id}/monthly)
  *   params: int $id, string $starts
+ * @method mixed spotheroFacilityReviews(array $params = [], array $options = []) spothero-facility-reviews (GET /spothero/facilities/{id}/reviews)
+ *   params: int $id, int $page
  * @method mixed spotheroFacilityTransient(array $params = [], array $options = []) spothero-facility-transient (GET /spothero/facilities/{id}/transient)
  *   params: int $id, string $starts, string $ends, bool $oversize
  * @method mixed spotheroMonthlySearch(array $params = [], array $options = []) spothero-monthly-search (GET /spothero/monthly-search)
  *   params: string $lat, string $lon, string $starts, int $page_size, 'true'|'false' $oversize, int $max_distance_meters, 'true'|'false' $include_walking_distance, 'true'|'false' $show_unavailable, 'relevance' $sort_by, string $after
+ * @method mixed spotheroPerformers(array $params = [], array $options = []) spothero-performers (GET /spothero/performers)
+ *   params: int $page, int $page_size
+ * @method mixed spotheroPerformersSearch(array $params = [], array $options = []) spothero-performers-search (GET /spothero/performers/search)
+ *   params: string $query, int $limit
+ * @method mixed spotheroPerformer(array $params = [], array $options = []) spothero-performer (GET /spothero/performers/{id})
+ *   params: int $id
  * @method mixed spotheroSearchParams(array $params = [], array $options = []) spothero-search-params (GET /spothero/search-params)
  *   params: string $query, string $lat, string $lon, bool $monthly, string $starts, string $ends
  * @method mixed spotheroTransientSearch(array $params = [], array $options = []) spothero-transient-search (GET /spothero/transient-search)
@@ -11807,8 +11882,10 @@ abstract class WccftechGroup {}
  *   params: 'trending'|'popular'|'originals'|'canvas' $tab, 'en'|'zh-hant'|'th'|'id'|'es'|'fr'|'de' $language
  * @method mixed search(array $params = [], array $options = []) webtoon-search (GET /webtoon/search)
  *   params: string $keyword, 'all'|'originals'|'canvas' $scope, int $page, 'en'|'zh-hant'|'th'|'id'|'es'|'fr'|'de' $language
+ * @method mixed searchSuggest(array $params = [], array $options = []) webtoon-search-suggest (GET /webtoon/search-suggest)
+ *   params: string $keyword, 'en'|'zh-hant'|'th'|'id'|'es'|'fr'|'de' $language, int $start, int $display
  * @method mixed series(array $params = [], array $options = []) webtoon-series (GET /webtoon/series)
- *   params: int $title_no, int $page, 'originals'|'canvas' $type
+ *   params: int $title_no, int $page, 'originals'|'canvas' $type, 'newest'|'oldest' $sort
  */
 abstract class WebtoonGroup {}
 
@@ -11967,6 +12044,10 @@ abstract class WallStreetJournalGroup {}
  *   params: int $group_id, int $year
  * @method mixed tournamentMatches(array $params = [], array $options = []) wta-tournament-matches (GET /wta/tournaments/{group_id}/{year}/matches)
  *   params: int $group_id, int $year, string $states
+ * @method mixed matchPointByPoint(array $params = [], array $options = []) wta-match-point-by-point (GET /wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point)
+ *   params: int $group_id, int $year, string $match_id
+ * @method mixed matchStats(array $params = [], array $options = []) wta-match-stats (GET /wta/tournaments/{group_id}/{year}/matches/{match_id}/stats)
+ *   params: int $group_id, int $year, string $match_id
  * @method mixed tournamentOrderOfPlay(array $params = [], array $options = []) wta-tournament-order-of-play (GET /wta/tournaments/{group_id}/{year}/order-of-play)
  *   params: int $group_id, int $year
  * @method mixed tournamentPlayers(array $params = [], array $options = []) wta-tournament-players (GET /wta/tournaments/{group_id}/{year}/players)
