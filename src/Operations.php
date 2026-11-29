@@ -112785,6 +112785,93 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'maxpreps-season-brackets' => [
+            'id' => 'maxpreps-season-brackets',
+            'method' => 'GET',
+            'path' => '/maxpreps/season-brackets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'stateCode',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'AL',
+                        'AK',
+                        'AZ',
+                        'AR',
+                        'CA',
+                        'CO',
+                        'CT',
+                        'DE',
+                        'FL',
+                        'GA',
+                        'HI',
+                        'ID',
+                        'IL',
+                        'IN',
+                        'IA',
+                        'KS',
+                        'KY',
+                        'LA',
+                        'ME',
+                        'MD',
+                        'MA',
+                        'MI',
+                        'MN',
+                        'MS',
+                        'MO',
+                        'MT',
+                        'NE',
+                        'NV',
+                        'NH',
+                        'NJ',
+                        'NM',
+                        'NY',
+                        'NC',
+                        'ND',
+                        'OH',
+                        'OK',
+                        'OR',
+                        'PA',
+                        'RI',
+                        'SC',
+                        'SD',
+                        'TN',
+                        'TX',
+                        'UT',
+                        'VT',
+                        'VA',
+                        'WA',
+                        'DC',
+                        'WV',
+                        'WI',
+                        'WY',
+                        'NN',
+                        'PS',
+                    ],
+                ],
+                [
+                    'name' => 'sportSeasonId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'maxpreps-season-navigation' => [
             'id' => 'maxpreps-season-navigation',
             'method' => 'GET',
@@ -113110,6 +113197,70 @@ final class Operations
             'id' => 'maxpreps-team-schedule',
             'method' => 'GET',
             'path' => '/maxpreps/team-schedule',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'teamId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'sportSeasonId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'maxpreps-team-season-game-stats' => [
+            'id' => 'maxpreps-team-season-game-stats',
+            'method' => 'GET',
+            'path' => '/maxpreps/team-season-game-stats',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'teamId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'sportSeasonId',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'maxpreps-team-season-stats' => [
+            'id' => 'maxpreps-team-season-stats',
+            'method' => 'GET',
+            'path' => '/maxpreps/team-season-stats',
             'pathParams' => [],
             'queryParams' => [
                 [
@@ -222786,6 +222937,7 @@ final class Operations
             'maxprepsSchoolSeasons' => 'maxpreps-school-seasons',
             'maxprepsSchoolZipSearch' => 'maxpreps-school-zip-search',
             'maxprepsScoreboard' => 'maxpreps-scoreboard',
+            'maxprepsSeasonBrackets' => 'maxpreps-season-brackets',
             'maxprepsSeasonNavigation' => 'maxpreps-season-navigation',
             'maxprepsSports' => 'maxpreps-sports',
             'maxprepsStates' => 'maxpreps-states',
@@ -222795,6 +222947,8 @@ final class Operations
             'maxprepsTeamRankings' => 'maxpreps-team-rankings',
             'maxprepsTeamRosterSummary' => 'maxpreps-team-roster-summary',
             'maxprepsTeamSchedule' => 'maxpreps-team-schedule',
+            'maxprepsTeamSeasonGameStats' => 'maxpreps-team-season-game-stats',
+            'maxprepsTeamSeasonStats' => 'maxpreps-team-season-stats',
             'maxprepsTeamStatLeaders' => 'maxpreps-team-stat-leaders',
             'maxprepsTournamentSports' => 'maxpreps-tournament-sports',
         ],
@@ -226179,7 +226333,7 @@ final class Operations
         ],
     ];
 
-    public const OPERATION_COUNT = 5608;
+    public const OPERATION_COUNT = 5611;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -228972,6 +229126,7 @@ final class Operations
         'maxpreps-school-seasons',
         'maxpreps-school-zip-search',
         'maxpreps-scoreboard',
+        'maxpreps-season-brackets',
         'maxpreps-season-navigation',
         'maxpreps-sports',
         'maxpreps-states',
@@ -228981,6 +229136,8 @@ final class Operations
         'maxpreps-team-rankings',
         'maxpreps-team-roster-summary',
         'maxpreps-team-schedule',
+        'maxpreps-team-season-game-stats',
+        'maxpreps-team-season-stats',
         'maxpreps-team-stat-leaders',
         'maxpreps-tournament-sports',
         'mcdonalds-categories',
@@ -234569,6 +234726,7 @@ final class OperationId
     public const MAX_PREPS_MAXPREPS_SCHOOL_SEASONS = 'maxpreps-school-seasons';
     public const MAX_PREPS_MAXPREPS_SCHOOL_ZIP_SEARCH = 'maxpreps-school-zip-search';
     public const MAX_PREPS_MAXPREPS_SCOREBOARD = 'maxpreps-scoreboard';
+    public const MAX_PREPS_MAXPREPS_SEASON_BRACKETS = 'maxpreps-season-brackets';
     public const MAX_PREPS_MAXPREPS_SEASON_NAVIGATION = 'maxpreps-season-navigation';
     public const MAX_PREPS_MAXPREPS_SPORTS = 'maxpreps-sports';
     public const MAX_PREPS_MAXPREPS_STATES = 'maxpreps-states';
@@ -234578,6 +234736,8 @@ final class OperationId
     public const MAX_PREPS_MAXPREPS_TEAM_RANKINGS = 'maxpreps-team-rankings';
     public const MAX_PREPS_MAXPREPS_TEAM_ROSTER_SUMMARY = 'maxpreps-team-roster-summary';
     public const MAX_PREPS_MAXPREPS_TEAM_SCHEDULE = 'maxpreps-team-schedule';
+    public const MAX_PREPS_MAXPREPS_TEAM_SEASON_GAME_STATS = 'maxpreps-team-season-game-stats';
+    public const MAX_PREPS_MAXPREPS_TEAM_SEASON_STATS = 'maxpreps-team-season-stats';
     public const MAX_PREPS_MAXPREPS_TEAM_STAT_LEADERS = 'maxpreps-team-stat-leaders';
     public const MAX_PREPS_MAXPREPS_TOURNAMENT_SPORTS = 'maxpreps-tournament-sports';
     public const MC_DONALDS_MCDONALDS_CATEGORIES = 'mcdonalds-categories';
