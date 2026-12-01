@@ -9,6 +9,8 @@ plus retries, pagination, middleware hooks, and client-side rate limiting.
 - **PHP:** 8.1+ (uses the `curl` and `json` extensions; no runtime dependencies)
 - Operation reference: [`docs/operations.md`](docs/operations.md) · recipes: [`docs/recipes.md`](docs/recipes.md)
 
+[Try in Playground](https://crawlora.net/playground/bing-search?utm_source=packagist&utm_medium=referral&utm_campaign=crawlora-php-sdk&utm_content=playground) · [Sign up](https://crawlora.net/signup?utm_source=packagist&utm_medium=referral&utm_campaign=crawlora-php-sdk&utm_content=signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=packagist&utm_medium=referral&utm_campaign=crawlora-php-sdk&utm_content=api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=packagist&utm_medium=referral&utm_campaign=crawlora-php-sdk&utm_content=pricing)
+
 ## Install
 Published on [Packagist](https://packagist.org/packages/crawlora/sdk). Install the stable release:
 
@@ -28,7 +30,7 @@ use Crawlora\Client;
 $client = new Client(['apiKey' => getenv('CRAWLORA_API_KEY') ?: '']);
 
 $result = $client->bing->search(['q' => 'web scraping']);
-foreach ($result['data'] as $item) {
+foreach ($result['data']['results'] ?? [] as $item) {
     echo $item['title'] ?? '', "\n";
 }
 
