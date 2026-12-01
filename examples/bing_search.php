@@ -10,7 +10,7 @@ $client = new Client(['apiKey' => getenv('CRAWLORA_API_KEY') ?: '']);
 
 try {
     $result = $client->bing->search(['q' => 'web scraping']);
-    foreach ($result['data'] ?? [] as $item) {
+    foreach ($result['data']['results'] ?? [] as $item) {
         echo ($item['title'] ?? ''), "\n";
     }
 } finally {
