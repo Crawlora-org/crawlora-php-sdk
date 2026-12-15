@@ -53,7 +53,7 @@ abstract class Platform7BrewGroup {}
  * @method mixed popular(array $params = [], array $options = []) 7now-popular (GET /7now/popular)
  *   params: string $store_id, 'convenience'|'restaurant'|'global' $vertical
  * @method mixed product(array $params = [], array $options = []) 7now-product (GET /7now/product)
- *   params: string $product_id
+ *   params: string $product_id, string $store_id
  * @method mixed promotion(array $params = [], array $options = []) 7now-promotion (GET /7now/promotion)
  *   params: string $promo_id, string $store_id, int $skip, int $limit
  * @method mixed search(array $params = [], array $options = []) 7now-search (GET /7now/search)
@@ -159,7 +159,9 @@ abstract class AgodaGroup {}
  * @method mixed roomReviews(array $params = [], array $options = []) airbnb-room-reviews (GET /airbnb/room/{id}/reviews)
  *   params: string $id, int $page
  * @method mixed search(array $params = [], array $options = []) airbnb-search (GET /airbnb/search)
- *   params: string $location, string $check_in, string $check_out, int $adults, int $page, string $currency, float $ne_lat, float $ne_lng, float $sw_lat, float $sw_lng, int $zoom
+ *   params: string $location, string $check_in, string $check_out, int $adults, int $page, string $currency, float $ne_lat, float $ne_lng, float $sw_lat, float $sw_lng, int $zoom, int $price_min, int $price_max, '0'|'2' $price_filter_input_type, string $room_types, string $kg_and_tags, bool $ib, string $amenities, int $min_bedrooms, int $min_beds, int $min_bathrooms, 'ENSUITE' $bathroom_privacy, string $neighborhood_ids, int $pets, bool $guest_favorite, string $tier_ids, string $l2_property_type_ids, string $host_languages
+ * @method mixed searchFilters(array $params = [], array $options = []) airbnb-search-filters (GET /airbnb/search-filters)
+ *   params: string $location, string $currency
  */
 abstract class AirbnbGroup {}
 
@@ -514,6 +516,8 @@ abstract class AppStoreGroup {}
  *   params: string $package, int $app_id, int $offset, int $limit
  * @method mixed store(array $params = [], array $options = []) aptoide-store (GET /aptoide/store)
  *   params: string $store, 'latest'|'added'|'downloads'|'rating'|'trending7d'|'trending30d'|'trending90d' $sort, 'asc'|'desc' $order, string $added_min, string $added_max, int $offset, int $limit
+ * @method mixed storeComments(array $params = [], array $options = []) aptoide-store-comments (GET /aptoide/store/comments)
+ *   params: string $store, 'latest' $sort, 'asc'|'desc' $order, int $offset, int $limit
  * @method mixed stores(array $params = [], array $options = []) aptoide-stores (GET /aptoide/stores)
  *   params: 'desc'|'asc' $order, bool $featured, int $offset, int $limit
  * @method mixed updates(array $params = [], array $options = []) aptoide-updates (POST /aptoide/updates)
@@ -522,6 +526,36 @@ abstract class AppStoreGroup {}
  *   params: string $package, int $app_id, string $store, int $offset, int $limit
  */
 abstract class AptoideGroup {}
+
+/**
+ * @method mixed arbeidsplassenAd(array $params = [], array $options = []) arbeidsplassen-ad (GET /arbeidsplassen/ad)
+ *   params: string $id
+ * @method mixed arbeidsplassenFilters(array $params = [], array $options = []) arbeidsplassen-filters (GET /arbeidsplassen/filters)
+ * @method mixed arbeidsplassenLocations(array $params = [], array $options = []) arbeidsplassen-locations (GET /arbeidsplassen/locations)
+ * @method mixed arbeidsplassenSearch(array $params = [], array $options = []) arbeidsplassen-search (GET /arbeidsplassen/search)
+ *   params: array<string> $q, array<string> $county, array<string> $municipal, array<string> $country, bool $international, array<string> $occupation_level1, array<string> $occupation_level2, string $published, array<'Offentlig'|'Privat'|'Ikke oppgitt'> $sector, array<'Heltid'|'Deltid'|'Ikke oppgitt'> $extent, array<'Fast'|'Vikariat'|'Engasjement'|'Prosjekt'|'Åremål'|'Sesong'|'Feriejobb'|'Lærling'|'Trainee'|'Selvstendig næringsdrivende'|'Frilanser'|'Annet'> $engagement_type, array<'Ingen krav'|'Videregående'|'Fagbrev'|'Fagskole'|'Bachelor'|'Master'|'Forskningsgrad'|'Ikke oppgitt'> $education, array<'ingen krav til arbeidserfaring'|'noe arbeidserfaring'|'mye arbeidserfaring'|'Ikke oppgitt'> $experience, array<'Kun hjemmekontor'|'Delvis hjemmekontor'|'Ingen mulighet for hjemmekontor'|'Ikke oppgitt'> $remote, array<'Norsk'|'Engelsk'|'Skandinavisk'|'Samisk'|'Ikke oppgitt'> $work_language, array<'true'|'false'|'Ikke oppgitt'> $under18, array<'true'|'false'|'Ikke oppgitt'> $need_drivers_license, bool $summer_job, bool $xmas_job, bool $has_superrask_soknad, string $postcode, '1'|'3'|'5'|'7'|'10'|'20'|'30'|'50'|'75'|'100'|'150' $distance, 'relevant'|'published'|'expires' $sort, int $page, '25'|'100' $size
+ */
+abstract class NavArbeidsplassenGroup {}
+
+/**
+ * @method mixed employer(array $params = [], array $options = []) arbeitsagentur-employer (GET /arbeitsagentur/employer)
+ *   params: string $employer_hash, bool $mit_praktikum
+ * @method mixed filters(array $params = [], array $options = []) arbeitsagentur-filters (GET /arbeitsagentur/filters)
+ *   params: 'jobs'|'ausbildung'|'praktika' $suchbereich
+ * @method mixed internships(array $params = [], array $options = []) arbeitsagentur-internships (GET /arbeitsagentur/internships)
+ *   params: string $was, string $wo, int $umkreis, array<string> $berufsfeld, array<string> $beruf, array<string> $branche, array<string> $schlagworte, array<string> $arbeitgeber, array<'Schülerpraktika'|'Freiwillige Praktika'|'Pflichtpraktika'|'Sonstige Praktika'> $praktikumsart, array<string> $praktikumsort, 'relevanz'|'entfernung' $sort, int $page, int $size
+ * @method mixed job(array $params = [], array $options = []) arbeitsagentur-job (GET /arbeitsagentur/job)
+ *   params: string $refnr
+ * @method mixed jobs(array $params = [], array $options = []) arbeitsagentur-jobs (GET /arbeitsagentur/jobs)
+ *   params: string $was, string $wo, int $umkreis, string $koordinaten, 'jobs'|'ausbildung' $suchbereich, array<'1'|'2'|'4'|'34'> $angebotsart, array<'1'|'2'|'3'> $befristung, array<'vz'|'tz'|'snw'|'mj'> $arbeitszeit, '0'|'1'|'7'|'14'|'28' $veroeffentlichtseit, array<'1'|'2'|'3'|'4'|'5'|'6'|'7'|'8'|'9'|'10'|'11'|'12'|'13'|'14'|'15'|'16'|'17'|'18'|'19'|'20'|'21'|'22'|'23'|'24'|'25'|'26'|'27'|'28'|'29'> $branche, array<string> $berufsfeld, array<string> $beruf, array<string> $weitereberufe, array<string> $arbeitgeber, string $kundennummer, array<string> $arbeitsort, string $eintrittsdatum, bool $zeitarbeit, bool $pav, bool $externestellenboersen, bool $behinderung, bool $quereinstieg, string $homeoffice, string $verguetung, string $ausbildungsverguetung, '0'|'1'|'11'|'2'|'12'|'3'|'4'|'5'|'6' $schulbildung, array<'0'|'1'|'2'> $ausbildungsart, string $aktualisiert_vor, 'relevanz'|'veroeffdatum'|'moddatum'|'eintrittsdatum'|'entfernung' $sort, int $page, int $size
+ * @method mixed occupations(array $params = [], array $options = []) arbeitsagentur-occupations (GET /arbeitsagentur/occupations)
+ *   params: string $suchbegriff, 'arbeit'|'ausbildung' $kind
+ * @method mixed places(array $params = [], array $options = []) arbeitsagentur-places (GET /arbeitsagentur/places)
+ *   params: string $suchwort, string $plz, bool $postfach
+ * @method mixed suggest(array $params = [], array $options = []) arbeitsagentur-suggest (GET /arbeitsagentur/suggest)
+ *   params: string $suchbegriff, '1'|'2'|'4'|'34' $angebotsart, bool $typeahead, int $limit
+ */
+abstract class ArbeitsagenturGroup {}
 
 /**
  * @method mixed categories(array $params = [], array $options = []) arbys-categories (GET /arbys/categories)
@@ -548,6 +582,28 @@ abstract class ArbysGroup {}
  * @method mixed arstechnicaSections(array $params = [], array $options = []) arstechnica-sections (GET /arstechnica/sections)
  */
 abstract class ArsTechnicaGroup {}
+
+/**
+ * @method mixed categories(array $params = [], array $options = []) asos-categories (GET /asos/categories)
+ *   params: 'women'|'men'|'brands' $section, 'US'|'AU'|'DE'|'DK'|'ES'|'FR'|'IT'|'NL'|'PL'|'SE'|'ROW'|'ROE'|'COM' $store, string $q, int $offset, int $limit
+ * @method mixed category(array $params = [], array $options = []) asos-category (GET /asos/category/{id})
+ *   params: int $id, 'priceasc'|'pricedesc'|'freshness' $sort, string $filter, int $offset, int $limit, string $store, string $lang, string $currency, string $country, string $size_schema
+ * @method mixed product(array $params = [], array $options = []) asos-product (GET /asos/product/{id})
+ *   params: int $id, 'US'|'AU'|'DE'|'DK'|'ES'|'FR'|'IT'|'NL'|'PL'|'SE'|'ROW'|'ROE'|'COM' $store
+ * @method mixed reviews(array $params = [], array $options = []) asos-reviews (GET /asos/reviews/{id})
+ *   params: int $id, string $store, string $lang, int $offset, int $limit, 'submissiontime:desc'|'submissiontime:asc'|'rating:desc'|'rating:asc'|'helpfulness:desc'|'helpfulness:asc' $sort, string $rating, 'true'|'false' $ratings_only, string $content_locale
+ * @method mixed search(array $params = [], array $options = []) asos-search (GET /asos/search)
+ *   params: string $q, 'priceasc'|'pricedesc'|'freshness' $sort, string $filter, int $offset, int $limit, string $store, string $lang, string $currency, string $country, string $size_schema
+ * @method mixed sizeAvailability(array $params = [], array $options = []) asos-size-availability (GET /asos/size-availability)
+ *   params: string $ids, string $store, string $currency, string $country
+ * @method mixed sizeGuide(array $params = [], array $options = []) asos-size-guide (GET /asos/size-guide/{id})
+ *   params: int $id, string $lang
+ * @method mixed stores(array $params = [], array $options = []) asos-stores (GET /asos/stores)
+ *   params: string $country, string $store, string $lang
+ * @method mixed suggest(array $params = [], array $options = []) asos-suggest (GET /asos/suggest)
+ *   params: string $q, string $store, string $lang
+ */
+abstract class AsosGroup {}
 
 /**
  * @method mixed categories(array $params = [], array $options = []) audible-categories (GET /audible/categories)
@@ -599,8 +655,13 @@ abstract class AutoScout24Group {}
 /**
  * @method mixed dealer(array $params = [], array $options = []) autotrader-dealer (GET /autotrader/dealer/{id})
  *   params: string $id
+ * @method mixed makes(array $params = [], array $options = []) autotrader-makes (GET /autotrader/makes)
+ * @method mixed models(array $params = [], array $options = []) autotrader-models (GET /autotrader/models)
+ *   params: string $make
  * @method mixed search(array $params = [], array $options = []) autotrader-search (GET /autotrader/search)
  *   params: string $query, string $zip, int $radius, string $make, string $model, string $trim, 'new'|'used'|'certified'|'3p_cert' $condition, 'convertible'|'coupe'|'hatchback'|'sedan'|'suv'|'truck'|'van'|'wagon' $body_style, 'dealer'|'private' $seller_type, int $min_year, int $max_year, int $min_price, int $max_price, int $max_mileage, int $page
+ * @method mixed trims(array $params = [], array $options = []) autotrader-trims (GET /autotrader/trims)
+ *   params: string $make, string $model
  * @method mixed vehicle(array $params = [], array $options = []) autotrader-vehicle (GET /autotrader/vehicle/{id})
  *   params: string $id
  */
@@ -986,6 +1047,10 @@ abstract class Bo3Group {}
  *   params: string $id, int $pageid
  * @method mixed boardgamegeekThreads(array $params = [], array $options = []) boardgamegeek-threads (GET /boardgamegeek/threads)
  *   params: 'thing'|'family'|'person'|'company'|'property'|'version' $objecttype, int $objectid, int $forumid, 'hot'|'recent'|'active' $sort, int $showcount, int $pageid
+ * @method mixed boardgamegeekUser(array $params = [], array $options = []) boardgamegeek-user (GET /boardgamegeek/user/{id})
+ *   params: string $id
+ * @method mixed boardgamegeekUsers(array $params = [], array $options = []) boardgamegeek-users (GET /boardgamegeek/users)
+ *   params: string $username
  */
 abstract class BoardGameGeekGroup {}
 
@@ -1215,6 +1280,16 @@ abstract class BurberryGroup {}
 abstract class BurgerKingGroup {}
 
 /**
+ * @method mixed buscadordeempleoFilters(array $params = [], array $options = []) buscadordeempleo-filters (GET /buscadordeempleo/filters)
+ *   params: string $department
+ * @method mixed buscadordeempleoSearch(array $params = [], array $options = []) buscadordeempleo-search (GET /buscadordeempleo/search)
+ *   params: string $q, string $department, string $municipality, string $education_level, string $salary_range, string $provider, string $contract_type, 'true'|'false' $telework, string $published_since, 'up_to_6'|'over_6'|'up_to_24' $experience, 'true'|'false' $internship, 'true'|'false' $hydrocarbons, int $page
+ * @method mixed buscadordeempleoVacancy(array $params = [], array $options = []) buscadordeempleo-vacancy (GET /buscadordeempleo/vacancy)
+ *   params: string $code
+ */
+abstract class BuscadorDeEmpleoGroup {}
+
+/**
  * @method mixed businessinsiderArticle(array $params = [], array $options = []) businessinsider-article (GET /businessinsider/article)
  *   params: string $url
  * @method mixed businessinsiderAuthor(array $params = [], array $options = []) businessinsider-author (GET /businessinsider/author)
@@ -1374,8 +1449,6 @@ abstract class CbsSportsGroup {}
  *   params: string $username, int $base_time, int $increment
  * @method mixed chesscomPlayerGamesToMove(array $params = [], array $options = []) chesscom-player-games-to-move (GET /chesscom/player/{username}/games/to-move)
  *   params: string $username
- * @method mixed chesscomPlayerIsOnline(array $params = [], array $options = []) chesscom-player-is-online (GET /chesscom/player/{username}/is-online)
- *   params: string $username
  * @method mixed chesscomPlayerMatches(array $params = [], array $options = []) chesscom-player-matches (GET /chesscom/player/{username}/matches)
  *   params: string $username
  * @method mixed chesscomPlayerStats(array $params = [], array $options = []) chesscom-player-stats (GET /chesscom/player/{username}/stats)
@@ -1477,6 +1550,49 @@ abstract class ChickFilAGroup {}
  *   params: float $latitude, float $longitude, int $radius, int $page_size, int $page
  */
 abstract class ChipotleGroup {}
+
+/**
+ * @method mixed artist(array $params = [], array $options = []) christies-artist (GET /christies/artist)
+ *   params: string $slug, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed artistLots(array $params = [], array $options = []) christies-artist-lots (GET /christies/artist-lots)
+ *   params: string $page_id, string $datasource_id, 'all'|'upcoming'|'past' $availability, 'relevance'|'alllots_asc'|'alllots_desc' $sort_by, string $keyword, string $filter_ids, string $estimate_low, string $estimate_high, int $offset, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed artists(array $params = [], array $options = []) christies-artists (GET /christies/artists)
+ *   params: 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed auction(array $params = [], array $options = []) christies-auction (GET /christies/auction)
+ *   params: string $sale_id, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed auctionLots(array $params = [], array $options = []) christies-auction-lots (GET /christies/auction-lots)
+ *   params: string $sale_id, string $sale_number, string $sale_room_code, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt'|'ja'|'ko' $language, int $page, 'lotnumber'|'highestimate_asc'|'highestimate_desc' $sort_by, string $search_phrase, string $filter_ids, string $estimate_low, string $estimate_high, bool $load_all
+ * @method mixed auctionResults(array $params = [], array $options = []) christies-auction-results (GET /christies/auction-results)
+ *   params: 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt'|'ja'|'ko' $language, int $month, int $year
+ * @method mixed calendar(array $params = [], array $options = []) christies-calendar (GET /christies/calendar)
+ *   params: 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language, int $year, int $month, 'live'|'onlineOnly' $type, string $location, string $category, 'sellingExhibition'|'specialExhibition'|'learningAndLectures'|'highlightsTour'|'specialEvent' $exhibitions_and_events, string $series, string $keyword
+ * @method mixed department(array $params = [], array $options = []) christies-department (GET /christies/department)
+ *   params: string $slug, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed departments(array $params = [], array $options = []) christies-departments (GET /christies/departments)
+ *   params: 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed lot(array $params = [], array $options = []) christies-lot (GET /christies/lot)
+ *   params: string $lot_id, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed onlineLot(array $params = [], array $options = []) christies-online-lot (GET /christies/online-lot)
+ *   params: string $item_id, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed onlineLots(array $params = [], array $options = []) christies-online-lots (GET /christies/online-lots)
+ *   params: string $online_sale_id, int $page, 'LotNumber'|'CurrentBidLowToHigh'|'CurrentBidHighToLow'|'EstimateLowToHigh'|'EstimateHighToLow'|'StartingBidLowToHigh'|'StartingBidHighToLow' $sort_by, string $search_phrase, string $filter_ids, string $estimate_low, string $estimate_high, string $price_low, string $price_high
+ * @method mixed onlineSale(array $params = [], array $options = []) christies-online-sale (GET /christies/online-sale)
+ *   params: string $sale_id, string $sale_number, string $online_sale_id, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed privateExhibition(array $params = [], array $options = []) christies-private-exhibition (GET /christies/private-exhibition)
+ *   params: string $exhibition_id, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed privateSales(array $params = [], array $options = []) christies-private-sales (GET /christies/private-sales)
+ *   params: 'exhibitions'|'categories' $section, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed results(array $params = [], array $options = []) christies-results (GET /christies/results)
+ *   params: 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language, int $year, int $month, 'live'|'onlineOnly' $type, string $location, string $category, string $keyword
+ * @method mixed search(array $params = [], array $options = []) christies-search (GET /christies/search)
+ *   params: string $keyword, 'sold'|'available' $availability, 'relevance'|'date'|'realized_asc'|'realized_desc'|'estimate_asc'|'estimate_desc' $sort_by, string $filter_ids, string $estimate_low, string $estimate_high, int $page, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed searchAuctions(array $params = [], array $options = []) christies-search-auctions (GET /christies/search-auctions)
+ *   params: string $keyword, 'past'|'upcoming' $availability, 'Live'|'Online' $event_type, string $category, string $location, string $year, 'end_date_desc'|'end_date_asc' $sort_by, int $page, 'en'|'zh'|'zh-cn'|'fr'|'it'|'es'|'de'|'pt' $language
+ * @method mixed specialist(array $params = [], array $options = []) christies-specialist (GET /christies/specialist)
+ *   params: string $item_id
+ * @method mixed specialists(array $params = [], array $options = []) christies-specialists (GET /christies/specialists)
+ */
+abstract class ChristiesGroup {}
 
 /**
  * @method mixed chromewebstoreCategories(array $params = [], array $options = []) chromewebstore-categories (GET /chromewebstore/categories)
@@ -1644,6 +1760,42 @@ abstract class CnnGroup {}
 abstract class CoinGeckoGroup {}
 
 /**
+ * @method mixed altcoinSeason(array $params = [], array $options = []) coinmarketcap-altcoin-season (GET /coinmarketcap/altcoin-season)
+ * @method mixed altcoinSeasonHistory(array $params = [], array $options = []) coinmarketcap-altcoin-season-history (GET /coinmarketcap/altcoin-season/history)
+ *   params: '7d'|'30d'|'90d' $timeframe
+ * @method mixed categories(array $params = [], array $options = []) coinmarketcap-categories (GET /coinmarketcap/cryptocurrency/categories)
+ *   params: int $start, int $limit, string $id, string $slug, string $symbol
+ * @method mixed category(array $params = [], array $options = []) coinmarketcap-category (GET /coinmarketcap/cryptocurrency/category)
+ *   params: string $id, int $start, int $limit, string $convert, string $convert_id
+ * @method mixed info(array $params = [], array $options = []) coinmarketcap-info (GET /coinmarketcap/cryptocurrency/info)
+ *   params: string $id, string $slug, string $symbol, string $address, bool $skip_invalid, string $aux
+ * @method mixed listings(array $params = [], array $options = []) coinmarketcap-listings (GET /coinmarketcap/cryptocurrency/listings)
+ *   params: int $start, int $limit, float $price_min, float $price_max, float $market_cap_min, float $market_cap_max, float $volume_24h_min, float $volume_24h_max, float $circulating_supply_min, float $circulating_supply_max, float $percent_change_24h_min, float $percent_change_24h_max, string $convert, string $convert_id, 'name'|'symbol'|'date_added'|'market_cap'|'market_cap_strict'|'price'|'circulating_supply'|'total_supply'|'max_supply'|'num_market_pairs'|'volume_24h'|'percent_change_1h'|'percent_change_24h'|'percent_change_7d'|'market_cap_by_total_supply_strict'|'volume_7d'|'volume_30d' $sort, 'asc'|'desc' $sort_dir, 'all'|'coins'|'tokens' $cryptocurrency_type, string $tag, string $aux
+ * @method mixed map(array $params = [], array $options = []) coinmarketcap-map (GET /coinmarketcap/cryptocurrency/map)
+ *   params: string $listing_status, int $start, int $limit, 'cmc_rank'|'id' $sort, string $symbol, string $aux
+ * @method mixed quotes(array $params = [], array $options = []) coinmarketcap-quotes (GET /coinmarketcap/cryptocurrency/quotes)
+ *   params: string $id, string $slug, string $symbol, string $convert, string $convert_id, string $aux, bool $skip_invalid
+ * @method mixed exchangeMap(array $params = [], array $options = []) coinmarketcap-exchange-map (GET /coinmarketcap/exchange/map)
+ *   params: string $listing_status, string $slug, int $start, int $limit, 'volume_24h'|'id' $sort, string $aux, string $crypto_id
+ * @method mixed fearGreed(array $params = [], array $options = []) coinmarketcap-fear-greed (GET /coinmarketcap/fear-and-greed)
+ * @method mixed fearGreedHistory(array $params = [], array $options = []) coinmarketcap-fear-greed-history (GET /coinmarketcap/fear-and-greed/history)
+ *   params: int $start, int $limit
+ * @method mixed globalMetrics(array $params = [], array $options = []) coinmarketcap-global-metrics (GET /coinmarketcap/global-metrics)
+ *   params: string $convert, string $convert_id
+ * @method mixed cmc100(array $params = [], array $options = []) coinmarketcap-cmc100 (GET /coinmarketcap/index/cmc100)
+ * @method mixed cmc100History(array $params = [], array $options = []) coinmarketcap-cmc100-history (GET /coinmarketcap/index/cmc100/history)
+ *   params: string $time_start, string $time_end, int $count, '5m'|'15m'|'daily' $interval
+ * @method mixed cmc20(array $params = [], array $options = []) coinmarketcap-cmc20 (GET /coinmarketcap/index/cmc20)
+ * @method mixed cmc20History(array $params = [], array $options = []) coinmarketcap-cmc20-history (GET /coinmarketcap/index/cmc20/history)
+ *   params: string $time_start, string $time_end, int $count, '5m'|'15m'|'daily' $interval
+ * @method mixed simplePrice(array $params = [], array $options = []) coinmarketcap-simple-price (GET /coinmarketcap/simple/price)
+ *   params: string $id, string $slug, string $symbol, string $convert, string $convert_id, bool $include_market_cap, bool $include_24h_volume, bool $include_24h_change, bool $include_last_updated, bool $include_all, int $precision, bool $skip_invalid
+ * @method mixed priceConversion(array $params = [], array $options = []) coinmarketcap-price-conversion (GET /coinmarketcap/tools/price-conversion)
+ *   params: float $amount, string $id, string $symbol, string $time, string $convert, string $convert_id
+ */
+abstract class CoinmarketcapGroup {}
+
+/**
  * @method mixed colehaanCollections(array $params = [], array $options = []) colehaan-collections (GET /colehaan/collections)
  *   params: int $page, int $limit
  * @method mixed colehaanCollectionProducts(array $params = [], array $options = []) colehaan-collection-products (GET /colehaan/collections/{handle}/products)
@@ -1687,6 +1839,16 @@ abstract class ColliderGroup {}
  *   params: string $category, string $query, 'r'|'c'|'o'|'n'|'b'|'h'|'l'|'d'|'p'|'q'|'s'|'m'|'e' $sort, string $attributes, 'aUngraded'|'aGraded'|'aAftermarketAuto'|'aAfterAutoGraded' $condition, int $page, '6'|'8'|'10'|'12'|'14'|'15'|'16'|'18'|'20'|'24'|'30'|'40'|'50'|'64'|'100' $page_size
  */
 abstract class ComcGroup {}
+
+/**
+ * @method mixed enrich(array $params = [], array $options = []) company-enrich (GET /company/enrich)
+ *   params: string $domain, string $linkedin_url
+ * @method mixed enrichBulk(array $params = [], array $options = []) company-enrich-bulk (POST /company/enrich/bulk)
+ *   params: array $option
+ * @method mixed identify(array $params = [], array $options = []) company-identify (GET /company/identify)
+ *   params: string $name, string $linkedin_url, int $limit
+ */
+abstract class CompanyGroup {}
 
 /**
  * @method mixed report(array $params = [], array $options = []) congress-report (GET /congress/report)
@@ -1862,6 +2024,8 @@ abstract class CraigslistGroup {}
  * @method mixed auctionSeasons(array $params = [], array $options = []) cricbuzz-auction-seasons (GET /cricbuzz/auction/seasons)
  * @method mixed auctionTeamDetail(array $params = [], array $options = []) cricbuzz-auction-team-detail (GET /cricbuzz/auction/team)
  *   params: string $tournament, string $year, string $currency, int $team_id
+ * @method mixed auctionTeamBids(array $params = [], array $options = []) cricbuzz-auction-team-bids (GET /cricbuzz/auction/team-bids)
+ *   params: string $tournament, string $year, string $currency, int $team_id
  * @method mixed auctionTeams(array $params = [], array $options = []) cricbuzz-auction-teams (GET /cricbuzz/auction/teams)
  *   params: string $tournament, string $year, string $currency, string $sort
  * @method mixed auctionTeamsOptions(array $params = [], array $options = []) cricbuzz-auction-teams-options (GET /cricbuzz/auction/teams/options)
@@ -1872,6 +2036,8 @@ abstract class CraigslistGroup {}
  *   params: string $tournament, string $year
  * @method mixed auctionVideos(array $params = [], array $options = []) cricbuzz-auction-videos (GET /cricbuzz/auction/videos)
  *   params: string $tournament, string $year
+ * @method mixed ballsMap(array $params = [], array $options = []) cricbuzz-balls-map (GET /cricbuzz/balls-map)
+ *   params: string $match_url, int $innings_id
  * @method mixed commentary(array $params = [], array $options = []) cricbuzz-commentary (GET /cricbuzz/commentary)
  *   params: string $match_url, int $innings_id
  * @method mixed matchFacts(array $params = [], array $options = []) cricbuzz-match-facts (GET /cricbuzz/match-facts)
@@ -1887,6 +2053,8 @@ abstract class CraigslistGroup {}
  *   params: string $url
  * @method mixed newsTopics(array $params = [], array $options = []) cricbuzz-news-topics (GET /cricbuzz/news/topics)
  *   params: string $q
+ * @method mixed photos(array $params = [], array $options = []) cricbuzz-photos (GET /cricbuzz/photos)
+ *   params: int $published_before
  * @method mixed player(array $params = [], array $options = []) cricbuzz-player (GET /cricbuzz/player)
  *   params: string $player_url
  * @method mixed rankings(array $params = [], array $options = []) cricbuzz-rankings (GET /cricbuzz/rankings)
@@ -2181,6 +2349,14 @@ abstract class DailyWireGroup {}
  *   params: float $lat, float $lon, int $radius_m, int $precision, int $min_listings, string $country, bool $superhost, float $min_rating, string $active_since
  * @method mixed airbnbMarketsSearch(array $params = [], array $options = []) datasets-airbnb-markets-search (GET /datasets/airbnb-markets/search)
  *   params: 'country'|'market'|'admin1'|'locality'|'room_type'|'property_type' $group_by, string $country, string $market, bool $superhost, bool $guest_favorite, float $min_rating, int $min_review_count, string $active_since, int $min_listings, 'listings_desc'|'superhost_pct_desc'|'rating_desc'|'key_asc' $sort, int $page, int $page_size
+ * @method mixed antibotDomainsFacets(array $params = [], array $options = []) datasets-antibot-domains-facets (GET /datasets/antibot-domains/facets)
+ *   params: 'vendor'|'kind'|'category'|'confidence'|'enforcement'|'block_reason'|'primary_vendor'|'difficulty_band'|'captcha_types'|'vm_vendor'|'page_type'|'run_id' $facet, 'top1m'|'curated' $census, string $q, string $category, string $vendor, string $kind, string $confidence, string $enforcement, string $block_reason, string $difficulty_band, string $page_type, bool $protected, string $run_id
+ * @method mixed antibotDomainsItem(array $params = [], array $options = []) datasets-antibot-domains-item (GET /datasets/antibot-domains/items/{domain})
+ *   params: string $domain, 'top1m'|'curated' $census
+ * @method mixed antibotDomainsSearch(array $params = [], array $options = []) datasets-antibot-domains-search (GET /datasets/antibot-domains/search)
+ *   params: 'top1m'|'curated' $census, string $q, string $category, string $vendor, string $kind, string $confidence, string $enforcement, string $block_reason, string $difficulty_band, string $page_type, bool $protected, string $run_id, 'domain_asc'|'rank_asc'|'category_asc'|'vendor_asc'|'protected_desc'|'score_desc' $sort, int $page, int $page_size
+ * @method mixed antibotDomainsSummary(array $params = [], array $options = []) datasets-antibot-domains-summary (GET /datasets/antibot-domains/summary)
+ *   params: 'top1m'|'curated' $census, string $run_id
  * @method mixed appleBooksFacets(array $params = [], array $options = []) datasets-apple-books-facets (GET /datasets/apple-books/facets)
  *   params: 'kind'|'genres'|'artist_name'|'publisher'|'series_name'|'narrator'|'provider'|'currency'|'discovery_country'|'discovery_source'|'free' $facet, string $q, 'book'|'audiobook'|'author'|'series'|'audiobook_series' $kind, string $genre, string $artist, string $artist_id, string $publisher, string $series, string $narrator, string $provider, string $currency, string $country, string $discovery_source, bool $free, float $min_rating, int $min_rating_count
  * @method mixed appleBooksItem(array $params = [], array $options = []) datasets-apple-books-item (GET /datasets/apple-books/items/{kind}/{id})
@@ -2202,11 +2378,11 @@ abstract class DailyWireGroup {}
  * @method mixed applePodcastsShowsSearch(array $params = [], array $options = []) datasets-apple-podcasts-shows-search (GET /datasets/apple-podcasts-shows/search)
  *   params: string $q, string $genre, string $genre_id, string $country, string $explicitness, string $run_id, int $min_track_count, 'relevance'|'popularity'|'track_count_desc'|'release_desc'|'title_asc' $sort, int $page, int $page_size
  * @method mixed appsChartsFacets(array $params = [], array $options = []) datasets-apps-charts-facets (GET /datasets/apps-charts/facets)
- *   params: 'store'|'collection'|'chart_type'|'platform'|'category'|'country'|'app_id'|'snapshot_date'|'free' $facet, string $q, 'ios'|'android' $store, string $collection, 'top_free'|'top_paid'|'top_grossing'|'new' $chart_type, 'phone'|'pad'|'mac' $platform, string $category, string $country, string $app_id, string $date, bool $free, 'rank'|'rank_desc'|'date_desc' $sort, int $page, int $page_size
+ *   params: 'store'|'collection'|'chart_type'|'platform'|'category'|'country'|'app_id'|'snapshot_date'|'free' $facet, string $q, 'ios'|'android' $store, string $collection, 'top_free'|'top_paid'|'top_grossing'|'new' $chart_type, 'phone'|'pad'|'mac' $platform, string $category, bool $overall, string $country, string $app_id, string $date, bool $free, 'rank'|'rank_desc'|'date_desc' $sort, int $page, int $page_size
  * @method mixed appsChartsItem(array $params = [], array $options = []) datasets-apps-charts-item (GET /datasets/apps-charts/items/{chart_uid})
  *   params: string $chart_uid
  * @method mixed appsChartsSearch(array $params = [], array $options = []) datasets-apps-charts-search (GET /datasets/apps-charts/search)
- *   params: string $q, 'ios'|'android' $store, 'top_free'|'top_paid'|'top_grossing'|'new' $chart_type, string $platform, string $collection, string $category, string $country, string $app_id, string $date, 'rank'|'rank_desc'|'date_desc' $sort, int $page, int $page_size
+ *   params: string $q, 'ios'|'android' $store, 'top_free'|'top_paid'|'top_grossing'|'new' $chart_type, string $platform, string $collection, string $category, bool $overall, string $country, string $app_id, string $date, 'rank'|'rank_desc'|'date_desc' $sort, int $page, int $page_size
  * @method mixed appsReviewsFacets(array $params = [], array $options = []) datasets-apps-reviews-facets (GET /datasets/apps-reviews/facets)
  *   params: 'store'|'app_id'|'country'|'score' $facet, string $q, 'ios'|'android' $store, string $app_id, string $country, int $min_score, 'recent'|'score_desc'|'score_asc'|'helpful_desc' $sort, int $page, int $page_size
  * @method mixed appsReviewsItem(array $params = [], array $options = []) datasets-apps-reviews-item (GET /datasets/apps-reviews/items/{review_uid})
@@ -2251,12 +2427,48 @@ abstract class DailyWireGroup {}
  *   params: string $q, 'extension'|'theme'|'app'|'unknown' $item_type, string $category, string $developer, string $developer_email, string $permission, 'active'|'removed' $status, '2'|'3' $manifest_version, bool $collects_data, bool $has_broad_host_access, int $min_users, float $min_rating, int $min_rating_count, 'relevance'|'users_desc'|'rating_desc'|'reviews_desc'|'updated_desc'|'trending_desc' $sort, int $page, int $page_size
  * @method mixed chromeExtensionsTrending(array $params = [], array $options = []) datasets-chrome-extensions-trending (GET /datasets/chrome-extensions/trending)
  *   params: string $q, 'extension'|'theme'|'app'|'unknown' $item_type, string $category, string $developer, string $developer_email, string $permission, 'active'|'removed' $status, '2'|'3' $manifest_version, bool $collects_data, bool $has_broad_host_access, int $min_users, float $min_rating, int $min_rating_count, int $page, int $page_size
+ * @method mixed congressFilingsFacets(array $params = [], array $options = []) datasets-congress-filings-facets (GET /datasets/congress-filings/facets)
+ *   params: 'chamber'|'report_type'|'filing_format'|'parse_status'|'filing_year'|'year_kind' $facet, string $q, string $filer, 'house'|'senate' $chamber, string $office, 'annual'|'ptr'|'blind_trust'|'other_documents'|'due_date_extension' $report_type, 'html'|'pdf'|'paper_image' $filing_format, 'not_requested'|'parsed'|'no_transactions'|'metadata_only'|'unsupported_format'|'unsupported_report_type'|'source_not_found'|'fetch_failed'|'parser_drift' $parse_status, 'filing'|'election' $year_kind, int $filing_year, string $filed_from, string $filed_to, bool $has_transactions
+ * @method mixed congressFilingsItem(array $params = [], array $options = []) datasets-congress-filings-item (GET /datasets/congress-filings/items/{id})
+ *   params: string $id
+ * @method mixed congressFilingsMetrics(array $params = [], array $options = []) datasets-congress-filings-metrics (GET /datasets/congress-filings/metrics)
+ *   params: 'none'|'time'|'chamber'|'filer'|'report_type'|'filing_format'|'parse_status' $group_by, 'day'|'week'|'month'|'year' $interval, int $limit, string $q, string $filer, 'house'|'senate' $chamber, string $office, 'annual'|'ptr'|'blind_trust'|'other_documents'|'due_date_extension' $report_type, 'html'|'pdf'|'paper_image' $filing_format, 'not_requested'|'parsed'|'no_transactions'|'metadata_only'|'unsupported_format'|'unsupported_report_type'|'source_not_found'|'fetch_failed'|'parser_drift' $parse_status, 'filing'|'election' $year_kind, int $filing_year, string $filed_from, string $filed_to, bool $has_transactions
+ * @method mixed congressFilingsSearch(array $params = [], array $options = []) datasets-congress-filings-search (GET /datasets/congress-filings/search)
+ *   params: string $q, string $filer, 'house'|'senate' $chamber, string $office, 'annual'|'ptr'|'blind_trust'|'other_documents'|'due_date_extension' $report_type, 'html'|'pdf'|'paper_image' $filing_format, 'not_requested'|'parsed'|'no_transactions'|'metadata_only'|'unsupported_format'|'unsupported_report_type'|'source_not_found'|'fetch_failed'|'parser_drift' $parse_status, 'filing'|'election' $year_kind, int $filing_year, string $filed_from, string $filed_to, bool $has_transactions, 'relevance'|'filed_date_desc'|'filed_date_asc'|'filer_name_asc'|'filing_year_desc'|'filing_year_asc' $sort, string $cursor, int $page_size
+ * @method mixed congressTransactionsFacets(array $params = [], array $options = []) datasets-congress-transactions-facets (GET /datasets/congress-transactions/facets)
+ *   params: 'filer'|'report_type'|'ticker'|'owner'|'asset_type'|'transaction_type'|'transaction_year'|'filing_year' $facet, string $q, string $filer, 'house'|'senate' $chamber, string $office, 'senator'|'former_senator'|'candidate' $filer_type, 'annual'|'ptr' $report_type, int $filing_year, string $filed_from, string $filed_to, string $transaction_from, string $transaction_to, string $ticker, bool $has_ticker, 'self'|'spouse'|'child'|'joint' $owner, string $asset_type, 'purchase'|'sale'|'exchange'|'unknown' $transaction_type, int $amount_min, int $amount_max
+ * @method mixed congressTransactionsItem(array $params = [], array $options = []) datasets-congress-transactions-item (GET /datasets/congress-transactions/items/{id})
+ *   params: string $id
+ * @method mixed congressTransactionsMetrics(array $params = [], array $options = []) datasets-congress-transactions-metrics (GET /datasets/congress-transactions/metrics)
+ *   params: 'none'|'time'|'filer'|'ticker'|'transaction_type'|'owner'|'asset_type'|'report_type' $group_by, 'day'|'week'|'month'|'year' $interval, 'transaction_date'|'filed_date' $date_basis, int $limit, string $q, string $filer, 'house'|'senate' $chamber, string $office, 'senator'|'former_senator'|'candidate' $filer_type, 'annual'|'ptr' $report_type, int $filing_year, string $filed_from, string $filed_to, string $transaction_from, string $transaction_to, string $ticker, bool $has_ticker, 'self'|'spouse'|'child'|'joint' $owner, string $asset_type, 'purchase'|'sale'|'exchange'|'unknown' $transaction_type, int $amount_min, int $amount_max
+ * @method mixed congressTransactionsSearch(array $params = [], array $options = []) datasets-congress-transactions-search (GET /datasets/congress-transactions/search)
+ *   params: string $q, string $filer, 'house'|'senate' $chamber, string $office, 'senator'|'former_senator'|'candidate' $filer_type, 'annual'|'ptr' $report_type, int $filing_year, string $filed_from, string $filed_to, string $transaction_from, string $transaction_to, string $ticker, bool $has_ticker, 'self'|'spouse'|'child'|'joint' $owner, string $asset_type, 'purchase'|'sale'|'exchange'|'unknown' $transaction_type, int $amount_min, int $amount_max, 'transaction_date_desc'|'transaction_date_asc'|'filed_date_desc'|'filed_date_asc'|'amount_min_desc'|'amount_max_desc'|'filer_name_asc' $sort, string $cursor, int $page_size
  * @method mixed creatorsFacets(array $params = [], array $options = []) datasets-creators-facets (GET /datasets/creators/facets)
- *   params: 'niche'|'country'|'verified' $facet, string $q, string $handle, string $niche, string $country, bool $verified, int $min_followers, bool $has_email, bool $include_inactive, 'followers_desc'|'engagement_desc'|'engagement_qualified_desc'|'likes_desc'|'relevance' $sort, int $page, int $page_size
+ *   params: 'niche'|'country'|'verified' $facet, string $q, string $handle, string $niche, string $country, bool $verified, int $min_followers, int $max_followers, bool $has_email, bool $include_inactive, 'followers_desc'|'engagement_desc'|'engagement_qualified_desc'|'likes_desc'|'relevance' $sort, int $page, int $page_size
  * @method mixed creatorsItem(array $params = [], array $options = []) datasets-creators-item (GET /datasets/creators/items/{creator_uid})
- *   params: string $creator_uid, bool $include_inactive, bool $include_email
+ *   params: string $creator_uid, bool $include_inactive
  * @method mixed creatorsSearch(array $params = [], array $options = []) datasets-creators-search (GET /datasets/creators/search)
- *   params: string $q, string $handle, string $niche, string $country, bool $verified, int $min_followers, bool $has_email, bool $include_email, bool $include_inactive, 'followers_desc'|'engagement_desc'|'engagement_qualified_desc'|'likes_desc'|'relevance' $sort, int $page, int $page_size
+ *   params: string $q, string $handle, string $niche, string $country, bool $verified, int $min_followers, int $max_followers, bool $has_email, bool $include_inactive, 'followers_desc'|'engagement_desc'|'engagement_qualified_desc'|'likes_desc'|'relevance' $sort, int $page, int $page_size
+ * @method mixed crunchbaseOrganizationsFacets(array $params = [], array $options = []) datasets-crunchbase-organizations-facets (GET /datasets/crunchbase-organizations/facets)
+ *   params: 'country'|'state'|'city'|'industry'|'location_group'|'number_of_employees'|'last_funding_type'|'operating_status'|'company_type' $facet, string $q, string $country, string $state, string $city, string $industry, string $location_group, '1-10'|'11-50'|'51-100'|'101-250'|'251-500'|'501-1000'|'1001-5000'|'5001-10000'|'10001+' $number_of_employees, string $last_funding_type, 'Active'|'Closed' $operating_status, string $company_type, string $founder
+ * @method mixed crunchbaseOrganizationsItem(array $params = [], array $options = []) datasets-crunchbase-organizations-item (GET /datasets/crunchbase-organizations/items/{permalink})
+ *   params: string $permalink
+ * @method mixed crunchbaseOrganizationsSearch(array $params = [], array $options = []) datasets-crunchbase-organizations-search (GET /datasets/crunchbase-organizations/search)
+ *   params: string $q, string $country, string $state, string $city, string $industry, string $location_group, '1-10'|'11-50'|'51-100'|'101-250'|'251-500'|'501-1000'|'1001-5000'|'5001-10000'|'10001+' $number_of_employees, string $last_funding_type, 'Active'|'Closed' $operating_status, string $company_type, string $founder, 'relevance'|'rank_asc'|'name_asc'|'recently_crawled_desc' $sort, int $page, int $page_size
+ * @method mixed crunchbasePeopleFacets(array $params = [], array $options = []) datasets-crunchbase-people-facets (GET /datasets/crunchbase-people/facets)
+ *   params: 'country'|'state'|'city'|'region'|'gender' $facet, string $q, string $country, string $state, string $city, string $region, string $gender, string $primary_organization, string $organization, string $school, int $min_investments
+ * @method mixed crunchbasePeopleItem(array $params = [], array $options = []) datasets-crunchbase-people-item (GET /datasets/crunchbase-people/items/{permalink})
+ *   params: string $permalink
+ * @method mixed crunchbasePeopleSearch(array $params = [], array $options = []) datasets-crunchbase-people-search (GET /datasets/crunchbase-people/search)
+ *   params: string $q, string $country, string $state, string $city, string $region, string $gender, string $primary_organization, string $organization, string $school, int $min_investments, 'relevance'|'rank_asc'|'name_asc'|'investments_desc'|'recently_crawled_desc' $sort, int $page, int $page_size
+ * @method mixed deadwebDomainsFacets(array $params = [], array $options = []) datasets-deadweb-domains-facets (GET /datasets/deadweb-domains/facets)
+ *   params: 'outcome'|'reason'|'tld'|'mode'|'park_vendor'|'scheme'|'run_id' $facet, string $q, 'alive'|'redirect'|'blocked'|'dead' $outcome, string $reason, string $tld, string $mode, string $park_vendor, string $scheme, bool $parked, string $run_id
+ * @method mixed deadwebDomainsItem(array $params = [], array $options = []) datasets-deadweb-domains-item (GET /datasets/deadweb-domains/items/{domain})
+ *   params: string $domain
+ * @method mixed deadwebDomainsSearch(array $params = [], array $options = []) datasets-deadweb-domains-search (GET /datasets/deadweb-domains/search)
+ *   params: string $q, 'alive'|'redirect'|'blocked'|'dead' $outcome, string $reason, string $tld, string $mode, string $park_vendor, string $scheme, bool $parked, string $run_id, 'domain_asc'|'rank_asc'|'outcome_asc'|'tld_asc' $sort, int $page, int $page_size
+ * @method mixed deadwebDomainsSummary(array $params = [], array $options = []) datasets-deadweb-domains-summary (GET /datasets/deadweb-domains/summary)
+ *   params: string $run_id, string $mode
  * @method mixed doordashStoresFacets(array $params = [], array $options = []) datasets-doordash-stores-facets (GET /datasets/doordash-stores/facets)
  *   params: 'country'|'state'|'city'|'tags'|'display_status'|'price_range'|'dash_pass_eligible' $facet, string $q, string $country, string $state, string $city, string $tag, bool $dash_pass_only
  * @method mixed doordashStoresItem(array $params = [], array $options = []) datasets-doordash-stores-item (GET /datasets/doordash-stores/items/{store_id})
@@ -2271,6 +2483,18 @@ abstract class DailyWireGroup {}
  *   params: string $page_id
  * @method mixed facebookPagesSearch(array $params = [], array $options = []) datasets-facebook-pages-search (GET /datasets/facebook-pages/search)
  *   params: string $q, string $page_id, string $identifier, string $category, string $discovery_source, bool $has_website, bool $has_email, bool $has_phone, bool $has_whatsapp, int $min_likes, int $max_likes, string $hydrated_after, string $hydrated_before, 'relevance'|'likes_desc'|'likes_asc'|'hydrated_at_desc'|'hydrated_at_asc' $sort, int $page, int $page_size
+ * @method mixed gabAccountsFacets(array $params = [], array $options = []) datasets-gab-accounts-facets (GET /datasets/gab-accounts/facets)
+ *   params: 'country_code'|'follower_tier'|'created_year'|'pro'|'verified'|'donor'|'bot' $facet, string $q, string $username, string $country_code, bool $pro, bool $verified, bool $donor, bool $bot, bool $parody, bool $locked, int $min_followers, int $max_followers, string $created_after, string $created_before
+ * @method mixed gabAccountsItem(array $params = [], array $options = []) datasets-gab-accounts-item (GET /datasets/gab-accounts/items/{id})
+ *   params: string $id
+ * @method mixed gabAccountsSearch(array $params = [], array $options = []) datasets-gab-accounts-search (GET /datasets/gab-accounts/search)
+ *   params: string $q, string $username, string $country_code, bool $pro, bool $verified, bool $donor, bool $bot, bool $parody, bool $locked, int $min_followers, int $max_followers, string $created_after, string $created_before, 'relevance'|'followers_desc'|'followers_asc'|'statuses_desc'|'created_desc'|'created_asc' $sort, int $page, int $page_size
+ * @method mixed gabGroupsFacets(array $params = [], array $options = []) datasets-gab-groups-facets (GET /datasets/gab-groups/facets)
+ *   params: 'category'|'member_tier'|'created_year'|'verified'|'private'|'archived' $facet, string $q, string $category, bool $verified, bool $private, bool $archived, int $min_members, int $max_members, string $created_after, string $created_before
+ * @method mixed gabGroupsItem(array $params = [], array $options = []) datasets-gab-groups-item (GET /datasets/gab-groups/items/{id})
+ *   params: string $id
+ * @method mixed gabGroupsSearch(array $params = [], array $options = []) datasets-gab-groups-search (GET /datasets/gab-groups/search)
+ *   params: string $q, string $category, bool $verified, bool $private, bool $archived, int $min_members, int $max_members, string $created_after, string $created_before, 'relevance'|'members_desc'|'members_asc'|'created_desc'|'created_asc' $sort, int $page, int $page_size
  * @method mixed githubUsersFacets(array $params = [], array $options = []) datasets-github-users-facets (GET /datasets/github-users/facets)
  *   params: 'influence_tier'|'type'|'country'|'country_code'|'state'|'city'|'domains'|'company'|'reachable'|'has_email'|'has_twitter'|'has_blog'|'active_90d'|'hireable'|'is_org'|'is_bot'|'is_suspected_automation' $facet, string $q, string $login, string $company, 'nano'|'micro'|'mid'|'macro'|'mega' $influence_tier, string $country, string $country_code, string $state, string $city, string $domain, bool $has_email, bool $has_twitter, bool $has_blog, bool $reachable, bool $active_90d, bool $hireable, bool $is_org, bool $is_bot, bool $is_suspected_automation, int $min_followers, int $max_followers, int $min_repos, int $min_rank_score, float $min_account_age_years, float $max_account_age_years, float $lat, float $lon, int $radius_m, 'relevance'|'rank_score_desc'|'followers_desc'|'account_age_desc'|'account_age_asc'|'distance_asc' $sort
  * @method mixed githubUsersItem(array $params = [], array $options = []) datasets-github-users-item (GET /datasets/github-users/items/{login})
@@ -2292,13 +2516,13 @@ abstract class DailyWireGroup {}
  * @method mixed goodreadsBooksSearch(array $params = [], array $options = []) datasets-goodreads-books-search (GET /datasets/goodreads-books/search)
  *   params: string $q, string $genre, string $format, string $language, string $publisher, string $author, string $author_id, string $series, string $isbn, string $isbn13, string $run_id, float $min_rating, int $min_ratings_count, int $min_pages, int $max_pages, int $min_publication_year, int $max_publication_year, 'relevance'|'rating_desc'|'reviews_desc'|'publication_desc'|'publication_asc'|'pages_desc'|'pages_asc'|'title_asc' $sort, int $page, int $page_size
  * @method mixed googleMapBusinessesFacets(array $params = [], array $options = []) datasets-google-map-businesses-facets (GET /datasets/google-map-businesses/facets)
- *   params: 'category'|'country'|'state'|'state_code'|'county'|'county_code'|'city'|'town'|'website_status' $facet, string $q, string $category, string $country, string $state, string $county, string $state_code, string $county_code, string $city, string $town, float $min_rating, int $min_review_count, bool $has_website, bool $has_phone, bool $has_geo, bool $permanently_closed, float $lat, float $lon, int $radius_m, 'relevance'|'updated_at_desc'|'rating_desc'|'review_count_desc'|'distance_asc' $sort
+ *   params: 'category'|'country'|'state'|'state_code'|'county'|'county_code'|'city'|'town'|'website_status' $facet, string $q, string $category, string $country, string $state, string $county, string $state_code, string $county_code, string $city, string $town, float $min_rating, int $min_review_count, bool $has_website, bool $has_phone, bool $has_geo, bool $has_email, bool $has_verified_email, bool $permanently_closed, float $lat, float $lon, int $radius_m, 'relevance'|'updated_at_desc'|'rating_desc'|'review_count_desc'|'distance_asc' $sort
  * @method mixed googleMapBusinessesItem(array $params = [], array $options = []) datasets-google-map-businesses-item (GET /datasets/google-map-businesses/items/{place_id})
  *   params: string $place_id
  * @method mixed googleMapBusinessesNearby(array $params = [], array $options = []) datasets-google-map-businesses-nearby (GET /datasets/google-map-businesses/nearby)
  *   params: float $lat, float $lon, int $radius_m, string $category, float $min_rating, int $min_review_count, int $page, int $page_size
  * @method mixed googleMapBusinessesSearch(array $params = [], array $options = []) datasets-google-map-businesses-search (GET /datasets/google-map-businesses/search)
- *   params: string $q, string $category, string $country, string $state, string $county, string $state_code, string $county_code, string $city, string $town, float $min_rating, int $min_review_count, bool $has_website, bool $has_phone, bool $has_geo, bool $permanently_closed, float $lat, float $lon, int $radius_m, 'relevance'|'updated_at_desc'|'rating_desc'|'review_count_desc'|'distance_asc' $sort, int $page, int $page_size
+ *   params: string $q, string $category, string $country, string $state, string $county, string $state_code, string $county_code, string $city, string $town, float $min_rating, int $min_review_count, bool $has_website, bool $has_phone, bool $has_geo, bool $has_email, bool $has_verified_email, bool $permanently_closed, float $lat, float $lon, int $radius_m, 'relevance'|'updated_at_desc'|'rating_desc'|'review_count_desc'|'distance_asc' $sort, int $page, int $page_size
  * @method mixed housingMarketsFacets(array $params = [], array $options = []) datasets-housing-markets-facets (GET /datasets/housing-markets/facets)
  *   params: 'region_type'|'state_code'|'property_type'|'parent_metro'|'parent_metro_code'|'income_vintage'|'is_latest'|'period_begin' $facet, string $q, 'national'|'metro'|'county'|'city'|'zip' $region_type, string $state_code, string $property_type, string $parent_metro_code, string $zip_code, string $period, bool $latest, float $min_median_sale_price, float $max_median_sale_price, float $min_median_list_price, float $max_median_list_price, float $min_price_to_income, float $max_price_to_income, int $min_salary_to_buy, int $max_salary_to_buy, float $min_median_dom, float $max_median_dom, int $min_inventory, int $max_inventory, int $min_homes_sold
  * @method mixed housingMarketsItem(array $params = [], array $options = []) datasets-housing-markets-item (GET /datasets/housing-markets/items/{region_type}/{table_id})
@@ -2312,7 +2536,7 @@ abstract class DailyWireGroup {}
  * @method mixed instagramUsersSearch(array $params = [], array $options = []) datasets-instagram-users-search (GET /datasets/instagram-users/search)
  *   params: string $q, string $username, string $category_name, string $source_tier, bool $is_verified, bool $is_business_account, bool $has_bio, bool $has_external_url, int $min_followers, int $max_followers, float $min_ratio, float $max_ratio, string $created_after, string $created_before, string $crawled_after, string $crawled_before, 'relevance'|'followers_desc'|'followers_asc'|'crawled_at_desc'|'crawled_at_asc'|'created_at_desc'|'created_at_asc' $sort, int $page, int $page_size
  * @method mixed jobsCompanies(array $params = [], array $options = []) datasets-jobs-companies (GET /datasets/jobs/companies)
- *   params: string $q, 'greenhouse'|'lever'|'ashby'|'workday'|'smartrecruiters'|'workable'|'recruitee'|'rippling'|'personio'|'teamtailor'|'oracle'|'ukg'|'icims'|'eightfold'|'gem'|'pinpoint'|'amazon-jobs'|'apple-jobs'|'google-jobs'|'meta-jobs'|'tesla-jobs'|'breezy'|'jazzhr'|'phenom'|'ibm-jobs'|'adp'|'successfactors'|'talentbrew' $provider, 'active'|'empty'|'gone'|'blocked'|'pending'|'invalid' $status, int $min_open_roles, bool $sponsors_visa, 'open_desc'|'company_asc'|'crawled_desc' $sort, int $page, int $page_size
+ *   params: string $q, 'greenhouse'|'lever'|'ashby'|'workday'|'smartrecruiters'|'workable'|'recruitee'|'rippling'|'personio'|'teamtailor'|'oracle'|'ukg'|'icims'|'eightfold'|'gem'|'pinpoint'|'amazon-jobs'|'apple-jobs'|'google-jobs'|'meta-jobs'|'tesla-jobs'|'breezy'|'jazzhr'|'phenom'|'ibm-jobs'|'adp'|'successfactors'|'talentbrew'|'bamboohr'|'ycombinator'|'paylocity'|'jobvite'|'dover'|'avature'|'dayforce'|'gupy'|'jobtech'|'arbeitsagentur'|'usajobs'|'jobbank'|'arbeidsplassen'|'tyomarkkinatori'|'jobroom'|'mycareersfuture'|'workforceaustralia'|'mpsv'|'eures'|'findajob'|'hellowork'|'work24'|'dpsa'|'mymsd'|'buscadordeempleo'|'karirhub'|'ncs'|'taiwanjobs'|'iskur'|'hkies'|'neaims'|'beisen'|'mcloud'|'mercedes-jobs'|'tencent-jobs'|'baidu-jobs'|'feishu'|'moka'|'attrax'|'talentlink'|'kakao-jobs'|'myjobshop'|'tiktok-jobs'|'alibaba-jobs'|'lanl-jobs'|'workwithindies'|'hrmos'|'mihoyo-jobs'|'gamejob'|'gr8people'|'ttcportals'|'netease-jobs'|'smilegate-jobs'|'netmarble-jobs'|'greetinghr'|'taleo'|'taleobe' $provider, 'active'|'empty'|'gone'|'blocked'|'pending'|'invalid' $status, int $min_open_roles, bool $sponsors_visa, 'open_desc'|'company_asc'|'crawled_desc' $sort, int $page, int $page_size
  * @method mixed jobsCompanyItem(array $params = [], array $options = []) datasets-jobs-company-item (GET /datasets/jobs/companies/{id})
  *   params: string $id
  * @method mixed jobsFacets(array $params = [], array $options = []) datasets-jobs-facets (GET /datasets/jobs/facets)
@@ -2320,21 +2544,45 @@ abstract class DailyWireGroup {}
  * @method mixed jobsItem(array $params = [], array $options = []) datasets-jobs-item (GET /datasets/jobs/items/{id})
  *   params: string $id
  * @method mixed jobsNearby(array $params = [], array $options = []) datasets-jobs-nearby (GET /datasets/jobs/nearby)
- *   params: float $lat, float $lon, float $radius_km, 'greenhouse'|'lever'|'ashby'|'workday'|'smartrecruiters'|'workable'|'recruitee'|'rippling'|'personio'|'teamtailor'|'oracle'|'ukg'|'icims'|'eightfold'|'gem'|'pinpoint'|'amazon-jobs'|'apple-jobs'|'google-jobs'|'meta-jobs'|'tesla-jobs'|'breezy'|'jazzhr'|'phenom'|'ibm-jobs'|'adp'|'successfactors'|'talentbrew' $provider, bool $include_closed, int $page, int $page_size
+ *   params: float $lat, float $lon, float $radius_km, 'greenhouse'|'lever'|'ashby'|'workday'|'smartrecruiters'|'workable'|'recruitee'|'rippling'|'personio'|'teamtailor'|'oracle'|'ukg'|'icims'|'eightfold'|'gem'|'pinpoint'|'amazon-jobs'|'apple-jobs'|'google-jobs'|'meta-jobs'|'tesla-jobs'|'breezy'|'jazzhr'|'phenom'|'ibm-jobs'|'adp'|'successfactors'|'talentbrew'|'bamboohr'|'ycombinator'|'paylocity'|'jobvite'|'dover'|'avature'|'dayforce'|'gupy'|'jobtech'|'arbeitsagentur'|'usajobs'|'jobbank'|'arbeidsplassen'|'tyomarkkinatori'|'jobroom'|'mycareersfuture'|'workforceaustralia'|'mpsv'|'eures'|'findajob'|'hellowork'|'work24'|'dpsa'|'mymsd'|'buscadordeempleo'|'karirhub'|'ncs'|'taiwanjobs'|'iskur'|'hkies'|'neaims'|'beisen'|'mcloud'|'mercedes-jobs'|'tencent-jobs'|'baidu-jobs'|'feishu'|'moka'|'attrax'|'talentlink'|'kakao-jobs'|'myjobshop'|'tiktok-jobs'|'alibaba-jobs'|'lanl-jobs'|'workwithindies'|'hrmos'|'mihoyo-jobs'|'gamejob'|'gr8people'|'ttcportals'|'netease-jobs'|'smilegate-jobs'|'netmarble-jobs'|'greetinghr'|'taleo'|'taleobe' $provider, bool $include_closed, bool $include_duplicates, int $page, int $page_size
  * @method mixed jobsSearch(array $params = [], array $options = []) datasets-jobs-search (GET /datasets/jobs/search)
- *   params: string $q, string $company, 'greenhouse'|'lever'|'ashby'|'workday'|'smartrecruiters'|'workable'|'recruitee'|'rippling'|'personio'|'teamtailor'|'oracle'|'ukg'|'icims'|'eightfold'|'gem'|'pinpoint'|'amazon-jobs'|'apple-jobs'|'google-jobs'|'meta-jobs'|'tesla-jobs'|'breezy'|'jazzhr'|'phenom'|'ibm-jobs'|'adp'|'successfactors'|'talentbrew' $provider, string $department, string $location, string $city, string $state, string $country, string $employment_type, string $job_family, bool $remote, 'onsite'|'hybrid'|'remote' $workplace_type, bool $include_closed, float $min_salary, float $max_salary, string $salary_currency, 'relevance'|'posted_desc'|'company_asc' $sort, int $page, int $page_size
+ *   params: string $q, string $company, 'greenhouse'|'lever'|'ashby'|'workday'|'smartrecruiters'|'workable'|'recruitee'|'rippling'|'personio'|'teamtailor'|'oracle'|'ukg'|'icims'|'eightfold'|'gem'|'pinpoint'|'amazon-jobs'|'apple-jobs'|'google-jobs'|'meta-jobs'|'tesla-jobs'|'breezy'|'jazzhr'|'phenom'|'ibm-jobs'|'adp'|'successfactors'|'talentbrew'|'bamboohr'|'ycombinator'|'paylocity'|'jobvite'|'dover'|'avature'|'dayforce'|'gupy'|'jobtech'|'arbeitsagentur'|'usajobs'|'jobbank'|'arbeidsplassen'|'tyomarkkinatori'|'jobroom'|'mycareersfuture'|'workforceaustralia'|'mpsv'|'eures'|'findajob'|'hellowork'|'work24'|'dpsa'|'mymsd'|'buscadordeempleo'|'karirhub'|'ncs'|'taiwanjobs'|'iskur'|'hkies'|'neaims'|'beisen'|'mcloud'|'mercedes-jobs'|'tencent-jobs'|'baidu-jobs'|'feishu'|'moka'|'attrax'|'talentlink'|'kakao-jobs'|'myjobshop'|'tiktok-jobs'|'alibaba-jobs'|'lanl-jobs'|'workwithindies'|'hrmos'|'mihoyo-jobs'|'gamejob'|'gr8people'|'ttcportals'|'netease-jobs'|'smilegate-jobs'|'netmarble-jobs'|'greetinghr'|'taleo'|'taleobe' $provider, string $department, string $location, string $city, string $state, string $country, string $employment_type, string $job_family, bool $remote, 'onsite'|'hybrid'|'remote' $workplace_type, bool $include_closed, bool $include_duplicates, float $min_salary, float $max_salary, string $salary_currency, 'relevance'|'posted_desc'|'company_asc' $sort, int $page, int $page_size
  * @method mixed journalistsFacets(array $params = [], array $options = []) datasets-journalists-facets (GET /datasets/journalists/facets)
  *   params: 'outlet'|'vertical'|'topic'|'contact_type'|'record_type'|'role_type'|'email_kind'|'outreach_readiness_band' $facet, string $q, string $outlet, 'tech'|'crypto'|'marketing'|'consumer_tech'|'consumer_policy'|'cybersecurity'|'health'|'gaming'|'climate'|'business'|'entertainment'|'sports'|'legal'|'science'|'politics'|'real_estate'|'automotive'|'travel'|'food'|'education'|'design'|'film_tv'|'fashion'|'music'|'personal_finance'|'tech_independent'|'culture_independent'|'local_news'|'construction'|'banking'|'retail'|'aerospace_defense'|'energy'|'agriculture'|'local_business'|'general_news' $vertical, string $topic, 'email'|'social'|'none' $contact_type, 'person'|'desk'|'organization'|'syndicated_byline'|'unknown' $record_type, 'staff'|'editor'|'reporter'|'contributor'|'freelancer'|'columnist'|'non_editorial'|'unknown' $role_type, 'individual_work'|'individual_personal_public'|'shared_desk'|'tips_or_submissions'|'outlet_generic'|'unknown' $email_kind, int $min_outreach_readiness
  * @method mixed journalistsItem(array $params = [], array $options = []) datasets-journalists-item (GET /datasets/journalists/items/{outlet}/{slug})
  *   params: string $outlet, string $slug
  * @method mixed journalistsSearch(array $params = [], array $options = []) datasets-journalists-search (GET /datasets/journalists/search)
  *   params: string $q, string $outlet, 'tech'|'crypto'|'marketing'|'consumer_tech'|'consumer_policy'|'cybersecurity'|'health'|'gaming'|'climate'|'business'|'entertainment'|'sports'|'legal'|'science'|'politics'|'real_estate'|'automotive'|'travel'|'food'|'education'|'design'|'film_tv'|'fashion'|'music'|'personal_finance'|'tech_independent'|'culture_independent'|'local_news'|'construction'|'banking'|'retail'|'aerospace_defense'|'energy'|'agriculture'|'local_business'|'general_news' $vertical, string $topic, 'email'|'social'|'none' $contact_type, 'person'|'desk'|'organization'|'syndicated_byline'|'unknown' $record_type, 'staff'|'editor'|'reporter'|'contributor'|'freelancer'|'columnist'|'non_editorial'|'unknown' $role_type, 'individual_work'|'individual_personal_public'|'shared_desk'|'tips_or_submissions'|'outlet_generic'|'unknown' $email_kind, int $min_outreach_readiness, 'relevance'|'name_asc'|'outlet_asc'|'crawled_desc'|'readiness_desc' $sort, int $page, int $page_size
+ * @method mixed linkedinCompaniesFacets(array $params = [], array $options = []) datasets-linkedin-companies-facets (GET /datasets/linkedin-companies/facets)
+ *   params: int $limit, 'count_desc'|'value_asc' $order, string $after, 'industry'|'country'|'company_size'|'type'|'website_kind'|'website_host' $facet, string $q, string $industry, string $country, string $company_size, string $type, string $website_domain, bool $has_website, string $website_host, 'own'|'social'|'link_page'|'short_link'|'shared_platform'|'email'|'placeholder'|'spam_network' $website_kind, int $min_followers, int $max_followers, int $min_employees, int $max_employees, int $founded_after, int $founded_before, string $hydrated_after, string $hydrated_before
+ * @method mixed linkedinCompaniesItem(array $params = [], array $options = []) datasets-linkedin-companies-item (GET /datasets/linkedin-companies/items/{id})
+ *   params: string $id
+ * @method mixed linkedinCompaniesSearch(array $params = [], array $options = []) datasets-linkedin-companies-search (GET /datasets/linkedin-companies/search)
+ *   params: string $q, string $industry, string $country, string $company_size, string $type, string $website_domain, bool $has_website, string $website_host, 'own'|'social'|'link_page'|'short_link'|'shared_platform'|'email'|'placeholder'|'spam_network' $website_kind, int $min_followers, int $max_followers, int $min_employees, int $max_employees, int $founded_after, int $founded_before, string $hydrated_after, string $hydrated_before, 'relevance'|'followers_desc'|'followers_asc'|'employees_desc'|'employees_asc'|'founded_desc'|'founded_asc'|'hydrated_at_desc'|'hydrated_at_asc' $sort, int $page, int $page_size
+ * @method mixed linkedinProductsFacets(array $params = [], array $options = []) datasets-linkedin-products-facets (GET /datasets/linkedin-products/facets)
+ *   params: int $limit, 'count_desc'|'value_asc' $order, string $after, 'category'|'organization_id'|'website_kind'|'website_host' $facet, string $q, string $category, string $organization_id, bool $has_website, string $website_host, 'own'|'social'|'link_page'|'short_link'|'shared_platform'|'email'|'placeholder'|'spam_network' $website_kind, int $min_featured_customers, string $hydrated_after, string $hydrated_before
+ * @method mixed linkedinProductsItem(array $params = [], array $options = []) datasets-linkedin-products-item (GET /datasets/linkedin-products/items/{id})
+ *   params: string $id
+ * @method mixed linkedinProductsSearch(array $params = [], array $options = []) datasets-linkedin-products-search (GET /datasets/linkedin-products/search)
+ *   params: string $q, string $category, string $organization_id, bool $has_website, string $website_host, 'own'|'social'|'link_page'|'short_link'|'shared_platform'|'email'|'placeholder'|'spam_network' $website_kind, int $min_featured_customers, string $hydrated_after, string $hydrated_before, 'relevance'|'featured_customers_desc'|'hydrated_at_desc'|'hydrated_at_asc' $sort, int $page, int $page_size
+ * @method mixed linkedinShowcasesFacets(array $params = [], array $options = []) datasets-linkedin-showcases-facets (GET /datasets/linkedin-showcases/facets)
+ *   params: int $limit, 'count_desc'|'value_asc' $order, string $after, 'industry'|'country'|'country_source'|'company_size'|'type'|'parent_company_id'|'website_kind'|'website_host' $facet, string $q, string $industry, string $country, string $company_size, string $type, string $website_domain, bool $has_website, string $website_host, 'own'|'social'|'link_page'|'short_link'|'shared_platform'|'email'|'placeholder'|'spam_network' $website_kind, int $min_followers, int $max_followers, int $min_employees, int $max_employees, int $founded_after, int $founded_before, string $hydrated_after, string $hydrated_before, string $parent_company_id, 'parent_office'|'parent' $country_source
+ * @method mixed linkedinShowcasesItem(array $params = [], array $options = []) datasets-linkedin-showcases-item (GET /datasets/linkedin-showcases/items/{id})
+ *   params: string $id
+ * @method mixed linkedinShowcasesSearch(array $params = [], array $options = []) datasets-linkedin-showcases-search (GET /datasets/linkedin-showcases/search)
+ *   params: string $q, string $industry, string $country, string $company_size, string $type, string $website_domain, bool $has_website, string $website_host, 'own'|'social'|'link_page'|'short_link'|'shared_platform'|'email'|'placeholder'|'spam_network' $website_kind, int $min_followers, int $max_followers, int $min_employees, int $max_employees, int $founded_after, int $founded_before, string $hydrated_after, string $hydrated_before, string $parent_company_id, 'parent_office'|'parent' $country_source, 'relevance'|'followers_desc'|'followers_asc'|'employees_desc'|'employees_asc'|'founded_desc'|'founded_asc'|'hydrated_at_desc'|'hydrated_at_asc' $sort, int $page, int $page_size
  * @method mixed llmsFacets(array $params = [], array $options = []) datasets-llms-facets (GET /datasets/llms/facets)
  *   params: 'state'|'source_kind'|'generator'|'bot'|'policy'|'tld'|'category'|'robots_state'|'robots_default'|'blocked_crawler'|'partial_crawler'|'content_signal_train'|'full_state'|'home_status' $facet, string $q, string $text, 'present'|'absent'|'blocked'|'error'|'skipped' $state, bool $valid, 'shopify_agent_template'|'seo_plugin'|'platform_default'|'parked'|'custom' $source_kind, 'yoast'|'aioseo'|'rankmath'|'wix'|'shopify'|'parked' $generator, string $bot, int $min_links, bool $mentions_mcp, bool $mentions_openapi, bool $placeholder, bool $injection, bool $full_valid, 'present'|'absent'|'blocked'|'error'|'skipped' $robots_state, 'allowed'|'partial'|'blocked' $robots_default, array<'GPTBot'|'OAI-SearchBot'|'ChatGPT-User'|'ClaudeBot'|'Claude-SearchBot'|'Claude-User'|'anthropic-ai'|'Google-Extended'|'PerplexityBot'|'Perplexity-User'|'CCBot'|'Bytespider'|'Applebot-Extended'|'Amazonbot'|'meta-externalagent'|'cohere-ai'|'Diffbot'> $blocks_all, array<'GPTBot'|'OAI-SearchBot'|'ChatGPT-User'|'ClaudeBot'|'Claude-SearchBot'|'Claude-User'|'anthropic-ai'|'Google-Extended'|'PerplexityBot'|'Perplexity-User'|'CCBot'|'Bytespider'|'Applebot-Extended'|'Amazonbot'|'meta-externalagent'|'cohere-ai'|'Diffbot'> $blocks_any, array<'GPTBot'|'OAI-SearchBot'|'ChatGPT-User'|'ClaudeBot'|'Claude-SearchBot'|'Claude-User'|'anthropic-ai'|'Google-Extended'|'PerplexityBot'|'Perplexity-User'|'CCBot'|'Bytespider'|'Applebot-Extended'|'Amazonbot'|'meta-externalagent'|'cohere-ai'|'Diffbot'> $not_blocked, bool $all_ai_blocked, int $min_train_blocked, 'yes'|'no' $content_signal_train, string $tld, string $category, bool $reachable, bool $home_blocked, bool $is_infrastructure, string $run_id
  * @method mixed llmsItem(array $params = [], array $options = []) datasets-llms-item (GET /datasets/llms/items/{domain})
  *   params: string $domain
  * @method mixed llmsSearch(array $params = [], array $options = []) datasets-llms-search (GET /datasets/llms/search)
  *   params: string $q, string $text, 'present'|'absent'|'blocked'|'error'|'skipped' $state, bool $valid, 'shopify_agent_template'|'seo_plugin'|'platform_default'|'parked'|'custom' $source_kind, 'yoast'|'aioseo'|'rankmath'|'wix'|'shopify'|'parked' $generator, string $bot, int $min_links, bool $mentions_mcp, bool $mentions_openapi, bool $placeholder, bool $injection, bool $full_valid, 'present'|'absent'|'blocked'|'error'|'skipped' $robots_state, 'allowed'|'partial'|'blocked' $robots_default, array<'GPTBot'|'OAI-SearchBot'|'ChatGPT-User'|'ClaudeBot'|'Claude-SearchBot'|'Claude-User'|'anthropic-ai'|'Google-Extended'|'PerplexityBot'|'Perplexity-User'|'CCBot'|'Bytespider'|'Applebot-Extended'|'Amazonbot'|'meta-externalagent'|'cohere-ai'|'Diffbot'> $blocks_all, array<'GPTBot'|'OAI-SearchBot'|'ChatGPT-User'|'ClaudeBot'|'Claude-SearchBot'|'Claude-User'|'anthropic-ai'|'Google-Extended'|'PerplexityBot'|'Perplexity-User'|'CCBot'|'Bytespider'|'Applebot-Extended'|'Amazonbot'|'meta-externalagent'|'cohere-ai'|'Diffbot'> $blocks_any, array<'GPTBot'|'OAI-SearchBot'|'ChatGPT-User'|'ClaudeBot'|'Claude-SearchBot'|'Claude-User'|'anthropic-ai'|'Google-Extended'|'PerplexityBot'|'Perplexity-User'|'CCBot'|'Bytespider'|'Applebot-Extended'|'Amazonbot'|'meta-externalagent'|'cohere-ai'|'Diffbot'> $not_blocked, bool $all_ai_blocked, int $min_train_blocked, 'yes'|'no' $content_signal_train, string $tld, string $category, bool $reachable, bool $home_blocked, bool $is_infrastructure, string $run_id, 'relevance'|'rank_asc'|'links_desc'|'bytes_desc'|'domain_asc'|'crawled_desc' $sort, int $page, int $page_size
+ * @method mixed microsoftStoreAppsFacets(array $params = [], array $options = []) datasets-microsoft-store-apps-facets (GET /datasets/microsoft-store-apps/facets)
+ *   params: 'publisher'|'category'|'categories'|'media_type'|'product_type'|'kind'|'platforms'|'allowed_platforms'|'supported_languages'|'capabilities'|'currency_code'|'release_year'|'free' $facet, string $q, string $publisher, string $publisher_id, string $category, string $media_type, string $product_type, string $kind, string $platform, string $allowed_platform, string $language, string $capability, bool $free, float $min_price, float $max_price, float $min_rating, int $min_rating_count, int $min_release_year, int $max_release_year
+ * @method mixed microsoftStoreAppsItem(array $params = [], array $options = []) datasets-microsoft-store-apps-item (GET /datasets/microsoft-store-apps/items/{product_id})
+ *   params: string $product_id
+ * @method mixed microsoftStoreAppsSearch(array $params = [], array $options = []) datasets-microsoft-store-apps-search (GET /datasets/microsoft-store-apps/search)
+ *   params: string $q, string $publisher, string $publisher_id, string $category, string $media_type, string $product_type, string $kind, string $platform, string $allowed_platform, string $language, string $capability, bool $free, float $min_price, float $max_price, float $min_rating, int $min_rating_count, int $min_release_year, int $max_release_year, 'relevance'|'rating_count_desc'|'rating_desc'|'price_asc'|'price_desc'|'release_desc'|'release_asc'|'updated_desc' $sort, int $page, int $page_size
  * @method mixed numbeoCitiesFacets(array $params = [], array $options = []) datasets-numbeo-cities-facets (GET /datasets/numbeo-cities/facets)
  *   params: 'country' $facet, string $q, string $country, float $min_cost_of_living_index, float $max_cost_of_living_index, float $min_quality_of_life_index, float $min_crime_index, float $max_crime_index, float $min_safety_index, float $min_health_care_index, float $max_pollution_index, float $max_traffic_index
  * @method mixed numbeoCitiesItem(array $params = [], array $options = []) datasets-numbeo-cities-item (GET /datasets/numbeo-cities/items/{slug})
@@ -2479,6 +2727,12 @@ abstract class DailyWireGroup {}
  *   params: string $domain
  * @method mixed techstackSearch(array $params = [], array $options = []) datasets-techstack-search (GET /datasets/techstack/search)
  *   params: string $q, array<string> $technology, array<string> $any_of, array<string> $not, string $category, string $cms, string $ecommerce, string $cdn, string $web_server, string $server_language, string $tld, 'http'|'browser' $render_tier, string $seed_source, bool $has_captcha, bool $is_infrastructure, bool $reachable, int $min_tech_count, string $run_id, 'relevance'|'rank_asc'|'tech_count_desc'|'domain_asc'|'crawled_desc' $sort, int $page, int $page_size
+ * @method mixed threadsUsersFacets(array $params = [], array $options = []) datasets-threads-users-facets (GET /datasets/threads-users/facets)
+ *   params: 'follower_tier'|'discovery_source' $facet, string $q, string $username, string $discovery_source, int $min_followers, int $max_followers, int $min_threads, int $hydrated_within_days
+ * @method mixed threadsUsersItem(array $params = [], array $options = []) datasets-threads-users-item (GET /datasets/threads-users/items/{username})
+ *   params: string $username
+ * @method mixed threadsUsersSearch(array $params = [], array $options = []) datasets-threads-users-search (GET /datasets/threads-users/search)
+ *   params: string $q, string $username, string $discovery_source, int $min_followers, int $max_followers, int $min_threads, int $hydrated_within_days, 'relevance'|'followers_desc'|'followers_asc'|'threads_desc'|'hydrated_desc' $sort, int $page, int $page_size
  * @method mixed trustmrrFacets(array $params = [], array $options = []) datasets-trustmrr-facets (GET /datasets/trustmrr/facets)
  *   params: 'category'|'country'|'payment_provider'|'target_audience'|'business_type'|'tech'|'channels'|'listing_tier'|'status'|'on_sale'|'is_sponsored'|'tags' $facet, string $q, string $category, string $country, string $payment_provider, bool $on_sale, float $min_mrr
  * @method mixed trustmrrHistory(array $params = [], array $options = []) datasets-trustmrr-history (GET /datasets/trustmrr/history/{slug})
@@ -2487,6 +2741,24 @@ abstract class DailyWireGroup {}
  *   params: string $slug
  * @method mixed trustmrrSearch(array $params = [], array $options = []) datasets-trustmrr-search (GET /datasets/trustmrr/search)
  *   params: string $q, string $slug, string $category, string $country, string $payment_provider, string $target_audience, string $business_type, string $tech, string $channel, string $listing_tier, 'active'|'removed' $status, bool $on_sale, bool $is_sponsored, float $min_mrr, float $max_mrr, float $min_revenue, float $min_revenue_30d, float $min_traffic, float $min_growth, float $max_multiple, float $min_asking_price, float $max_asking_price, int $min_ahrefs_dr, 'relevance'|'mrr_desc'|'revenue_desc'|'revenue_30d_desc'|'traffic_desc'|'growth_desc'|'deal_score_desc'|'price_asc'|'price_desc'|'multiple_asc'|'founded_desc' $sort, int $page, int $page_size
+ * @method mixed trustpilotBusinessesFacets(array $params = [], array $options = []) datasets-trustpilot-businesses-facets (GET /datasets/trustpilot-businesses/facets)
+ *   params: 'category'|'country' $facet, string $q, string $domain, string $category, 'US'|'GB' $country, float $min_trust_score, int $min_reviews, bool $include_unlisted
+ * @method mixed trustpilotBusinessesItem(array $params = [], array $options = []) datasets-trustpilot-businesses-item (GET /datasets/trustpilot-businesses/items/{id})
+ *   params: string $id
+ * @method mixed trustpilotBusinessesSearch(array $params = [], array $options = []) datasets-trustpilot-businesses-search (GET /datasets/trustpilot-businesses/search)
+ *   params: string $q, string $domain, string $category, 'US'|'GB' $country, float $min_trust_score, int $min_reviews, bool $include_unlisted, 'relevance'|'review_count'|'trust_score'|'rank' $sort, int $page, int $page_size
+ * @method mixed truthsocialAccountsFacets(array $params = [], array $options = []) datasets-truthsocial-accounts-facets (GET /datasets/truthsocial-accounts/facets)
+ *   params: 'follower_tier'|'created_year'|'verified'|'premium'|'discovered_via' $facet, string $q, string $username, 'seed'|'mention'|'reblog'|'quote'|'reply'|'group' $discovered_via, bool $verified, bool $premium, bool $bot, int $min_followers, int $max_followers, string $created_after, string $created_before, int $active_within_days
+ * @method mixed truthsocialAccountsItem(array $params = [], array $options = []) datasets-truthsocial-accounts-item (GET /datasets/truthsocial-accounts/items/{id})
+ *   params: string $id
+ * @method mixed truthsocialAccountsSearch(array $params = [], array $options = []) datasets-truthsocial-accounts-search (GET /datasets/truthsocial-accounts/search)
+ *   params: string $q, string $username, 'seed'|'mention'|'reblog'|'quote'|'reply'|'group' $discovered_via, bool $verified, bool $premium, bool $bot, int $min_followers, int $max_followers, string $created_after, string $created_before, int $active_within_days, 'relevance'|'followers_desc'|'followers_asc'|'statuses_desc'|'created_desc'|'last_status_desc' $sort, int $page, int $page_size
+ * @method mixed twitchStreamersFacets(array $params = [], array $options = []) datasets-twitch-streamers-facets (GET /datasets/twitch-streamers/facets)
+ *   params: 'language'|'game'|'follower_tier'|'partner'|'affiliate' $facet, string $q, string $login, string $language, string $game, string $team, bool $partner, bool $affiliate, int $min_followers, int $max_followers, int $streamed_within_days, bool $has_social, bool $has_email
+ * @method mixed twitchStreamersItem(array $params = [], array $options = []) datasets-twitch-streamers-item (GET /datasets/twitch-streamers/items/{id})
+ *   params: string $id
+ * @method mixed twitchStreamersSearch(array $params = [], array $options = []) datasets-twitch-streamers-search (GET /datasets/twitch-streamers/search)
+ *   params: string $q, string $login, string $language, string $game, string $team, bool $partner, bool $affiliate, int $min_followers, int $max_followers, int $streamed_within_days, bool $has_social, bool $has_email, 'relevance'|'followers_desc'|'followers_asc'|'last_broadcast_desc' $sort, int $page, int $page_size
  * @method mixed vehicleListingsFacets(array $params = [], array $options = []) datasets-vehicle-listings-facets (GET /datasets/vehicle-listings/facets)
  *   params: 'source'|'make'|'model'|'trim'|'body_style'|'transmission'|'drive_type'|'fuel_type'|'seller_type'|'state'|'run_id' $facet, string $q, 'carmax'|'autotrader'|'carsdotcom' $source, string $make, string $model, string $trim, string $body_style, string $transmission, string $drive_type, string $fuel_type, 'retailer'|'dealer'|'private' $seller_type, string $state, string $vin, string $run_id, bool $is_price_reduced, int $min_year, int $max_year, float $min_price, float $max_price, int $max_mileage
  * @method mixed vehicleListingsItem(array $params = [], array $options = []) datasets-vehicle-listings-item (GET /datasets/vehicle-listings/items/{id})
@@ -2501,6 +2773,12 @@ abstract class DailyWireGroup {}
  *   params: string $username
  * @method mixed xUsersSearch(array $params = [], array $options = []) datasets-x-users-search (GET /datasets/x-users/search)
  *   params: string $q, string $username, string $source_tier, bool $is_blue_verified, bool $has_bio, bool $has_external_url, int $min_followers, int $max_followers, float $min_ratio, float $max_ratio, string $created_after, string $created_before, string $crawled_after, string $crawled_before, 'relevance'|'followers_desc'|'followers_asc'|'crawled_at_desc'|'crawled_at_asc'|'created_at_desc'|'created_at_asc' $sort, int $page, int $page_size
+ * @method mixed xboxGamesFacets(array $params = [], array $options = []) datasets-xbox-games-facets (GET /datasets/xbox-games/facets)
+ *   params: 'publisher'|'product_kind'|'categories'|'available_on'|'content_rating'|'content_rating_board'|'content_descriptors'|'included_with_subscription_ids'|'currency'|'release_year'|'is_free'|'is_preorder'|'has_add_ons' $facet, string $q, string $publisher, string $product_kind, string $category, string $platform, string $content_rating, string $content_descriptor, string $subscription_id, bool $is_free, bool $is_preorder, bool $has_add_ons, bool $on_sale, bool $in_subscription, float $min_price, float $max_price, float $min_rating, int $min_rating_count, int $min_release_year, int $max_release_year
+ * @method mixed xboxGamesItem(array $params = [], array $options = []) datasets-xbox-games-item (GET /datasets/xbox-games/items/{product_id})
+ *   params: string $product_id
+ * @method mixed xboxGamesSearch(array $params = [], array $options = []) datasets-xbox-games-search (GET /datasets/xbox-games/search)
+ *   params: string $q, string $publisher, string $product_kind, string $category, string $platform, string $content_rating, string $content_descriptor, string $subscription_id, bool $is_free, bool $is_preorder, bool $has_add_ons, bool $on_sale, bool $in_subscription, float $min_price, float $max_price, float $min_rating, int $min_rating_count, int $min_release_year, int $max_release_year, 'relevance'|'rating_count_desc'|'rating_desc'|'price_asc'|'price_desc'|'discount_desc'|'release_desc'|'release_asc' $sort, int $page, int $page_size
  * @method mixed youtubeCreatorsFacets(array $params = [], array $options = []) datasets-youtube-creators-facets (GET /datasets/youtube-creators/facets)
  *   params: 'region'|'discovery_source' $facet, string $q, string $channel_id, string $region, string $discovery_source, bool $has_bio, bool $has_links, bool $followers_count_available, bool $videos_count_available, bool $views_count_available, int $min_followers, int $max_followers, int $min_videos, int $max_videos, int $min_views, int $max_views, string $joined_after, string $joined_before, string $hydrated_after, string $hydrated_before, 'relevance'|'followers_desc'|'followers_asc'|'views_desc'|'videos_desc'|'hydrated_at_desc'|'hydrated_at_asc' $sort
  * @method mixed youtubeCreatorsItem(array $params = [], array $options = []) datasets-youtube-creators-item (GET /datasets/youtube-creators/items/{channel_id})
@@ -2533,6 +2811,58 @@ abstract class DawnGroup {}
  * @method mixed sections(array $params = [], array $options = []) deadline-sections (GET /deadline/sections)
  */
 abstract class DeadlineGroup {}
+
+/**
+ * @method mixed categories(array $params = [], array $options = []) defillama-categories (GET /defillama/categories)
+ * @method mixed chains(array $params = [], array $options = []) defillama-chains (GET /defillama/chains)
+ * @method mixed chainTvlHistory(array $params = [], array $options = []) defillama-chain-tvl-history (GET /defillama/chains/history)
+ * @method mixed chainHistory(array $params = [], array $options = []) defillama-chain-history (GET /defillama/chains/{chain}/history)
+ *   params: string $chain
+ * @method mixed block(array $params = [], array $options = []) defillama-block (GET /defillama/coins/block/{chain}/{timestamp})
+ *   params: string $chain, int $timestamp
+ * @method mixed coinChart(array $params = [], array $options = []) defillama-coin-chart (GET /defillama/coins/chart)
+ *   params: string $coins, int $start, int $end, int $span, '1m'|'5m'|'15m'|'30m'|'1h'|'2h'|'4h'|'6h'|'12h'|'1d'|'2d'|'3d'|'1w'|'2w'|'3w'|'1M'|'2M'|'3M'|'6M'|'12M' $period
+ * @method mixed coinPercentage(array $params = [], array $options = []) defillama-coin-percentage (GET /defillama/coins/percentage)
+ *   params: string $coins, int $timestamp, bool $look_forward, '5m'|'15m'|'30m'|'1h'|'2h'|'4h'|'6h'|'12h'|'1d'|'2d'|'3d'|'1w'|'2w'|'3w'|'2M'|'3M'|'6M'|'12M' $period
+ * @method mixed coinPrices(array $params = [], array $options = []) defillama-coin-prices (GET /defillama/coins/prices)
+ *   params: string $coins
+ * @method mixed coinPricesBatchHistory(array $params = [], array $options = []) defillama-coin-prices-batch-history (GET /defillama/coins/prices/batch)
+ *   params: string $coins
+ * @method mixed coinPricesFirst(array $params = [], array $options = []) defillama-coin-prices-first (GET /defillama/coins/prices/first)
+ *   params: string $coins
+ * @method mixed coinPricesHistorical(array $params = [], array $options = []) defillama-coin-prices-historical (GET /defillama/coins/prices/historical)
+ *   params: string $coins, int $timestamp
+ * @method mixed dexs(array $params = [], array $options = []) defillama-dexs (GET /defillama/overview/dexs)
+ *   params: string $chain
+ * @method mixed fees(array $params = [], array $options = []) defillama-fees (GET /defillama/overview/fees)
+ *   params: string $chain, 'dailyFees'|'dailyRevenue'|'dailyHoldersRevenue'|'dailyProtocolRevenue'|'dailyUserFees'|'dailySupplySideRevenue'|'dailyBribesRevenue'|'dailyTokenTaxes'|'dailyAppFees'|'dailyAppRevenue' $data_type
+ * @method mixed openInterest(array $params = [], array $options = []) defillama-open-interest (GET /defillama/overview/open-interest)
+ *   params: string $chain
+ * @method mixed options(array $params = [], array $options = []) defillama-options (GET /defillama/overview/options)
+ *   params: string $chain, 'dailyNotionalVolume'|'dailyPremiumVolume' $data_type
+ * @method mixed protocol(array $params = [], array $options = []) defillama-protocol (GET /defillama/protocol/{slug})
+ *   params: string $slug
+ * @method mixed protocols(array $params = [], array $options = []) defillama-protocols (GET /defillama/protocols)
+ * @method mixed stablecoinChains(array $params = [], array $options = []) defillama-stablecoin-chains (GET /defillama/stablecoin/chains)
+ * @method mixed stablecoinCharts(array $params = [], array $options = []) defillama-stablecoin-charts (GET /defillama/stablecoin/charts)
+ *   params: string $chain, int $stablecoin
+ * @method mixed stablecoinPrices(array $params = [], array $options = []) defillama-stablecoin-prices (GET /defillama/stablecoin/prices)
+ * @method mixed stablecoin(array $params = [], array $options = []) defillama-stablecoin (GET /defillama/stablecoin/{asset})
+ *   params: int $asset, string $chain, int $start, int $end, bool $include_bridged
+ * @method mixed stablecoins(array $params = [], array $options = []) defillama-stablecoins (GET /defillama/stablecoins)
+ *   params: bool $include_prices
+ * @method mixed dexSummary(array $params = [], array $options = []) defillama-dex-summary (GET /defillama/summary/dexs/{slug})
+ *   params: string $slug
+ * @method mixed feeSummary(array $params = [], array $options = []) defillama-fee-summary (GET /defillama/summary/fees/{slug})
+ *   params: string $slug, 'dailyFees'|'dailyRevenue'|'dailyHoldersRevenue'|'dailyProtocolRevenue'|'dailyUserFees'|'dailySupplySideRevenue'|'dailyBribesRevenue'|'dailyTokenTaxes'|'dailyAppFees'|'dailyAppRevenue' $data_type
+ * @method mixed optionsSummary(array $params = [], array $options = []) defillama-options-summary (GET /defillama/summary/options/{slug})
+ *   params: string $slug, 'dailyNotionalVolume'|'dailyPremiumVolume' $data_type
+ * @method mixed tvl(array $params = [], array $options = []) defillama-tvl (GET /defillama/tvl/{slug})
+ *   params: string $slug
+ * @method mixed poolChart(array $params = [], array $options = []) defillama-pool-chart (GET /defillama/yields/pool/{pool_id})
+ *   params: string $pool_id
+ */
+abstract class DefillamaGroup {}
 
 /**
  * @method mixed fulfillmentTimes(array $params = [], array $options = []) deliveroo-fulfillment-times (GET /deliveroo/fulfillment-times)
@@ -2603,20 +2933,48 @@ abstract class DepopGroup {}
 abstract class RetrievalGroup {}
 
 /**
+ * @method mixed dexscreenerAds(array $params = [], array $options = []) dexscreener-ads (GET /dexscreener/ads)
+ * @method mixed dexscreenerChains(array $params = [], array $options = []) dexscreener-chains (GET /dexscreener/chains)
+ * @method mixed dexscreenerCommunityTakeovers(array $params = [], array $options = []) dexscreener-community-takeovers (GET /dexscreener/community-takeovers)
+ * @method mixed dexscreenerMetas(array $params = [], array $options = []) dexscreener-metas (GET /dexscreener/metas)
+ * @method mixed dexscreenerMeta(array $params = [], array $options = []) dexscreener-meta (GET /dexscreener/metas/{slug})
+ *   params: string $slug
+ * @method mixed dexscreenerTokensMultiChain(array $params = [], array $options = []) dexscreener-tokens-multi-chain (GET /dexscreener/multi-chain/tokens/{token_addresses})
+ *   params: string $token_addresses
+ * @method mixed dexscreenerOrders(array $params = [], array $options = []) dexscreener-orders (GET /dexscreener/orders/{chain_id}/{token_address})
+ *   params: string $chain_id, string $token_address
+ * @method mixed dexscreenerPair(array $params = [], array $options = []) dexscreener-pair (GET /dexscreener/pairs/{chain_id}/{pair_id})
+ *   params: string $chain_id, string $pair_id
+ * @method mixed dexscreenerSearch(array $params = [], array $options = []) dexscreener-search (GET /dexscreener/search)
+ *   params: string $q
+ * @method mixed dexscreenerTokenBoosts(array $params = [], array $options = []) dexscreener-token-boosts (GET /dexscreener/token-boosts)
+ *   params: bool $top
+ * @method mixed dexscreenerTokenPairs(array $params = [], array $options = []) dexscreener-token-pairs (GET /dexscreener/token-pairs/{chain_id}/{token_address})
+ *   params: string $chain_id, string $token_address
+ * @method mixed dexscreenerTokenProfiles(array $params = [], array $options = []) dexscreener-token-profiles (GET /dexscreener/token-profiles)
+ *   params: bool $recent_updates
+ * @method mixed dexscreenerTokens(array $params = [], array $options = []) dexscreener-tokens (GET /dexscreener/tokens/{chain_id}/{token_addresses})
+ *   params: string $chain_id, string $token_addresses
+ */
+abstract class DexScreenerGroup {}
+
+/**
  * @method mixed artist(array $params = [], array $options = []) discogs-artist (GET /discogs/artist/{id})
  *   params: string $id
- * @method mixed artistReleases(array $params = [], array $options = []) discogs-artist-releases (GET /discogs/artist/{id}/releases)
- *   params: string $id, int $page, int $per_page
  * @method mixed label(array $params = [], array $options = []) discogs-label (GET /discogs/label/{id})
  *   params: string $id
  * @method mixed labelReleases(array $params = [], array $options = []) discogs-label-releases (GET /discogs/label/{id}/releases)
  *   params: string $id, int $page, int $per_page
  * @method mixed master(array $params = [], array $options = []) discogs-master (GET /discogs/master/{id})
  *   params: string $id
+ * @method mixed masterVersions(array $params = [], array $options = []) discogs-master-versions (GET /discogs/master/{id}/versions)
+ *   params: string $id, int $page, int $per_page
  * @method mixed release(array $params = [], array $options = []) discogs-release (GET /discogs/release/{id})
  *   params: string $id
  * @method mixed search(array $params = [], array $options = []) discogs-search (GET /discogs/search)
  *   params: string $q, 'release'|'master'|'artist'|'label' $type, int $page, int $per_page
+ * @method mixed searchFacets(array $params = [], array $options = []) discogs-search-facets (GET /discogs/search/facets)
+ *   params: string $q, 'release'|'master'|'artist'|'label' $type
  */
 abstract class DiscogsGroup {}
 
@@ -2733,6 +3091,52 @@ abstract class DominosGroup {}
 abstract class DoorDashGroup {}
 
 /**
+ * @method mixed authors(array $params = [], array $options = []) dpreview-authors (GET /dpreview/authors)
+ *   params: int $page, int $per_page, string $search, 'asc'|'desc' $order, 'id'|'include'|'name'|'registered_date'|'slug'|'include_slugs'|'email'|'url' $orderby, string $slug, string $include, string $exclude, int $offset, 'authors' $who, bool $has_published_posts, 'view'|'embed' $context, string $fields
+ * @method mixed compare(array $params = [], array $options = []) dpreview-compare (GET /dpreview/compare)
+ *   params: int $product_id, 'camera'|'lens' $product_type
+ * @method mixed contentTypes(array $params = [], array $options = []) dpreview-content-types (GET /dpreview/content-types)
+ * @method mixed feed(array $params = [], array $options = []) dpreview-feed (GET /dpreview/feed)
+ * @method mixed pages(array $params = [], array $options = []) dpreview-pages (GET /dpreview/pages)
+ *   params: int $page, int $per_page, string $search, string $after, string $before, string $modified_after, string $modified_before, 'asc'|'desc' $order, 'author'|'date'|'id'|'include'|'modified'|'parent'|'relevance'|'slug'|'include_slugs'|'title'|'menu_order'|'meta_value'|'meta_value_num'|'rand'|'post__in'|'comment_count'|'name' $orderby, string $slug, string $include, string $exclude, int $offset, 'view'|'embed' $context, string $fields, string $parent, int $menu_order
+ * @method mixed post(array $params = [], array $options = []) dpreview-post (GET /dpreview/post)
+ *   params: int $id, 'view'|'embed' $context, string $fields
+ * @method mixed posts(array $params = [], array $options = []) dpreview-posts (GET /dpreview/posts)
+ *   params: int $page, int $per_page, string $search, string $after, string $before, string $modified_after, string $modified_before, 'asc'|'desc' $order, 'author'|'date'|'id'|'include'|'modified'|'parent'|'relevance'|'slug'|'include_slugs'|'title'|'menu_order'|'meta_value'|'meta_value_num'|'rand'|'post__in'|'comment_count'|'name' $orderby, string $slug, string $include, string $exclude, int $offset, 'view'|'embed' $context, string $fields, string $section, string $collection, string $sponsor, string $coauthors, bool $sticky, 'AND'|'OR' $tax_relation
+ * @method mixed pressReleases(array $params = [], array $options = []) dpreview-press-releases (GET /dpreview/press-releases)
+ *   params: int $page, int $per_page, string $search, string $after, string $before, string $modified_after, string $modified_before, 'asc'|'desc' $order, 'author'|'date'|'id'|'include'|'modified'|'parent'|'relevance'|'slug'|'include_slugs'|'title'|'menu_order'|'meta_value'|'meta_value_num'|'rand'|'post__in'|'comment_count'|'name' $orderby, string $slug, string $include, string $exclude, int $offset, 'view'|'embed' $context, string $fields
+ * @method mixed product(array $params = [], array $options = []) dpreview-product (GET /dpreview/product)
+ *   params: int $id, 'view'|'embed' $context, string $fields
+ * @method mixed products(array $params = [], array $options = []) dpreview-products (GET /dpreview/products)
+ *   params: int $page, int $per_page, string $search, 'newest'|'price-low'|'price-high'|'name' $sort, string $price, float $price_max, string $brand, string $product_category, string $spec, 'asc'|'desc' $order, 'author'|'date'|'id'|'include'|'modified'|'parent'|'relevance'|'slug'|'include_slugs'|'title'|'menu_order'|'meta_value'|'meta_value_num'|'rand'|'post__in'|'comment_count'|'name' $orderby, string $slug, string $include, string $exclude, int $offset, string $after, string $before, 'view'|'embed' $context, string $fields
+ * @method mixed productFacets(array $params = [], array $options = []) dpreview-product-facets (GET /dpreview/products/facets)
+ *   params: string $product_category, string $brand, string $price, string $s, int $paged, string $spec
+ * @method mixed reviews(array $params = [], array $options = []) dpreview-reviews (GET /dpreview/reviews)
+ *   params: int $page, int $per_page, string $product_category, 'reviews'|'video-reviews' $review_type, 'newest'|'oldest' $sort
+ * @method mixed reviewFacets(array $params = [], array $options = []) dpreview-review-facets (GET /dpreview/reviews/facets)
+ *   params: string $product_category, 'reviews'|'video-reviews' $review_type
+ * @method mixed sampleGalleries(array $params = [], array $options = []) dpreview-sample-galleries (GET /dpreview/sample-galleries)
+ *   params: int $page, int $per_page, string $search, string $after, string $before, string $modified_after, string $modified_before, 'asc'|'desc' $order, 'author'|'date'|'id'|'include'|'modified'|'parent'|'relevance'|'slug'|'include_slugs'|'title'|'menu_order'|'meta_value'|'meta_value_num'|'rand'|'post__in'|'comment_count'|'name' $orderby, string $slug, string $include, string $exclude, int $offset, 'view'|'embed' $context, string $fields
+ * @method mixed search(array $params = [], array $options = []) dpreview-search (GET /dpreview/search)
+ *   params: string $search, int $page, int $per_page, 'post'|'term'|'post-format' $type, string $subtype, 'view'|'embed' $context
+ * @method mixed taxonomies(array $params = [], array $options = []) dpreview-taxonomies (GET /dpreview/taxonomies)
+ * @method mixed terms(array $params = [], array $options = []) dpreview-terms (GET /dpreview/terms)
+ *   params: 'section'|'collection'|'brand'|'product-category' $taxonomy, int $page, int $per_page, string $search, 'asc'|'desc' $order, 'id'|'include'|'name'|'slug'|'include_slugs'|'term_group'|'description'|'count' $orderby, string $slug, string $include, string $exclude, bool $hide_empty, int $parent, int $post, 'view'|'embed' $context, string $fields
+ */
+abstract class DpreviewGroup {}
+
+/**
+ * @method mixed dpsaCircular(array $params = [], array $options = []) dpsa-circular (GET /dpsa/circular)
+ *   params: string $circular
+ * @method mixed dpsaCirculars(array $params = [], array $options = []) dpsa-circulars (GET /dpsa/circulars)
+ * @method mixed dpsaPost(array $params = [], array $options = []) dpsa-post (GET /dpsa/post)
+ *   params: string $circular, string $section, string $post
+ * @method mixed dpsaPosts(array $params = [], array $options = []) dpsa-posts (GET /dpsa/posts)
+ *   params: string $circular, string $section
+ */
+abstract class DpsaVacancyCircularGroup {}
+
+/**
  * @method mixed draftkingsCasinoDirectory(array $params = [], array $options = []) draftkings-casino-directory (GET /draftkings/casino/directory)
  * @method mixed draftkingsCasinoSlotsGuide(array $params = [], array $options = []) draftkings-casino-slots-guide (GET /draftkings/casino/slots-guide)
  * @method mixed draftkingsCasinoSlotsCategories(array $params = [], array $options = []) draftkings-casino-slots-categories (GET /draftkings/casino/slots/categories)
@@ -2818,6 +3222,8 @@ abstract class DraftKingsSportsbookGroup {}
  *   params: '1'|'2'|'3' $rank_type
  * @method mixed dramaboxRecommend(array $params = [], array $options = []) dramabox-recommend (GET /dramabox/recommend)
  *   params: int $page
+ * @method mixed dramaboxRecommendChannel(array $params = [], array $options = []) dramabox-recommend-channel (GET /dramabox/recommend-channel)
+ *   params: int $page, int $page_flag, string $book_id
  * @method mixed dramaboxSearch(array $params = [], array $options = []) dramabox-search (GET /dramabox/search)
  *   params: string $keyword, int $page, int $limit, '1'|'2'|'3' $sort
  * @method mixed dramaboxSuggest(array $params = [], array $options = []) dramabox-suggest (GET /dramabox/suggest)
@@ -2930,8 +3336,16 @@ abstract class EngadgetGroup {}
 abstract class ENewsGroup {}
 
 /**
+ * @method mixed epicgamesAddons(array $params = [], array $options = []) epicgames-addons (GET /epicgames/addons)
+ *   params: string $namespace, string $categories, 'releaseDate'|'title'|'currentPrice'|'creationDate'|'effectiveDate'|'viewableDate'|'lastModifiedDate' $sortBy, 'ASC'|'DESC' $sortDir, int $count, string $country, string $locale
  * @method mixed epicgamesFreePromotions(array $params = [], array $options = []) epicgames-free-promotions (GET /epicgames/free-promotions)
  *   params: string $locale, string $country
+ * @method mixed epicgamesOffer(array $params = [], array $options = []) epicgames-offer (GET /epicgames/offer)
+ *   params: string $namespace, string $id, string $country, string $locale
+ * @method mixed epicgamesProduct(array $params = [], array $options = []) epicgames-product (GET /epicgames/product/{slug})
+ *   params: string $slug, 'ar'|'de'|'en-US'|'es-ES'|'es-MX'|'fr'|'it'|'ja'|'ko'|'pl'|'pt-BR'|'ru'|'th'|'tr'|'zh-CN'|'zh-Hant' $locale
+ * @method mixed epicgamesSearch(array $params = [], array $options = []) epicgames-search (GET /epicgames/search)
+ *   params: string $keywords, string $category, string $tag, string $namespace, 'releaseDate'|'title'|'currentPrice'|'creationDate'|'effectiveDate'|'viewableDate'|'lastModifiedDate' $sortBy, 'ASC'|'DESC' $sortDir, bool $onSale, bool $freeGame, int $count, int $start, string $country, string $allowCountries, string $locale, string $releaseDate, string $effectiveDate
  */
 abstract class EpicGamesStoreGroup {}
 
@@ -2986,6 +3400,24 @@ abstract class EspnGroup {}
 abstract class EtsyGroup {}
 
 /**
+ * @method mixed filters(array $params = [], array $options = []) eures-filters (GET /eures/filters)
+ *   params: 'bg'|'cs'|'da'|'de'|'el'|'en'|'es'|'et'|'fi'|'fr'|'ga'|'hr'|'hu'|'is'|'it'|'lt'|'lv'|'mt'|'nl'|'no'|'pl'|'pt'|'ro'|'sk'|'sl'|'sv' $language
+ * @method mixed job(array $params = [], array $options = []) eures-job (GET /eures/job)
+ *   params: string $id, 'bg'|'cs'|'da'|'de'|'el'|'en'|'es'|'et'|'fi'|'fr'|'ga'|'hr'|'hu'|'is'|'it'|'lt'|'lv'|'mt'|'nl'|'no'|'pl'|'pt'|'ro'|'sk'|'sl'|'sv' $language
+ * @method mixed locations(array $params = [], array $options = []) eures-locations (GET /eures/locations)
+ *   params: string $country
+ * @method mixed occupations(array $params = [], array $options = []) eures-occupations (GET /eures/occupations)
+ *   params: string $q, 'bg'|'cs'|'da'|'de'|'el'|'en'|'es'|'et'|'fi'|'fr'|'ga'|'hr'|'hu'|'is'|'it'|'lt'|'lv'|'mt'|'nl'|'no'|'pl'|'pt'|'ro'|'sk'|'sl'|'sv' $language
+ * @method mixed search(array $params = [], array $options = []) eures-search (GET /eures/search)
+ *   params: string $q, string $title, string $description, string $employer, string $legal_id, string $vacancy_id, string $location_codes, string $occupation_uris, string $skill_uris, string $experience_codes, string $schedule_codes, string $sector_codes, string $education_codes, string $offering_codes, string $eures_flag, string $benefit_codes, string $languages, int $min_posts, 'LAST_DAY'|'LAST_THREE_DAYS'|'LAST_WEEK'|'LAST_MONTH' $published_within, 'BEST_MATCH'|'MOST_RECENT' $sort, int $page, int $page_size
+ * @method mixed skills(array $params = [], array $options = []) eures-skills (GET /eures/skills)
+ *   params: string $q, 'bg'|'cs'|'da'|'de'|'el'|'en'|'es'|'et'|'fi'|'fr'|'ga'|'hr'|'hu'|'is'|'it'|'lt'|'lv'|'mt'|'nl'|'no'|'pl'|'pt'|'ro'|'sk'|'sl'|'sv' $language
+ * @method mixed stats(array $params = [], array $options = []) eures-stats (GET /eures/stats)
+ *   params: 'country'|'occupation'|'sector'|'skill' $type
+ */
+abstract class EuresGroup {}
+
+/**
  * @method mixed article(array $params = [], array $options = []) euronews-article (GET /euronews/article)
  *   params: string $url
  * @method mixed author(array $params = [], array $options = []) euronews-author (GET /euronews/author)
@@ -2996,6 +3428,30 @@ abstract class EtsyGroup {}
  * @method mixed sections(array $params = [], array $options = []) euronews-sections (GET /euronews/sections)
  */
 abstract class EuronewsGroup {}
+
+/**
+ * @method mixed collection(array $params = [], array $options = []) eventbrite-collection (GET /eventbrite/collection)
+ *   params: string $collection
+ * @method mixed event(array $params = [], array $options = []) eventbrite-event (GET /eventbrite/event)
+ *   params: string $event_id
+ * @method mixed locations(array $params = [], array $options = []) eventbrite-locations (GET /eventbrite/locations)
+ *   params: string $q, string $area, 'business'|'science-and-tech'|'music'|'film-and-media'|'arts'|'fashion'|'health'|'sports-and-fitness'|'travel-and-outdoor'|'food-and-drink'|'charity-and-causes'|'government'|'community'|'spirituality'|'family-and-education'|'holiday'|'home-and-lifestyle'|'auto-boat-and-air'|'hobbies'|'school-activities'|'other'|'nightlife'|'comedy'|'sports'|'seasonal'|'science'|'tech'|'charity'|'politics'|'religion' $category, int $page, int $page_size
+ * @method mixed organizer(array $params = [], array $options = []) eventbrite-organizer (GET /eventbrite/organizer)
+ *   params: string $organizer
+ * @method mixed organizerEvents(array $params = [], array $options = []) eventbrite-organizer-events (GET /eventbrite/organizer-events)
+ *   params: string $organizer, 'upcoming'|'past'|'calendar' $scope, int $month, int $year, int $page, int $page_size
+ * @method mixed organizers(array $params = [], array $options = []) eventbrite-organizers (GET /eventbrite/organizers)
+ *   params: int $shard, string $q, int $page, int $page_size
+ * @method mixed pointOfInterest(array $params = [], array $options = []) eventbrite-point-of-interest (GET /eventbrite/point-of-interest)
+ *   params: string $poi
+ * @method mixed pointsOfInterest(array $params = [], array $options = []) eventbrite-points-of-interest (GET /eventbrite/points-of-interest)
+ *   params: string $q, string $location, int $page, int $page_size
+ * @method mixed search(array $params = [], array $options = []) eventbrite-search (GET /eventbrite/search)
+ *   params: string $location, 'business'|'science-and-tech'|'music'|'film-and-media'|'arts'|'fashion'|'health'|'sports-and-fitness'|'travel-and-outdoor'|'food-and-drink'|'charity-and-causes'|'government'|'community'|'spirituality'|'family-and-education'|'holiday'|'home-and-lifestyle'|'auto-boat-and-air'|'hobbies'|'school-activities'|'other'|'nightlife'|'comedy'|'sports'|'seasonal'|'science'|'tech'|'charity'|'politics'|'religion' $category, int $page, 'today'|'tomorrow'|'this_weekend'|'this_week'|'next_week'|'this_month'|'next_month' $date, string $start_date, string $end_date, 'fr_BE'|'fr_CA'|'fr_CH' $locale
+ * @method mixed thingsToDo(array $params = [], array $options = []) eventbrite-things-to-do (GET /eventbrite/things-to-do)
+ *   params: string $location
+ */
+abstract class EventbriteGroup {}
 
 /**
  * @method mixed collections(array $params = [], array $options = []) everlane-collections (GET /everlane/collections)
@@ -3451,6 +3907,33 @@ abstract class FDroidGroup {}
 abstract class FeverGroup {}
 
 /**
+ * @method mixed findajobFilters(array $params = [], array $options = []) findajob-filters (GET /findajob/filters)
+ * @method mixed findajobJob(array $params = [], array $options = []) findajob-job (GET /findajob/job)
+ *   params: string $id
+ * @method mixed findajobLocations(array $params = [], array $options = []) findajob-locations (GET /findajob/locations)
+ *   params: string $q
+ * @method mixed findajobSearch(array $params = [], array $options = []) findajob-search (GET /findajob/search)
+ *   params: string $q, string $include_all_keywords, string $exclude_keywords, string $location, string $location_id, '1'|'3'|'5'|'10'|'20'|'40'|'1000' $distance_miles, int $posted_within_days, string $job_types, string $job_patterns, string $job_bases, string $categories, string $salary_bands, bool $disability_confident, 'RELEVANCE'|'DATE'|'SALARY_DESC'|'SALARY_ASC' $sort, int $page, int $page_size
+ */
+abstract class FindAjobUkGroup {}
+
+/**
+ * @method mixed enums(array $params = [], array $options = []) finn-enums (GET /finn/enums)
+ * @method mixed filters(array $params = [], array $options = []) finn-filters (GET /finn/filters)
+ *   params: 'SEARCH_ID_BAP_COMMON'|'SEARCH_ID_BAP_ALL' $search_key, string $q, string $category, string $sub_category, string $product_category, string $brand, '1'|'2'|'3'|'4'|'5' $condition, '1'|'2'|'3' $trade_type, '3'|'1' $dealer_segment, '0'|'1' $for_rent, '1' $published, '0'|'1' $shipping_types, array<string> $location, float $lat, float $lon, int $radius, string $bbox, string $polylocation, int $price_from, int $price_to, 'RELEVANCE'|'PUBLISHED_DESC'|'PUBLISHED_ASC'|'CLOSEST'|'PRICE_ASC'|'PRICE_DESC' $sort, int $page
+ * @method mixed item(array $params = [], array $options = []) finn-item (GET /finn/item/{item_id})
+ *   params: string $item_id
+ * @method mixed search(array $params = [], array $options = []) finn-search (GET /finn/search)
+ *   params: 'SEARCH_ID_BAP_COMMON'|'SEARCH_ID_BAP_ALL' $search_key, string $q, string $category, string $sub_category, string $product_category, string $brand, '1'|'2'|'3'|'4'|'5' $condition, '1'|'2'|'3' $trade_type, '3'|'1' $dealer_segment, '0'|'1' $for_rent, '1' $published, '0'|'1' $shipping_types, array<string> $location, float $lat, float $lon, int $radius, string $bbox, string $polylocation, int $price_from, int $price_to, 'RELEVANCE'|'PUBLISHED_DESC'|'PUBLISHED_ASC'|'CLOSEST'|'PRICE_ASC'|'PRICE_DESC' $sort, int $page
+ * @method mixed searchKeys(array $params = [], array $options = []) finn-search-keys (GET /finn/search-keys)
+ * @method mixed sorts(array $params = [], array $options = []) finn-sorts (GET /finn/sorts)
+ *   params: 'SEARCH_ID_BAP_COMMON'|'SEARCH_ID_BAP_ALL' $search_key
+ * @method mixed suggestions(array $params = [], array $options = []) finn-suggestions (GET /finn/suggestions)
+ *   params: string $term, 'SEARCH_ID_BAP_COMMON'|'SEARCH_ID_BAP_ALL' $search_key
+ */
+abstract class FinnGroup {}
+
+/**
  * @method mixed fiveguysDirectory(array $params = [], array $options = []) fiveguys-directory (GET /fiveguys/directory)
  *   params: string $path
  * @method mixed fiveguysFaq(array $params = [], array $options = []) fiveguys-faq (GET /fiveguys/faq)
@@ -3611,6 +4094,78 @@ abstract class FlashscoreGroup {}
 abstract class FlickReelsGroup {}
 
 /**
+ * @method mixed aircraftFlights(array $params = [], array $options = []) flightaware-aircraft-flights (GET /flightaware/aircraft-flights)
+ *   params: string $aircraft_type, string $offset, 'ident'|'aircrafttype'|'origin'|'destination'|'actualdeparturetime'|'estimatedarrivaltime'|'filed_ete' $order, 'ASC'|'DESC' $sort
+ * @method mixed aircraftTypes(array $params = [], array $options = []) flightaware-aircraft-types (GET /flightaware/aircraft-types)
+ *   params: 'catalog'|'airborne' $view
+ * @method mixed airlines(array $params = [], array $options = []) flightaware-airlines (GET /flightaware/airlines)
+ * @method mixed airport(array $params = [], array $options = []) flightaware-airport (GET /flightaware/airport)
+ *   params: string $code
+ * @method mixed airportDirectory(array $params = [], array $options = []) flightaware-airport-directory (GET /flightaware/airport-directory)
+ *   params: 'AK'|'AL'|'AR'|'AS'|'AZ'|'CA'|'CO'|'CQ'|'CT'|'DC'|'DE'|'FL'|'GA'|'GU'|'HI'|'IA'|'ID'|'IL'|'IN'|'KS'|'KY'|'LA'|'MA'|'MD'|'ME'|'MI'|'MN'|'MO'|'MQ'|'MS'|'MT'|'NC'|'ND'|'NE'|'NH'|'NJ'|'NM'|'NV'|'NY'|'OH'|'OK'|'OR'|'PA'|'PR'|'RI'|'SC'|'SD'|'TN'|'TX'|'UT'|'VA'|'VI'|'VT'|'WA'|'WI'|'WV'|'WY' $state
+ * @method mixed airportInfo(array $params = [], array $options = []) flightaware-airport-info (GET /flightaware/airport-info)
+ *   params: string $code, 'overview'|'weather'|'remarks'|'procedures' $section
+ * @method mixed airportStats(array $params = [], array $options = []) flightaware-airport-stats (GET /flightaware/airport-stats)
+ *   params: string $airport
+ * @method mixed cancellations(array $params = [], array $options = []) flightaware-cancellations (GET /flightaware/cancellations)
+ *   params: 'airline'|'origin'|'destination'|'totals' $type, 'minus3days'|'minus2days'|'yesterday'|'today'|'tomorrow'|'plus2days' $period, string $airport
+ * @method mixed delays(array $params = [], array $options = []) flightaware-delays (GET /flightaware/delays)
+ *   params: 'map'|'list' $view
+ * @method mixed findflight(array $params = [], array $options = []) flightaware-findflight (GET /flightaware/findflight)
+ *   params: string $origin, string $destination
+ * @method mixed firBoundaries(array $params = [], array $options = []) flightaware-fir-boundaries (GET /flightaware/fir-boundaries)
+ *   params: string $code
+ * @method mixed fleet(array $params = [], array $options = []) flightaware-fleet (GET /flightaware/fleet)
+ *   params: string $airline, 'airborne'|'cancelled' $view, string $offset, 'ident'|'aircrafttype'|'origin'|'destination'|'actualdeparturetime'|'estimatedarrivaltime'|'filed_departuretime' $order, 'ASC'|'DESC' $sort
+ * @method mixed flight(array $params = [], array $options = []) flightaware-flight (GET /flightaware/flight)
+ *   params: string $ident
+ * @method mixed ifrRoutes(array $params = [], array $options = []) flightaware-ifr-routes (GET /flightaware/ifr-routes)
+ *   params: string $origin, string $destination
+ * @method mixed liveFlights(array $params = [], array $options = []) flightaware-live-flights (GET /flightaware/live-flights)
+ *   params: string $aircraft_type, string $airline, string $airport, 'true'|'false' $include_track
+ * @method mixed registration(array $params = [], array $options = []) flightaware-registration (GET /flightaware/registration)
+ *   params: string $tail
+ * @method mixed search(array $params = [], array $options = []) flightaware-search (GET /flightaware/search)
+ *   params: 'flight'|'airport'|'registration'|'airline'|'fir' $kind, string $q
+ * @method mixed sigmets(array $params = [], array $options = []) flightaware-sigmets (GET /flightaware/sigmets)
+ *   params: 'all'|'SIGMET'|'AIRMET' $type
+ * @method mixed tfrs(array $params = [], array $options = []) flightaware-tfrs (GET /flightaware/tfrs)
+ * @method mixed vicinityAirports(array $params = [], array $options = []) flightaware-vicinity-airports (GET /flightaware/vicinity-airports)
+ *   params: string $min_lon, string $min_lat, string $max_lon, string $max_lat
+ */
+abstract class FlightawareGroup {}
+
+/**
+ * @method mixed aircraft(array $params = [], array $options = []) flightradar24-aircraft (GET /flightradar24/aircraft)
+ *   params: string $registration, string $date, int $page
+ * @method mixed aircraftFamilies(array $params = [], array $options = []) flightradar24-aircraft-families (GET /flightradar24/aircraft/families)
+ * @method mixed airline(array $params = [], array $options = []) flightradar24-airline (GET /flightradar24/airline)
+ *   params: string $airline
+ * @method mixed airlines(array $params = [], array $options = []) flightradar24-airlines (GET /flightradar24/airlines)
+ * @method mixed airport(array $params = [], array $options = []) flightradar24-airport (GET /flightradar24/airport)
+ *   params: string $code, 'details'|'flightdiary'|'schedule'|'weather'|'runways'|'satelliteImage'|'scheduledRoutesStatistics' $plugin, '1'|'2'|'4' $satellite_scale, 'arrivals'|'departures' $schedule_mode, int $schedule_timestamp, int $page, int $limit
+ * @method mixed airportOverview(array $params = [], array $options = []) flightradar24-airport-overview (GET /flightradar24/airport/overview)
+ *   params: string $code
+ * @method mixed airports(array $params = [], array $options = []) flightradar24-airports (GET /flightradar24/airports)
+ * @method mixed airportsCountry(array $params = [], array $options = []) flightradar24-airports-country (GET /flightradar24/airports/country)
+ *   params: string $country, string $state
+ * @method mixed airportDisruptions(array $params = [], array $options = []) flightradar24-airport-disruptions (GET /flightradar24/airports/disruptions)
+ *   params: 'worldwide'|'europe'|'north-america'|'south-america'|'asia'|'africa'|'oceania'|'antarctica' $continent, 'live'|'today'|'yesterday'|'tomorrow' $period, 'arrivals'|'departures'|'both' $type, bool $indices
+ * @method mixed airportTrafficStats(array $params = [], array $options = []) flightradar24-airport-traffic-stats (GET /flightradar24/airports/traffic-stats)
+ *   params: int $limit
+ * @method mixed flight(array $params = [], array $options = []) flightradar24-flight (GET /flightradar24/flight)
+ *   params: string $flight
+ * @method mixed flights(array $params = [], array $options = []) flightradar24-flights (GET /flightradar24/flights)
+ *   params: string $query, 'flight'|'reg' $fetch_by, int $page, int $limit
+ * @method mixed flightHistory(array $params = [], array $options = []) flightradar24-flight-history (GET /flightradar24/flights/history)
+ *   params: string $number, string $date, int $page
+ * @method mixed find(array $params = [], array $options = []) flightradar24-find (GET /flightradar24/search)
+ *   params: string $query, int $limit, 'airport'|'operator'|'live'|'schedule'|'aircraft' $type
+ * @method mixed statistics(array $params = [], array $options = []) flightradar24-statistics (GET /flightradar24/statistics)
+ */
+abstract class Flightradar24Group {}
+
+/**
  * @method mixed restaurant(array $params = [], array $options = []) foodpanda-restaurant (GET /foodpanda/restaurant)
  *   params: 'sg'|'pk'|'bd'|'hk'|'my'|'ph'|'la'|'kh'|'tw'|'mm' $market, string $code, float $latitude, float $longitude
  * @method mixed restaurantMenu(array $params = [], array $options = []) foodpanda-restaurant-menu (GET /foodpanda/restaurant/menu)
@@ -3677,6 +4232,17 @@ abstract class ForeignPolicyGroup {}
  *   params: string $driver_code, int $season, string $driver_slug
  * @method mixed driverStandings(array $params = [], array $options = []) formula1-driver-standings (GET /formula1/driver-standings)
  *   params: int $season
+ * @method mixed fantasyCircuits(array $params = [], array $options = []) formula1-fantasy-circuits (GET /formula1/fantasy/circuits)
+ * @method mixed fantasyPlayerStats(array $params = [], array $options = []) formula1-fantasy-player-stats (GET /formula1/fantasy/player-stats)
+ *   params: int $player_id
+ * @method mixed fantasyPlayers(array $params = [], array $options = []) formula1-fantasy-players (GET /formula1/fantasy/players)
+ *   params: int $gameday_id
+ * @method mixed fantasyReference(array $params = [], array $options = []) formula1-fantasy-reference (GET /formula1/fantasy/reference)
+ *   params: 'boosters'|'constraints'|'countries'|'live-state'|'web-config'|'web-config-bundle'|'cloudinary'|'menu-items'|'partners'|'eos-config'|'mini-leagues' $resource
+ * @method mixed fantasySchedule(array $params = [], array $options = []) formula1-fantasy-schedule (GET /formula1/fantasy/schedule)
+ *   params: 'sessions'|'combined' $view
+ * @method mixed fantasyTranslations(array $params = [], array $options = []) formula1-fantasy-translations (GET /formula1/fantasy/translations)
+ *   params: 'en'|'de'|'es'|'fr'|'it'|'nl'|'pt-br' $language
  * @method mixed filters(array $params = [], array $options = []) formula1-filters (GET /formula1/filters)
  * @method mixed jsonAwards(array $params = [], array $options = []) formula1-json-awards (GET /formula1/json/awards)
  *   params: int $season
@@ -3790,6 +4356,8 @@ abstract class FortuneGroup {}
  *   params: 'men'|'women' $gender
  * @method mixed fotmobFifaRankings(array $params = [], array $options = []) fotmob-fifa-rankings (GET /fotmob/fifa-rankings)
  *   params: 'men'|'women' $gender, string $period_id
+ * @method mixed fotmobFixtureDifficulty(array $params = [], array $options = []) fotmob-fixture-difficulty (GET /fotmob/fixture-difficulty)
+ *   params: string $league_id
  * @method mixed fotmobLatestNews(array $params = [], array $options = []) fotmob-latest-news (GET /fotmob/latest-news)
  *   params: int $start_index
  * @method mixed fotmobLeague(array $params = [], array $options = []) fotmob-league (GET /fotmob/league)
@@ -3805,6 +4373,8 @@ abstract class FortuneGroup {}
  *   params: string $match_id
  * @method mixed fotmobMatchMedia(array $params = [], array $options = []) fotmob-match-media (GET /fotmob/match-media)
  *   params: string $id
+ * @method mixed fotmobMatchNews(array $params = [], array $options = []) fotmob-match-news (GET /fotmob/match-news)
+ *   params: string $id
  * @method mixed fotmobMatches(array $params = [], array $options = []) fotmob-matches (GET /fotmob/matches)
  *   params: string $date, string $timezone
  * @method mixed fotmobNews(array $params = [], array $options = []) fotmob-news (GET /fotmob/news)
@@ -3813,8 +4383,6 @@ abstract class FortuneGroup {}
  *   params: string $id
  * @method mixed fotmobPlayer(array $params = [], array $options = []) fotmob-player (GET /fotmob/player)
  *   params: string $id, bool $include_market_values
- * @method mixed fotmobPlayerInjuries(array $params = [], array $options = []) fotmob-player-injuries (GET /fotmob/player-injuries)
- *   params: string $player_id
  * @method mixed fotmobPlayerMatchStats(array $params = [], array $options = []) fotmob-player-match-stats (GET /fotmob/player-match-stats)
  *   params: string $player_id, string $match_id
  * @method mixed fotmobPlayerMatches(array $params = [], array $options = []) fotmob-player-matches (GET /fotmob/player-matches)
@@ -4039,6 +4607,66 @@ abstract class FussballDeGroup {}
 abstract class FutGgGroup {}
 
 /**
+ * @method mixed account(array $params = [], array $options = []) gab-account (GET /gab/account)
+ *   params: string $id
+ * @method mixed accountFeed(array $params = [], array $options = []) gab-account-feed (GET /gab/account/feed)
+ *   params: string $id, 'newest'|'no-reposts'|'top_today'|'top_weekly'|'top_monthly'|'top_yearly'|'top_all_time' $sort_by, bool $only_comments, bool $only_media, string $max_id, int $page
+ * @method mixed accountLookup(array $params = [], array $options = []) gab-account-lookup (GET /gab/account/lookup)
+ *   params: string $username
+ * @method mixed accountStatuses(array $params = [], array $options = []) gab-account-statuses (GET /gab/account/statuses)
+ *   params: string $id, string $max_id, bool $pinned, bool $only_media, bool $exclude_replies
+ * @method mixed business(array $params = [], array $options = []) gab-business (GET /gab/business)
+ *   params: string $id
+ * @method mixed businessBrowse(array $params = [], array $options = []) gab-business-browse (GET /gab/business/browse)
+ * @method mixed businessCategories(array $params = [], array $options = []) gab-business-categories (GET /gab/business/categories)
+ * @method mixed businessSearch(array $params = [], array $options = []) gab-business-search (GET /gab/business/search)
+ *   params: string $query, string $category_id, string $category_slug, int $page
+ * @method mixed customEmojis(array $params = [], array $options = []) gab-custom-emojis (GET /gab/custom-emojis)
+ * @method mixed explore(array $params = [], array $options = []) gab-explore (GET /gab/explore)
+ *   params: 'hot'|'rising'|'top_today'|'top_weekly'|'top_monthly'|'top_yearly'|'top_all_time' $sort_by, int $page
+ * @method mixed group(array $params = [], array $options = []) gab-group (GET /gab/group)
+ *   params: string $id
+ * @method mixed groupCategories(array $params = [], array $options = []) gab-group-categories (GET /gab/group/categories)
+ * @method mixed groupPins(array $params = [], array $options = []) gab-group-pins (GET /gab/group/pins)
+ *   params: string $id
+ * @method mixed groupTimeline(array $params = [], array $options = []) gab-group-timeline (GET /gab/group/timeline)
+ *   params: string $id, 'hot'|'newest'|'recent'|'rising'|'top_today'|'top_weekly'|'top_monthly'|'top_yearly'|'top_all_time' $sort_by, int $page
+ * @method mixed groupsFeatured(array $params = [], array $options = []) gab-groups-featured (GET /gab/groups/featured)
+ * @method mixed marketplaceAttributes(array $params = [], array $options = []) gab-marketplace-attributes (GET /gab/marketplace/attributes)
+ * @method mixed marketplaceBrowse(array $params = [], array $options = []) gab-marketplace-browse (GET /gab/marketplace/browse)
+ * @method mixed marketplaceCategories(array $params = [], array $options = []) gab-marketplace-categories (GET /gab/marketplace/categories)
+ * @method mixed marketplaceListing(array $params = [], array $options = []) gab-marketplace-listing (GET /gab/marketplace/listing)
+ *   params: string $id
+ * @method mixed marketplaceSearch(array $params = [], array $options = []) gab-marketplace-search (GET /gab/marketplace/search)
+ *   params: string $query, string $category_id, string $category_slug, int $price_min, int $price_max, 'newest'|'oldest'|'price-asc'|'price-desc' $sort_by, string $business_id, string $account_id, int $page
+ * @method mixed popular(array $params = [], array $options = []) gab-popular (GET /gab/popular)
+ * @method mixed search(array $params = [], array $options = []) gab-search (GET /gab/search)
+ *   params: string $q, 'top'|'account'|'group'|'status'|'link'|'feed'|'hashtag'|'business' $type, bool $only_verified, int $page
+ * @method mixed status(array $params = [], array $options = []) gab-status (GET /gab/status)
+ *   params: string $id
+ * @method mixed statusComments(array $params = [], array $options = []) gab-status-comments (GET /gab/status/comments)
+ *   params: string $id, 'oldest'|'newest'|'most-liked' $sort_by, string $max_id, string $min_id
+ * @method mixed statusContext(array $params = [], array $options = []) gab-status-context (GET /gab/status/context)
+ *   params: string $id
+ * @method mixed statusRebloggedBy(array $params = [], array $options = []) gab-status-reblogged-by (GET /gab/status/reblogged-by)
+ *   params: string $id, string $max_id
+ * @method mixed statusStats(array $params = [], array $options = []) gab-status-stats (GET /gab/status/stats)
+ *   params: string $id
+ * @method mixed statusThread(array $params = [], array $options = []) gab-status-thread (GET /gab/status/thread)
+ *   params: string $id, int $page, 'oldest'|'newest'|'most-liked' $sort_by
+ * @method mixed suggestedAccounts(array $params = [], array $options = []) gab-suggested-accounts (GET /gab/suggestions/verified)
+ * @method mixed linksTimeline(array $params = [], array $options = []) gab-links-timeline (GET /gab/timeline/links)
+ *   params: 'hot'|'newest'|'recent'|'top_today'|'top_weekly'|'top_monthly'|'top_yearly'|'top_all_time' $sort_by, int $page
+ * @method mixed pollsTimeline(array $params = [], array $options = []) gab-polls-timeline (GET /gab/timeline/polls)
+ *   params: 'hot'|'newest'|'recent'|'rising'|'most_votes'|'top_today'|'top_weekly'|'top_monthly'|'top_yearly'|'top_all_time' $sort_by, int $page
+ * @method mixed proTimeline(array $params = [], array $options = []) gab-pro-timeline (GET /gab/timeline/pro)
+ *   params: 'hot'|'newest'|'recent'|'top_today'|'top_weekly'|'top_monthly'|'top_yearly'|'top_all_time' $sort_by, 'photos' $media_type, int $page
+ * @method mixed videoTimeline(array $params = [], array $options = []) gab-video-timeline (GET /gab/timeline/video)
+ *   params: 'newest'|'top_today'|'top_weekly'|'top_monthly'|'top_yearly'|'top_all_time' $sort_by, 'clips' $media_type, string $max_id
+ */
+abstract class GabGroup {}
+
+/**
  * @method mixed gamerantArticle(array $params = [], array $options = []) gamerant-article (GET /gamerant/article)
  *   params: string $url
  * @method mixed gamerantAuthor(array $params = [], array $options = []) gamerant-author (GET /gamerant/author)
@@ -4049,6 +4677,18 @@ abstract class FutGgGroup {}
  * @method mixed gamerantSections(array $params = [], array $options = []) gamerant-sections (GET /gamerant/sections)
  */
 abstract class GameRantGroup {}
+
+/**
+ * @method mixed gamespotArticle(array $params = [], array $options = []) gamespot-article (GET /gamespot/article)
+ *   params: string $url
+ * @method mixed gamespotAuthor(array $params = [], array $options = []) gamespot-author (GET /gamespot/author)
+ *   params: string $url, int $page
+ * @method mixed gamespotHeadlines(array $params = [], array $options = []) gamespot-headlines (GET /gamespot/headlines)
+ *   params: 'news'|'game-news'|'playstation-news'|'xbox-news'|'nintendo-news'|'pc-news'|'mobile-news'|'reviews'|'playstation-reviews'|'xbox-reviews'|'nintendo-reviews'|'pc-reviews'|'mobile-reviews'|'guides'|'what-to-play'|'shopping'|'entertainment'|'anime'|'movies'|'tv'|'gaming' $section
+ * @method mixed gamespotNews(array $params = [], array $options = []) gamespot-news (GET /gamespot/news)
+ * @method mixed gamespotSections(array $params = [], array $options = []) gamespot-sections (GET /gamespot/sections)
+ */
+abstract class GameSpotGroup {}
 
 /**
  * @method mixed gamesradarArticle(array $params = [], array $options = []) gamesradar-article (GET /gamesradar/article)
@@ -4133,6 +4773,24 @@ abstract class GemRateGroup {}
  *   params: string $q, string $street, string $city, string $county, string $state, string $country, string $postalcode, int $limit, string $countrycodes, string $accept_language, bool $addressdetails, bool $extratags, bool $namedetails
  */
 abstract class GeocodingGroup {}
+
+/**
+ * @method mixed getyourguideActivity(array $params = [], array $options = []) getyourguide-activity (GET /getyourguide/activity)
+ *   params: string $url
+ * @method mixed getyourguideCategory(array $params = [], array $options = []) getyourguide-category (GET /getyourguide/category)
+ *   params: string $location_id, string $slug, string $category_id, string $category_slug
+ * @method mixed getyourguideDayTrip(array $params = [], array $options = []) getyourguide-day-trip (GET /getyourguide/day-trip)
+ *   params: string $location_id, string $slug, string $destination_id, string $destination_slug
+ * @method mixed getyourguideExplorer(array $params = [], array $options = []) getyourguide-explorer (GET /getyourguide/explorer)
+ *   params: string $section, string $slug
+ * @method mixed getyourguideLocation(array $params = [], array $options = []) getyourguide-location (GET /getyourguide/location)
+ *   params: string $location_id, string $slug
+ * @method mixed getyourguideLocations(array $params = [], array $options = []) getyourguide-locations (GET /getyourguide/locations)
+ *   params: string $shard, int $offset, int $limit
+ * @method mixed getyourguideThingsToDo(array $params = [], array $options = []) getyourguide-things-to-do (GET /getyourguide/things-to-do)
+ *   params: string $location_id, string $slug
+ */
+abstract class GetYourGuideGroup {}
 
 /**
  * @method mixed ghanawebArchive(array $params = [], array $options = []) ghanaweb-archive (GET /ghanaweb/archive)
@@ -4278,6 +4936,24 @@ abstract class GmaNewsGroup {}
  *   params: string $query, int $limit
  */
 abstract class GoatGroup {}
+
+/**
+ * @method mixed catalog(array $params = [], array $options = []) gog-catalog (GET /gog/catalog)
+ *   params: string $q, 'desc:trending'|'desc:bestselling'|'desc:score'|'desc:releaseDate'|'asc:releaseDate'|'desc:title'|'asc:title'|'desc:price'|'asc:price'|'desc:discount'|'asc:discount' $order, 'game'|'pack'|'dlc'|'extras' $product_type, string $genre, string $tag, string $exclude_tag, 'windows'|'osx'|'linux' $system, string $language, string $feature, 'new-arrival'|'upcoming'|'early-access' $release_status, string $developer, string $publisher, bool $discounted, float $price_min, float $price_max, int $release_year_min, int $release_year_max, int $page, int $limit, string $country, string $currency, string $locale
+ * @method mixed filters(array $params = [], array $options = []) gog-filters (GET /gog/filters)
+ *   params: string $country, string $currency, string $locale
+ * @method mixed game(array $params = [], array $options = []) gog-game (GET /gog/game/{id})
+ *   params: int $id, string $locale
+ * @method mixed prices(array $params = [], array $options = []) gog-prices (GET /gog/prices/{id})
+ *   params: int $id, string $country
+ * @method mixed product(array $params = [], array $options = []) gog-product (GET /gog/product/{id})
+ *   params: int $id, 'description'|'screenshots'|'videos'|'related_products'|'changelog'|'downloads'|'expanded_dlcs' $expand, string $locale
+ * @method mixed rating(array $params = [], array $options = []) gog-rating (GET /gog/rating/{id})
+ *   params: int $id, 'all'|'verified_owner' $reviewer
+ * @method mixed reviews(array $params = [], array $options = []) gog-reviews (GET /gog/reviews/{id})
+ *   params: int $id, 'desc:date'|'asc:date'|'desc:rating'|'asc:rating'|'desc:votes' $order, string $language, 'verified_owner' $reviewer, int $page, int $limit
+ */
+abstract class GogGroup {}
 
 /**
  * @method mixed auctions(array $params = [], array $options = []) goldin-auctions (GET /goldin/auctions)
@@ -4561,6 +5237,8 @@ abstract class GrabFoodGroup {}
  *   params: string $country, string $lang, string $merchant_id, string $slug, float $latitude, float $longitude
  * @method mixed grabmartProducts(array $params = [], array $options = []) grabmart-products (GET /grabmart/products)
  *   params: string $country, string $city, int $shard, int $page, int $page_size
+ * @method mixed grabmartSearch(array $params = [], array $options = []) grabmart-search (GET /grabmart/search)
+ *   params: string $country, string $lang, string $keyword, float $latitude, float $longitude
  * @method mixed grabmartShop(array $params = [], array $options = []) grabmart-shop (GET /grabmart/shop)
  *   params: string $country, string $lang, float $latitude, float $longitude
  * @method mixed grabmartShops(array $params = [], array $options = []) grabmart-shops (GET /grabmart/shops)
@@ -4606,6 +5284,10 @@ abstract class GrailedGroup {}
  *   params: string $query, int $page, int $per_page
  * @method mixed newsroomArticle(array $params = [], array $options = []) greystar-newsroom-article (GET /greystar/newsroom/{slug})
  *   params: string $slug
+ * @method mixed people(array $params = [], array $options = []) greystar-people (GET /greystar/people)
+ *   params: string $query, string $line_of_business, string $department, string $territory, int $page, int $per_page
+ * @method mixed person(array $params = [], array $options = []) greystar-person (GET /greystar/person)
+ *   params: string $slug
  * @method mixed property(array $params = [], array $options = []) greystar-property (GET /greystar/properties/{id})
  *   params: string $id
  * @method mixed search(array $params = [], array $options = []) greystar-search (GET /greystar/search)
@@ -4616,6 +5298,25 @@ abstract class GrailedGroup {}
  *   params: string $location, array<'0'|'1'|'2'|'3'|'4'|'5'|'6'> $bedrooms, array<'0'|'1'|'2'|'3'|'4'> $bathrooms, array<'Active Adult'|'Garden'|'High-Rise'|'Mid-Rise'|'Single Family Home'|'Student'|'Townhome'> $building_type, array<'airCon'|'dishwasher'|'eco'|'fitness'|'garages'|'limitedAccess'|'patioBalcony'|'pets'|'playground'|'pools'|'smokeFree'|'walkInClosets'|'washerDryer'> $highlights, float $min_price, float $max_price, 'relevance'|'price_asc' $sort, int $page, int $per_page
  */
 abstract class GreystarGroup {}
+
+/**
+ * @method mixed categories(array $params = [], array $options = []) grocery-categories (GET /grocery/categories)
+ *   params: 'albert-heijn'|'jumbo'|'lidl'|'rewe'|'carrefour'|'carrefour-br' $chain, string $parent
+ * @method mixed chains(array $params = [], array $options = []) grocery-chains (GET /grocery/chains)
+ * @method mixed offers(array $params = [], array $options = []) grocery-offers (GET /grocery/offers)
+ *   params: 'kaufland'|'jumbo' $chain, string $store, string $week
+ * @method mixed popularSearches(array $params = [], array $options = []) grocery-popular-searches (GET /grocery/popular-searches)
+ *   params: 'rewe' $chain
+ * @method mixed product(array $params = [], array $options = []) grocery-product (GET /grocery/product)
+ *   params: 'albert-heijn'|'jumbo'|'lidl'|'rewe'|'carrefour'|'carrefour-br' $chain, string $id, string $url
+ * @method mixed search(array $params = [], array $options = []) grocery-search (GET /grocery/search)
+ *   params: 'albert-heijn'|'jumbo'|'lidl'|'rewe'|'carrefour'|'carrefour-br'|'kaufland' $chain, string $query, string $sort, string $category, array<string> $facet, string $cursor, string $filters, int $offset, int $limit
+ * @method mixed stores(array $params = [], array $options = []) grocery-stores (GET /grocery/stores)
+ *   params: 'kaufland'|'rewe'|'jumbo'|'lidl' $chain, float $lat, float $lng, string $zip, string $city, string $store
+ * @method mixed suggest(array $params = [], array $options = []) grocery-suggest (GET /grocery/suggest)
+ *   params: 'albert-heijn'|'jumbo'|'lidl'|'rewe'|'carrefour'|'carrefour-br' $chain, string $query
+ */
+abstract class GroceryGroup {}
 
 /**
  * @method mixed availability(array $params = [], array $options = []) grubhub-availability (GET /grubhub/availability)
@@ -4634,6 +5335,23 @@ abstract class GreystarGroup {}
  *   params: string $restaurant_id, float $latitude, float $longitude, 'DELIVERY'|'PICKUP' $location_mode, int $days
  */
 abstract class GrubhubGroup {}
+
+/**
+ * @method mixed database(array $params = [], array $options = []) gtabase-database (GET /gtabase/database)
+ *   params: 'gta-6'|'gta-v'|'rdr2'|'gta-4'|'san-andreas'|'vice-city'|'gta-3'|'vice-city-stories'|'liberty-city-stories'|'chinatown-wars'|'gta-advance' $game, string $section
+ * @method mixed guide(array $params = [], array $options = []) gtabase-guide (GET /gtabase/guide)
+ *   params: string $path
+ * @method mixed guides(array $params = [], array $options = []) gtabase-guides (GET /gtabase/guides)
+ *   params: 'gta-6'|'gta-v'|'rdr2'|'gta-4'|'san-andreas'|'vice-city'|'gta-3'|'vice-city-stories'|'liberty-city-stories'|'chinatown-wars'|'gta-advance' $game, int $page
+ * @method mixed databaseItem(array $params = [], array $options = []) gtabase-database-item (GET /gtabase/item)
+ *   params: 'gta-6'|'gta-v'|'rdr2'|'gta-4'|'san-andreas'|'vice-city'|'gta-3'|'vice-city-stories'|'liberty-city-stories'|'chinatown-wars'|'gta-advance' $game, string $path
+ * @method mixed map(array $params = [], array $options = []) gtabase-map (GET /gtabase/map)
+ * @method mixed mapGuide(array $params = [], array $options = []) gtabase-map-guide (GET /gtabase/map-guide)
+ *   params: 'gta-6'|'gta-v'|'rdr2'|'gta-4'|'san-andreas'|'vice-city'|'gta-3'|'vice-city-stories'|'liberty-city-stories'|'chinatown-wars'|'gta-advance' $game, string $path
+ * @method mixed sections(array $params = [], array $options = []) gtabase-sections (GET /gtabase/sections)
+ *   params: 'gta-6'|'gta-v'|'rdr2'|'gta-4'|'san-andreas'|'vice-city'|'gta-3'|'vice-city-stories'|'liberty-city-stories'|'chinatown-wars'|'gta-advance' $game
+ */
+abstract class GtabaseGroup {}
 
 /**
  * @method mixed article(array $params = [], array $options = []) guardian-article (GET /guardian/article)
@@ -4766,6 +5484,17 @@ abstract class HealthgradesGroup {}
 abstract class HearthstoneGroup {}
 
 /**
+ * @method mixed helloworkCodes(array $params = [], array $options = []) hellowork-codes (GET /hellowork/codes)
+ *   params: 'location'|'railway_line'|'labour_market'|'occupation'|'job_type'|'industry'|'licence' $type, string $parent
+ * @method mixed helloworkFilters(array $params = [], array $options = []) hellowork-filters (GET /hellowork/filters)
+ * @method mixed helloworkJob(array $params = [], array $options = []) hellowork-job (GET /hellowork/job)
+ *   params: string $id, '1'|'2'|'3'|'4'|'5' $category_code
+ * @method mixed helloworkSearch(array $params = [], array $options = []) hellowork-search (GET /hellowork/search)
+ *   params: '1'|'5'|'2'|'3'|'4' $category, string $work_style, string $location_codes, string $railway_line_codes, string $labour_market_codes, string $keyword, '0'|'1' $keyword_mode, string $exclude_keyword, string $keyword_fields, string $job_types, string $occupation_codes, string $employment_types, string $posted_within, int $age, string $age_requirement, string $contract_periods, string $contract_renewal, string $renewal_conditions, int $monthly_wage_min, bool $wage_includes_allowances, int $hourly_wage_min, bool $graduates_accepted, '1'|'2'|'3'|'4'|'5'|'6' $education, bool $no_education_required, bool $no_experience_required, bool $no_licence_required, string $driving_licence, string $licence_codes, string $exclude_licence_codes, bool $bonus, string $work_start, string $work_end, string $exclude_hour_types, '1'|'2' $overtime, int $overtime_max_hours, int $weekly_work_days, '1'|'2'|'3' $weekly_work_days_mode, string $holidays, '1'|'2' $two_day_weekend, int $annual_holidays_min, string $dispatch, string $insurance, '1'|'2' $retirement_age, int $retirement_age_min, string $housing, bool $childcare, '1'|'2'|'3'|'4' $employees, string $industry_codes, string $other_conditions, string $feature_group_code, string $feature_codes, string $pr_logos, string $job_numbers, string $office_number, '1'|'2'|'3'|'4'|'5'|'6' $sort, int $page, '10'|'30'|'50' $page_size
+ */
+abstract class HelloWorkGroup {}
+
+/**
  * @method mixed auction(array $params = [], array $options = []) hemmings-auction (GET /hemmings/auctions/lookup)
  *   params: string $auction, 'sold' $state
  * @method mixed partnerAuctions(array $params = [], array $options = []) hemmings-partner-auctions (GET /hemmings/auctions/partners)
@@ -4845,6 +5574,18 @@ abstract class HermesGroup {}
  * @method mixed hindustantimesSections(array $params = [], array $options = []) hindustantimes-sections (GET /hindustantimes/sections)
  */
 abstract class HindustanTimesGroup {}
+
+/**
+ * @method mixed hkiesFilters(array $params = [], array $options = []) hkies-filters (GET /hkies/filters)
+ *   params: 'en'|'tc'|'sc' $lang
+ * @method mixed hkiesJob(array $params = [], array $options = []) hkies-job (GET /hkies/job)
+ *   params: string $id, 'en'|'tc'|'sc' $lang
+ * @method mixed hkiesJobTitles(array $params = [], array $options = []) hkies-job-titles (GET /hkies/job-titles)
+ *   params: string $job_type, 'en'|'tc'|'sc' $lang
+ * @method mixed hkiesSearch(array $params = [], array $options = []) hkies-search (GET /hkies/search)
+ *   params: 'en'|'tc'|'sc' $lang, string $keyword, string $job_type, string $job_titles, string $industry, string $districts, bool $include_anywhere, 'M'|'W'|'D'|'H' $pay_term, int $salary_from, int $salary_to, bool $abundant, string $work_hours_from, string $work_hours_to, '0.5'|'1'|'2'|'3'|'4'|'5'|'5.5'|'6' $work_days, string $job_nature, string $employment_term, string $education_from, string $education_to, string $experience_from, string $experience_to, '8'|'6'|'4'|'0' $cantonese, '8'|'6'|'4'|'0' $mandarin, '8'|'6'|'4'|'0' $english, '8'|'4'|'3'|'2'|'1' $chinese_read_write, '8'|'4'|'3'|'2'|'1' $english_read_write, string $other_language, '6'|'8' $other_language_fluency, 'RTA'|'RTE' $special_programme, 'pref_elder'|'pref_em'|'pref_na'|'pref_rp' $welcome_group, 'Y'|'N' $gba, 'Y'|'N' $employment_agency, bool $online_application, string $posted_from, string $posted_to, 'post_dt_desc'|'post_dt_asc'|'salary_desc'|'salary_asc'|'yr_exp_asc'|'yr_exp_desc'|'edu_lvl_asc'|'edu_lvl_desc' $sort, int $page
+ */
+abstract class HongKongIesLabourDepartmentGroup {}
 
 /**
  * @method mixed hltbFilters(array $params = [], array $options = []) hltb-filters (GET /hltb/filters)
@@ -5027,8 +5768,15 @@ abstract class IgnGroup {}
 abstract class IkeaGroup {}
 
 /**
+ * @method mixed bornToday(array $params = [], array $options = []) imdb-born-today (GET /imdb/born-today)
+ *   params: int $month, int $day, int $limit
+ * @method mixed calendar(array $params = [], array $options = []) imdb-calendar (GET /imdb/calendar)
+ *   params: string $from, string $to, 'movie'|'tv'|'tv_episode' $type, string $region, 'release_date'|'popularity' $sort, 'asc'|'desc' $order, int $limit, string $cursor
  * @method mixed charts(array $params = [], array $options = []) imdb-charts (GET /imdb/charts)
- *   params: 'top_rated_movies'|'top_rated_tv_shows'|'most_popular_movies'|'most_popular_tv_shows'|'top_rated_english_movies'|'lowest_rated_movies' $chart, int $limit
+ *   params: 'top_rated_movies'|'top_rated_tv_shows'|'most_popular_movies'|'most_popular_tv_shows'|'top_rated_english_movies'|'lowest_rated_movies'|'top_rated_indian_movies'|'top_rated_tamil_movies'|'top_rated_telugu_movies'|'top_rated_malayalam_movies' $chart, int $limit
+ * @method mixed chartsBoxOffice(array $params = [], array $options = []) imdb-charts-box-office (GET /imdb/charts/box-office)
+ * @method mixed chartsNames(array $params = [], array $options = []) imdb-charts-names (GET /imdb/charts/names)
+ *   params: int $limit
  * @method mixed imageTypes(array $params = [], array $options = []) imdb-image-types (GET /imdb/image-types)
  * @method mixed name(array $params = [], array $options = []) imdb-name (GET /imdb/name)
  *   params: string $id, string $url
@@ -5038,6 +5786,10 @@ abstract class IkeaGroup {}
  *   params: string $id, string $url
  * @method mixed nameImages(array $params = [], array $options = []) imdb-name-images (GET /imdb/name/images)
  *   params: string $id, string $url, 'behind_the_scenes'|'event'|'poster'|'product'|'production_art'|'publicity'|'still_frame'|'unknown' $type, int $limit
+ * @method mixed nameQuotes(array $params = [], array $options = []) imdb-name-quotes (GET /imdb/name/quotes)
+ *   params: string $id, string $url
+ * @method mixed nameTrivia(array $params = [], array $options = []) imdb-name-trivia (GET /imdb/name/trivia)
+ *   params: string $id, string $url
  * @method mixed nameVideos(array $params = [], array $options = []) imdb-name-videos (GET /imdb/name/videos)
  *   params: string $id, string $url, int $limit
  * @method mixed search(array $params = [], array $options = []) imdb-search (GET /imdb/search)
@@ -5098,12 +5850,13 @@ abstract class ImdbGroup {}
 abstract class ImportYetiGroup {}
 
 /**
+ * @method mixed countries(array $params = [], array $options = []) indeed-countries (GET /indeed/countries)
  * @method mixed job(array $params = [], array $options = []) indeed-job (GET /indeed/job)
- *   params: string $jk
+ *   params: string $jk, 'AE'|'AQ'|'AR'|'AT'|'AU'|'BE'|'BH'|'BR'|'CA'|'CH'|'CL'|'CN'|'CO'|'CR'|'CZ'|'DE'|'DK'|'EC'|'EG'|'ES'|'FI'|'FR'|'GB'|'GR'|'HK'|'HU'|'ID'|'IE'|'IL'|'IN'|'IT'|'JP'|'KR'|'KW'|'LU'|'MA'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PA'|'PE'|'PH'|'PK'|'PL'|'PT'|'QA'|'RO'|'SA'|'SE'|'SG'|'TH'|'TR'|'TW'|'UA'|'US'|'UY'|'VE'|'VN'|'ZA' $country, string $locale
  * @method mixed locationsSuggest(array $params = [], array $options = []) indeed-locations-suggest (GET /indeed/locations/suggest)
- *   params: string $q, int $limit
+ *   params: string $q, int $limit, 'AE'|'AQ'|'AR'|'AT'|'AU'|'BE'|'BH'|'BR'|'CA'|'CH'|'CL'|'CN'|'CO'|'CR'|'CZ'|'DE'|'DK'|'EC'|'EG'|'ES'|'FI'|'FR'|'GB'|'GR'|'HK'|'HU'|'ID'|'IE'|'IL'|'IN'|'IT'|'JP'|'KR'|'KW'|'LU'|'MA'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PA'|'PE'|'PH'|'PK'|'PL'|'PT'|'QA'|'RO'|'SA'|'SE'|'SG'|'TH'|'TR'|'TW'|'UA'|'US'|'UY'|'VE'|'VN'|'ZA' $country, string $locale
  * @method mixed search(array $params = [], array $options = []) indeed-search (GET /indeed/search)
- *   params: string $q, string $l, int $page, 'relevance'|'date' $sort, int $radius, int $fromage
+ *   params: string $q, string $l, int $page, 'relevance'|'date' $sort, int $radius, int $fromage, string $cursor, int $limit, 'AE'|'AQ'|'AR'|'AT'|'AU'|'BE'|'BH'|'BR'|'CA'|'CH'|'CL'|'CN'|'CO'|'CR'|'CZ'|'DE'|'DK'|'EC'|'EG'|'ES'|'FI'|'FR'|'GB'|'GR'|'HK'|'HU'|'ID'|'IE'|'IL'|'IN'|'IT'|'JP'|'KR'|'KW'|'LU'|'MA'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PA'|'PE'|'PH'|'PK'|'PL'|'PT'|'QA'|'RO'|'SA'|'SE'|'SG'|'TH'|'TR'|'TW'|'UA'|'US'|'UY'|'VE'|'VN'|'ZA' $country, string $locale
  */
 abstract class IndeedGroup {}
 
@@ -5264,6 +6017,19 @@ abstract class IrishIndependentGroup {}
 abstract class IrishTimesGroup {}
 
 /**
+ * @method mixed iskurDistricts(array $params = [], array $options = []) iskur-districts (GET /iskur/districts)
+ *   params: '1'|'2'|'3'|'4'|'68'|'5'|'6'|'7'|'75'|'8'|'9'|'10'|'74'|'72'|'69'|'11'|'12'|'13'|'14'|'15'|'16'|'17'|'18'|'19'|'20'|'21'|'81'|'22'|'23'|'24'|'25'|'26'|'27'|'28'|'29'|'30'|'31'|'76'|'32'|'34'|'35'|'46'|'78'|'70'|'36'|'37'|'38'|'71'|'39'|'40'|'79'|'41'|'42'|'43'|'44'|'45'|'47'|'33'|'48'|'49'|'50'|'51'|'52'|'80'|'53'|'54'|'55'|'56'|'57'|'58'|'63'|'73'|'59'|'60'|'61'|'62'|'64'|'65'|'77'|'66'|'67' $province
+ * @method mixed iskurFilters(array $params = [], array $options = []) iskur-filters (GET /iskur/filters)
+ * @method mixed iskurJob(array $params = [], array $options = []) iskur-job (GET /iskur/job)
+ *   params: string $id
+ * @method mixed iskurOccupations(array $params = [], array $options = []) iskur-occupations (GET /iskur/occupations)
+ *   params: string $q
+ * @method mixed iskurSearch(array $params = [], array $options = []) iskur-search (GET /iskur/search)
+ *   params: string $q, '1'|'2'|'3'|'4'|'68'|'5'|'6'|'7'|'75'|'8'|'9'|'10'|'74'|'72'|'69'|'11'|'12'|'13'|'14'|'15'|'16'|'17'|'18'|'19'|'20'|'21'|'81'|'22'|'23'|'24'|'25'|'26'|'27'|'28'|'29'|'30'|'31'|'76'|'32'|'34'|'35'|'46'|'78'|'70'|'36'|'37'|'38'|'71'|'39'|'40'|'79'|'41'|'42'|'43'|'44'|'45'|'47'|'33'|'48'|'49'|'50'|'51'|'52'|'80'|'53'|'54'|'55'|'56'|'57'|'58'|'63'|'73'|'59'|'60'|'61'|'62'|'64'|'65'|'77'|'66'|'67' $province, string $district, string $occupation, string $occupation_specialty, 'private'|'public' $employer_type, bool $disability_only, bool $shift_work, string $posting_no, string $employer_name, 'full_time'|'part_time' $work_type, 'domestic'|'abroad' $work_location, '68'|'2'|'1'|'693'|'694'|'695'|'696'|'3'|'4'|'5'|'6'|'697'|'698'|'233'|'699'|'132'|'9'|'700'|'701'|'0'|'7'|'702'|'312'|'703'|'704'|'705'|'10'|'706'|'707'|'708'|'67'|'113'|'709'|'710'|'11'|'12'|'806'|'999'|'711'|'712'|'713'|'714'|'715'|'716'|'717'|'212'|'718'|'719'|'152'|'70'|'720'|'721'|'722'|'723'|'13'|'14'|'15'|'724'|'72'|'292'|'725'|'726'|'792'|'793'|'16'|'794'|'807'|'795'|'61'|'796'|'69'|'172'|'17'|'797'|'18'|'19'|'20'|'21'|'60'|'22'|'23'|'24'|'25'|'26'|'799'|'800'|'192'|'801'|'232'|'28'|'352'|'29'|'30'|'802'|'32'|'803'|'804'|'805'|'33'|'332'|'809'|'34'|'31'|'808'|'810'|'811'|'812'|'813'|'814'|'35'|'815'|'816'|'36'|'37'|'38'|'817'|'65'|'818'|'58'|'39'|'73'|'40'|'819'|'820'|'821'|'66'|'822'|'59'|'372'|'823'|'252'|'824'|'825'|'826'|'827'|'56'|'828'|'41'|'829'|'42'|'830'|'43'|'44'|'831'|'45'|'832'|'833'|'834'|'57'|'835'|'46'|'836'|'47'|'840'|'837'|'839'|'841'|'842'|'843'|'844'|'845'|'846'|'193'|'847'|'892'|'848'|'849'|'594'|'850'|'64'|'851'|'92'|'48'|'852'|'853'|'71'|'992'|'63'|'50'|'51'|'893'|'854'|'855'|'112'|'856'|'8'|'52'|'593'|'53'|'54'|'857'|'55'|'858'|'859'|'272'|'861'|'27'|'62'|'862'|'49'|'392'|'863'|'864' $country, 'all'|'24h'|'1w'|'15d' $posted_within, '5'|'6'|'8'|'4'|'3'|'7'|'1'|'2'|'10' $education, 'default'|'deadline_asc'|'deadline_desc' $sort, int $page
+ */
+abstract class IKurTrkiyeGroup {}
+
+/**
  * @method mixed itchioBrowse(array $params = [], array $options = []) itchio-browse (GET /itchio/browse)
  *   params: string $path, int $page
  * @method mixed itchioBrowseOptions(array $params = [], array $options = []) itchio-browse-options (GET /itchio/browse/options)
@@ -5370,6 +6136,37 @@ abstract class JerusalemPostGroup {}
 abstract class JimmyJohnsGroup {}
 
 /**
+ * @method mixed jobbankJob(array $params = [], array $options = []) jobbank-job (GET /jobbank/job)
+ *   params: string $id, 'en'|'fr' $lang
+ * @method mixed jobbankJobTitlesSuggest(array $params = [], array $options = []) jobbank-job-titles-suggest (GET /jobbank/job-titles/suggest)
+ *   params: string $q, int $size, 'en'|'fr' $lang
+ * @method mixed jobbankJobHowToApply(array $params = [], array $options = []) jobbank-job-how-to-apply (GET /jobbank/job/how-to-apply)
+ *   params: string $id, 'en'|'fr' $lang
+ * @method mixed jobbankLocationsSuggest(array $params = [], array $options = []) jobbank-locations-suggest (GET /jobbank/locations/suggest)
+ *   params: string $q, int $size, 'en'|'fr' $lang
+ * @method mixed jobbankSearch(array $params = [], array $options = []) jobbank-search (GET /jobbank/search)
+ *   params: string $q, array<'AB'|'BC'|'MB'|'NB'|'NL'|'NT'|'NS'|'NU'|'ON'|'PE'|'QC'|'SK'|'YT'> $province, string $city_id, string $postal_code, float $lat, float $lng, int $distance, '2'|'30'|'+30' $date_posted, array<'16'|'¬16'> $job_source, array<'3'|'4'|'5'|'¬1'> $employer_type, array<'F'|'P'|'X'> $work_period, array<'P'|'T'|'S'|'C'|'X'> $work_term, array<'0'|'1'|'2'|'3'> $experience, array<'E'|'F'|'B'|'X'> $work_language, array<'A'|'B'|'C'|'1'> $education, array<'A'|'B'|'C'|'D'|'E'|'X'> $salary, array<'A'|'B'|'C'|'D'|'E'> $hourly_wage, array<'D'|'M'|'W'|'E'|'O'|'S'|'N'|'C'|'T'|'F'> $shift, array<'resumesharing'|'email'|'mail'|'online'|'inperson'|'phone'|'fax'> $apply_method, array<'student_jobs'|'exclude_student_jobs'|'apprentice_jobs'|'exclude_apprentice_jobs'|'ongoing_recruitment'|'canadians_and_authorized_workers'|'international_candidates'|'indigenous_people'|'persons_with_disabilities'|'newcomers'|'older_workers'|'veterans'|'youth'|'visible_minority'> $job_group, array<string> $noc, array<string> $skill_category, array<string> $skill, 'best_match'|'date' $sort, int $page, 'en'|'fr' $lang
+ * @method mixed jobbankSearchFacets(array $params = [], array $options = []) jobbank-search-facets (GET /jobbank/search/facets)
+ *   params: string $q, array<'AB'|'BC'|'MB'|'NB'|'NL'|'NT'|'NS'|'NU'|'ON'|'PE'|'QC'|'SK'|'YT'> $province, string $city_id, string $postal_code, float $lat, float $lng, int $distance, '2'|'30'|'+30' $date_posted, array<'16'|'¬16'> $job_source, array<'3'|'4'|'5'|'¬1'> $employer_type, array<'F'|'P'|'X'> $work_period, array<'P'|'T'|'S'|'C'|'X'> $work_term, array<'0'|'1'|'2'|'3'> $experience, array<'E'|'F'|'B'|'X'> $work_language, array<'A'|'B'|'C'|'1'> $education, array<'A'|'B'|'C'|'D'|'E'|'X'> $salary, array<'A'|'B'|'C'|'D'|'E'> $hourly_wage, array<'D'|'M'|'W'|'E'|'O'|'S'|'N'|'C'|'T'|'F'> $shift, array<'resumesharing'|'email'|'mail'|'online'|'inperson'|'phone'|'fax'> $apply_method, array<'student_jobs'|'exclude_student_jobs'|'apprentice_jobs'|'exclude_apprentice_jobs'|'ongoing_recruitment'|'canadians_and_authorized_workers'|'international_candidates'|'indigenous_people'|'persons_with_disabilities'|'newcomers'|'older_workers'|'veterans'|'youth'|'visible_minority'> $job_group, array<string> $noc, array<string> $skill_category, array<string> $skill, 'best_match'|'date' $sort, 'en'|'fr' $lang
+ */
+abstract class JobBankGroup {}
+
+/**
+ * @method mixed jobroomJob(array $params = [], array $options = []) jobroom-job (GET /jobroom/job)
+ *   params: string $id
+ * @method mixed jobroomLocalitiesSuggest(array $params = [], array $options = []) jobroom-localities-suggest (GET /jobroom/localities/suggest)
+ *   params: string $q, int $size, bool $all_zip_codes
+ * @method mixed jobroomOccupationLabels(array $params = [], array $options = []) jobroom-occupation-labels (GET /jobroom/occupations/labels)
+ *   params: 'AVAM'|'BFS'|'CHISCO3'|'CHISCO5'|'X28' $type, string $code, 'de'|'fr'|'it'|'en' $lang
+ * @method mixed jobroomOccupationsSuggest(array $params = [], array $options = []) jobroom-occupations-suggest (GET /jobroom/occupations/suggest)
+ *   params: string $q, array<'AVAM'|'BFS'|'CHISCO3'|'CHISCO5'|'X28'> $types, 'de'|'fr'|'it'|'en' $lang, int $size
+ * @method mixed jobroomSearch(array $params = [], array $options = []) jobroom-search (GET /jobroom/search)
+ *   params: array<string> $q, array<string> $occupation, array<'AG'|'AI'|'AR'|'BE'|'BL'|'BS'|'FR'|'GE'|'GL'|'GR'|'JU'|'LU'|'NE'|'NW'|'OW'|'SG'|'SH'|'SO'|'SZ'|'TG'|'TI'|'UR'|'VD'|'VS'|'ZG'|'ZH'|'FL'> $canton, string $company, 'permanent'|'temporary' $contract_type, int $workload_min, int $workload_max, int $online_since, float $lat, float $lon, int $distance, 'date_desc'|'date_asc'|'score' $sort, int $page, int $size
+ * @method mixed jobroomSearchFilters(array $params = [], array $options = []) jobroom-search-filters (GET /jobroom/search/filters)
+ */
+abstract class JobRoomGroup {}
+
+/**
  * @method mixed ashbyBoard(array $params = [], array $options = []) jobs-ashby-board (GET /jobs/ashby/board)
  *   params: string $org, bool $include_compensation
  * @method mixed companySearch(array $params = [], array $options = []) jobs-company-search (GET /jobs/company-search)
@@ -5384,6 +6181,10 @@ abstract class JimmyJohnsGroup {}
  *   params: string $token, bool $content
  * @method mixed greenhouseJob(array $params = [], array $options = []) jobs-greenhouse-job (GET /jobs/greenhouse/job)
  *   params: string $token, string $id
+ * @method mixed gupyBoard(array $params = [], array $options = []) jobs-gupy-board (GET /jobs/gupy/board)
+ *   params: string $company
+ * @method mixed gupyJob(array $params = [], array $options = []) jobs-gupy-job (GET /jobs/gupy/job)
+ *   params: string $company, string $id
  * @method mixed hiringSignals(array $params = [], array $options = []) jobs-hiring-signals (GET /jobs/hiring-signals)
  *   params: 'greenhouse'|'lever'|'ashby'|'workday'|'smartrecruiters'|'workable'|'recruitee'|'rippling'|'personio'|'teamtailor'|'oracle'|'ukg'|'icims'|'eightfold'|'gem'|'pinpoint' $provider, string $token, string $company, string $org, string $tenant, string $datacenter, string $site, string $host, string $board, string $domain
  * @method mixed icimsBoard(array $params = [], array $options = []) jobs-icims-board (GET /jobs/icims/board)
@@ -5432,6 +6233,23 @@ abstract class JimmyJohnsGroup {}
  *   params: string $tenant, string $datacenter, string $site, string $path
  */
 abstract class JobsGroup {}
+
+/**
+ * @method mixed jobtechAd(array $params = [], array $options = []) jobtech-ad (GET /jobtech/ad)
+ *   params: string $id
+ * @method mixed jobtechComplete(array $params = [], array $options = []) jobtech-complete (GET /jobtech/complete)
+ *   params: string $q, array<'occupation'|'skill'|'location'|'employer'> $qfields, string $published_before, string $published_after, array<string> $occupation_name, array<string> $occupation_group, array<string> $occupation_field, array<string> $occupation_collection, array<string> $skill, array<string> $language, array<string> $worktime_extent, float $parttime_min, float $parttime_max, bool $driving_license_required, array<string> $driving_license, array<string> $employment_type, bool $experience, array<string> $municipality, array<string> $region, array<string> $country, array<string> $workplace_model, bool $unspecified_sweden_workplace, bool $abroad, bool $remote, bool $open_for_all, bool $trainee, bool $larling, bool $franchise, bool $hire_work_place, array<string> $position, array<string> $position_radius, array<string> $employer, array<string> $duration, array<string> $label, 'and'|'or' $freetext_bool_method, bool $disable_smart_freetext, bool $enable_false_negative, int $limit, bool $contextual
+ * @method mixed jobtechSearch(array $params = [], array $options = []) jobtech-search (GET /jobtech/search)
+ *   params: string $q, array<'occupation'|'skill'|'location'|'employer'> $qfields, string $published_before, string $published_after, array<string> $occupation_name, array<string> $occupation_group, array<string> $occupation_field, array<string> $occupation_collection, array<string> $skill, array<string> $language, array<string> $worktime_extent, float $parttime_min, float $parttime_max, bool $driving_license_required, array<string> $driving_license, array<string> $employment_type, bool $experience, array<string> $municipality, array<string> $region, array<string> $country, array<string> $workplace_model, bool $unspecified_sweden_workplace, bool $abroad, bool $remote, bool $open_for_all, bool $trainee, bool $larling, bool $franchise, bool $hire_work_place, array<string> $position, array<string> $position_radius, array<string> $employer, array<string> $duration, array<string> $label, 'and'|'or' $freetext_bool_method, bool $disable_smart_freetext, bool $enable_false_negative, float $relevance_threshold, 'full'|'brief' $resdet, int $offset, int $limit, 'relevance'|'pubdate-desc'|'pubdate-asc'|'applydate-desc'|'applydate-asc'|'updated'|'id' $sort, array<'occupation-name'|'occupation-group'|'occupation-field'|'country'|'municipality'|'region'> $stats, int $stats_limit
+ * @method mixed jobtechTaxonomyAutocomplete(array $params = [], array $options = []) jobtech-taxonomy-autocomplete (GET /jobtech/taxonomy/autocomplete)
+ *   params: string $query, array<string> $type, array<string> $related_ids, 'broad-match'|'broader'|'close-match'|'essential'|'essential-for'|'exact-match'|'narrow-match'|'narrower'|'optional'|'optional-for'|'possible-combination'|'related'|'substitutability'|'substitutability-from'|'substitutability-to'|'substituted-by'|'unlikely-combination' $relation, 'contains'|'starts-with' $search_type, bool $include_deprecated, string $version, int $offset, int $limit
+ * @method mixed jobtechTaxonomyConcepts(array $params = [], array $options = []) jobtech-taxonomy-concepts (GET /jobtech/taxonomy/concepts)
+ *   params: array<string> $type, string $id, string $preferred_label, array<string> $related_ids, 'broad-match'|'broader'|'close-match'|'essential'|'essential-for'|'exact-match'|'narrow-match'|'narrower'|'optional'|'optional-for'|'possible-combination'|'related'|'substitutability'|'substitutability-from'|'substitutability-to'|'substituted-by'|'unlikely-combination' $relation, bool $deprecated, bool $include_deprecated, bool $include_legacy_information, string $version, int $offset, int $limit
+ * @method mixed jobtechTaxonomyTypes(array $params = [], array $options = []) jobtech-taxonomy-types (GET /jobtech/taxonomy/types)
+ *   params: string $version
+ * @method mixed jobtechTaxonomyVersions(array $params = [], array $options = []) jobtech-taxonomy-versions (GET /jobtech/taxonomy/versions)
+ */
+abstract class JobTechGroup {}
 
 /**
  * @method mixed categories(array $params = [], array $options = []) jumia-categories (GET /jumia/categories)
@@ -5511,6 +6329,28 @@ abstract class JustEatGroup {}
 abstract class JustWatchGroup {}
 
 /**
+ * @method mixed category(array $params = [], array $options = []) kakaku-category (GET /kakaku/category)
+ *   params: string $category, 'price_asc'|'price_desc'|'hot'|'rating'|'reviews'|'registered'|'released' $sort, int $page, string $maker, string $series, string $subseries, int $min_price, int $max_price, string $spec, '3.00'|'3.50'|'4.00'|'4.50' $rating, 'only'|'exclude' $direct, bool $kakaku_limited, bool $recent, bool $include_unpriced, string $keyword, 'alternate'|'detail' $view, bool $facets
+ * @method mixed item(array $params = [], array $options = []) kakaku-item (GET /kakaku/item/{id})
+ *   params: string $id, int $service, int $pay, int $delivery, int $carriage_area, 'shipping'|'effective' $price_display
+ * @method mixed itemPriceHistory(array $params = [], array $options = []) kakaku-item-price-history (GET /kakaku/item/{id}/price-history)
+ *   params: string $id
+ * @method mixed itemReviews(array $params = [], array $options = []) kakaku-item-reviews (GET /kakaku/item/{id}/reviews)
+ *   params: string $id, int $page, int $rating, 'compare'|'images' $filter, 'newest'|'oldest'|'helpful'|'rating_high'|'rating_low' $sort
+ * @method mixed itemSpec(array $params = [], array $options = []) kakaku-item-spec (GET /kakaku/item/{id}/spec)
+ *   params: string $id
+ * @method mixed ranking(array $params = [], array $options = []) kakaku-ranking (GET /kakaku/ranking)
+ *   params: string $category, string $code, 'popular'|'hot' $type, int $page
+ * @method mixed rankings(array $params = [], array $options = []) kakaku-rankings (GET /kakaku/rankings)
+ *   params: string $section
+ * @method mixed search(array $params = [], array $options = []) kakaku-search (GET /kakaku/search)
+ *   params: string $q, int $page, string $category, int $min_price, int $max_price, 'price_asc'|'price_desc' $sort, string $mall, string $pref, string $city, '11'|'13'|'14'|'15'|'16' $site
+ * @method mixed shopRanking(array $params = [], array $options = []) kakaku-shop-ranking (GET /kakaku/shop-ranking)
+ *   params: string $section, string $group, string $code
+ */
+abstract class KakakuGroup {}
+
+/**
  * @method mixed event(array $params = [], array $options = []) kalshi-event (GET /kalshi/event/{event_ticker})
  *   params: string $event_ticker
  * @method mixed eventHistory(array $params = [], array $options = []) kalshi-event-history (GET /kalshi/event/{event_ticker}/history)
@@ -5552,6 +6392,18 @@ abstract class JustWatchGroup {}
  *   params: int $limit, string $cursor, string $ticker, int $min_ts, int $max_ts
  */
 abstract class KalshiGroup {}
+
+/**
+ * @method mixed codes(array $params = [], array $options = []) karirhub-codes (GET /karirhub/codes)
+ *   params: 'job_types'|'educations'|'job_functions'|'industries'|'provinces'|'cities'|'disabilities'|'platforms'|'physicals' $list, string $keyword
+ * @method mixed search(array $params = [], array $options = []) karirhub-search (GET /karirhub/search)
+ *   params: string $keyword, string $provinces, string $cities, string $job_types, string $educations, string $industries, string $job_functions, string $skills, string $physicals, string $disabilities, string $platforms, 'internal'|'external' $platform_type, string $employers, int $page, int $limit
+ * @method mixed skills(array $params = [], array $options = []) karirhub-skills (GET /karirhub/skills)
+ *   params: string $keyword, int $page, int $limit
+ * @method mixed vacancy(array $params = [], array $options = []) karirhub-vacancy (GET /karirhub/vacancy)
+ *   params: string $id
+ */
+abstract class KarirhubGroup {}
 
 /**
  * @method mixed deliveryEstimate(array $params = [], array $options = []) kfc-delivery-estimate (GET /kfc/delivery-estimate)
@@ -5674,6 +6526,41 @@ abstract class KickstarterGroup {}
 abstract class KlookGroup {}
 
 /**
+ * @method mixed knowyourmemeArticle(array $params = [], array $options = []) knowyourmeme-article (GET /knowyourmeme/article/{kind}/{slug})
+ *   params: 'news'|'editorials' $kind, string $slug
+ * @method mixed knowyourmemeArticles(array $params = [], array $options = []) knowyourmeme-articles (GET /knowyourmeme/articles)
+ *   params: 'news'|'episodes'|'editorials'|'guides'|'interviews'|'collections'|'white-papers'|'meme-review'|'in-the-media'|'behind-the-scenes'|'poll'|'insights'|'meme-insider'|'episode-notes' $section, int $page
+ * @method mixed knowyourmemeCategory(array $params = [], array $options = []) knowyourmeme-category (GET /knowyourmeme/category/{category})
+ *   params: 'meme'|'person'|'event'|'site'|'subculture'|'culture' $category, 'confirmed'|'submissions'|'deadpool'|'all' $status, 'newest'|'views'|'oldest'|'chronological'|'reverse-chronological'|'comments'|'images'|'videos' $sort, int $page
+ * @method mixed knowyourmemeEntries(array $params = [], array $options = []) knowyourmeme-entries (GET /knowyourmeme/entries)
+ *   params: 'confirmed'|'submissions'|'deadpool'|'newsworthy'|'all' $kind, 'newest'|'views'|'oldest'|'chronological'|'reverse-chronological'|'comments'|'images'|'videos' $sort, int $page
+ * @method mixed knowyourmemeFeed(array $params = [], array $options = []) knowyourmeme-feed (GET /knowyourmeme/feed/{name})
+ *   params: 'confirmed'|'submissions'|'deadpool'|'newsworthy'|'all'|'popular'|'editorials'|'news'|'newsfeed'|'photos'|'children' $name, string $slug
+ * @method mixed knowyourmemeMeme(array $params = [], array $options = []) knowyourmeme-meme (GET /knowyourmeme/meme/{slug})
+ *   params: string $slug
+ * @method mixed knowyourmemeMemeGallery(array $params = [], array $options = []) knowyourmeme-meme-gallery (GET /knowyourmeme/meme/{slug}/{gallery})
+ *   params: string $slug, 'photos'|'templates'|'videos'|'children' $gallery, string $sort, int $page
+ * @method mixed knowyourmemePhoto(array $params = [], array $options = []) knowyourmeme-photo (GET /knowyourmeme/photo/{id})
+ *   params: string $id
+ * @method mixed knowyourmemePhotos(array $params = [], array $options = []) knowyourmeme-photos (GET /knowyourmeme/photos)
+ *   params: 'all'|'trending'|'templates' $section, 'newest'|'oldest'|'comments'|'score'|'low-score'|'views' $sort, int $page
+ * @method mixed knowyourmemePopular(array $params = [], array $options = []) knowyourmeme-popular (GET /knowyourmeme/popular)
+ *   params: int $page
+ * @method mixed knowyourmemeSearch(array $params = [], array $options = []) knowyourmeme-search (GET /knowyourmeme/search)
+ *   params: string $q, 'entries'|'images'|'videos'|'news'|'editorials' $context, 'relevance'|'newest'|'oldest'|'views'|'chronological'|'reverse-chronological' $sort, int $page
+ * @method mixed knowyourmemeSitemap(array $params = [], array $options = []) knowyourmeme-sitemap (GET /knowyourmeme/sitemap/{name})
+ *   params: 'recent'|'photos'|'videos' $name, 'lastmod_desc'|'lastmod_asc'|'document' $sort, string $since, int $limit, int $offset
+ * @method mixed knowyourmemeSitemaps(array $params = [], array $options = []) knowyourmeme-sitemaps (GET /knowyourmeme/sitemaps)
+ * @method mixed knowyourmemeType(array $params = [], array $options = []) knowyourmeme-type (GET /knowyourmeme/type/{type})
+ *   params: string $type, 'confirmed'|'submissions'|'deadpool'|'all' $status, 'newest'|'views'|'oldest'|'chronological'|'reverse-chronological'|'comments'|'images'|'videos' $sort, int $page
+ * @method mixed knowyourmemeVideo(array $params = [], array $options = []) knowyourmeme-video (GET /knowyourmeme/video/{id})
+ *   params: string $id
+ * @method mixed knowyourmemeVideos(array $params = [], array $options = []) knowyourmeme-videos (GET /knowyourmeme/videos)
+ *   params: 'all'|'trending' $section, 'newest'|'oldest'|'comments'|'score'|'low-score'|'views' $sort, int $page
+ */
+abstract class KnowYourMemeGroup {}
+
+/**
  * @method mixed kohlsCategory(array $params = [], array $options = []) kohls-category (GET /kohls/category)
  *   params: string $category
  * @method mixed kohlsProductReviews(array $params = [], array $options = []) kohls-product-reviews (GET /kohls/product/reviews)
@@ -5788,13 +6675,32 @@ abstract class LeboncoinGroup {}
  *   params: string $slug, int $limit, 'activity'|'added'|'added-earliest'|'entry-rating'|'entry-rating-lowest' $sort, string $rating, int $page
  * @method mixed filmSimilar(array $params = [], array $options = []) letterboxd-film-similar (GET /letterboxd/film/{slug}/similar)
  *   params: string $slug, int $limit
+ * @method mixed films(array $params = [], array $options = []) letterboxd-films (GET /letterboxd/films)
+ *   params: 'popular'|'name'|'release'|'release-earliest'|'rating'|'rating-lowest'|'shortest'|'longest' $sort, 'day'|'week'|'month'|'year' $period, string $genre, string $decade, string $year, bool $upcoming, string $service, string $country, string $language, int $page, int $limit
+ * @method mixed filmsFilters(array $params = [], array $options = []) letterboxd-films-filters (GET /letterboxd/films/filters)
+ * @method mixed list_(array $params = [], array $options = []) letterboxd-list (GET /letterboxd/list/{username}/{slug})
+ *   params: string $username, string $slug, int $page
+ * @method mixed lists(array $params = [], array $options = []) letterboxd-lists (GET /letterboxd/lists)
+ *   params: 'week'|'month'|'year' $period, int $page
  * @method mixed member(array $params = [], array $options = []) letterboxd-member (GET /letterboxd/member/{username})
  *   params: string $username
+ * @method mixed memberDiary(array $params = [], array $options = []) letterboxd-member-diary (GET /letterboxd/member/{username}/diary)
+ *   params: string $username, int $year, int $month, int $page
  * @method mixed memberFilmActivity(array $params = [], array $options = []) letterboxd-member-film-activity (GET /letterboxd/member/{username}/film/{slug}/activity)
  *   params: string $username, string $slug
+ * @method mixed memberFilms(array $params = [], array $options = []) letterboxd-member-films (GET /letterboxd/member/{username}/films)
+ *   params: string $username, 'films'|'likes' $view, 'release'|'date'|'date-earliest'|'entry-rating'|'entry-rating-lowest'|'longest'|'name'|'popular'|'rated-date'|'rated-date-earliest'|'rating'|'rating-lowest'|'release-earliest'|'shortest'|'shuffle' $sort, string $genre, string $decade, string $service, string $rating, int $page
+ * @method mixed memberFollowers(array $params = [], array $options = []) letterboxd-member-followers (GET /letterboxd/member/{username}/followers)
+ *   params: string $username, int $page
+ * @method mixed memberFollowing(array $params = [], array $options = []) letterboxd-member-following (GET /letterboxd/member/{username}/following)
+ *   params: string $username, int $page
+ * @method mixed memberLists(array $params = [], array $options = []) letterboxd-member-lists (GET /letterboxd/member/{username}/lists)
+ *   params: string $username, int $page
+ * @method mixed memberWatchlist(array $params = [], array $options = []) letterboxd-member-watchlist (GET /letterboxd/member/{username}/watchlist)
+ *   params: string $username, 'added'|'added-earliest'|'name'|'popular'|'shuffle'|'release'|'release-earliest'|'rating'|'rating-lowest'|'shortest'|'longest'|'owner-diary'|'owner-diary-earliest'|'owner-rating'|'owner-rating-lowest' $sort, int $page
  * @method mixed options(array $params = [], array $options = []) letterboxd-options (GET /letterboxd/options)
  * @method mixed person(array $params = [], array $options = []) letterboxd-person (GET /letterboxd/person/{slug})
- *   params: string $slug, 'actor'|'director' $role, int $limit
+ *   params: string $slug, 'actor'|'director'|'writer'|'producer'|'executive-producer'|'editor'|'cinematography'|'composer'|'production-design'|'art-direction'|'costume-design'|'makeup'|'sound'|'visual-effects'|'special-effects'|'stunts'|'lighting'|'set-decoration'|'additional-directing'|'additional-photography'|'assistant-director'|'camera-operator'|'story'|'songs' $role, int $limit
  * @method mixed popular(array $params = [], array $options = []) letterboxd-popular (GET /letterboxd/popular)
  *   params: 'day'|'week'|'month'|'year' $period, string $genre, string $decade, int $limit
  * @method mixed search(array $params = [], array $options = []) letterboxd-search (GET /letterboxd/search)
@@ -6263,6 +7169,27 @@ abstract class MalayMailGroup {}
 abstract class MangaGroup {}
 
 /**
+ * @method mixed mapgenieGames(array $params = [], array $options = []) mapgenie-games (GET /mapgenie/games)
+ * @method mixed mapgenieGame(array $params = [], array $options = []) mapgenie-game (GET /mapgenie/games/{game_slug})
+ *   params: string $game_slug
+ * @method mixed mapgenieMapPage(array $params = [], array $options = []) mapgenie-map-page (GET /mapgenie/games/{game_slug}/maps/{map_slug})
+ *   params: string $game_slug, string $map_slug
+ * @method mixed mapgenieHomepage(array $params = [], array $options = []) mapgenie-homepage (GET /mapgenie/homepage)
+ * @method mixed mapgenieMapData(array $params = [], array $options = []) mapgenie-map-data (GET /mapgenie/maps/{map_id}/data)
+ *   params: int $map_id
+ * @method mixed mapgenieMapHeatmaps(array $params = [], array $options = []) mapgenie-map-heatmaps (GET /mapgenie/maps/{map_id}/heatmaps)
+ *   params: int $map_id
+ * @method mixed mapgenieMapSearch(array $params = [], array $options = []) mapgenie-map-search (GET /mapgenie/maps/{map_id}/search)
+ *   params: int $map_id, string $query
+ * @method mixed mapgenieChecklist(array $params = [], array $options = []) mapgenie-checklist (GET /mapgenie/pages/{game_slug}/{content_type})
+ *   params: string $game_slug, 'checklist' $content_type
+ * @method mixed mapgeniePage(array $params = [], array $options = []) mapgenie-page (GET /mapgenie/pages/{game_slug}/{content_type}/{slug})
+ *   params: string $game_slug, 'guides'|'intels'|'side-quests'|'main-quests'|'intel-chains'|'companion-quests'|'expert-intels'|'key-part-intels'|'faction-quests'|'checklists'|'tools' $content_type, string $slug
+ * @method mixed mapgenieSitemap(array $params = [], array $options = []) mapgenie-sitemap (GET /mapgenie/sitemap)
+ */
+abstract class MapGenieGroup {}
+
+/**
  * @method mixed marketwatchArticle(array $params = [], array $options = []) marketwatch-article (GET /marketwatch/article)
  *   params: string $url
  * @method mixed marketwatchAuthor(array $params = [], array $options = []) marketwatch-author (GET /marketwatch/author)
@@ -6285,6 +7212,97 @@ abstract class MarketWatchGroup {}
  * @method mixed sections(array $params = [], array $options = []) mashable-sections (GET /mashable/sections)
  */
 abstract class MashableGroup {}
+
+/**
+ * @method mixed account(array $params = [], array $options = []) mastodon-account (GET /mastodon/account)
+ *   params: string $instance, string $id
+ * @method mixed accountCollections(array $params = [], array $options = []) mastodon-account-collections (GET /mastodon/account/collections)
+ *   params: string $instance, string $id, int $offset, int $limit
+ * @method mixed accountEndorsements(array $params = [], array $options = []) mastodon-account-endorsements (GET /mastodon/account/endorsements)
+ *   params: string $instance, string $id, string $max_id, string $since_id, int $limit
+ * @method mixed accountFeaturedTags(array $params = [], array $options = []) mastodon-account-featured-tags (GET /mastodon/account/featured-tags)
+ *   params: string $instance, string $id
+ * @method mixed accountFollowers(array $params = [], array $options = []) mastodon-account-followers (GET /mastodon/account/followers)
+ *   params: string $instance, string $id, string $max_id, string $since_id, string $min_id, int $limit
+ * @method mixed accountFollowing(array $params = [], array $options = []) mastodon-account-following (GET /mastodon/account/following)
+ *   params: string $instance, string $id, string $max_id, string $since_id, string $min_id, int $limit
+ * @method mixed accountLookup(array $params = [], array $options = []) mastodon-account-lookup (GET /mastodon/account/lookup)
+ *   params: string $instance, string $acct
+ * @method mixed accountStatuses(array $params = [], array $options = []) mastodon-account-statuses (GET /mastodon/account/statuses)
+ *   params: string $instance, string $id, string $max_id, string $since_id, string $min_id, int $limit, bool $pinned, string $tagged, bool $only_media, bool $exclude_replies, bool $exclude_reblogs
+ * @method mixed accounts(array $params = [], array $options = []) mastodon-accounts (GET /mastodon/accounts)
+ *   params: string $instance, string $ids
+ * @method mixed collection(array $params = [], array $options = []) mastodon-collection (GET /mastodon/collection)
+ *   params: string $instance, string $id
+ * @method mixed customEmojis(array $params = [], array $options = []) mastodon-custom-emojis (GET /mastodon/custom-emojis)
+ *   params: string $instance
+ * @method mixed directory(array $params = [], array $options = []) mastodon-directory (GET /mastodon/directory)
+ *   params: string $instance, 'active'|'new' $order, bool $local, int $offset, int $limit
+ * @method mixed instance(array $params = [], array $options = []) mastodon-instance (GET /mastodon/instance)
+ *   params: string $instance
+ * @method mixed instanceActivity(array $params = [], array $options = []) mastodon-instance-activity (GET /mastodon/instance/activity)
+ *   params: string $instance
+ * @method mixed instanceDomainBlocks(array $params = [], array $options = []) mastodon-instance-domain-blocks (GET /mastodon/instance/domain-blocks)
+ *   params: string $instance
+ * @method mixed instanceExtendedDescription(array $params = [], array $options = []) mastodon-instance-extended-description (GET /mastodon/instance/extended-description)
+ *   params: string $instance
+ * @method mixed instanceLanguages(array $params = [], array $options = []) mastodon-instance-languages (GET /mastodon/instance/languages)
+ *   params: string $instance
+ * @method mixed instancePeers(array $params = [], array $options = []) mastodon-instance-peers (GET /mastodon/instance/peers)
+ *   params: string $instance
+ * @method mixed instancePrivacyPolicy(array $params = [], array $options = []) mastodon-instance-privacy-policy (GET /mastodon/instance/privacy-policy)
+ *   params: string $instance
+ * @method mixed instanceRules(array $params = [], array $options = []) mastodon-instance-rules (GET /mastodon/instance/rules)
+ *   params: string $instance
+ * @method mixed instanceTermsOfService(array $params = [], array $options = []) mastodon-instance-terms-of-service (GET /mastodon/instance/terms-of-service)
+ *   params: string $instance, string $date
+ * @method mixed instanceTranslationLanguages(array $params = [], array $options = []) mastodon-instance-translation-languages (GET /mastodon/instance/translation-languages)
+ *   params: string $instance
+ * @method mixed instanceV1(array $params = [], array $options = []) mastodon-instance-v1 (GET /mastodon/instance/v1)
+ *   params: string $instance
+ * @method mixed nodeinfo(array $params = [], array $options = []) mastodon-nodeinfo (GET /mastodon/nodeinfo)
+ *   params: string $instance
+ * @method mixed oembed(array $params = [], array $options = []) mastodon-oembed (GET /mastodon/oembed)
+ *   params: string $instance, string $url, int $maxwidth, int $maxheight
+ * @method mixed peersSearch(array $params = [], array $options = []) mastodon-peers-search (GET /mastodon/peers/search)
+ *   params: string $instance, string $q
+ * @method mixed search(array $params = [], array $options = []) mastodon-search (GET /mastodon/search)
+ *   params: string $instance, string $q, 'accounts'|'hashtags'|'statuses' $type, bool $exclude_unreviewed, int $limit
+ * @method mixed servers(array $params = [], array $options = []) mastodon-servers (GET /mastodon/servers)
+ *   params: string $language, string $category, 'africa'|'asia'|'europe'|'north_america'|'oceania'|'south_america' $region, 'juridicial'|'natural' $ownership, 'instant'|'manual' $registrations
+ * @method mixed serverCategories(array $params = [], array $options = []) mastodon-server-categories (GET /mastodon/servers/categories)
+ *   params: string $language
+ * @method mixed serverLanguages(array $params = [], array $options = []) mastodon-server-languages (GET /mastodon/servers/languages)
+ *   params: string $category
+ * @method mixed serverStatistics(array $params = [], array $options = []) mastodon-server-statistics (GET /mastodon/servers/statistics)
+ * @method mixed status(array $params = [], array $options = []) mastodon-status (GET /mastodon/status)
+ *   params: string $instance, string $id
+ * @method mixed statusContext(array $params = [], array $options = []) mastodon-status-context (GET /mastodon/status/context)
+ *   params: string $instance, string $id
+ * @method mixed statusFavouritedBy(array $params = [], array $options = []) mastodon-status-favourited-by (GET /mastodon/status/favourited-by)
+ *   params: string $instance, string $id, string $max_id, string $since_id, string $min_id, int $limit
+ * @method mixed statusHistory(array $params = [], array $options = []) mastodon-status-history (GET /mastodon/status/history)
+ *   params: string $instance, string $id
+ * @method mixed statusRebloggedBy(array $params = [], array $options = []) mastodon-status-reblogged-by (GET /mastodon/status/reblogged-by)
+ *   params: string $instance, string $id, string $max_id, string $since_id, string $min_id, int $limit
+ * @method mixed statuses(array $params = [], array $options = []) mastodon-statuses (GET /mastodon/statuses)
+ *   params: string $instance, string $ids
+ * @method mixed tag(array $params = [], array $options = []) mastodon-tag (GET /mastodon/tag)
+ *   params: string $instance, string $name
+ * @method mixed tagTimeline(array $params = [], array $options = []) mastodon-tag-timeline (GET /mastodon/tag/timeline)
+ *   params: string $instance, string $tag, string $any, string $all, string $none, bool $local, bool $remote, bool $only_media, string $max_id, string $since_id, string $min_id, int $limit
+ * @method mixed linkTimeline(array $params = [], array $options = []) mastodon-link-timeline (GET /mastodon/timeline/link)
+ *   params: string $instance, string $url, string $max_id, string $since_id, string $min_id, int $limit
+ * @method mixed publicTimeline(array $params = [], array $options = []) mastodon-public-timeline (GET /mastodon/timeline/public)
+ *   params: string $instance, bool $local, bool $remote, bool $only_media, string $max_id, string $since_id, string $min_id, int $limit
+ * @method mixed trendsLinks(array $params = [], array $options = []) mastodon-trends-links (GET /mastodon/trends/links)
+ *   params: string $instance, int $offset, int $limit
+ * @method mixed trendsStatuses(array $params = [], array $options = []) mastodon-trends-statuses (GET /mastodon/trends/statuses)
+ *   params: string $instance, int $offset, int $limit
+ * @method mixed trendsTags(array $params = [], array $options = []) mastodon-trends-tags (GET /mastodon/trends/tags)
+ *   params: string $instance, int $offset, int $limit
+ */
+abstract class MastodonGroup {}
 
 /**
  * @method mixed maxprepsRankingsGroupings(array $params = [], array $options = []) maxpreps-rankings-groupings (GET /maxpreps/rankings-groupings)
@@ -6350,6 +7368,20 @@ abstract class MaxPrepsGroup {}
 abstract class McDonaldsGroup {}
 
 /**
+ * @method mixed mcmasterCategories(array $params = [], array $options = []) mcmaster-categories (GET /mcmaster/categories)
+ * @method mixed mcmasterCategory(array $params = [], array $options = []) mcmaster-category (GET /mcmaster/category)
+ *   params: string $path, string $url, string $outline_id
+ * @method mixed mcmasterCategoryTree(array $params = [], array $options = []) mcmaster-category-tree (GET /mcmaster/category-tree)
+ * @method mixed mcmasterSearch(array $params = [], array $options = []) mcmaster-search (GET /mcmaster/search)
+ *   params: string $q
+ * @method mixed mcmasterSitemap(array $params = [], array $options = []) mcmaster-sitemap (GET /mcmaster/sitemap)
+ *   params: string $q, string $prefix, int $depth, int $limit, int $offset
+ * @method mixed mcmasterSuggest(array $params = [], array $options = []) mcmaster-suggest (GET /mcmaster/suggest)
+ *   params: string $q, int $count
+ */
+abstract class McMasterCarrGroup {}
+
+/**
  * @method mixed article(array $params = [], array $options = []) mediaite-article (GET /mediaite/article)
  *   params: string $url
  * @method mixed author(array $params = [], array $options = []) mediaite-author (GET /mediaite/author)
@@ -6393,7 +7425,7 @@ abstract class ManchesterEveningNewsGroup {}
  *   params: string $id
  * @method mixed master(array $params = [], array $options = []) mercari-master (GET /mercari/master)
  * @method mixed search(array $params = [], array $options = []) mercari-search (GET /mercari/search)
- *   params: string $query
+ *   params: string $query, string $category_ids, string $brand_ids, int $max_price_cents
  */
 abstract class MercariGroup {}
 
@@ -6434,8 +7466,6 @@ abstract class MetacriticGroup {}
 /**
  * @method mixed categoryQuestions(array $params = [], array $options = []) metaculus-category-questions (GET /metaculus/category/{slug}/questions)
  *   params: 'artificial-intelligence'|'computing-and-math'|'cryptocurrencies'|'economy-business'|'elections'|'environment-climate'|'geopolitics'|'health-pandemics'|'law'|'metaculus'|'natural-sciences'|'nuclear'|'politics'|'social-sciences'|'space'|'sports-entertainment'|'technology' $slug, int $limit
- * @method mixed commentsFeed(array $params = [], array $options = []) metaculus-comments-feed (GET /metaculus/comments-feed)
- *   params: int $limit, string $topic
  * @method mixed projectQuestions(array $params = [], array $options = []) metaculus-project-questions (GET /metaculus/project/{slug}/questions)
  *   params: string $slug, int $limit
  * @method mixed question(array $params = [], array $options = []) metaculus-question (GET /metaculus/question/{id})
@@ -6449,8 +7479,6 @@ abstract class MetacriticGroup {}
  * @method mixed questionOptions(array $params = [], array $options = []) metaculus-question-options (GET /metaculus/question/{id}/options)
  *   params: string $id, 'recency_weighted'|'unweighted'|'single_aggregation' $method
  * @method mixed questions(array $params = [], array $options = []) metaculus-questions (GET /metaculus/questions)
- *   params: int $limit, string $topic
- * @method mixed topComments(array $params = [], array $options = []) metaculus-top-comments (GET /metaculus/top-comments)
  *   params: int $limit, string $topic
  * @method mixed tournamentQuestions(array $params = [], array $options = []) metaculus-tournament-questions (GET /metaculus/tournament/{slug}/questions)
  *   params: string $slug, int $limit
@@ -6674,6 +7702,8 @@ abstract class ModaOperandiGroup {}
  * @method mixed metadataLoaderFieldValues(array $params = [], array $options = []) modrinth-metadata-loader-field-values (GET /modrinth/metadata/loader-fields/{field})
  *   params: string $field
  * @method mixed metadataLoaders(array $params = [], array $options = []) modrinth-metadata-loaders (GET /modrinth/metadata/loaders)
+ * @method mixed news(array $params = [], array $options = []) modrinth-news (GET /modrinth/news)
+ *   params: int $limit
  * @method mixed organization(array $params = [], array $options = []) modrinth-organization (GET /modrinth/organization/{id})
  *   params: string $id
  * @method mixed organizationProjects(array $params = [], array $options = []) modrinth-organization-projects (GET /modrinth/organization/{id}/projects)
@@ -6842,8 +7872,6 @@ abstract class TheMotleyFoolGroup {}
  * @method mixed motogpSeasons(array $params = [], array $options = []) motogp-seasons (GET /motogp/seasons)
  * @method mixed motogpSessions(array $params = [], array $options = []) motogp-sessions (GET /motogp/sessions)
  *   params: string $event_uuid, string $category_uuid
- * @method mixed motogpStandings(array $params = [], array $options = []) motogp-standings (GET /motogp/standings)
- *   params: string $season_uuid, string $category_uuid
  * @method mixed motogpStandingsFiles(array $params = [], array $options = []) motogp-standings-files (GET /motogp/standings-files)
  *   params: string $season_uuid, string $category_uuid
  * @method mixed motogpStartingGrid(array $params = [], array $options = []) motogp-starting-grid (GET /motogp/starting-grid)
@@ -6856,6 +7884,21 @@ abstract class TheMotleyFoolGroup {}
  *   params: 'team'|'constructor'|'rider' $type, string $season_uuid, string $category_uuid
  */
 abstract class MotoGpGroup {}
+
+/**
+ * @method mixed mpsvCodelists(array $params = [], array $options = []) mpsv-codelists (GET /mpsv/codelists)
+ *   params: 'DobaZavazku'|'Dovednost'|'Jazyk'|'OborCinnostiProVm'|'PracovnePravniVztah'|'ProfeseCzIsco'|'Smennost'|'StavVolnehoMista'|'TypMistaVykonuPrace'|'TypMzdy'|'TypStavebnihoObjektu'|'UrovenZnalostiJazyka'|'Uvazek'|'Vhodnost'|'VhodnostProTypZamestnance'|'VyhodyVolnehoMista'|'VzdelaniDetailniKategorie'|'VzdelaniKkov'|'VzdelaniRozsireneKategorie'|'ZverejnovatVpm' $name
+ * @method mixed mpsvDistricts(array $params = [], array $options = []) mpsv-districts (GET /mpsv/districts)
+ *   params: int $region_id
+ * @method mixed mpsvJob(array $params = [], array $options = []) mpsv-job (GET /mpsv/job)
+ *   params: string $id
+ * @method mixed mpsvMunicipalities(array $params = [], array $options = []) mpsv-municipalities (GET /mpsv/municipalities)
+ *   params: int $district_id
+ * @method mixed mpsvRegions(array $params = [], array $options = []) mpsv-regions (GET /mpsv/regions)
+ * @method mixed mpsvSearch(array $params = [], array $options = []) mpsv-search (GET /mpsv/search)
+ *   params: string $profession, string $employer, string $ico, string $reference_number, int $region_id, string $district_ids, string $municipality_code, bool $include_unspecified_address, int $field_id, string $cz_isco_ids, int $language_id, int $language_level_id, string $education_ids, int $min_wage, int $wage_type_id, string $employment_relation_ids, string $shift_ids, string $suitable_for_ids, string $low_vision_suitability_ids, string $blind_suitability_ids, string $benefit_ids, int $changed_within_days, bool $long_term_unfilled, bool $non_eu_foreigners, bool $employee_card, bool $blue_card, bool $asylum, bool $qualified_employee, bool $extraordinary_visa, 'newest'|'profession'|'education' $sort, int $page, int $page_size
+ */
+abstract class MpsvCzechLabourOfficeGroup {}
 
 /**
  * @method mixed archetype(array $params = [], array $options = []) mtggoldfish-archetype (GET /mtggoldfish/archetype)
@@ -6894,6 +7937,36 @@ abstract class MotoGpGroup {}
  *   params: string $name, 'standard'|'modern'|'pioneer'|'historic'|'explorer'|'timeless'|'alchemy'|'pauper'|'legacy'|'vintage'|'penny_dreadful'|'premodern' $format, string $date_from, string $date_to, int $page
  */
 abstract class MtggoldfishGroup {}
+
+/**
+ * @method mixed mycareersfutureCompaniesSearch(array $params = [], array $options = []) mycareersfuture-companies-search (GET /mycareersfuture/companies/search)
+ *   params: string $q, int $page, int $limit
+ * @method mixed mycareersfutureCompany(array $params = [], array $options = []) mycareersfuture-company (GET /mycareersfuture/company)
+ *   params: string $uen
+ * @method mixed mycareersfutureCompanyJobs(array $params = [], array $options = []) mycareersfuture-company-jobs (GET /mycareersfuture/company/jobs)
+ *   params: string $uen, int $page, int $limit
+ * @method mixed mycareersfutureJob(array $params = [], array $options = []) mycareersfuture-job (GET /mycareersfuture/job)
+ *   params: string $uuid, 'zh-Hans'|'ms'|'ta' $lang
+ * @method mixed mycareersfutureJobTitlesSuggest(array $params = [], array $options = []) mycareersfuture-job-titles-suggest (GET /mycareersfuture/job-titles/suggest)
+ *   params: string $q
+ * @method mixed mycareersfutureSearch(array $params = [], array $options = []) mycareersfuture-search (GET /mycareersfuture/search)
+ *   params: string $q, int $salary, array<string> $category, array<'Permanent'|'Full Time'|'Part Time'|'Contract'|'Flexi-work'|'Temporary'|'Freelance'|'Internship/Attachment'> $employment_type, array<'Senior Management'|'Middle Management'|'Manager'|'Professional'|'Senior Executive'|'Executive'|'Junior Executive'|'Non-executive'|'Fresh/entry level'> $position_level, array<string> $district_id, array<'1'|'2'|'3'|'4'|'5'|'6'|'7'|'8'> $scheme_id, array<'1'|'2'|'3'|'4'|'5'|'6'> $flexible_work_arrangement, array<'direct'|'third_party'> $posting_company, bool $responsive_employer, 'relevancy'|'date'|'salary' $sort, int $page, int $limit
+ * @method mixed mycareersfutureSearchFilters(array $params = [], array $options = []) mycareersfuture-search-filters (GET /mycareersfuture/search/filters)
+ * @method mixed mycareersfutureSkillsSuggest(array $params = [], array $options = []) mycareersfuture-skills-suggest (GET /mycareersfuture/skills/suggest)
+ *   params: string $q
+ */
+abstract class MyCareersFutureGroup {}
+
+/**
+ * @method mixed mymsdFilters(array $params = [], array $options = []) mymsd-filters (GET /mymsd/filters)
+ * @method mixed mymsdJob(array $params = [], array $options = []) mymsd-job (GET /mymsd/job)
+ *   params: string $id
+ * @method mixed mymsdLocations(array $params = [], array $options = []) mymsd-locations (GET /mymsd/locations)
+ *   params: string $q, 'startswith'|'contains' $mode, int $limit
+ * @method mixed mymsdSearch(array $params = [], array $options = []) mymsd-search (GET /mymsd/search)
+ *   params: string $q, string $occupation_groups, string $regions, string $districts
+ */
+abstract class MyMsdJobsGroup {}
 
 /**
  * @method mixed liveFeed(array $params = [], array $options = []) nascar-live-feed (GET /nascar/live-feed)
@@ -7139,6 +8212,21 @@ abstract class NbaGroup {}
 abstract class NbcNewsGroup {}
 
 /**
+ * @method mixed filters(array $params = [], array $options = []) ncs-filters (GET /ncs/filters)
+ * @method mixed functionalAreas(array $params = [], array $options = []) ncs-functional-areas (GET /ncs/functional-areas)
+ *   params: int $area_id
+ * @method mixed international(array $params = [], array $options = []) ncs-international (GET /ncs/international)
+ *   params: int $page, int $page_size
+ * @method mixed job(array $params = [], array $options = []) ncs-job (GET /ncs/job)
+ *   params: string $id
+ * @method mixed search(array $params = [], array $options = []) ncs-search (GET /ncs/search)
+ *   params: string $q, array<string> $states, array<string> $cities, array<'full_time'|'part_time'|'contract'|'internship'|'freelance'> $job_types, array<string> $functional_areas, array<string> $functional_roles, array<string> $skills, array<string> $education, array<string> $organizations, array<string> $job_titles, array<string> $categories, 'male'|'female'|'any'|'transgender' $gender, int $min_experience, int $max_experience, int $min_salary, int $max_salary, int $posted_within_days, bool $government_only, bool $ex_serviceman, bool $pwd_welcome, float $latitude, float $longitude, int $radius_km, 'relevance'|'newest'|'salary_high_to_low'|'salary_low_to_high' $sort, int $page, int $page_size
+ * @method mixed suggest(array $params = [], array $options = []) ncs-suggest (GET /ncs/suggest)
+ *   params: 'job_titles'|'locations' $type, string $q
+ */
+abstract class NcsGroup {}
+
+/**
  * @method mixed article(array $params = [], array $options = []) ndtv-article (GET /ndtv/article)
  *   params: string $url
  * @method mixed author(array $params = [], array $options = []) ndtv-author (GET /ndtv/author)
@@ -7162,6 +8250,17 @@ abstract class NbcNewsGroup {}
  *   params: 'news'|'business'|'entertainment'|'auto'|'exclusive'|'features'|'environment'|'fashion'|'travel'|'elections'|'comedy'|'property'|'art'|'beauty'|'lifestyle'|'tech360' $category, int $page
  */
 abstract class NdtvGroup {}
+
+/**
+ * @method mixed neaimsFilters(array $params = [], array $options = []) neaims-filters (GET /neaims/filters)
+ * @method mixed neaimsJob(array $params = [], array $options = []) neaims-job (GET /neaims/job)
+ *   params: string $id
+ * @method mixed neaimsSearch(array $params = [], array $options = []) neaims-search (GET /neaims/search)
+ *   params: string $q, 'local'|'foreign' $location, string $country, string $city, string $job_type, string $experience_level, string $work_style, string $industry, string $currency, int $page, int $per_page
+ * @method mixed neaimsSimilar(array $params = [], array $options = []) neaims-similar (GET /neaims/similar)
+ *   params: string $id
+ */
+abstract class NeaimsKenyaGroup {}
 
 /**
  * @method mixed netshortBrowse(array $params = [], array $options = []) netshort-browse (GET /netshort/browse)
@@ -7557,6 +8656,10 @@ abstract class OldNavyGroup {}
  *   params: int $hero_id
  * @method mixed opendotaHeroMatchups(array $params = [], array $options = []) opendota-hero-matchups (GET /opendota/hero-matchups)
  *   params: int $hero_id
+ * @method mixed opendotaHeroPlayers(array $params = [], array $options = []) opendota-hero-players (GET /opendota/hero-players)
+ *   params: int $hero_id
+ * @method mixed opendotaHeroRankings(array $params = [], array $options = []) opendota-hero-rankings (GET /opendota/hero-rankings)
+ *   params: int $hero_id
  * @method mixed opendotaHeroStats(array $params = [], array $options = []) opendota-hero-stats (GET /opendota/hero-stats)
  *   params: 'agi'|'all'|'int'|'str' $primary_attr, 'Melee'|'Ranged' $attack_type, 'Carry'|'Disabler'|'Durable'|'Escape'|'Initiator'|'Nuker'|'Pusher'|'Support' $role, 'id'|'name'|'pro_pick'|'pro_win'|'pro_ban'|'pro_win_rate'|'pub_pick'|'pub_win'|'pub_win_rate'|'turbo_pick'|'turbo_win_rate' $sort, bool $desc, int $limit
  * @method mixed opendotaHeroes(array $params = [], array $options = []) opendota-heroes (GET /opendota/heroes)
@@ -7573,8 +8676,37 @@ abstract class OldNavyGroup {}
  * @method mixed opendotaLive(array $params = [], array $options = []) opendota-live (GET /opendota/live)
  * @method mixed opendotaMatch(array $params = [], array $options = []) opendota-match (GET /opendota/match)
  *   params: int $id
+ * @method mixed opendotaMetadata(array $params = [], array $options = []) opendota-metadata (GET /opendota/metadata)
  * @method mixed opendotaPatchNotes(array $params = [], array $options = []) opendota-patch-notes (GET /opendota/patch-notes)
  *   params: string $patch
+ * @method mixed opendotaPlayer(array $params = [], array $options = []) opendota-player (GET /opendota/player)
+ *   params: int $account_id
+ * @method mixed opendotaPlayerCounts(array $params = [], array $options = []) opendota-player-counts (GET /opendota/player-counts)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
+ * @method mixed opendotaPlayerHeroes(array $params = [], array $options = []) opendota-player-heroes (GET /opendota/player-heroes)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant, int $having
+ * @method mixed opendotaPlayerHistograms(array $params = [], array $options = []) opendota-player-histograms (GET /opendota/player-histograms)
+ *   params: int $account_id, 'kills'|'deaths'|'assists'|'kda'|'gold_per_min'|'xp_per_min'|'last_hits'|'denies'|'lane_efficiency_pct'|'duration'|'level'|'hero_damage'|'tower_damage'|'hero_healing'|'stuns'|'tower_kills'|'neutral_kills'|'courier_kills'|'purchase_tpscroll'|'purchase_ward_observer'|'purchase_ward_sentry'|'purchase_gem'|'purchase_rapier'|'pings'|'throw'|'comeback'|'stomp'|'loss'|'actions_per_min' $field, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
+ * @method mixed opendotaPlayerMatches(array $params = [], array $options = []) opendota-player-matches (GET /opendota/player-matches)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant, string $sort, array<string> $project
+ * @method mixed opendotaPlayerPeers(array $params = [], array $options = []) opendota-player-peers (GET /opendota/player-peers)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
+ * @method mixed opendotaPlayerPros(array $params = [], array $options = []) opendota-player-pros (GET /opendota/player-pros)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
+ * @method mixed opendotaPlayerRankings(array $params = [], array $options = []) opendota-player-rankings (GET /opendota/player-rankings)
+ *   params: int $account_id
+ * @method mixed opendotaPlayerRatings(array $params = [], array $options = []) opendota-player-ratings (GET /opendota/player-ratings)
+ *   params: int $account_id
+ * @method mixed opendotaPlayerRecentMatches(array $params = [], array $options = []) opendota-player-recent-matches (GET /opendota/player-recent-matches)
+ *   params: int $account_id
+ * @method mixed opendotaPlayerTotals(array $params = [], array $options = []) opendota-player-totals (GET /opendota/player-totals)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
+ * @method mixed opendotaPlayerWardmap(array $params = [], array $options = []) opendota-player-wardmap (GET /opendota/player-wardmap)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
+ * @method mixed opendotaPlayerWl(array $params = [], array $options = []) opendota-player-wl (GET /opendota/player-wl)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
+ * @method mixed opendotaPlayerWordcloud(array $params = [], array $options = []) opendota-player-wordcloud (GET /opendota/player-wordcloud)
+ *   params: int $account_id, int $limit, int $offset, '0'|'1' $win, int $patch, int $game_mode, int $lobby_type, int $region, int $date, '1'|'2'|'3'|'4' $lane_role, int $hero_id, '0'|'1' $is_radiant, array<int> $included_account_id, array<int> $excluded_account_id, array<int> $with_hero_id, array<int> $against_hero_id, '0'|'1' $significant
  * @method mixed opendotaProMatches(array $params = [], array $options = []) opendota-pro-matches (GET /opendota/pro-matches)
  *   params: int $less_than_match_id
  * @method mixed opendotaProPlayers(array $params = [], array $options = []) opendota-pro-players (GET /opendota/pro-players)
@@ -7586,6 +8718,9 @@ abstract class OldNavyGroup {}
  *   params: 'kills'|'deaths'|'assists'|'last_hits'|'denies'|'gold_per_min'|'xp_per_min'|'hero_damage'|'tower_damage'|'hero_healing'|'duration' $field
  * @method mixed opendotaScenarios(array $params = [], array $options = []) opendota-scenarios (GET /opendota/scenarios)
  *   params: 'item-timings'|'lane-roles'|'misc' $kind, int $hero_id, string $item, int $lane_role, 'courier_kill'|'first_blood'|'neg_chat_1min'|'pos_chat_1min' $scenario, int $limit
+ * @method mixed opendotaSchema(array $params = [], array $options = []) opendota-schema (GET /opendota/schema)
+ * @method mixed opendotaSearch(array $params = [], array $options = []) opendota-search (GET /opendota/search)
+ *   params: string $q
  * @method mixed opendotaTeam(array $params = [], array $options = []) opendota-team (GET /opendota/team)
  *   params: int $team_id
  * @method mixed opendotaTeamHeroes(array $params = [], array $options = []) opendota-team-heroes (GET /opendota/team-heroes)
@@ -7596,6 +8731,7 @@ abstract class OldNavyGroup {}
  *   params: int $team_id
  * @method mixed opendotaTeams(array $params = [], array $options = []) opendota-teams (GET /opendota/teams)
  *   params: int $page
+ * @method mixed opendotaTopPlayers(array $params = [], array $options = []) opendota-top-players (GET /opendota/top-players)
  */
 abstract class OpenDotaGroup {}
 
@@ -8178,9 +9314,9 @@ abstract class PizzaHutGroup {}
 
 /**
  * @method mixed playstationBrowse(array $params = [], array $options = []) playstation-browse (GET /playstation/browse)
- *   params: int $page, string $cc, string $l
+ *   params: int $page, string $cc, string $l, array<string> $filter, 'release_date_desc'|'release_date_asc'|'price_asc'|'price_desc'|'name_asc'|'name_desc' $sort
  * @method mixed playstationCategory(array $params = [], array $options = []) playstation-category (GET /playstation/category)
- *   params: string $id, int $page, string $cc, string $l
+ *   params: string $id, int $page, string $cc, string $l, array<string> $filter, 'release_date_desc'|'release_date_asc'|'price_asc'|'price_desc'|'name_asc'|'name_desc' $sort
  * @method mixed playstationConcept(array $params = [], array $options = []) playstation-concept (GET /playstation/concept)
  *   params: string $id, string $cc, string $l
  * @method mixed playstationConceptReviews(array $params = [], array $options = []) playstation-concept-reviews (GET /playstation/concept/reviews)
@@ -8280,12 +9416,6 @@ abstract class PolygonGroup {}
  *   params: string $condition_id
  * @method mixed dashboardMacro(array $params = [], array $options = []) polymarket-dashboard-macro (GET /polymarket/dashboards/macro)
  *   params: int $limit, string $cursor
- * @method mixed dataFollowers(array $params = [], array $options = []) polymarket-data-followers (GET /polymarket/data/followers/{address})
- *   params: string $address, int $limit, int $offset, string $order, bool $ascending, string $after_cursor
- * @method mixed dataFollowing(array $params = [], array $options = []) polymarket-data-following (GET /polymarket/data/following/{address})
- *   params: string $address, int $limit, int $offset, string $order, bool $ascending, string $after_cursor
- * @method mixed dataFollowsCounts(array $params = [], array $options = []) polymarket-data-follows-counts (GET /polymarket/data/follows/counts/{address})
- *   params: string $address
  * @method mixed eventDetailById(array $params = [], array $options = []) polymarket-event-detail-by-id (GET /polymarket/event/id/{id})
  *   params: string $id
  * @method mixed eventActivityById(array $params = [], array $options = []) polymarket-event-activity-by-id (GET /polymarket/event/id/{id}/activity)
@@ -8439,7 +9569,7 @@ abstract class PopularMechanicsGroup {}
  * @method mixed listing(array $params = [], array $options = []) poshmark-listing (GET /poshmark/listing/{id})
  *   params: string $id
  * @method mixed search(array $params = [], array $options = []) poshmark-search (GET /poshmark/search)
- *   params: string $query, string $department, string $max_id
+ *   params: string $query, string $department, string $max_id, array<string> $size, array<string> $price
  * @method mixed trend(array $params = [], array $options = []) poshmark-trend (GET /poshmark/trend/{id})
  *   params: string $id, string $max_id
  */
@@ -8559,9 +9689,13 @@ abstract class ProPublicaGroup {}
  *   params: string $subject_id
  * @method mixed autographfactsSubjects(array $params = [], array $options = []) psa-autographfacts-subjects (GET /psa/autographfacts/subjects)
  *   params: int $category_id
+ * @method mixed cardfactsCard(array $params = [], array $options = []) psa-cardfacts-card (GET /psa/cardfacts/card)
+ *   params: string $card_id
  * @method mixed cardfactsCategories(array $params = [], array $options = []) psa-cardfacts-categories (GET /psa/cardfacts/categories)
  * @method mixed cardfactsChecklist(array $params = [], array $options = []) psa-cardfacts-checklist (GET /psa/cardfacts/checklist)
  *   params: string $set_id
+ * @method mixed cardfactsPopulation(array $params = [], array $options = []) psa-cardfacts-population (GET /psa/cardfacts/population)
+ *   params: string $id
  * @method mixed cardfactsSets(array $params = [], array $options = []) psa-cardfacts-sets (GET /psa/cardfacts/sets)
  *   params: int $category_id
  * @method mixed certLookup(array $params = [], array $options = []) psa-cert-lookup (GET /psa/cert-lookup)
@@ -8583,6 +9717,10 @@ abstract class ProPublicaGroup {}
  * @method mixed ticketfactsCategories(array $params = [], array $options = []) psa-ticketfacts-categories (GET /psa/ticketfacts/categories)
  * @method mixed ticketfactsGallery(array $params = [], array $options = []) psa-ticketfacts-gallery (GET /psa/ticketfacts/gallery)
  *   params: string $subject_id
+ * @method mixed ticketfactsPopulation(array $params = [], array $options = []) psa-ticketfacts-population (GET /psa/ticketfacts/population)
+ *   params: string $id
+ * @method mixed ticketfactsPrices(array $params = [], array $options = []) psa-ticketfacts-prices (GET /psa/ticketfacts/prices)
+ *   params: string $id
  * @method mixed ticketfactsSubject(array $params = [], array $options = []) psa-ticketfacts-subject (GET /psa/ticketfacts/subject)
  *   params: string $subject_id
  * @method mixed ticketfactsSubjects(array $params = [], array $options = []) psa-ticketfacts-subjects (GET /psa/ticketfacts/subjects)
@@ -8613,6 +9751,25 @@ abstract class PsaGroup {}
  * @method mixed store(array $params = [], array $options = []) psastore-store (GET /psastore/store)
  */
 abstract class PsastoreGroup {}
+
+/**
+ * @method mixed availability(array $params = [], array $options = []) puma-availability (GET /puma/availability)
+ *   params: string $id, string $color, string $region
+ * @method mixed categories(array $params = [], array $options = []) puma-categories (GET /puma/categories)
+ *   params: string $region
+ * @method mixed category(array $params = [], array $options = []) puma-category (GET /puma/category)
+ *   params: string $category, int $page, 'price_asc'|'price_desc'|'newest' $sort, array<string> $filter, float $min_price, float $max_price, string $region
+ * @method mixed product(array $params = [], array $options = []) puma-product (GET /puma/product/{model}/{id})
+ *   params: string $model, string $id, string $region
+ * @method mixed regions(array $params = [], array $options = []) puma-regions (GET /puma/regions)
+ * @method mixed search(array $params = [], array $options = []) puma-search (GET /puma/search)
+ *   params: string $q, 'price_asc'|'price_desc'|'newest'|'bestsellers' $sort, array<string> $filter, float $min_price, float $max_price, int $page, string $region
+ * @method mixed stores(array $params = [], array $options = []) puma-stores (GET /puma/stores)
+ *   params: string $search, float $lat, float $lng, int $radius, int $limit
+ * @method mixed suggest(array $params = [], array $options = []) puma-suggest (GET /puma/suggest)
+ *   params: string $q, string $region
+ */
+abstract class PumaGroup {}
 
 /**
  * @method mixed article(array $params = [], array $options = []) punch-article (GET /punch/article)
@@ -8664,6 +9821,20 @@ abstract class QwantGroup {}
  *   params: string $path
  */
 abstract class RaisingCaneSGroup {}
+
+/**
+ * @method mixed genres(array $params = [], array $options = []) rakuten-genres (GET /rakuten/genres)
+ *   params: string $genre_id
+ * @method mixed item(array $params = [], array $options = []) rakuten-item (GET /rakuten/item)
+ *   params: string $shop_code, string $manage_number
+ * @method mixed ranking(array $params = [], array $options = []) rakuten-ranking (GET /rakuten/ranking)
+ *   params: 'realtime'|'daily'|'weekly'|'monthly' $period, string $genre_id, 'all'|'male'|'female' $gender, int $page
+ * @method mixed reviews(array $params = [], array $options = []) rakuten-reviews (GET /rakuten/reviews)
+ *   params: string $shop_id, string $item_id, int $page
+ * @method mixed search(array $params = [], array $options = []) rakuten-search (GET /rakuten/search)
+ *   params: string $q, int $page, 'relevancy'|'price_low_to_high'|'price_high_to_low'|'newest'|'review_count'|'review_score'|'review_count_all'|'price_plus_shippingfee_low_to_high' $sort, int $min_price, int $max_price, string $genre_id
+ */
+abstract class RakutenGroup {}
 
 /**
  * @method mixed article(array $params = [], array $options = []) rappler-article (GET /rappler/article)
@@ -9123,6 +10294,8 @@ abstract class RothySGroup {}
 abstract class RottenTomatoesGroup {}
 
 /**
+ * @method mixed reviews(array $params = [], array $options = []) rover-reviews (GET /rover/reviews)
+ *   params: string $person_opk, int $page, int $page_size
  * @method mixed sitterSearch(array $params = [], array $options = []) rover-sitter-search (GET /rover/search)
  *   params: string $location, string $service_type, int $page, string $pet_type, int $min_price, int $max_price, bool $star_sitter_only
  * @method mixed sitterProfile(array $params = [], array $options = []) rover-sitter-profile (GET /rover/sitter/{slug})
@@ -9276,6 +10449,8 @@ abstract class ScryfallGroup {}
  *   params: int $id
  * @method mixed seatgeekPerformerEvents(array $params = [], array $options = []) seatgeek-performer-events (GET /seatgeek/performer-events)
  *   params: int $performer_id, int $page, int $per_page
+ * @method mixed seatgeekPerformers(array $params = [], array $options = []) seatgeek-performers (GET /seatgeek/performers)
+ *   params: string $q, int $taxonomy_id, string $slug, string $ids, 'score.desc'|'score.asc' $sort, int $page, int $per_page
  * @method mixed seatgeekSearch(array $params = [], array $options = []) seatgeek-search (GET /seatgeek/search)
  *   params: string $q, int $limit
  * @method mixed seatgeekTrending(array $params = [], array $options = []) seatgeek-trending (GET /seatgeek/trending)
@@ -9284,6 +10459,8 @@ abstract class ScryfallGroup {}
  *   params: int $id
  * @method mixed seatgeekVenueEvents(array $params = [], array $options = []) seatgeek-venue-events (GET /seatgeek/venue-events)
  *   params: int $venue_id, int $page, int $per_page
+ * @method mixed seatgeekVenues(array $params = [], array $options = []) seatgeek-venues (GET /seatgeek/venues)
+ *   params: string $q, string $city, string $state, string $country, string $postal_code, float $lat, float $lon, string $range, string $slug, string $ids, 'score.desc'|'score.asc' $sort, int $page, int $per_page
  */
 abstract class SeatGeekGroup {}
 
@@ -9379,6 +10556,8 @@ abstract class SephoraGroup {}
  *   params: string $filename
  * @method mixed pokemongoEventDetailMaxBattleDay(array $params = [], array $options = []) serebii-pokemongo-event-detail-max-battle-day (GET /serebii/pokemongo/maxbattleday/{filename})
  *   params: string $filename
+ * @method mixed pokemongoPage(array $params = [], array $options = []) serebii-pokemongo-page (GET /serebii/pokemongo/page)
+ *   params: 'backgrounds'|'buddy'|'evolution'|'exclusives'|'fieldresearch'|'gobattleleague'|'items'|'masterworkresearch'|'maxbattles'|'medals'|'megaevolution'|'moves'|'seasons'|'shadowpokemon'|'shiny'|'specialresearch'|'stickers'|'teamgorockettakeovers'|'tms'|'todaysviewresearch'|'weather' $page
  * @method mixed pokemongoPokemon(array $params = [], array $options = []) serebii-pokemongo-pokemon (GET /serebii/pokemongo/pokemon)
  *   params: string $number
  * @method mixed pokemongoPokemonList(array $params = [], array $options = []) serebii-pokemongo-pokemon-list (GET /serebii/pokemongo/pokemon-list)
@@ -9411,6 +10590,22 @@ abstract class SerebiiGroup {}
 abstract class SevenNewsAustraliaGroup {}
 
 /**
+ * @method mixed sfchronicleArchive(array $params = [], array $options = []) sfchronicle-archive (GET /sfchronicle/archive)
+ *   params: string $date
+ * @method mixed sfchronicleArticle(array $params = [], array $options = []) sfchronicle-article (GET /sfchronicle/article)
+ *   params: string $url
+ * @method mixed sfchronicleAuthor(array $params = [], array $options = []) sfchronicle-author (GET /sfchronicle/author)
+ *   params: string $url
+ * @method mixed sfchronicleHeadlines(array $params = [], array $options = []) sfchronicle-headlines (GET /sfchronicle/headlines)
+ *   params: 'bayarea'|'sf'|'transit'|'crime'|'opioid-epidemic'|'goldengatepark'|'health-coronavirus'|'health'|'data'|'pge'|'bayareahousingcrisis'|'totalsf'|'graying-bay-area'|'weather'|'weather-forecast'|'climate'|'drought'|'california-wildfires'|'food'|'food-restaurants'|'bay-area-restaurant-closures'|'food-wine'|'sports'|'sports-giants'|'sports-warriors'|'sports-49ers'|'sports-athletics'|'sports-high-school'|'bay-fc'|'womens-sports'|'sports-college'|'valkyries'|'politics'|'election'|'opinion'|'opinion-editorials'|'opinion-letterstotheeditor'|'home-insurance'|'realestate'|'commercial-real-estate'|'california'|'tahoe'|'tech'|'entertainment'|'entertainment-events'|'entertainment-movies-tv'|'entertainment-music'|'entertainment-theater'|'entertainment-dance'|'entertainment-arts-exhibits'|'entertainment-classical'|'entertainment-books'|'us-world'|'travel'|'outdoors'|'oursf'|'in-depth-projects-2025'|'season-of-sharing' $section
+ * @method mixed sfchronicleNews(array $params = [], array $options = []) sfchronicle-news (GET /sfchronicle/news)
+ * @method mixed sfchronicleNewsSitemap(array $params = [], array $options = []) sfchronicle-news-sitemap (GET /sfchronicle/news-sitemap)
+ *   params: 'local'|'ap' $shard, int $limit, int $offset
+ * @method mixed sfchronicleSections(array $params = [], array $options = []) sfchronicle-sections (GET /sfchronicle/sections)
+ */
+abstract class SfChronicleGroup {}
+
+/**
  * @method mixed article(array $params = [], array $options = []) sfgate-article (GET /sfgate/article)
  *   params: string $url
  * @method mixed author(array $params = [], array $options = []) sfgate-author (GET /sfgate/author)
@@ -9438,28 +10633,29 @@ abstract class ShakeShackGroup {}
  * @method mixed brands(array $params = [], array $options = []) shein-brands (GET /shein/brands)
  * @method mixed categories(array $params = [], array $options = []) shein-categories (GET /shein/categories)
  * @method mixed categoryFilters(array $params = [], array $options = []) shein-category-filters (GET /shein/category/filters)
- *   params: string $cat_id
+ *   params: string $cat_id, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed categoryGoods(array $params = [], array $options = []) shein-category-goods (GET /shein/category/goods)
- *   params: string $cat_id, int $page, int $page_size, string $sort
+ *   params: string $cat_id, int $page, int $page_size, string $sort, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed categoryNav(array $params = [], array $options = []) shein-category-nav (GET /shein/category/nav)
- *   params: string $cat_id
+ *   params: string $cat_id, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
+ * @method mixed countries(array $params = [], array $options = []) shein-countries (GET /shein/countries)
  * @method mixed dealsProducts(array $params = [], array $options = []) shein-deals-products (GET /shein/deals/products)
- *   params: int $page, int $page_size
+ *   params: int $page, int $page_size, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed dealsTabs(array $params = [], array $options = []) shein-deals-tabs (GET /shein/deals/tabs)
  * @method mixed productsAggregationFilters(array $params = [], array $options = []) shein-products-aggregation-filters (POST /shein/products/aggregation-filters)
- *   params: string $keyword, string $cat_id
+ *   params: string $keyword, string $cat_id, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed productsDetail(array $params = [], array $options = []) shein-products-detail (GET /shein/products/detail)
- *   params: string $goods_id, string $goods_sn
+ *   params: string $goods_id, string $goods_sn, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed productsSearch(array $params = [], array $options = []) shein-products-search (POST /shein/products/search)
- *   params: string $keyword, int $page, int $page_size, string $sort
+ *   params: string $keyword, int $page, int $page_size, string $sort, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed searchAutocomplete(array $params = [], array $options = []) shein-search-autocomplete (POST /shein/search/autocomplete)
- *   params: string $word
+ *   params: string $word, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed searchKeywords(array $params = [], array $options = []) shein-search-keywords (POST /shein/search/keywords)
- *   params: string $scene, string $word_type
+ *   params: string $scene, string $word_type, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed store(array $params = [], array $options = []) shein-store (GET /shein/store)
- *   params: string $store_code
+ *   params: string $store_code, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed storeProducts(array $params = [], array $options = []) shein-store-products (GET /shein/store/products)
- *   params: string $store_code, string $category_id, int $page, int $page_size
+ *   params: string $store_code, string $category_id, int $page, int $page_size, 'AD'|'AE'|'AL'|'AM'|'AO'|'AR'|'AT'|'AU'|'BA'|'BE'|'BG'|'BH'|'BR'|'BY'|'CA'|'CH'|'CL'|'CO'|'CR'|'CY'|'CZ'|'DE'|'DK'|'DO'|'DZ'|'EC'|'EE'|'EG'|'ES'|'FI'|'FR'|'GB'|'GE'|'GH'|'GR'|'GT'|'GY'|'HK'|'HR'|'HU'|'ID'|'IE'|'IL'|'IS'|'IT'|'JO'|'JP'|'KR'|'KW'|'KZ'|'LB'|'LI'|'LT'|'LU'|'LV'|'MA'|'MC'|'MD'|'ME'|'MK'|'MN'|'MT'|'MX'|'MY'|'NG'|'NL'|'NO'|'NZ'|'OM'|'PE'|'PH'|'PK'|'PL'|'PR'|'PT'|'QA'|'RO'|'RS'|'RU'|'SA'|'SE'|'SG'|'SI'|'SK'|'SM'|'TH'|'TR'|'TT'|'TW'|'UA'|'US'|'UY'|'VA'|'VN'|'ZA'|'ZM' $country
  * @method mixed trendingCategories(array $params = [], array $options = []) shein-trending-categories (GET /shein/trending/categories)
  * @method mixed trendingFilters(array $params = [], array $options = []) shein-trending-filters (GET /shein/trending/filters)
  */
@@ -9624,6 +10820,8 @@ abstract class SkyNewsGroup {}
  * @method mixed flightsOptions(array $params = [], array $options = []) skyscanner-flights-options (GET /skyscanner/flights/options)
  * @method mixed flightsPriceCalendar(array $params = [], array $options = []) skyscanner-flights-price-calendar (GET /skyscanner/flights/price-calendar)
  *   params: string $origin, string $destination, string $from, string $to, string $market, string $locale, string $currency
+ * @method mixed flightsPriceCalendarExplore(array $params = [], array $options = []) skyscanner-flights-price-calendar-explore (GET /skyscanner/flights/price-calendar/explore)
+ *   params: string $origin, string $destination, string $start_date, 'return'|'one_way' $trip_type, bool $fixed_departure, bool $direct_only, string $market, string $currency
  * @method mixed flightsPriceCalendarMonths(array $params = [], array $options = []) skyscanner-flights-price-calendar-months (GET /skyscanner/flights/price-calendar/months)
  *   params: string $origin, string $destination, bool $direct_only, string $market, string $locale, string $currency
  * @method mixed flightsSearch(array $params = [], array $options = []) skyscanner-flights-search (GET /skyscanner/flights/search)
@@ -9636,6 +10834,8 @@ abstract class SkyNewsGroup {}
  *   params: string $query, string $market, string $locale
  * @method mixed hotelsDetail(array $params = [], array $options = []) skyscanner-hotels-detail (GET /skyscanner/hotels/detail)
  *   params: string $hotel_id, string $market, string $locale, string $currency
+ * @method mixed hotelsNearbyPois(array $params = [], array $options = []) skyscanner-hotels-nearby-pois (GET /skyscanner/hotels/nearby-pois)
+ *   params: string $hotel_id, float $latitude, float $longitude, string $city_id, string $poi_id, string $scopes, string $locale
  * @method mixed hotelsOptions(array $params = [], array $options = []) skyscanner-hotels-options (GET /skyscanner/hotels/options)
  * @method mixed hotelsPriceInsights(array $params = [], array $options = []) skyscanner-hotels-price-insights (GET /skyscanner/hotels/price-insights)
  *   params: string $entity_id, 'City'|'District'|'Airport'|'Hotel' $entity_type, string $checkin, string $checkout, float $baseline_price, string $market, string $locale, string $currency
@@ -9744,15 +10944,15 @@ abstract class TheSydneyMorningHeraldGroup {}
  * @method mixed market(array $params = [], array $options = []) snkrdunk-market (GET /snkrdunk/market)
  *   params: 'sneakers'|'streetwear'|'trading-cards' $department, 'hottest'|'underRetail'|'newDrop'|'priceDown'|'releaseCalendar'|'all' $type, 'USD'|'JPY'|'SGD'|'AUD'|'NZD'|'HKD'|'KRW'|'THB'|'CAD' $currency, string $country, int $page
  * @method mixed product(array $params = [], array $options = []) snkrdunk-product (GET /snkrdunk/product)
- *   params: string $code
+ *   params: string $code, 'global'|'jp' $market
  * @method mixed productListings(array $params = [], array $options = []) snkrdunk-product-listings (GET /snkrdunk/product/listings)
  *   params: string $code, 'used'|'new' $type, 'like_new'|'minor_scratches'|'moderate_scratches'|'significant_damage'|'psa_10'|'psa_9'|'psa_8_below'|'bgs_10_black'|'bgs_10_gold'|'bgs_9_5'|'bgs_9_below'|'ars_10_plus'|'ars_10'|'ars_9'|'ars_8_below'|'other_grading_company' $condition, string $size_id, 'latest'|'price_asc' $sort, bool $on_sale_only, int $page, int $per_page
  * @method mixed priceChart(array $params = [], array $options = []) snkrdunk-price-chart (GET /snkrdunk/product/price-chart)
- *   params: string $code, 'used'|'new' $market, 'all'|'oneWeek'|'oneMonth'|'threeMonths' $range, 'like_new'|'minor_scratches'|'moderate_scratches'|'significant_damage'|'psa_10'|'psa_9'|'psa_8_below'|'bgs_10_black'|'bgs_10_gold'|'bgs_9_5'|'bgs_9_below'|'ars_10_plus'|'ars_10'|'ars_9'|'ars_8_below'|'other_grading_company' $condition, string $size_id
+ *   params: string $code, 'used'|'new' $market, 'all'|'oneWeek'|'oneMonth'|'threeMonths' $range, 'like_new'|'minor_scratches'|'moderate_scratches'|'significant_damage'|'psa_10'|'psa_9'|'psa_8_below'|'bgs_10_black'|'bgs_10_gold'|'bgs_9_5'|'bgs_9_below'|'ars_10_plus'|'ars_10'|'ars_9'|'ars_8_below'|'other_grading_company'|'general_not_worn'|'general_nearly_unused'|'general_no_noticeable_scratches_or_stains'|'general_slightly_scratched_or_stains'|'general_some_scratches_and_stains'|'general_poor_overall_condition' $condition, string $size_id
  * @method mixed productRelated(array $params = [], array $options = []) snkrdunk-product-related (GET /snkrdunk/product/related)
  *   params: string $code, 'single'|'box' $type, int $page, int $per_page
  * @method mixed salesHistory(array $params = [], array $options = []) snkrdunk-sales-history (GET /snkrdunk/product/sales-history)
- *   params: string $code, 'like_new'|'minor_scratches'|'moderate_scratches'|'significant_damage'|'psa_10'|'psa_9'|'psa_8_below'|'bgs_10_black'|'bgs_10_gold'|'bgs_9_5'|'bgs_9_below'|'ars_10_plus'|'ars_10'|'ars_9'|'ars_8_below'|'other_grading_company' $condition, string $size_id, int $page, int $per_page
+ *   params: string $code, 'like_new'|'minor_scratches'|'moderate_scratches'|'significant_damage'|'psa_10'|'psa_9'|'psa_8_below'|'bgs_10_black'|'bgs_10_gold'|'bgs_9_5'|'bgs_9_below'|'ars_10_plus'|'ars_10'|'ars_9'|'ars_8_below'|'other_grading_company'|'new_unused'|'general_not_worn'|'general_nearly_unused'|'general_no_noticeable_scratches_or_stains'|'general_slightly_scratched_or_stains'|'general_some_scratches_and_stains'|'general_poor_overall_condition' $condition, string $size_id, int $page, int $per_page
  * @method mixed search(array $params = [], array $options = []) snkrdunk-search (GET /snkrdunk/search)
  *   params: string $q, string $brand_ids, string $category_ids, string $conditions, 'any'|'in_stock' $stock, 'default'|'conversion'|'registered_at'|'launched_at'|'favorite_count' $sort, int $page, int $per_page
  * @method mixed suggest(array $params = [], array $options = []) snkrdunk-suggest (GET /snkrdunk/suggest)
@@ -9761,6 +10961,8 @@ abstract class TheSydneyMorningHeraldGroup {}
  *   params: string $brand_id, '0'|'14'|'25' $category_id, 'popular'|'release' $order, int $page, int $per_page
  * @method mixed tradingCardsUsed(array $params = [], array $options = []) snkrdunk-trading-cards-used (GET /snkrdunk/trading-cards/used)
  *   params: string $brand_id, '0'|'14'|'25' $category_id, 'latest'|'price_asc' $sort, bool $on_sale_only, int $page, int $per_page
+ * @method mixed usedListing(array $params = [], array $options = []) snkrdunk-used-listing (GET /snkrdunk/used-listing)
+ *   params: string $listing_id, string $url
  */
 abstract class SnkrdunkGroup {}
 
@@ -9769,6 +10971,10 @@ abstract class SnkrdunkGroup {}
  *   params: 'american-football'|'aussie-rules'|'badminton'|'bandy'|'baseball'|'basketball'|'beach-volley'|'cricket'|'darts'|'esports'|'floorball'|'football'|'futsal'|'handball'|'ice-hockey'|'mma'|'minifootball'|'padel'|'rugby'|'snooker'|'table-tennis'|'tennis'|'volleyball'|'waterpolo' $sport
  * @method mixed sofascoreCategoryTournaments(array $params = [], array $options = []) sofascore-category-tournaments (GET /sofascore/category-tournaments)
  *   params: string $id
+ * @method mixed sofascoreDailyCategories(array $params = [], array $options = []) sofascore-daily-categories (GET /sofascore/daily-categories)
+ *   params: string $sport, string $date, int $timezone_offset
+ * @method mixed sofascoreDefaultTournaments(array $params = [], array $options = []) sofascore-default-tournaments (GET /sofascore/default-tournaments)
+ *   params: string $country, string $sport
  * @method mixed sofascoreDraft(array $params = [], array $options = []) sofascore-draft (GET /sofascore/draft)
  *   params: 'nba'|'nfl' $league, string $season
  * @method mixed sofascoreDraftPicks(array $params = [], array $options = []) sofascore-draft-picks (GET /sofascore/draft-picks)
@@ -9839,10 +11045,15 @@ abstract class SnkrdunkGroup {}
  *   params: string $id
  * @method mixed sofascoreManagerEvents(array $params = [], array $options = []) sofascore-manager-events (GET /sofascore/manager-events)
  *   params: string $id, int $page
+ * @method mixed sofascoreMedia(array $params = [], array $options = []) sofascore-media (GET /sofascore/media)
+ *   params: 'player'|'team'|'event' $entity, string $id
  * @method mixed sofascoreMmaCard(array $params = [], array $options = []) sofascore-mma-card (GET /sofascore/mma-card)
  *   params: string $org_id, string $card_id, 'all'|'maincard'|'prelims'|'earlyprelims' $part
  * @method mixed sofascoreMmaSchedule(array $params = [], array $options = []) sofascore-mma-schedule (GET /sofascore/mma-schedule)
  *   params: string $org_id, string $month
+ * @method mixed sofascoreNewlyAddedEvents(array $params = [], array $options = []) sofascore-newly-added-events (GET /sofascore/newly-added-events)
+ * @method mixed sofascoreNewsPosts(array $params = [], array $options = []) sofascore-news-posts (GET /sofascore/news-posts)
+ *   params: int $page, int $per_page, string $category
  * @method mixed sofascoreOddsDropping(array $params = [], array $options = []) sofascore-odds-dropping (GET /sofascore/odds-dropping)
  *   params: 'all'|'american-football'|'aussie-rules'|'badminton'|'bandy'|'baseball'|'basketball'|'beach-volley'|'cricket'|'darts'|'esports'|'floorball'|'football'|'futsal'|'handball'|'ice-hockey'|'mma'|'minifootball'|'padel'|'rugby'|'snooker'|'table-tennis'|'tennis'|'volleyball'|'waterpolo' $sport
  * @method mixed sofascoreOddsWinning(array $params = [], array $options = []) sofascore-odds-winning (GET /sofascore/odds-winning)
@@ -9943,6 +11154,10 @@ abstract class SnkrdunkGroup {}
  *   params: string $id
  * @method mixed sofascoreTeamSeasonStatistics(array $params = [], array $options = []) sofascore-team-season-statistics (GET /sofascore/team-season-statistics)
  *   params: string $id, string $tournament_id, string $season, 'overall'|'home'|'away'|'regular_season'|'playoffs' $type
+ * @method mixed sofascoreTeamStageRaces(array $params = [], array $options = []) sofascore-team-stage-races (GET /sofascore/team-stage-races)
+ *   params: string $id, string $season
+ * @method mixed sofascoreTeamStageSeasons(array $params = [], array $options = []) sofascore-team-stage-seasons (GET /sofascore/team-stage-seasons)
+ *   params: string $id
  * @method mixed sofascoreTeamStatisticsSeasons(array $params = [], array $options = []) sofascore-team-statistics-seasons (GET /sofascore/team-statistics-seasons)
  *   params: string $id
  * @method mixed sofascoreTeamTopPlayers(array $params = [], array $options = []) sofascore-team-top-players (GET /sofascore/team-top-players)
@@ -9955,6 +11170,8 @@ abstract class SnkrdunkGroup {}
  *   params: string $id
  * @method mixed sofascoreTournamentCuptree(array $params = [], array $options = []) sofascore-tournament-cuptree (GET /sofascore/tournament-cuptree)
  *   params: string $id, string $season
+ * @method mixed sofascoreTournamentFeaturedEvents(array $params = [], array $options = []) sofascore-tournament-featured-events (GET /sofascore/tournament-featured-events)
+ *   params: string $id
  * @method mixed sofascoreTournamentInfo(array $params = [], array $options = []) sofascore-tournament-info (GET /sofascore/tournament-info)
  *   params: string $id, string $season
  * @method mixed sofascoreTournamentPlayerOfTheSeason(array $params = [], array $options = []) sofascore-tournament-player-of-the-season (GET /sofascore/tournament-player-of-the-season)
@@ -9981,6 +11198,8 @@ abstract class SnkrdunkGroup {}
  *   params: string $id, int $page
  * @method mixed sofascoreTournamentsWithFeature(array $params = [], array $options = []) sofascore-tournaments-with-feature (GET /sofascore/tournaments-with-feature)
  *   params: 'cuptree'|'standings'|'totw'|'power_rankings' $feature, 'american-football'|'aussie-rules'|'badminton'|'bandy'|'baseball'|'basketball'|'beach-volley'|'cricket'|'darts'|'esports'|'floorball'|'football'|'futsal'|'handball'|'ice-hockey'|'minifootball'|'rugby'|'snooker'|'table-tennis'|'tennis'|'volleyball'|'waterpolo' $sport
+ * @method mixed sofascoreTransferFeed(array $params = [], array $options = []) sofascore-transfer-feed (GET /sofascore/transfer-feed)
+ *   params: int $page, '-transferFee' $sort
  * @method mixed sofascoreTrendingEvents(array $params = [], array $options = []) sofascore-trending-events (GET /sofascore/trending-events)
  *   params: string $country
  * @method mixed sofascoreTrendingPlayers(array $params = [], array $options = []) sofascore-trending-players (GET /sofascore/trending-players)
@@ -10423,6 +11642,14 @@ abstract class SpotifyGroup {}
 abstract class EveningStandardGroup {}
 
 /**
+ * @method mixed category(array $params = [], array $options = []) staples-category (GET /staples/category)
+ *   params: string $category_id, string $filter_hash, int $page
+ * @method mixed product(array $params = [], array $options = []) staples-product (GET /staples/product)
+ *   params: string $product_id
+ */
+abstract class StaplesGroup {}
+
+/**
  * @method mixed menu(array $params = [], array $options = []) starbucks-menu (GET /starbucks/menu)
  *   params: string $store_number, 'us'|'ca' $market
  * @method mixed nearestStore(array $params = [], array $options = []) starbucks-nearest-store (GET /starbucks/nearest-store)
@@ -10465,8 +11692,21 @@ abstract class MinnesotaStarTribuneGroup {}
  *   params: string $cc, string $l
  * @method mixed featuredCategories(array $params = [], array $options = []) steam-featured-categories (GET /steam/featured-categories)
  *   params: string $cc, string $l
+ * @method mixed guides(array $params = [], array $options = []) steam-guides (GET /steam/guides)
+ *   params: string $appid, string $term, 'home'|'trend'|'toprated'|'mostrecent' $sort, 'Bulgarian'|'schinese'|'tchinese'|'Czech'|'Danish'|'Dutch'|'English'|'Finnish'|'French'|'German'|'Greek'|'Hungarian'|'Italian'|'Japanese'|'Korean'|'Norwegian'|'Polish'|'Portuguese'|'brazilian'|'Romanian'|'Russian'|'Spanish'|'Swedish'|'Thai'|'Turkish'|'Ukrainian'|'latam'|'vietnamese' $language, 'schinese'|'tchinese'|'japanese'|'koreana'|'thai'|'indonesian'|'malay'|'bulgarian'|'czech'|'danish'|'german'|'spanish'|'latam'|'greek'|'french'|'italian'|'hungarian'|'dutch'|'norwegian'|'polish'|'portuguese'|'brazilian'|'romanian'|'russian'|'finnish'|'swedish'|'turkish'|'vietnamese'|'ukrainian' $locale, array<'Achievements'|'Characters'|'Classes'|'Co-op'|'Crafting'|'Game Modes'|'Gameplay Basics'|'Loot'|'Maps or Levels'|'Modding or Configuration'|'Multiplayer'|'Secrets'|'Story or Lore'|'Trading'|'Walkthroughs'|'Weapons'|'Workshop'> $category, array<string> $tag, int $page, '9'|'18'|'30' $page_size
+ * @method mixed guidesAuthor(array $params = [], array $options = []) steam-guides-author (GET /steam/guides/authors/{profile})
+ *   params: string $profile, 'items'|'favorited' $view, string $appid, 'schinese'|'tchinese'|'japanese'|'koreana'|'thai'|'indonesian'|'malay'|'bulgarian'|'czech'|'danish'|'german'|'spanish'|'latam'|'greek'|'french'|'italian'|'hungarian'|'dutch'|'norwegian'|'polish'|'portuguese'|'brazilian'|'romanian'|'russian'|'finnish'|'swedish'|'turkish'|'vietnamese'|'ukrainian' $locale, int $page, '9'|'18'|'30' $page_size
+ * @method mixed guidesAuthorDiscovery(array $params = [], array $options = []) steam-guides-author-discovery (GET /steam/guides/authors/{profile}/discovery)
+ *   params: string $profile
+ * @method mixed guidesDiscovery(array $params = [], array $options = []) steam-guides-discovery (GET /steam/guides/discovery)
+ *   params: string $appid
+ * @method mixed guidesFeatured(array $params = [], array $options = []) steam-guides-featured (GET /steam/guides/featured)
+ * @method mixed guide(array $params = [], array $options = []) steam-guide (GET /steam/guides/{id})
+ *   params: string $id
+ * @method mixed guideComments(array $params = [], array $options = []) steam-guide-comments (GET /steam/guides/{id}/comments)
+ *   params: string $id, string $owner_id, int $start, int $count
  * @method mixed items(array $params = [], array $options = []) steam-items (GET /steam/items)
- *   params: string $appids, string $cc, string $l
+ *   params: string $appids, string $cc, string $l, string $include
  * @method mixed news(array $params = [], array $options = []) steam-news (GET /steam/news)
  *   params: string $appid, int $count, int $maxlength
  * @method mixed package(array $params = [], array $options = []) steam-package (GET /steam/package)
@@ -10488,7 +11728,7 @@ abstract class MinnesotaStarTribuneGroup {}
  * @method mixed tagsList(array $params = [], array $options = []) steam-tags-list (GET /steam/tags/list)
  *   params: string $l
  * @method mixed topSellers(array $params = [], array $options = []) steam-top-sellers (GET /steam/top-sellers)
- *   params: string $cc, string $l
+ *   params: string $cc, string $l, int $start, int $count, int $start_date
  */
 abstract class SteamGroup {}
 
@@ -10712,6 +11952,20 @@ abstract class SunoGroup {}
 abstract class SwiggyGroup {}
 
 /**
+ * @method mixed areas(array $params = [], array $options = []) tabelog-areas (GET /tabelog/areas)
+ *   params: string $pref, string $area, string $parent_area
+ * @method mixed ratings(array $params = [], array $options = []) tabelog-ratings (GET /tabelog/ratings)
+ *   params: string $url
+ * @method mixed restaurant(array $params = [], array $options = []) tabelog-restaurant (GET /tabelog/restaurant)
+ *   params: string $url
+ * @method mixed reviews(array $params = [], array $options = []) tabelog-reviews (GET /tabelog/reviews)
+ *   params: string $url, int $page, 'default'|'visit' $sort, 'all'|'lunch'|'dinner' $meal
+ * @method mixed search(array $params = [], array $options = []) tabelog-search (GET /tabelog/search)
+ *   params: string $pref, string $area, string $city, string $parent_area, string $station, string $cuisine, 'popular'|'reserved_locals'|'most_viewed'|'rating' $sort, int $page, string $keyword, 'dinner'|'lunch' $price_meal, int $price_min, int $price_max, 'friends'|'date'|'business'|'large_party'|'family'|'solo'|'girls_party'|'group_blind_date' $situation, 'lunch'|'open_past_10pm'|'breakfast'|'open_past_midnight'|'until_first_train' $hours, bool $open_sunday, 'non_smoking'|'smoking_allowed' $smoking, bool $smoking_separated, string $room_sizes, string $card_types, string $qr_payment_types, string $charter_sizes, string $features
+ */
+abstract class TabelogGroup {}
+
+/**
  * @method mixed appMenu(array $params = [], array $options = []) taco-bell-app-menu (GET /taco-bell/app-menu)
  *   params: string $store_number
  * @method mixed categories(array $params = [], array $options = []) taco-bell-categories (GET /taco-bell/categories)
@@ -10731,9 +11985,23 @@ abstract class SwiggyGroup {}
 abstract class TacoBellGroup {}
 
 /**
+ * @method mixed taiwanjobsCodes(array $params = [], array $options = []) taiwanjobs-codes (GET /taiwanjobs/codes)
+ *   params: 'occupation'|'location'|'industry' $type
+ * @method mixed taiwanjobsFilters(array $params = [], array $options = []) taiwanjobs-filters (GET /taiwanjobs/filters)
+ * @method mixed taiwanjobsJob(array $params = [], array $options = []) taiwanjobs-job (GET /taiwanjobs/job)
+ *   params: string $employer_id, string $hire_id, string $url
+ * @method mixed taiwanjobsSearch(array $params = [], array $options = []) taiwanjobs-search (GET /taiwanjobs/search)
+ *   params: string $q, array<string> $cities, array<string> $districts, array<string> $occupations, 'monthly'|'daily'|'hourly'|'piecework' $salary_type, int $min_salary, 'teenager'|'aborigine'|'foreignspouse'|'newlife'|'woman' $special_zone, 'today'|'3_days'|'1_week'|'2_weeks'|'1_month' $posted_within, array<string> $industries, array<'any'|'day'|'evening'|'night'|'two_shifts'|'three_shifts'|'four_shifts_two_rotations'|'part_time'> $shifts, 'short_term'|'non_short_term' $employment_term, 'two_day_weekend'|'rotating'|'company_rules'|'scheduled' $rest_days, array<'any'|'doctorate'|'master'|'bachelor'|'associate'|'high_school'|'junior_high'|'elementary'> $education, 'none'|'required' $experience, int $experience_years, 'none'|'basic'|'fair'|'fluent' $english, 'none'|'basic'|'fair'|'fluent' $japanese, 'none'|'basic'|'fair'|'fluent' $taiwanese, 'none'|'basic'|'fair'|'fluent' $hakka, string $other_language, 'none'|'basic'|'fair'|'fluent' $other_language_level, bool $listed_company, 'provided'|'not_provided' $meals, 'provided'|'not_provided' $lodging, string $disability, array<string> $friendly_items, bool $online_apply, 'all'|'full_time'|'part_time'|'104'|'1111'|'518'|'cakeresume'|'yes123' $source, 'updated_desc'|'updated_asc'|'location'|'education_desc'|'education_asc'|'salary_type_desc'|'salary_type_asc' $sort, int $page, int $page_size
+ */
+abstract class TaiwanJobsGroup {}
+
+/**
  * @method mixed taptapApp(array $params = [], array $options = []) taptap-app (GET /taptap/app/{id})
  *   params: string $id
+ * @method mixed taptapAppReviews(array $params = [], array $options = []) taptap-app-reviews (GET /taptap/app/{id}/reviews)
+ *   params: string $id, int $page
  * @method mixed taptapGenres(array $params = [], array $options = []) taptap-genres (GET /taptap/genres)
+ * @method mixed taptapHome(array $params = [], array $options = []) taptap-home (GET /taptap/home)
  * @method mixed taptapTagGames(array $params = [], array $options = []) taptap-tag-games (GET /taptap/tag/{tag_slug})
  *   params: string $tag_slug, int $page
  * @method mixed taptapTopCharts(array $params = [], array $options = []) taptap-top-charts (GET /taptap/top-charts)
@@ -10816,6 +12084,8 @@ abstract class TechRadarGroup {}
  *   params: string $username
  * @method mixed post(array $params = [], array $options = []) telegram-post (GET /telegram/post)
  *   params: string $username, int $id
+ * @method mixed user(array $params = [], array $options = []) telegram-user (GET /telegram/user)
+ *   params: string $username
  */
 abstract class TelegramGroup {}
 
@@ -10981,19 +12251,19 @@ abstract class TheNextWebGroup {}
  *   params: string $term
  * @method mixed therealrealCategories(array $params = [], array $options = []) therealreal-categories (GET /therealreal/categories)
  * @method mixed therealrealCategory(array $params = [], array $options = []) therealreal-category (GET /therealreal/category)
- *   params: string $path, bool $on_sale, bool $available, string $after
+ *   params: string $path, bool $on_sale, bool $available, 'newest'|'lowest_price'|'highest_price'|'sold'|'most_obsessed' $sort, string $after
  * @method mixed therealrealCollection(array $params = [], array $options = []) therealreal-collection (GET /therealreal/collection)
  *   params: string $slug, string $after
  * @method mixed therealrealCollections(array $params = [], array $options = []) therealreal-collections (GET /therealreal/collections)
  * @method mixed therealrealConditions(array $params = [], array $options = []) therealreal-conditions (GET /therealreal/conditions)
  * @method mixed therealrealDesigner(array $params = [], array $options = []) therealreal-designer (GET /therealreal/designer)
- *   params: string $slug, bool $on_sale, bool $available, string $after
+ *   params: string $slug, bool $on_sale, bool $available, 'newest'|'lowest_price'|'highest_price'|'sold'|'most_obsessed' $sort, string $after
  * @method mixed therealrealDesigners(array $params = [], array $options = []) therealreal-designers (GET /therealreal/designers)
  *   params: string $category
  * @method mixed therealrealListing(array $params = [], array $options = []) therealreal-listing (GET /therealreal/listing)
  *   params: string $url
  * @method mixed therealrealSearch(array $params = [], array $options = []) therealreal-search (GET /therealreal/search)
- *   params: string $query, string $category_id, string $designer_id, string $condition_id, float $price_from, float $price_to, bool $on_sale, bool $available, string $after
+ *   params: string $query, string $category_id, string $designer_id, string $condition_id, float $price_from, float $price_to, bool $on_sale, bool $available, 'recommended'|'newest'|'lowest_price'|'highest_price'|'sold'|'most_obsessed' $sort, string $after
  * @method mixed therealrealSimilar(array $params = [], array $options = []) therealreal-similar (GET /therealreal/similar)
  *   params: string $product_id
  */
@@ -11060,6 +12330,24 @@ abstract class ThisIsMoneyGroup {}
 abstract class ThreadsGroup {}
 
 /**
+ * @method mixed thredupBrands(array $params = [], array $options = []) thredup-brands (GET /thredup/brands)
+ *   params: string $q, 'women'|'girls'|'boys'|'shoes'|'handbags'|'accessories'|'jewelry'|'maternity'|'plus'|'petite'|'tall'|'juniors'|'designer'|'premium' $department, int $limit
+ * @method mixed thredupFilters(array $params = [], array $options = []) thredup-filters (GET /thredup/filters)
+ *   params: 'women'|'girls'|'boys'|'shoes'|'handbags'|'accessories'|'jewelry'|'maternity'|'plus'|'petite'|'tall'|'juniors'|'designer'|'premium' $department
+ * @method mixed thredupItem(array $params = [], array $options = []) thredup-item (GET /thredup/item/{item_number})
+ *   params: int $item_number
+ * @method mixed thredupPhotos(array $params = [], array $options = []) thredup-photos (GET /thredup/photos)
+ *   params: string $q, 'women'|'girls'|'boys'|'shoes'|'handbags'|'accessories'|'jewelry'|'maternity'|'plus'|'petite'|'tall'|'juniors'|'designer'|'premium' $department, int $item_number, 'relevance'|'newest_first'|'price_high_low'|'price_low_high'|'marked_down_at_desc'|'recommended' $sort, int $limit
+ * @method mixed thredupSearch(array $params = [], array $options = []) thredup-search (GET /thredup/search)
+ *   params: string $q, 'women'|'girls'|'boys'|'shoes'|'handbags'|'accessories'|'jewelry'|'maternity'|'plus'|'petite'|'tall'|'juniors'|'designer'|'premium' $department, string $category, 'q1_nwt'|'excellent'|'very-good'|'good'|'flawed-gems' $condition, 'black'|'grey'|'white'|'ivory'|'tan'|'brown'|'purple'|'blue'|'teal'|'green'|'red'|'pink'|'orange'|'yellow' $color, string $material, string $style_tag, array<string> $accent, array<string> $pattern, array<string> $heel_height, array<string> $dress_length, array<string> $sleeve_length, array<string> $shoe_width, string $brand, int $size_id, float $price_min, float $price_max, 'thredup'|'p2p'|'dropshipping' $listing_type, 'relevance'|'newest_first'|'price_high_low'|'price_low_high'|'marked_down_at_desc'|'recommended' $sort, bool $luxe_only, bool $clearance_only, int $listed_within_days, int $page, int $limit
+ * @method mixed thredupSuggestions(array $params = [], array $options = []) thredup-suggestions (GET /thredup/suggestions)
+ *   params: string $q, 'women'|'girls'|'boys'|'shoes'|'handbags'|'accessories'|'jewelry'|'maternity'|'plus'|'petite'|'tall'|'juniors'|'designer'|'premium' $department, int $limit
+ * @method mixed thredupTrending(array $params = [], array $options = []) thredup-trending (GET /thredup/trending)
+ *   params: 'women'|'girls'|'boys'|'shoes'|'handbags'|'accessories'|'jewelry'|'maternity'|'plus'|'petite'|'tall'|'juniors'|'designer'|'premium' $department, int $limit
+ */
+abstract class ThredUpGroup {}
+
+/**
  * @method mixed attraction(array $params = [], array $options = []) ticketmaster-attraction (GET /ticketmaster/attraction)
  *   params: string $id
  * @method mixed attractionEvents(array $params = [], array $options = []) ticketmaster-attraction-events (GET /ticketmaster/attraction-events)
@@ -11101,6 +12389,46 @@ abstract class TicketmasterGroup {}
  *   params: string $id, int $page
  */
 abstract class TicketWebGroup {}
+
+/**
+ * @method mixed categoryForums(array $params = [], array $options = []) tieba-category-forums (GET /tieba/category-forums)
+ *   params: string $parent, string $category, int $page
+ * @method mixed forum(array $params = [], array $options = []) tieba-forum (GET /tieba/forum)
+ *   params: string $kw, int $page, 'hot'|'reply'|'create' $sort
+ * @method mixed forumCategories(array $params = [], array $options = []) tieba-forum-categories (GET /tieba/forum-categories)
+ * @method mixed forumTabThreads(array $params = [], array $options = []) tieba-forum-tab-threads (GET /tieba/forum/tab-threads)
+ *   params: int $forum_id, string $forum_name, int $tab_id, int $tab_type, int $page, 'reply'|'create' $sort
+ * @method mixed forumThreads(array $params = [], array $options = []) tieba-forum-threads (GET /tieba/forum/threads)
+ *   params: string $kw, int $page, int $page_size, 'reply'|'create' $sort, bool $good, int $good_class_id
+ * @method mixed hotSearches(array $params = [], array $options = []) tieba-hot-searches (GET /tieba/hot-searches)
+ * @method mixed hotTopics(array $params = [], array $options = []) tieba-hot-topics (GET /tieba/hot-topics)
+ * @method mixed rankings(array $params = [], array $options = []) tieba-rankings (GET /tieba/rankings)
+ *   params: 'forum'|'hot_search' $type
+ * @method mixed recommendedForums(array $params = [], array $options = []) tieba-recommended-forums (GET /tieba/recommended-forums)
+ * @method mixed search(array $params = [], array $options = []) tieba-search (GET /tieba/search)
+ *   params: string $query, int $page
+ * @method mixed searchForums(array $params = [], array $options = []) tieba-search-forums (GET /tieba/search/forums)
+ *   params: string $query
+ * @method mixed searchThreads(array $params = [], array $options = []) tieba-search-threads (GET /tieba/search/threads)
+ *   params: string $query, int $page, int $page_size, 'relevance'|'newest' $sort, string $forum
+ * @method mixed searchUsers(array $params = [], array $options = []) tieba-search-users (GET /tieba/search/users)
+ *   params: string $query
+ * @method mixed suggest(array $params = [], array $options = []) tieba-suggest (GET /tieba/suggest)
+ *   params: string $query
+ * @method mixed thread(array $params = [], array $options = []) tieba-thread (GET /tieba/thread)
+ *   params: int $thread_id, int $page, int $page_size, bool $reverse, bool $only_op, int $post_id, int $comments_per_floor
+ * @method mixed threadComments(array $params = [], array $options = []) tieba-thread-comments (GET /tieba/thread/comments)
+ *   params: int $thread_id, int $post_id, int $page
+ * @method mixed topic(array $params = [], array $options = []) tieba-topic (GET /tieba/topic)
+ *   params: int $topic_id
+ * @method mixed topicThreads(array $params = [], array $options = []) tieba-topic-threads (GET /tieba/topic/threads)
+ *   params: int $topic_id, int $page, 'hot'|'new' $sort, int $last_id
+ * @method mixed user(array $params = [], array $options = []) tieba-user (GET /tieba/user)
+ *   params: int $uid, string $portrait, int $page
+ * @method mixed userFollows(array $params = [], array $options = []) tieba-user-follows (GET /tieba/user/follows)
+ *   params: int $uid, int $page
+ */
+abstract class TiebaGroup {}
 
 /**
  * @method mixed tiffanyCategories(array $params = [], array $options = []) tiffany-categories (GET /tiffany/categories)
@@ -11435,6 +12763,99 @@ abstract class TorontoStarGroup {}
 abstract class TownhallGroup {}
 
 /**
+ * @method mixed trademeCategories(array $params = [], array $options = []) trademe-categories (GET /trademe/categories)
+ * @method mixed trademeCategory(array $params = [], array $options = []) trademe-category (GET /trademe/category/{category})
+ *   params: string $category
+ * @method mixed trademeCategoryAttributes(array $params = [], array $options = []) trademe-category-attributes (GET /trademe/category/{category}/attributes)
+ *   params: string $category
+ * @method mixed trademeListing(array $params = [], array $options = []) trademe-listing (GET /trademe/listing/{listing_id})
+ *   params: string $listing_id
+ * @method mixed trademeLocations(array $params = [], array $options = []) trademe-locations (GET /trademe/locations)
+ * @method mixed trademePropertyTags(array $params = [], array $options = []) trademe-property-tags (GET /trademe/property-tags)
+ *   params: 'all'|'must_haves'|'must-haves'|'views'|'others' $filter
+ * @method mixed trademeSearch(array $params = [], array $options = []) trademe-search (GET /trademe/search)
+ *   params: 'general'|'motors/used'|'motors/new'|'motors/bikes'|'motors/boats'|'property/residential'|'property/rental'|'property/commercialsale'|'property/commerciallease'|'property/lifestyle'|'property/rural'|'property/retirement'|'property/newhomes'|'property/openhomes'|'jobs'|'stores'|'flatmates' $vertical, string $q, string $category, '0'|'1'|'3'|'4'|'5'|'6'|'7'|'8'|'9'|'10'|'11'|'12'|'21'|'22'|'23'|'27'|'28'|'29'|'30'|'31'|'32'|'33'|'34'|'35'|'36'|'37'|'38'|'39'|'40'|'41' $sort_order, 'All'|'New'|'Used' $condition, 'Pickup'|'Free' $shipping_method, int $price_min, int $price_max, string $user_region, string $user_district, string $user_suburb, string $property_region, string $property_district, string $property_suburb, array<'waterfront'|'pool'|'garage'|'ensuite'|'fireplace'|'solar_panels'|'gym'|'walk_in_wardrobe'|'open_plan'> $must_haves, array<'water'|'nature'|'urban'|'bush'> $views, string $member_listing, int $deal_promotion_id, int $rows, int $page
+ * @method mixed trademeSortOrders(array $params = [], array $options = []) trademe-sort-orders (GET /trademe/sort-orders)
+ * @method mixed trademeSuggestions(array $params = [], array $options = []) trademe-suggestions (GET /trademe/suggestions)
+ *   params: string $q
+ * @method mixed trademeVerticals(array $params = [], array $options = []) trademe-verticals (GET /trademe/verticals)
+ */
+abstract class TradeMeGroup {}
+
+/**
+ * @method mixed brokers(array $params = [], array $options = []) tradingview-brokers (GET /tradingview/brokers)
+ *   params: string $country, 'stock'|'etf'|'options'|'futures'|'forex'|'crypto'|'cfd'|'spread_bets' $type, bool $with_open_account
+ * @method mixed broker(array $params = [], array $options = []) tradingview-broker (GET /tradingview/brokers/detail)
+ *   params: string $slug, string $country
+ * @method mixed dividendCalendar(array $params = [], array $options = []) tradingview-dividend-calendar (GET /tradingview/dividend-calendar)
+ *   params: 'upcoming'|'recent' $status, 'america'|'argentina'|'australia'|'austria'|'bahrain'|'bangladesh'|'belgium'|'bulgaria'|'brazil'|'canada'|'chile'|'china'|'colombia'|'croatia'|'cyprus'|'czech'|'denmark'|'egypt'|'estonia'|'finland'|'france'|'germany'|'greece'|'hongkong'|'hungary'|'iceland'|'india'|'indonesia'|'ireland'|'israel'|'italy'|'japan'|'kenya'|'kuwait'|'latvia'|'lithuania'|'luxembourg'|'malaysia'|'mexico'|'morocco'|'netherlands'|'newzealand'|'nigeria'|'norway'|'oman'|'pakistan'|'peru'|'philippines'|'poland'|'portugal'|'qatar'|'romania'|'russia'|'ksa'|'serbia'|'singapore'|'slovakia'|'slovenia'|'rsa'|'korea'|'spain'|'srilanka'|'sweden'|'switzerland'|'taiwan'|'thailand'|'tunisia'|'turkey'|'uae'|'uk'|'venezuela'|'vietnam'|'forex'|'crypto'|'coin'|'cfd'|'bonds'|'bond'|'futures'|'global' $market, string $from, string $to, int $limit, int $offset
+ * @method mixed earningsCalendar(array $params = [], array $options = []) tradingview-earnings-calendar (GET /tradingview/earnings-calendar)
+ *   params: 'upcoming'|'reported' $status, 'america'|'argentina'|'australia'|'austria'|'bahrain'|'bangladesh'|'belgium'|'bulgaria'|'brazil'|'canada'|'chile'|'china'|'colombia'|'croatia'|'cyprus'|'czech'|'denmark'|'egypt'|'estonia'|'finland'|'france'|'germany'|'greece'|'hongkong'|'hungary'|'iceland'|'india'|'indonesia'|'ireland'|'israel'|'italy'|'japan'|'kenya'|'kuwait'|'latvia'|'lithuania'|'luxembourg'|'malaysia'|'mexico'|'morocco'|'netherlands'|'newzealand'|'nigeria'|'norway'|'oman'|'pakistan'|'peru'|'philippines'|'poland'|'portugal'|'qatar'|'romania'|'russia'|'ksa'|'serbia'|'singapore'|'slovakia'|'slovenia'|'rsa'|'korea'|'spain'|'srilanka'|'sweden'|'switzerland'|'taiwan'|'thailand'|'tunisia'|'turkey'|'uae'|'uk'|'venezuela'|'vietnam'|'forex'|'crypto'|'coin'|'cfd'|'bonds'|'bond'|'futures'|'global' $market, string $from, string $to, int $limit, int $offset
+ * @method mixed economicCalendar(array $params = [], array $options = []) tradingview-economic-calendar (GET /tradingview/economic-calendar)
+ *   params: string $from, string $to, string $countries, '-1'|'0'|'1' $min_importance
+ * @method mixed economicCalendarCountries(array $params = [], array $options = []) tradingview-economic-calendar-countries (GET /tradingview/economic-calendar/countries)
+ * @method mixed economicIndicators(array $params = [], array $options = []) tradingview-economic-indicators (GET /tradingview/economic-indicators)
+ *   params: string $country
+ * @method mixed exchanges(array $params = [], array $options = []) tradingview-exchanges (GET /tradingview/exchanges)
+ * @method mixed history(array $params = [], array $options = []) tradingview-history (GET /tradingview/history)
+ *   params: string $symbol, '1'|'3'|'5'|'15'|'30'|'45'|'60'|'120'|'180'|'240'|'1D'|'1W'|'1M'|'3M'|'6M'|'12M' $interval, int $bars, 'splits'|'dividends' $adjustment, 'regular'|'extended' $session
+ * @method mixed ideas(array $params = [], array $options = []) tradingview-ideas (GET /tradingview/ideas)
+ *   params: string $symbol, string $tag, string $q, bool $editors_picks, 'popular'|'recent' $sort, 'trade'|'education' $type, bool $video, int $page
+ * @method mixed idea(array $params = [], array $options = []) tradingview-idea (GET /tradingview/ideas/detail)
+ *   params: string $id
+ * @method mixed ideaTags(array $params = [], array $options = []) tradingview-idea-tags (GET /tradingview/ideas/tags)
+ * @method mixed ipoCalendar(array $params = [], array $options = []) tradingview-ipo-calendar (GET /tradingview/ipo-calendar)
+ *   params: 'america'|'argentina'|'australia'|'austria'|'bahrain'|'bangladesh'|'belgium'|'bulgaria'|'brazil'|'canada'|'chile'|'china'|'colombia'|'croatia'|'cyprus'|'czech'|'denmark'|'egypt'|'estonia'|'finland'|'france'|'germany'|'greece'|'hongkong'|'hungary'|'iceland'|'india'|'indonesia'|'ireland'|'israel'|'italy'|'japan'|'kenya'|'kuwait'|'latvia'|'lithuania'|'luxembourg'|'malaysia'|'mexico'|'morocco'|'netherlands'|'newzealand'|'nigeria'|'norway'|'oman'|'pakistan'|'peru'|'philippines'|'poland'|'portugal'|'qatar'|'romania'|'russia'|'ksa'|'serbia'|'singapore'|'slovakia'|'slovenia'|'rsa'|'korea'|'spain'|'srilanka'|'sweden'|'switzerland'|'taiwan'|'thailand'|'tunisia'|'turkey'|'uae'|'uk'|'venezuela'|'vietnam'|'forex'|'crypto'|'coin'|'cfd'|'bonds'|'bond'|'futures'|'global' $market, string $from, string $to, int $limit, int $offset
+ * @method mixed marketList(array $params = [], array $options = []) tradingview-market-list (GET /tradingview/market-list)
+ *   params: string $section, string $list
+ * @method mixed marketLists(array $params = [], array $options = []) tradingview-market-lists (GET /tradingview/market-lists)
+ *   params: string $section
+ * @method mixed minds(array $params = [], array $options = []) tradingview-minds (GET /tradingview/minds)
+ *   params: string $symbol, int $limit, string $cursor
+ * @method mixed news(array $params = [], array $options = []) tradingview-news (GET /tradingview/news)
+ *   params: 'ar'|'de'|'en'|'en_IN'|'es'|'fr'|'he'|'id'|'it'|'ja'|'ko'|'ms'|'pl'|'pt'|'ru'|'th'|'tr'|'vi'|'zh-Hans'|'zh-Hant' $lang, string $symbol, string $market, string $country, string $sector, string $corporate_activity, string $economic_category, string $crypto_topic, string $provider, string $priority
+ * @method mixed newsFilters(array $params = [], array $options = []) tradingview-news-filters (GET /tradingview/news/filters)
+ *   params: 'ar'|'de'|'en'|'en_IN'|'es'|'fr'|'he'|'id'|'it'|'ja'|'ko'|'ms'|'pl'|'pt'|'ru'|'th'|'tr'|'vi'|'zh-Hans'|'zh-Hant' $lang
+ * @method mixed newsStory(array $params = [], array $options = []) tradingview-news-story (GET /tradingview/news/story)
+ *   params: string $id, 'ar'|'de'|'en'|'en_IN'|'es'|'fr'|'he'|'id'|'it'|'ja'|'ko'|'ms'|'pl'|'pt'|'ru'|'th'|'tr'|'vi'|'zh-Hans'|'zh-Hant' $lang
+ * @method mixed optionChain(array $params = [], array $options = []) tradingview-option-chain (GET /tradingview/options/chain)
+ *   params: string $symbol, string $expiration, 'call'|'put' $type, string $root
+ * @method mixed optionExpirations(array $params = [], array $options = []) tradingview-option-expirations (GET /tradingview/options/expirations)
+ *   params: string $symbol
+ * @method mixed screener(array $params = [], array $options = []) tradingview-screener (GET /tradingview/screener)
+ *   params: 'america'|'argentina'|'australia'|'austria'|'bahrain'|'bangladesh'|'belgium'|'bulgaria'|'brazil'|'canada'|'chile'|'china'|'colombia'|'croatia'|'cyprus'|'czech'|'denmark'|'egypt'|'estonia'|'finland'|'france'|'germany'|'greece'|'hongkong'|'hungary'|'iceland'|'india'|'indonesia'|'ireland'|'israel'|'italy'|'japan'|'kenya'|'kuwait'|'latvia'|'lithuania'|'luxembourg'|'malaysia'|'mexico'|'morocco'|'netherlands'|'newzealand'|'nigeria'|'norway'|'oman'|'pakistan'|'peru'|'philippines'|'poland'|'portugal'|'qatar'|'romania'|'russia'|'ksa'|'serbia'|'singapore'|'slovakia'|'slovenia'|'rsa'|'korea'|'spain'|'srilanka'|'sweden'|'switzerland'|'taiwan'|'thailand'|'tunisia'|'turkey'|'uae'|'uk'|'venezuela'|'vietnam'|'forex'|'crypto'|'coin'|'cfd'|'bonds'|'bond'|'futures'|'global' $market, string $columns, array<string> $filter, string $index, string $tickers, string $sort_by, 'asc'|'desc' $sort_order, int $limit, int $offset
+ * @method mixed screenerFields(array $params = [], array $options = []) tradingview-screener-fields (GET /tradingview/screener/fields)
+ *   params: 'america'|'argentina'|'australia'|'austria'|'bahrain'|'bangladesh'|'belgium'|'bulgaria'|'brazil'|'canada'|'chile'|'china'|'colombia'|'croatia'|'cyprus'|'czech'|'denmark'|'egypt'|'estonia'|'finland'|'france'|'germany'|'greece'|'hongkong'|'hungary'|'iceland'|'india'|'indonesia'|'ireland'|'israel'|'italy'|'japan'|'kenya'|'kuwait'|'latvia'|'lithuania'|'luxembourg'|'malaysia'|'mexico'|'morocco'|'netherlands'|'newzealand'|'nigeria'|'norway'|'oman'|'pakistan'|'peru'|'philippines'|'poland'|'portugal'|'qatar'|'romania'|'russia'|'ksa'|'serbia'|'singapore'|'slovakia'|'slovenia'|'rsa'|'korea'|'spain'|'srilanka'|'sweden'|'switzerland'|'taiwan'|'thailand'|'tunisia'|'turkey'|'uae'|'uk'|'venezuela'|'vietnam'|'forex'|'crypto'|'coin'|'cfd'|'bonds'|'bond'|'futures'|'global' $market
+ * @method mixed screenerIndices(array $params = [], array $options = []) tradingview-screener-indices (GET /tradingview/screener/indices)
+ *   params: 'america'|'argentina'|'australia'|'austria'|'bahrain'|'bangladesh'|'belgium'|'bulgaria'|'brazil'|'canada'|'chile'|'china'|'colombia'|'croatia'|'cyprus'|'czech'|'denmark'|'egypt'|'estonia'|'finland'|'france'|'germany'|'greece'|'hongkong'|'hungary'|'iceland'|'india'|'indonesia'|'ireland'|'israel'|'italy'|'japan'|'kenya'|'kuwait'|'latvia'|'lithuania'|'luxembourg'|'malaysia'|'mexico'|'morocco'|'netherlands'|'newzealand'|'nigeria'|'norway'|'oman'|'pakistan'|'peru'|'philippines'|'poland'|'portugal'|'qatar'|'romania'|'russia'|'ksa'|'serbia'|'singapore'|'slovakia'|'slovenia'|'rsa'|'korea'|'spain'|'srilanka'|'sweden'|'switzerland'|'taiwan'|'thailand'|'tunisia'|'turkey'|'uae'|'uk'|'venezuela'|'vietnam'|'forex'|'crypto'|'coin'|'cfd'|'bonds'|'bond'|'futures'|'global' $market
+ * @method mixed screenerMarkets(array $params = [], array $options = []) tradingview-screener-markets (GET /tradingview/screener/markets)
+ * @method mixed scripts(array $params = [], array $options = []) tradingview-scripts (GET /tradingview/scripts)
+ *   params: string $tag, string $q, bool $editors_picks, 'popular'|'recent' $sort, 'indicators'|'strategies'|'libraries' $type, 'open'|'all' $access, int $page
+ * @method mixed script(array $params = [], array $options = []) tradingview-script (GET /tradingview/scripts/detail)
+ *   params: string $id
+ * @method mixed search(array $params = [], array $options = []) tradingview-search (GET /tradingview/search)
+ *   params: string $q, 'stocks'|'funds'|'futures'|'forex'|'cfd'|'crypto'|'index'|'bond'|'economic'|'options' $type, 'ar'|'de'|'en'|'en_IN'|'es'|'fr'|'he'|'id'|'it'|'ja'|'ko'|'ms'|'pl'|'pt'|'ru'|'th'|'tr'|'vi'|'zh-Hans'|'zh-Hant' $lang, int $offset, string $exchange, string $country, 'Commercial Services'|'Communications'|'Consumer Durables'|'Consumer Non-Durables'|'Consumer Services'|'Distribution Services'|'Electronic Technology'|'Energy Minerals'|'Finance'|'Government'|'Health Services'|'Health Technology'|'Industrial Services'|'Miscellaneous'|'Non-Energy Minerals'|'Process Industries'|'Producer Manufacturing'|'Retail Trade'|'Technology Services'|'Transportation'|'Utilities' $sector, 'gdp'|'labor'|'prices'|'health'|'money'|'trade'|'government'|'business'|'consumer'|'housing'|'taxes' $economic_category, 'cex'|'dex' $centralization, bool $has_options
+ * @method mixed symbol(array $params = [], array $options = []) tradingview-symbol (GET /tradingview/symbol)
+ *   params: string $symbol, string $fields
+ * @method mixed symbolDocuments(array $params = [], array $options = []) tradingview-symbol-documents (GET /tradingview/symbol/documents)
+ *   params: string $symbol
+ * @method mixed symbolFinancials(array $params = [], array $options = []) tradingview-symbol-financials (GET /tradingview/symbol/financials)
+ *   params: string $symbol, 'income_statement'|'balance_sheet'|'cash_flow'|'statistics'|'earnings' $statement, 'annual'|'quarterly' $period
+ * @method mixed symbolForecast(array $params = [], array $options = []) tradingview-symbol-forecast (GET /tradingview/symbol/forecast)
+ *   params: string $symbol
+ * @method mixed symbolRelated(array $params = [], array $options = []) tradingview-symbol-related (GET /tradingview/symbol/related)
+ *   params: string $symbol, 'bonds'|'etfs'|'contracts' $kind
+ * @method mixed symbolTechnicals(array $params = [], array $options = []) tradingview-symbol-technicals (GET /tradingview/symbol/technicals)
+ *   params: string $symbol, '1'|'5'|'15'|'30'|'60'|'120'|'240'|'1D'|'1W'|'1M' $interval
+ * @method mixed user(array $params = [], array $options = []) tradingview-user (GET /tradingview/user)
+ *   params: string $username
+ * @method mixed yieldCurve(array $params = [], array $options = []) tradingview-yield-curve (GET /tradingview/yield-curve)
+ *   params: string $country
+ * @method mixed yieldCurveCountries(array $params = [], array $options = []) tradingview-yield-curve-countries (GET /tradingview/yield-curve/countries)
+ */
+abstract class TradingviewGroup {}
+
+/**
  * @method mixed tripadvisorAutocomplete(array $params = [], array $options = []) tripadvisor-autocomplete (GET /tripadvisor/autocomplete)
  *   params: string $q, int $limit, string $locale, int $scope_geo_id, string $type, string $search_session_id, string $typeahead_id, string $route_uid
  * @method mixed tripadvisorEnums(array $params = [], array $options = []) tripadvisor-enums (GET /tripadvisor/enums)
@@ -11477,23 +12898,102 @@ abstract class TrustMrrGroup {}
  *   params: string $q, string $country, int $page, int $page_size
  * @method mixed business(array $params = [], array $options = []) trustpilot-business (GET /trustpilot/business/{slug})
  *   params: string $slug
+ * @method mixed businessLatestReviews(array $params = [], array $options = []) trustpilot-business-latest-reviews (GET /trustpilot/business/{slug}/latest-reviews)
+ *   params: string $slug, string $stars, string $language, int $limit
  * @method mixed businessRelated(array $params = [], array $options = []) trustpilot-business-related (GET /trustpilot/business/{slug}/related)
  *   params: string $slug
  * @method mixed businessReviews(array $params = [], array $options = []) trustpilot-business-reviews (GET /trustpilot/business/{slug}/reviews)
  *   params: string $slug, int $page, int $stars, bool $verified, bool $replied, string $language, string $q, string $date_from, string $date_to
+ * @method mixed businessSummary(array $params = [], array $options = []) trustpilot-business-summary (GET /trustpilot/business/{slug}/summary)
+ *   params: string $slug
  * @method mixed categories(array $params = [], array $options = []) trustpilot-categories (GET /trustpilot/categories)
  * @method mixed categorySearch(array $params = [], array $options = []) trustpilot-category-search (GET /trustpilot/categories/search)
  *   params: string $q, string $country, string $locale, int $size
  * @method mixed category(array $params = [], array $options = []) trustpilot-category (GET /trustpilot/category/{slug})
  *   params: string $slug, int $page
+ * @method mixed review(array $params = [], array $options = []) trustpilot-review (GET /trustpilot/reviews/{id})
+ *   params: string $id
  */
 abstract class TrustpilotGroup {}
 
 /**
+ * @method mixed truthplusChannels(array $params = [], array $options = []) truthplus-channels (GET /truthplus/channels)
+ * @method mixed truthplusEpg(array $params = [], array $options = []) truthplus-epg (GET /truthplus/epg)
+ *   params: string $channel_id, string $start, string $end
+ * @method mixed truthplusEpgSearch(array $params = [], array $options = []) truthplus-epg-search (GET /truthplus/epg/search)
+ *   params: string $q, string $start, string $end, bool $exclude_starting_before, bool $exclude_ending_after, int $offset, int $limit
+ * @method mixed truthplusHome(array $params = [], array $options = []) truthplus-home (GET /truthplus/home)
+ * @method mixed truthplusHomeCategory(array $params = [], array $options = []) truthplus-home-category (GET /truthplus/home/category)
+ *   params: int $category_id, int $offset, int $limit
+ * @method mixed truthplusPackages(array $params = [], array $options = []) truthplus-packages (GET /truthplus/packages)
+ * @method mixed truthplusSuggest(array $params = [], array $options = []) truthplus-suggest (GET /truthplus/suggest)
+ *   params: string $q
+ * @method mixed truthplusVodCategory(array $params = [], array $options = []) truthplus-vod-category (GET /truthplus/vod/category)
+ *   params: string $category_id, bool $include_subcategory_contents, int $offset, int $limit
+ * @method mixed truthplusVodContent(array $params = [], array $options = []) truthplus-vod-content (GET /truthplus/vod/content)
+ *   params: int $id
+ * @method mixed truthplusVodSearch(array $params = [], array $options = []) truthplus-vod-search (GET /truthplus/vod/search)
+ *   params: string $q, int $offset, int $limit
+ */
+abstract class TruthGroup {}
+
+/**
+ * @method mixed accountLookup(array $params = [], array $options = []) truthsocial-account-lookup (GET /truthsocial/account/lookup)
+ *   params: string $acct
+ * @method mixed accountStatuses(array $params = [], array $options = []) truthsocial-account-statuses (GET /truthsocial/account/statuses)
+ *   params: string $id, bool $exclude_replies, bool $only_replies, bool $only_media, bool $pinned, bool $with_muted, string $max_id
+ * @method mixed ads(array $params = [], array $options = []) truthsocial-ads (GET /truthsocial/ads)
+ *   params: int $zone
+ * @method mixed groupLookup(array $params = [], array $options = []) truthsocial-group-lookup (GET /truthsocial/group/lookup)
+ *   params: string $slug
+ * @method mixed groupTimeline(array $params = [], array $options = []) truthsocial-group-timeline (GET /truthsocial/group/timeline)
+ *   params: string $id, bool $pinned, bool $only_media, string $max_id, int $limit
+ * @method mixed instance(array $params = [], array $options = []) truthsocial-instance (GET /truthsocial/instance)
+ * @method mixed landingStatuses(array $params = [], array $options = []) truthsocial-landing-statuses (GET /truthsocial/landing/statuses)
+ * @method mixed oembed(array $params = [], array $options = []) truthsocial-oembed (GET /truthsocial/oembed)
+ *   params: string $url, int $maxwidth, int $maxheight
+ * @method mixed status(array $params = [], array $options = []) truthsocial-status (GET /truthsocial/status)
+ *   params: string $id
+ * @method mixed subscriptionPlans(array $params = [], array $options = []) truthsocial-subscription-plans (GET /truthsocial/subscription/plans)
+ * @method mixed tvLiveShows(array $params = [], array $options = []) truthsocial-tv-live-shows (GET /truthsocial/tv/live-shows)
+ * @method mixed video(array $params = [], array $options = []) truthsocial-video (GET /truthsocial/video)
+ *   params: string $id
+ * @method mixed videoStatuses(array $params = [], array $options = []) truthsocial-video-statuses (GET /truthsocial/video/statuses)
+ *   params: string $source, string $max_id
+ */
+abstract class TruthsocialGroup {}
+
+/**
+ * @method mixed categoryBanner(array $params = [], array $options = []) twitch-category-banner (GET /twitch/category-banner)
+ *   params: string $game
+ * @method mixed categoryDirectory(array $params = [], array $options = []) twitch-category-directory (GET /twitch/category-directory)
+ *   params: string $game
  * @method mixed channel(array $params = [], array $options = []) twitch-channel (GET /twitch/channel)
  *   params: string $login
+ * @method mixed channelAbout(array $params = [], array $options = []) twitch-channel-about (GET /twitch/channel-about)
+ *   params: string $login
+ * @method mixed channelBadges(array $params = [], array $options = []) twitch-channel-badges (GET /twitch/channel-badges)
+ *   params: string $login
+ * @method mixed channelCollaborators(array $params = [], array $options = []) twitch-channel-collaborators (GET /twitch/channel-collaborators)
+ *   params: string $login
+ * @method mixed channelDrops(array $params = [], array $options = []) twitch-channel-drops (GET /twitch/channel-drops)
+ *   params: string $login
+ * @method mixed channelGoals(array $params = [], array $options = []) twitch-channel-goals (GET /twitch/channel-goals)
+ *   params: string $login
+ * @method mixed channelGuests(array $params = [], array $options = []) twitch-channel-guests (GET /twitch/channel-guests)
+ *   params: string $login
+ * @method mixed channelHomeCarousel(array $params = [], array $options = []) twitch-channel-home-carousel (GET /twitch/channel-home-carousel)
+ *   params: string $login
+ * @method mixed channelLeaderboards(array $params = [], array $options = []) twitch-channel-leaderboards (GET /twitch/channel-leaderboards)
+ *   params: string $login
+ * @method mixed channelPanels(array $params = [], array $options = []) twitch-channel-panels (GET /twitch/channel-panels)
+ *   params: string $login
+ * @method mixed channelShell(array $params = [], array $options = []) twitch-channel-shell (GET /twitch/channel-shell)
+ *   params: string $login
+ * @method mixed channelSupportButtons(array $params = [], array $options = []) twitch-channel-support-buttons (GET /twitch/channel-support-buttons)
+ *   params: string $login
  * @method mixed clips(array $params = [], array $options = []) twitch-clips (GET /twitch/clips)
- *   params: string $login, int $limit
+ *   params: string $login, int $limit, 'last_day'|'last_week'|'last_month'|'all_time' $filter
  * @method mixed schedule(array $params = [], array $options = []) twitch-schedule (GET /twitch/schedule)
  *   params: string $channel, int $weeks
  * @method mixed search(array $params = [], array $options = []) twitch-search (GET /twitch/search)
@@ -11510,6 +13010,17 @@ abstract class TrustpilotGroup {}
  *   params: string $video, int $offset
  */
 abstract class TwitchGroup {}
+
+/**
+ * @method mixed codes(array $params = [], array $options = []) tyomarkkinatori-codes (GET /tyomarkkinatori/codes)
+ *   params: 'municipality'|'region'|'country'|'language'|'work_time'|'work_time_detail'|'continuity_of_work'|'employment_relationship'|'source'|'industry'|'driving_license'|'wage_principle'|'wage_range'|'temporary_duration'|'criminal_record_check'|'permit_card'|'advertiser_type'|'posting_status' $codeset
+ * @method mixed job(array $params = [], array $options = []) tyomarkkinatori-job (GET /tyomarkkinatori/job)
+ *   params: string $id
+ * @method mixed occupations(array $params = [], array $options = []) tyomarkkinatori-occupations (GET /tyomarkkinatori/occupations)
+ * @method mixed search(array $params = [], array $options = []) tyomarkkinatori-search (GET /tyomarkkinatori/search)
+ *   params: string $q, 'AND'|'OR' $free_text_operator, array<'01'|'02'|'04'|'05'|'06'|'07'|'08'|'09'|'10'|'11'|'12'|'13'|'14'|'15'|'16'|'17'|'18'|'19'|'21'> $region, array<string> $municipality, array<string> $country, bool $foreign_countries, array<string> $isco, array<'01'|'02'> $work_time, array<'01'|'02'|'03'|'04'|'05'|'06'|'07'|'08'> $work_time_detail, array<'01'|'02'|'0201'|'0202'|'0203'> $continuity_of_work, array<'01'|'0101'|'02'|'03'|'04'> $employment_relationship, array<'fi'|'sv'|'en'> $posting_language, array<string> $work_language, array<'TMT'|'ATMT'|'API'|'SYSTEM'|'KIPA'> $source, array<string> $official_municipality, string $published_after, string $closes_before, 'LATEST'|'MOST_RELEVANT'|'CLOSING' $sort, int $page, int $page_size
+ */
+abstract class TyomarkkinatoriGroup {}
 
 /**
  * @method mixed ubereatsFeed(array $params = [], array $options = []) ubereats-feed (GET /ubereats/feed)
@@ -11541,8 +13052,18 @@ abstract class UberEatsGroup {}
 abstract class UfcGroup {}
 
 /**
+ * @method mixed events(array $params = [], array $options = []) ufcstats-events (GET /ufcstats/events)
+ *   params: 'completed'|'upcoming' $scope, string $page
+ * @method mixed event(array $params = [], array $options = []) ufcstats-event (GET /ufcstats/events/{id})
+ *   params: string $id
+ * @method mixed fighters(array $params = [], array $options = []) ufcstats-fighters (GET /ufcstats/fighters)
+ *   params: string $char, string $query, string $page
+ * @method mixed fighter(array $params = [], array $options = []) ufcstats-fighter (GET /ufcstats/fighters/{id})
+ *   params: string $id
+ * @method mixed fight(array $params = [], array $options = []) ufcstats-fight (GET /ufcstats/fights/{id})
+ *   params: string $id
  * @method mixed statLeaders(array $params = [], array $options = []) ufcstats-stat-leaders (GET /ufcstats/stat-leaders/{category})
- *   params: 'career'|'fight'|'fight-comb'|'round'|'round-comb'|'event' $category, '0'|'1' $fighter_status, 'HW'|'LHW'|'MW'|'WW'|'LW'|'FTW'|'BW'|'FLW'|'WBW'|'WFLW'|'WSW' $weight_class, 'aus'|'bra'|'can'|'chn'|'jpn'|'kor'|'mex'|'nzl'|'rus'|'swe'|'gbr'|'usa' $country
+ *   params: 'career'|'fight'|'fight-comb'|'round'|'round-comb'|'event' $category, '0'|'1' $fighter_status, 'HW'|'LHW'|'MW'|'WW'|'LW'|'FTW'|'BW'|'FLW'|'WBW'|'WFLW'|'WSW' $weight_class, 'aus'|'bra'|'can'|'chn'|'jpn'|'kor'|'mex'|'nzl'|'rus'|'swe'|'gbr'|'usa' $country, 'en'|'pt'|'ru' $locale
  */
 abstract class UfcstatsGroup {}
 
@@ -11588,6 +13109,17 @@ abstract class UpworkGroup {}
  * @method mixed platformAdjacency(array $params = [], array $options = []) usage-platform-adjacency (GET /usage/platform-adjacency)
  */
 abstract class UsageGroup {}
+
+/**
+ * @method mixed filters(array $params = [], array $options = []) usajobs-filters (GET /usajobs/filters)
+ * @method mixed job(array $params = [], array $options = []) usajobs-job (GET /usajobs/job)
+ *   params: string $id
+ * @method mixed search(array $params = [], array $options = []) usajobs-search (GET /usajobs/search)
+ *   params: string $q, array<string> $job_title, array<string> $location, '5'|'10'|'25'|'50'|'100' $radius, array<'public'|'fed-competitive'|'fed-excepted'|'fed-internal-search'|'fed-transition'|'land'|'vet'|'mspouse'|'nguard'|'student'|'graduates'|'ses'|'disability'|'overseas'|'native'|'peace'|'special-authorities'> $hiring_path, array<string> $department, array<string> $agency, bool $exclude_organizations, array<string> $series, array<'0'|'1'|'2'|'3'|'4'|'5'|'6'|'7'|'8'|'9'|'10'|'11'|'12'|'13'|'14'|'15'|'16'> $grade, int $salary_min, int $salary_max, array<'15317'|'15318'|'15319'|'15320'|'15321'|'15322'|'15323'|'15326'|'15327'|'15328'|'15522'> $appointment_type, array<'1'|'2'|'3'|'4'|'5'|'6'> $work_schedule, array<'0'|'1'|'2'|'5'|'7'|'8'> $travel, array<'0'|'1'|'2'|'3'|'4'|'5'|'7'|'8'> $security_clearance, bool $remote, bool $telework, bool $relocation, bool $supervisory, 'relevance'|'startdate'|'enddate'|'jobtitle'|'salary' $sort, int $page, int $page_size
+ * @method mixed suggest(array $params = [], array $options = []) usajobs-suggest (GET /usajobs/suggest)
+ *   params: 'keyword'|'location'|'occupation'|'language' $type, string $q, int $size
+ */
+abstract class UsajobsGroup {}
 
 /**
  * @method mixed usatodayArticle(array $params = [], array $options = []) usatoday-article (GET /usatoday/article)
@@ -11694,6 +13226,28 @@ abstract class VarietyGroup {}
 abstract class VestiaireGroup {}
 
 /**
+ * @method mixed attraction(array $params = [], array $options = []) viator-attraction (GET /viator/attraction)
+ *   params: string $url, int $page
+ * @method mixed attractions(array $params = [], array $options = []) viator-attractions (GET /viator/attractions)
+ *   params: string $destination_id, string $slug, int $page
+ * @method mixed category(array $params = [], array $options = []) viator-category (GET /viator/category)
+ *   params: string $url, int $page
+ * @method mixed destination(array $params = [], array $options = []) viator-destination (GET /viator/destination)
+ *   params: string $destination_id, string $slug, 'overview'|'things-to-do' $section, int $page
+ * @method mixed destinations(array $params = [], array $options = []) viator-destinations (GET /viator/destinations)
+ *   params: '1'|'2'|'3'|'4'|'6'|'8'|'9' $continent_id
+ * @method mixed itinerary(array $params = [], array $options = []) viator-itinerary (GET /viator/itinerary)
+ *   params: string $url
+ * @method mixed product(array $params = [], array $options = []) viator-product (GET /viator/product)
+ *   params: string $url
+ * @method mixed reviews(array $params = [], array $options = []) viator-reviews (GET /viator/reviews)
+ *   params: string $url
+ * @method mixed search(array $params = [], array $options = []) viator-search (GET /viator/search)
+ *   params: string $query
+ */
+abstract class ViatorGroup {}
+
+/**
  * @method mixed article(array $params = [], array $options = []) vice-article (GET /vice/article)
  *   params: string $url
  * @method mixed author(array $params = [], array $options = []) vice-author (GET /vice/author)
@@ -11722,6 +13276,106 @@ abstract class ViceGroup {}
 abstract class VintedGroup {}
 
 /**
+ * @method mixed apps(array $params = [], array $options = []) vk-apps (GET /vk/apps)
+ *   params: 'recommended'|'featured'|'new' $filter, int $offset, int $count, bool $extended, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed articles(array $params = [], array $options = []) vk-articles (GET /vk/articles)
+ *   params: int $owner_id, int $count, int $offset, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed boardComments(array $params = [], array $options = []) vk-board-comments (GET /vk/board/comments)
+ *   params: int $group_id, int $topic_id, bool $need_likes, int $start_comment_id, int $offset, int $count, bool $extended, 'asc'|'desc' $sort, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed boardTopics(array $params = [], array $options = []) vk-board-topics (GET /vk/board/topics)
+ *   params: int $group_id, string $topic_ids, '1'|'2'|'-1'|'-2'|'0' $order, int $offset, int $count, bool $extended, '0'|'1'|'2' $preview, int $preview_length, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed catalogSection(array $params = [], array $options = []) vk-catalog-section (GET /vk/catalog/section)
+ *   params: string $section_id, string $start_from, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed cities(array $params = [], array $options = []) vk-cities (GET /vk/cities)
+ *   params: int $country_id, string $q, bool $need_all, int $offset, int $count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed citiesById(array $params = [], array $options = []) vk-cities-by-id (GET /vk/cities/by-id)
+ *   params: string $city_ids, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed clips(array $params = [], array $options = []) vk-clips (GET /vk/clips)
+ *   params: int $owner_id, int $count, string $start_from, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed countries(array $params = [], array $options = []) vk-countries (GET /vk/countries)
+ *   params: string $country_ids, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed groupAddresses(array $params = [], array $options = []) vk-group-addresses (GET /vk/group/addresses)
+ *   params: int $group_id, string $address_ids, float $latitude, float $longitude, int $offset, int $count, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed groupMembers(array $params = [], array $options = []) vk-group-members (GET /vk/group/members)
+ *   params: string $group_id, 'id_asc'|'id_desc' $sort, int $offset, int $count, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed groupOnlineStatus(array $params = [], array $options = []) vk-group-online-status (GET /vk/group/online-status)
+ *   params: int $group_id, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed groups(array $params = [], array $options = []) vk-groups (GET /vk/groups)
+ *   params: string $group_ids, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed market(array $params = [], array $options = []) vk-market (GET /vk/market)
+ *   params: int $owner_id, int $album_id, int $count, int $offset, bool $extended, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed marketAlbums(array $params = [], array $options = []) vk-market-albums (GET /vk/market/albums)
+ *   params: int $owner_id, int $offset, int $count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed marketCategories(array $params = [], array $options = []) vk-market-categories (GET /vk/market/categories)
+ *   params: 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed marketComments(array $params = [], array $options = []) vk-market-comments (GET /vk/market/comments)
+ *   params: int $owner_id, int $item_id, bool $need_likes, int $start_comment_id, int $offset, int $count, 'asc'|'desc' $sort, bool $extended, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed marketItems(array $params = [], array $options = []) vk-market-items (GET /vk/market/items)
+ *   params: string $item_ids, bool $extended, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed musicArtist(array $params = [], array $options = []) vk-music-artist (GET /vk/music/artist)
+ *   params: string $artist_id, 'top_audios'|'releases'|'albums'|'singles'|'collections'|'featuring_releases'|'editorial_playlists'|'related'|'pages' $tab, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed musicCatalog(array $params = [], array $options = []) vk-music-catalog (GET /vk/music/catalog)
+ *   params: 'curators_genres' $section, string $block, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed musicCurator(array $params = [], array $options = []) vk-music-curator (GET /vk/music/curator)
+ *   params: string $curator_id, 'top_audios'|'playlists' $tab, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed musicPlaylist(array $params = [], array $options = []) vk-music-playlist (GET /vk/music/playlist)
+ *   params: int $owner_id, int $playlist_id, string $access_key, string $extra_fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed musicQueue(array $params = [], array $options = []) vk-music-queue (GET /vk/music/queue)
+ *   params: 'playlist'|'artist'|'curator'|'similar_track'|'catalog'|'wall' $source, string $entity_id, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed musicTracks(array $params = [], array $options = []) vk-music-tracks (GET /vk/music/tracks)
+ *   params: string $audios, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed photos(array $params = [], array $options = []) vk-photos (GET /vk/photos)
+ *   params: int $owner_id, string $album_id, string $photo_ids, bool $rev, bool $extended, int $offset, int $count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed photosAll(array $params = [], array $options = []) vk-photos-all (GET /vk/photos/all)
+ *   params: int $owner_id, bool $extended, int $offset, int $count, bool $no_service_albums, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed podcastEpisodes(array $params = [], array $options = []) vk-podcast-episodes (GET /vk/podcast/episodes)
+ *   params: int $owner_id, int $count, int $offset, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed resolve(array $params = [], array $options = []) vk-resolve (GET /vk/resolve)
+ *   params: string $screen_name, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed schools(array $params = [], array $options = []) vk-schools (GET /vk/schools)
+ *   params: int $city_id, string $q, int $offset, int $count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed status(array $params = [], array $options = []) vk-status (GET /vk/status)
+ *   params: int $user_id, int $group_id, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed universities(array $params = [], array $options = []) vk-universities (GET /vk/universities)
+ *   params: int $city_id, string $q, int $offset, int $count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed userFollowers(array $params = [], array $options = []) vk-user-followers (GET /vk/user/followers)
+ *   params: int $user_id, int $offset, int $count, string $fields, 'nom'|'gen'|'dat'|'acc'|'ins'|'abl' $name_case, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed userFriends(array $params = [], array $options = []) vk-user-friends (GET /vk/user/friends)
+ *   params: int $user_id, 'hints'|'mobile'|'name'|'random'|'smart' $order, int $count, int $offset, string $fields, 'nom'|'gen'|'dat'|'acc'|'ins'|'abl' $name_case, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed userGifts(array $params = [], array $options = []) vk-user-gifts (GET /vk/user/gifts)
+ *   params: int $user_id, int $count, int $offset, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed userGroups(array $params = [], array $options = []) vk-user-groups (GET /vk/user/groups)
+ *   params: int $user_id, bool $extended, string $filter, string $fields, int $offset, int $count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed userSubscriptions(array $params = [], array $options = []) vk-user-subscriptions (GET /vk/user/subscriptions)
+ *   params: int $user_id, bool $extended, int $offset, int $count, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed users(array $params = [], array $options = []) vk-users (GET /vk/users)
+ *   params: string $user_ids, string $fields, 'nom'|'gen'|'dat'|'acc'|'ins'|'abl' $name_case, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed videoAlbum(array $params = [], array $options = []) vk-video-album (GET /vk/video/album)
+ *   params: int $owner_id, int $album_id, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed videoAlbums(array $params = [], array $options = []) vk-video-albums (GET /vk/video/albums)
+ *   params: int $owner_id, int $offset, int $count, bool $extended, bool $need_system, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed videoCatalog(array $params = [], array $options = []) vk-video-catalog (GET /vk/video/catalog)
+ *   params: 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed videoComments(array $params = [], array $options = []) vk-video-comments (GET /vk/video/comments)
+ *   params: int $owner_id, int $video_id, bool $need_likes, int $start_comment_id, int $offset, int $count, 'asc'|'desc'|'interest' $sort, bool $extended, string $fields, int $comment_id, int $thread_items_count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed videoSearch(array $params = [], array $options = []) vk-video-search (GET /vk/video/search)
+ *   params: string $q, '0'|'1'|'2' $sort, 'all'|'video'|'clip'|'live'|'author' $content_type, bool $hd, 'any'|'long'|'short' $duration, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed videos(array $params = [], array $options = []) vk-videos (GET /vk/videos)
+ *   params: int $owner_id, string $videos, int $album_id, int $count, int $offset, bool $extended, string $fields, '0'|'1' $sort_album, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed wall(array $params = [], array $options = []) vk-wall (GET /vk/wall)
+ *   params: int $owner_id, string $domain, int $offset, int $count, 'owner'|'others'|'all' $filter, bool $extended, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed wallComments(array $params = [], array $options = []) vk-wall-comments (GET /vk/wall/comments)
+ *   params: int $owner_id, int $post_id, bool $need_likes, int $start_comment_id, int $offset, int $count, 'asc'|'desc'|'smart' $sort, int $preview_length, bool $extended, string $fields, int $comment_id, int $thread_items_count, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed wallPosts(array $params = [], array $options = []) vk-wall-posts (GET /vk/wall/posts)
+ *   params: string $posts, bool $extended, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ * @method mixed wallSearch(array $params = [], array $options = []) vk-wall-search (GET /vk/wall/search)
+ *   params: int $owner_id, string $domain, string $query, bool $owners_only, int $count, int $offset, bool $extended, string $fields, 'ru'|'uk'|'be'|'en'|'es'|'fi'|'de'|'it'|'pt'|'fr'|'kz'|'tr'|'ja'|'zh'|'ko'|'pl'|'ar'|'az'|'hy'|'ka'|'uz'|'ro'|'bg'|'sr'|'hr'|'cs'|'sk'|'el'|'nl'|'da'|'et'|'lv'|'lt'|'sv'|'no'|'tt'|'ba'|'cv'|'tk'|'sl'|'hu'|'he'|'fa'|'hi'|'id'|'ms'|'th'|'vi'|'sah'|'os' $lang
+ */
+abstract class VkGroup {}
+
+/**
+ * @method mixed comments(array $params = [], array $options = []) vlr-comments (GET /vlr/comments)
+ *   params: string $id, 'threaded'|'linear' $view
  * @method mixed event(array $params = [], array $options = []) vlr-event (GET /vlr/event)
  *   params: string $id
  * @method mixed eventAgents(array $params = [], array $options = []) vlr-event-agents (GET /vlr/event-agents)
@@ -11827,6 +13481,18 @@ abstract class WalgreensGroup {}
  *   params: string $url
  * @method mixed search(array $params = [], array $options = []) wallapop-search (GET /wallapop/search)
  *   params: string $q, float $latitude, float $longitude, int $category_id, 'closest'|'most_relevance'|'newest'|'price_low_to_high'|'price_high_to_low' $sort, float $min_price, float $max_price, string $condition, 'true' $is_shippable, 'today'|'lastWeek'|'lastMonth' $time_filter, int $distance_in_km, array<string> $filter, string $cursor
+ * @method mixed seller(array $params = [], array $options = []) wallapop-seller (GET /wallapop/seller)
+ *   params: string $user_id
+ * @method mixed sellerExtraInfo(array $params = [], array $options = []) wallapop-seller-extra-info (GET /wallapop/seller-extra-info)
+ *   params: string $user_id
+ * @method mixed sellerItems(array $params = [], array $options = []) wallapop-seller-items (GET /wallapop/seller-items)
+ *   params: string $user_id
+ * @method mixed sellerReviews(array $params = [], array $options = []) wallapop-seller-reviews (GET /wallapop/seller-reviews)
+ *   params: string $user_id
+ * @method mixed sellerReviewsSummary(array $params = [], array $options = []) wallapop-seller-reviews-summary (GET /wallapop/seller-reviews-summary)
+ *   params: string $user_id
+ * @method mixed sellerStats(array $params = [], array $options = []) wallapop-seller-stats (GET /wallapop/seller-stats)
+ *   params: string $user_id
  */
 abstract class WallapopGroup {}
 
@@ -11897,6 +13563,21 @@ abstract class WayfairGroup {}
  * @method mixed sections(array $params = [], array $options = []) wccftech-sections (GET /wccftech/sections)
  */
 abstract class WccftechGroup {}
+
+/**
+ * @method mixed webstaurantstoreCategory(array $params = [], array $options = []) webstaurantstore-category (GET /webstaurantstore/category)
+ *   params: string $url, int $category_id, string $slug, 'relevancy_desc'|'price_asc'|'price_desc'|'rating_asc'|'rating_desc'|'date_asc'|'date_desc' $order, int $page, string $facet_url, string $vendor
+ * @method mixed webstaurantstoreNavigation(array $params = [], array $options = []) webstaurantstore-navigation (GET /webstaurantstore/navigation)
+ * @method mixed webstaurantstoreOrders(array $params = [], array $options = []) webstaurantstore-orders (GET /webstaurantstore/orders)
+ * @method mixed webstaurantstoreProduct(array $params = [], array $options = []) webstaurantstore-product (GET /webstaurantstore/product)
+ *   params: string $url
+ * @method mixed webstaurantstoreSearch(array $params = [], array $options = []) webstaurantstore-search (GET /webstaurantstore/search)
+ *   params: string $q, 'relevancy_desc'|'price_asc'|'price_desc'|'rating_asc'|'rating_desc'|'date_asc'|'date_desc' $order, int $page, bool $parts, string $vendor, string $facet_url, int $category_id
+ * @method mixed webstaurantstoreSitemapCategories(array $params = [], array $options = []) webstaurantstore-sitemap-categories (GET /webstaurantstore/sitemap/categories)
+ *   params: 'business-1'|'commercial-furniture-1'|'disposables-1'|'equipment-parts-1'|'food-beverage-1'|'industrial-supplies-1'|'janitorial-supplies-1'|'office-products-1'|'refrigeration-equipment-1'|'restaurant-equipment-1'|'smallwares-1'|'storage-transport-1'|'tabletop-1' $shard, int $offset, int $limit
+ * @method mixed webstaurantstoreSitemapCategoriesIndex(array $params = [], array $options = []) webstaurantstore-sitemap-categories-index (GET /webstaurantstore/sitemap/categories/index)
+ */
+abstract class WebstaurantStoreGroup {}
 
 /**
  * @method mixed canvas(array $params = [], array $options = []) webtoon-canvas (GET /webtoon/canvas)
@@ -11999,17 +13680,26 @@ abstract class WingstopGroup {}
 abstract class WiredGroup {}
 
 /**
- * @method mixed categories(array $params = [], array $options = []) wish-categories (GET /wish/categories)
- * @method mixed product(array $params = [], array $options = []) wish-product (GET /wish/product/{id})
- *   params: string $id
- * @method mixed productRelated(array $params = [], array $options = []) wish-product-related (GET /wish/product/{id}/related)
- *   params: string $id, int $count
- * @method mixed productReviews(array $params = [], array $options = []) wish-product-reviews (GET /wish/product/{id}/reviews)
- *   params: string $id, int $count
- * @method mixed search(array $params = [], array $options = []) wish-search (GET /wish/search)
- *   params: string $query, int $count, int $offset
- * @method mixed suggest(array $params = [], array $options = []) wish-suggest (GET /wish/suggest)
- *   params: string $query
+ * @method mixed wishshopCollections(array $params = [], array $options = []) wishshop-collections (GET /wishshop/collections)
+ *   params: int $page, int $limit
+ * @method mixed wishshopCollectionProducts(array $params = [], array $options = []) wishshop-collection-products (GET /wishshop/collections/{handle}/products)
+ *   params: string $handle, int $page, int $limit
+ * @method mixed wishshopPages(array $params = [], array $options = []) wishshop-pages (GET /wishshop/pages)
+ *   params: int $page, int $limit
+ * @method mixed wishshopPage(array $params = [], array $options = []) wishshop-page (GET /wishshop/pages/{handle})
+ *   params: string $handle
+ * @method mixed wishshopProducts(array $params = [], array $options = []) wishshop-products (GET /wishshop/products)
+ *   params: int $page, int $limit
+ * @method mixed wishshopProduct(array $params = [], array $options = []) wishshop-product (GET /wishshop/products/{handle})
+ *   params: string $handle
+ * @method mixed wishshopProductRecommendations(array $params = [], array $options = []) wishshop-product-recommendations (GET /wishshop/products/{handle}/recommendations)
+ *   params: string $handle, int $limit, 'related'|'complementary' $intent
+ * @method mixed wishshopSearchSuggest(array $params = [], array $options = []) wishshop-search-suggest (GET /wishshop/search/suggest)
+ *   params: string $q, string $types, int $limit
+ * @method mixed wishshopSitemapUrls(array $params = [], array $options = []) wishshop-sitemap-urls (GET /wishshop/sitemap/urls)
+ *   params: 'all'|'products'|'collections'|'pages'|'blogs'|'agentic_discovery'|'other' $type, int $limit
+ * @method mixed wishshopSitemaps(array $params = [], array $options = []) wishshop-sitemaps (GET /wishshop/sitemaps)
+ * @method mixed wishshopStore(array $params = [], array $options = []) wishshop-store (GET /wishshop/store)
  */
 abstract class WishGroup {}
 
@@ -12032,6 +13722,32 @@ abstract class WishGroup {}
  *   params: float $latitude, float $longitude
  */
 abstract class WoltGroup {}
+
+/**
+ * @method mixed codes(array $params = [], array $options = []) work24-codes (GET /work24/codes)
+ *   params: 'region'|'occupation'|'license'|'subway' $type, string $parent
+ * @method mixed filters(array $params = [], array $options = []) work24-filters (GET /work24/filters)
+ * @method mixed job(array $params = [], array $options = []) work24-job (GET /work24/job)
+ *   params: string $id, string $info_type, string $info_group
+ * @method mixed search(array $params = [], array $options = []) work24-search (GET /work24/search)
+ *   params: string $keyword, string $exclude_keyword, string $keyword_scope, string $occupation_codes, string $region_codes, string $station_codes, 'Y'|'M'|'D'|'H' $pay_type, int $min_pay, int $max_pay, string $career_types, int $career_min_years, int $career_max_years, string $education, string $sources, string $employment_types, string $contract_months, string $company_types, string $hire_types, string $work_days, 'D-0'|'D-1'|'D-3'|'W-1'|'W-2'|'M-1' $deadline_within, string $deadline_from, string $deadline_to, 'D-0'|'D-3'|'W-1'|'W-2'|'M-1' $posted_within, string $posted_from, string $posted_to, string $conditions, string $meals, string $benefits, 'O'|'A' $benefits_match, string $disability_hiring, string $military_service, string $license_codes, bool $required_licenses_only, string $languages, string $computer_skills, string $preferences, 'DATE|DESC'|'DATE|ASC'|'comnm|ASC'|'comnm|DESC'|'mmSal|DESC'|'mmSal|ASC'|'edu|DESC'|'edu|ASC'|'careerSort|DESC'|'careerSort|ASC'|'receiptCloseDt|ASC'|'receiptCloseDt|DESC' $sort, int $page, '10'|'30'|'50' $page_size
+ */
+abstract class Work24Group {}
+
+/**
+ * @method mixed workforceaustraliaFilters(array $params = [], array $options = []) workforceaustralia-filters (GET /workforceaustralia/filters)
+ * @method mixed workforceaustraliaInDemand(array $params = [], array $options = []) workforceaustralia-in-demand (GET /workforceaustralia/in-demand)
+ *   params: int $size
+ * @method mixed workforceaustraliaJob(array $params = [], array $options = []) workforceaustralia-job (GET /workforceaustralia/job)
+ *   params: string $id
+ * @method mixed workforceaustraliaOccupations(array $params = [], array $options = []) workforceaustralia-occupations (GET /workforceaustralia/occupations)
+ *   params: '111'|'112'|'113'|'114'|'115'|'116'|'117'|'118'|'119'|'120'|'121'|'122'|'123'|'124'|'125'|'126'|'127'|'128'|'129'|'130'|'131'|'132'|'133'|'134'|'135'|'136'|'137'|'138' $industry_code
+ * @method mixed workforceaustraliaSearch(array $params = [], array $options = []) workforceaustralia-search (GET /workforceaustralia/search)
+ *   params: string $q, string $location_codes, '111'|'112'|'113'|'114'|'115'|'116'|'117'|'118'|'119'|'120'|'121'|'122'|'123'|'124'|'125'|'126'|'127'|'128'|'129'|'130'|'131'|'132'|'133'|'134'|'135'|'136'|'137'|'138' $industry_code, string $occupation_codes, 'N'|'P'|'T' $tenure, 'C'|'F'|'P' $work_type, 'SLAA'|'SLAW'|'SLCM'|'SLHR'|'SLL1'|'SLL2'|'SLL3'|'SLL4'|'SLL5'|'SLNS' $salary, string $site_code, int $job_age, 'AEC'|'DFE'|'DIN'|'FIO'|'ILR'|'NDIS'|'REM'|'RJP'|'AP'|'BO'|'CO'|'GO'|'HA'|'IN'|'WF' $special_vacancy_type, bool $exclude_external, bool $exclude_commission, bool $apprentice, bool $business_opportunity, bool $commission, bool $defence, bool $government, bool $harvest, bool $indigenous, bool $work_experience, string $vacancy_ids, string $exclude_vacancy_ids, 'relevance'|'title_asc'|'title_desc'|'date_asc'|'date_desc' $sort, int $page, int $page_size
+ * @method mixed workforceaustraliaSuggest(array $params = [], array $options = []) workforceaustralia-suggest (GET /workforceaustralia/suggest)
+ *   params: string $q
+ */
+abstract class WorkforceAustraliaGroup {}
 
 /**
  * @method mixed wsjArticle(array $params = [], array $options = []) wsj-article (GET /wsj/article)
@@ -12096,6 +13812,23 @@ abstract class WallStreetJournalGroup {}
  *   params: int $group_id, int $year
  */
 abstract class WtaGroup {}
+
+/**
+ * @method mixed brands(array $params = [], array $options = []) wyndham-brands (GET /wyndham/brands)
+ * @method mixed locations(array $params = [], array $options = []) wyndham-locations (GET /wyndham/locations)
+ *   params: string $country, string $brand, 'en-us'|'en-gb'|'en-ca'|'de-de'|'el-gr'|'ko-kr'|'pt-br'|'tr-tr'|'zh-cn'|'es-xl'|'fr-ca' $language
+ * @method mixed properties(array $params = [], array $options = []) wyndham-properties (GET /wyndham/properties)
+ *   params: string $brand, int $limit, int $offset
+ * @method mixed propertyDetails(array $params = [], array $options = []) wyndham-property-details (GET /wyndham/property-details)
+ *   params: string $property_id, 'en-us'|'en-gb'|'en-ca'|'de-de'|'el-gr'|'ko-kr'|'pt-br'|'tr-tr'|'zh-cn'|'es-xl'|'fr-ca' $language
+ * @method mixed property(array $params = [], array $options = []) wyndham-property (GET /wyndham/property/{brand}/{location}/{property})
+ *   params: string $brand, string $location, string $property, string $page
+ * @method mixed reviews(array $params = [], array $options = []) wyndham-reviews (GET /wyndham/reviews)
+ *   params: string $property_id, 'AA'|'BH'|'BU'|'CE'|'DI'|'DX'|'FE'|'HE'|'HJ'|'LQ'|'LT'|'LV'|'MT'|'RA'|'RE'|'SE'|'SF'|'TL'|'TQ'|'VI'|'VO'|'WG'|'WT'|'WW'|'WY' $brand_id, int $page, int $limit, 'desc'|'asc' $order
+ * @method mixed search(array $params = [], array $options = []) wyndham-search (GET /wyndham/search)
+ *   params: array<string> $country, array<string> $state, array<string> $city, array<string> $brand, array<string> $brand_id, array<string> $amenity, array<'5000'|'15000'|'30000'|'45000'> $tier_points, array<string> $property_id, 'property_id'|'city'|'state'|'country'|'brand' $sort, 'asc'|'desc' $order, int $limit, int $offset, 'en-us'|'en-gb'|'en-ca'|'de-de'|'el-gr'|'ko-kr'|'pt-br'|'tr-tr'|'zh-cn'|'es-xl'|'fr-ca' $language
+ */
+abstract class WyndhamGroup {}
 
 /**
  * @method mixed post(array $params = [], array $options = []) x-post (GET /x/post/{id})
@@ -12649,8 +14382,11 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\ApplePodcastsGroup $applePodcasts
  * @property-read \Crawlora\Generated\AppStoreGroup $appStore
  * @property-read \Crawlora\Generated\AptoideGroup $aptoide
+ * @property-read \Crawlora\Generated\NavArbeidsplassenGroup $navArbeidsplassen
+ * @property-read \Crawlora\Generated\ArbeitsagenturGroup $arbeitsagentur
  * @property-read \Crawlora\Generated\ArbysGroup $arbys
  * @property-read \Crawlora\Generated\ArsTechnicaGroup $arsTechnica
+ * @property-read \Crawlora\Generated\AsosGroup $asos
  * @property-read \Crawlora\Generated\AudibleGroup $audible
  * @property-read \Crawlora\Generated\AutoScout24Group $autoScout24
  * @property-read \Crawlora\Generated\AutotraderGroup $autotrader
@@ -12688,6 +14424,7 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\BrooklinenGroup $brooklinen
  * @property-read \Crawlora\Generated\BurberryGroup $burberry
  * @property-read \Crawlora\Generated\BurgerKingGroup $burgerKing
+ * @property-read \Crawlora\Generated\BuscadorDeEmpleoGroup $buscadorDeEmpleo
  * @property-read \Crawlora\Generated\BusinessInsiderGroup $businessInsider
  * @property-read \Crawlora\Generated\BusinessStandardGroup $businessStandard
  * @property-read \Crawlora\Generated\CapterraGroup $capterra
@@ -12703,6 +14440,7 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\ChicagoTribuneGroup $chicagoTribune
  * @property-read \Crawlora\Generated\ChickFilAGroup $chickFilA
  * @property-read \Crawlora\Generated\ChipotleGroup $chipotle
+ * @property-read \Crawlora\Generated\ChristiesGroup $christies
  * @property-read \Crawlora\Generated\ChromeWebStoreGroup $chromeWebStore
  * @property-read \Crawlora\Generated\Chrono24Group $chrono24
  * @property-read \Crawlora\Generated\ClevelandComGroup $clevelandCom
@@ -12712,9 +14450,11 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\CnetGroup $cnet
  * @property-read \Crawlora\Generated\CnnGroup $cnn
  * @property-read \Crawlora\Generated\CoinGeckoGroup $coinGecko
+ * @property-read \Crawlora\Generated\CoinmarketcapGroup $coinmarketcap
  * @property-read \Crawlora\Generated\ColeHaanGroup $coleHaan
  * @property-read \Crawlora\Generated\ColliderGroup $collider
  * @property-read \Crawlora\Generated\ComcGroup $comc
+ * @property-read \Crawlora\Generated\CompanyGroup $company
  * @property-read \Crawlora\Generated\CongressGroup $congress
  * @property-read \Crawlora\Generated\WebGroup $web
  * @property-read \Crawlora\Generated\CopartGroup $copart
@@ -12739,16 +14479,20 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\DatasetsGroup $datasets
  * @property-read \Crawlora\Generated\DawnGroup $dawn
  * @property-read \Crawlora\Generated\DeadlineGroup $deadline
+ * @property-read \Crawlora\Generated\DefillamaGroup $defillama
  * @property-read \Crawlora\Generated\DeliverooGroup $deliveroo
  * @property-read \Crawlora\Generated\TheDenverPostGroup $theDenverPost
  * @property-read \Crawlora\Generated\DepopGroup $depop
  * @property-read \Crawlora\Generated\RetrievalGroup $retrieval
+ * @property-read \Crawlora\Generated\DexScreenerGroup $dexScreener
  * @property-read \Crawlora\Generated\DiscogsGroup $discogs
  * @property-read \Crawlora\Generated\DiscordGroup $discord
  * @property-read \Crawlora\Generated\DollarTreeGroup $dollarTree
  * @property-read \Crawlora\Generated\DomainGroup $domain
  * @property-read \Crawlora\Generated\DominosGroup $dominos
  * @property-read \Crawlora\Generated\DoorDashGroup $doorDash
+ * @property-read \Crawlora\Generated\DpreviewGroup $dpreview
+ * @property-read \Crawlora\Generated\DpsaVacancyCircularGroup $dpsaVacancyCircular
  * @property-read \Crawlora\Generated\DraftKingsCasinoGroup $draftKingsCasino
  * @property-read \Crawlora\Generated\DraftKingsDailyFantasySportsGroup $draftKingsDailyFantasySports
  * @property-read \Crawlora\Generated\DraftKingsPick6Group $draftKingsPick6
@@ -12766,7 +14510,9 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\EpicGamesStoreGroup $epicGamesStore
  * @property-read \Crawlora\Generated\EspnGroup $espn
  * @property-read \Crawlora\Generated\EtsyGroup $etsy
+ * @property-read \Crawlora\Generated\EuresGroup $eures
  * @property-read \Crawlora\Generated\EuronewsGroup $euronews
+ * @property-read \Crawlora\Generated\EventbriteGroup $eventbrite
  * @property-read \Crawlora\Generated\EverlaneGroup $everlane
  * @property-read \Crawlora\Generated\EntertainmentWeeklyGroup $entertainmentWeekly
  * @property-read \Crawlora\Generated\ExpediaGroup $expedia
@@ -12783,10 +14529,14 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\FastCompanyGroup $fastCompany
  * @property-read \Crawlora\Generated\FDroidGroup $fDroid
  * @property-read \Crawlora\Generated\FeverGroup $fever
+ * @property-read \Crawlora\Generated\FindAjobUkGroup $findAJobUk
+ * @property-read \Crawlora\Generated\FinnGroup $finn
  * @property-read \Crawlora\Generated\FiveGuysGroup $fiveGuys
  * @property-read \Crawlora\Generated\FiverrGroup $fiverr
  * @property-read \Crawlora\Generated\FlashscoreGroup $flashscore
  * @property-read \Crawlora\Generated\FlickReelsGroup $flickReels
+ * @property-read \Crawlora\Generated\FlightawareGroup $flightaware
+ * @property-read \Crawlora\Generated\Flightradar24Group $flightradar24
  * @property-read \Crawlora\Generated\FoodpandaGroup $foodpanda
  * @property-read \Crawlora\Generated\ForbesGroup $forbes
  * @property-read \Crawlora\Generated\ForeignAffairsGroup $foreignAffairs
@@ -12803,12 +14553,15 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\FtGroup $ft
  * @property-read \Crawlora\Generated\FussballDeGroup $fussballDe
  * @property-read \Crawlora\Generated\FutGgGroup $futGg
+ * @property-read \Crawlora\Generated\GabGroup $gab
  * @property-read \Crawlora\Generated\GameRantGroup $gameRant
+ * @property-read \Crawlora\Generated\GameSpotGroup $gameSpot
  * @property-read \Crawlora\Generated\GamesRadarGroup $gamesRadar
  * @property-read \Crawlora\Generated\GbNewsGroup $gbNews
  * @property-read \Crawlora\Generated\GdeltGroup $gdelt
  * @property-read \Crawlora\Generated\GemRateGroup $gemRate
  * @property-read \Crawlora\Generated\GeocodingGroup $geocoding
+ * @property-read \Crawlora\Generated\GetYourGuideGroup $getYourGuide
  * @property-read \Crawlora\Generated\GhanaWebGroup $ghanaWeb
  * @property-read \Crawlora\Generated\GitHubGroup $gitHub
  * @property-read \Crawlora\Generated\GizmodoGroup $gizmodo
@@ -12817,6 +14570,7 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\GlovoGroup $glovo
  * @property-read \Crawlora\Generated\GmaNewsGroup $gmaNews
  * @property-read \Crawlora\Generated\GoatGroup $goat
+ * @property-read \Crawlora\Generated\GogGroup $gog
  * @property-read \Crawlora\Generated\GoldinGroup $goldin
  * @property-read \Crawlora\Generated\GoodreadsGroup $goodreads
  * @property-read \Crawlora\Generated\GoodRxGroup $goodRx
@@ -12830,7 +14584,9 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\GrabMartGroup $grabMart
  * @property-read \Crawlora\Generated\GrailedGroup $grailed
  * @property-read \Crawlora\Generated\GreystarGroup $greystar
+ * @property-read \Crawlora\Generated\GroceryGroup $grocery
  * @property-read \Crawlora\Generated\GrubhubGroup $grubhub
+ * @property-read \Crawlora\Generated\GtabaseGroup $gtabase
  * @property-read \Crawlora\Generated\GuardianGroup $guardian
  * @property-read \Crawlora\Generated\GucciGroup $gucci
  * @property-read \Crawlora\Generated\GulfNewsGroup $gulfNews
@@ -12838,9 +14594,11 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\HarvardBusinessReviewGroup $harvardBusinessReview
  * @property-read \Crawlora\Generated\HealthgradesGroup $healthgrades
  * @property-read \Crawlora\Generated\HearthstoneGroup $hearthstone
+ * @property-read \Crawlora\Generated\HelloWorkGroup $helloWork
  * @property-read \Crawlora\Generated\HemmingsGroup $hemmings
  * @property-read \Crawlora\Generated\HermesGroup $hermes
  * @property-read \Crawlora\Generated\HindustanTimesGroup $hindustanTimes
+ * @property-read \Crawlora\Generated\HongKongIesLabourDepartmentGroup $hongKongIEsLabourDepartment
  * @property-read \Crawlora\Generated\HowLongToBeatGroup $howLongToBeat
  * @property-read \Crawlora\Generated\HltvGroup $hltv
  * @property-read \Crawlora\Generated\HMGroup $hM
@@ -12869,21 +14627,28 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\IpIntelligenceGroup $ipIntelligence
  * @property-read \Crawlora\Generated\IrishIndependentGroup $irishIndependent
  * @property-read \Crawlora\Generated\IrishTimesGroup $irishTimes
+ * @property-read \Crawlora\Generated\IKurTrkiyeGroup $iKurTRkiye
  * @property-read \Crawlora\Generated\ItchIoGroup $itchIo
  * @property-read \Crawlora\Generated\TheJapanTimesGroup $theJapanTimes
  * @property-read \Crawlora\Generated\JCrewGroup $jCrew
  * @property-read \Crawlora\Generated\JerusalemPostGroup $jerusalemPost
  * @property-read \Crawlora\Generated\JimmyJohnsGroup $jimmyJohns
+ * @property-read \Crawlora\Generated\JobBankGroup $jobBank
+ * @property-read \Crawlora\Generated\JobRoomGroup $jobRoom
  * @property-read \Crawlora\Generated\JobsGroup $jobs
+ * @property-read \Crawlora\Generated\JobTechGroup $jobTech
  * @property-read \Crawlora\Generated\JumiaGroup $jumia
  * @property-read \Crawlora\Generated\JustEatGroup $justEat
  * @property-read \Crawlora\Generated\JustWatchGroup $justWatch
+ * @property-read \Crawlora\Generated\KakakuGroup $kakaku
  * @property-read \Crawlora\Generated\KalshiGroup $kalshi
+ * @property-read \Crawlora\Generated\KarirhubGroup $karirhub
  * @property-read \Crawlora\Generated\KfcGroup $kfc
  * @property-read \Crawlora\Generated\KhaleejTimesGroup $khaleejTimes
  * @property-read \Crawlora\Generated\KickGroup $kick
  * @property-read \Crawlora\Generated\KickstarterGroup $kickstarter
  * @property-read \Crawlora\Generated\KlookGroup $klook
+ * @property-read \Crawlora\Generated\KnowYourMemeGroup $knowYourMeme
  * @property-read \Crawlora\Generated\KohlSGroup $kohlS
  * @property-read \Crawlora\Generated\KotakuGroup $kotaku
  * @property-read \Crawlora\Generated\KrogerGroup $kroger
@@ -12909,10 +14674,13 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\MakeUseOfGroup $makeUseOf
  * @property-read \Crawlora\Generated\MalayMailGroup $malayMail
  * @property-read \Crawlora\Generated\MangaGroup $manga
+ * @property-read \Crawlora\Generated\MapGenieGroup $mapGenie
  * @property-read \Crawlora\Generated\MarketWatchGroup $marketWatch
  * @property-read \Crawlora\Generated\MashableGroup $mashable
+ * @property-read \Crawlora\Generated\MastodonGroup $mastodon
  * @property-read \Crawlora\Generated\MaxPrepsGroup $maxPreps
  * @property-read \Crawlora\Generated\McDonaldsGroup $mcDonalds
+ * @property-read \Crawlora\Generated\McMasterCarrGroup $mcMasterCarr
  * @property-read \Crawlora\Generated\MediaiteGroup $mediaite
  * @property-read \Crawlora\Generated\MedicalNewsTodayGroup $medicalNewsToday
  * @property-read \Crawlora\Generated\ManchesterEveningNewsGroup $manchesterEveningNews
@@ -12932,14 +14700,19 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\MonitorsGroup $monitors
  * @property-read \Crawlora\Generated\TheMotleyFoolGroup $theMotleyFool
  * @property-read \Crawlora\Generated\MotoGpGroup $motoGp
+ * @property-read \Crawlora\Generated\MpsvCzechLabourOfficeGroup $mpsvCzechLabourOffice
  * @property-read \Crawlora\Generated\MtggoldfishGroup $mtggoldfish
+ * @property-read \Crawlora\Generated\MyCareersFutureGroup $myCareersFuture
+ * @property-read \Crawlora\Generated\MyMsdJobsGroup $myMsdJobs
  * @property-read \Crawlora\Generated\NascarGroup $nascar
  * @property-read \Crawlora\Generated\NationAfricaGroup $nationAfrica
  * @property-read \Crawlora\Generated\TheNationalGroup $theNational
  * @property-read \Crawlora\Generated\NationalPostGroup $nationalPost
  * @property-read \Crawlora\Generated\NbaGroup $nba
  * @property-read \Crawlora\Generated\NbcNewsGroup $nbcNews
+ * @property-read \Crawlora\Generated\NcsGroup $ncs
  * @property-read \Crawlora\Generated\NdtvGroup $ndtv
+ * @property-read \Crawlora\Generated\NeaimsKenyaGroup $neaimsKenya
  * @property-read \Crawlora\Generated\NetShortGroup $netShort
  * @property-read \Crawlora\Generated\News18Group $news18
  * @property-read \Crawlora\Generated\News24Group $news24
@@ -13007,10 +14780,12 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\ProPublicaGroup $proPublica
  * @property-read \Crawlora\Generated\PsaGroup $psa
  * @property-read \Crawlora\Generated\PsastoreGroup $psastore
+ * @property-read \Crawlora\Generated\PumaGroup $puma
  * @property-read \Crawlora\Generated\PunchGroup $punch
  * @property-read \Crawlora\Generated\QuinceGroup $quince
  * @property-read \Crawlora\Generated\QwantGroup $qwant
  * @property-read \Crawlora\Generated\RaisingCaneSGroup $raisingCaneS
+ * @property-read \Crawlora\Generated\RakutenGroup $rakuten
  * @property-read \Crawlora\Generated\RapplerGroup $rappler
  * @property-read \Crawlora\Generated\RateMyProfessorsGroup $rateMyProfessors
  * @property-read \Crawlora\Generated\RawStoryGroup $rawStory
@@ -13047,6 +14822,7 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\SephoraGroup $sephora
  * @property-read \Crawlora\Generated\SerebiiGroup $serebii
  * @property-read \Crawlora\Generated\SevenNewsAustraliaGroup $sevenNewsAustralia
+ * @property-read \Crawlora\Generated\SfChronicleGroup $sfChronicle
  * @property-read \Crawlora\Generated\SfgateGroup $sfgate
  * @property-read \Crawlora\Generated\ShakeShackGroup $shakeShack
  * @property-read \Crawlora\Generated\SheinGroup $shein
@@ -13077,6 +14853,7 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\SpotifyPodcastsGroup $spotifyPodcasts
  * @property-read \Crawlora\Generated\SpotifyGroup $spotify
  * @property-read \Crawlora\Generated\EveningStandardGroup $eveningStandard
+ * @property-read \Crawlora\Generated\StaplesGroup $staples
  * @property-read \Crawlora\Generated\StarbucksGroup $starbucks
  * @property-read \Crawlora\Generated\StartpageGroup $startpage
  * @property-read \Crawlora\Generated\MinnesotaStarTribuneGroup $minnesotaStarTribune
@@ -13093,7 +14870,9 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\TheSunGroup $theSun
  * @property-read \Crawlora\Generated\SunoGroup $suno
  * @property-read \Crawlora\Generated\SwiggyGroup $swiggy
+ * @property-read \Crawlora\Generated\TabelogGroup $tabelog
  * @property-read \Crawlora\Generated\TacoBellGroup $tacoBell
+ * @property-read \Crawlora\Generated\TaiwanJobsGroup $taiwanJobs
  * @property-read \Crawlora\Generated\TapTapGroup $tapTap
  * @property-read \Crawlora\Generated\TargetGroup $target
  * @property-read \Crawlora\Generated\TcgplayerGroup $tcgplayer
@@ -13117,8 +14896,10 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\TheVergeGroup $theVerge
  * @property-read \Crawlora\Generated\ThisIsMoneyGroup $thisIsMoney
  * @property-read \Crawlora\Generated\ThreadsGroup $threads
+ * @property-read \Crawlora\Generated\ThredUpGroup $thredUp
  * @property-read \Crawlora\Generated\TicketmasterGroup $ticketmaster
  * @property-read \Crawlora\Generated\TicketWebGroup $ticketWeb
+ * @property-read \Crawlora\Generated\TiebaGroup $tieba
  * @property-read \Crawlora\Generated\TiffanyCoGroup $tiffanyCo
  * @property-read \Crawlora\Generated\TiktokGroup $tiktok
  * @property-read \Crawlora\Generated\TimeGroup $time
@@ -13132,17 +14913,23 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\TomShardwareGroup $tomSHardware
  * @property-read \Crawlora\Generated\TorontoStarGroup $torontoStar
  * @property-read \Crawlora\Generated\TownhallGroup $townhall
+ * @property-read \Crawlora\Generated\TradeMeGroup $tradeMe
+ * @property-read \Crawlora\Generated\TradingviewGroup $tradingview
  * @property-read \Crawlora\Generated\TripAdvisorGroup $tripAdvisor
  * @property-read \Crawlora\Generated\TripComGroup $tripCom
  * @property-read \Crawlora\Generated\TrustMrrGroup $trustMrr
  * @property-read \Crawlora\Generated\TrustpilotGroup $trustpilot
+ * @property-read \Crawlora\Generated\TruthGroup $truth
+ * @property-read \Crawlora\Generated\TruthsocialGroup $truthsocial
  * @property-read \Crawlora\Generated\TwitchGroup $twitch
+ * @property-read \Crawlora\Generated\TyomarkkinatoriGroup $tyomarkkinatori
  * @property-read \Crawlora\Generated\UberEatsGroup $uberEats
  * @property-read \Crawlora\Generated\UfcGroup $ufc
  * @property-read \Crawlora\Generated\UfcstatsGroup $ufcstats
  * @property-read \Crawlora\Generated\UltaBeautyGroup $ultaBeauty
  * @property-read \Crawlora\Generated\UpworkGroup $upwork
  * @property-read \Crawlora\Generated\UsageGroup $usage
+ * @property-read \Crawlora\Generated\UsajobsGroup $usajobs
  * @property-read \Crawlora\Generated\UsaTodayGroup $usaToday
  * @property-read \Crawlora\Generated\UserGroup $user
  * @property-read \Crawlora\Generated\AccountDeletionGroup $accountDeletion
@@ -13152,8 +14939,10 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\VanityFairGroup $vanityFair
  * @property-read \Crawlora\Generated\VarietyGroup $variety
  * @property-read \Crawlora\Generated\VestiaireGroup $vestiaire
+ * @property-read \Crawlora\Generated\ViatorGroup $viator
  * @property-read \Crawlora\Generated\ViceGroup $vice
  * @property-read \Crawlora\Generated\VintedGroup $vinted
+ * @property-read \Crawlora\Generated\VkGroup $vk
  * @property-read \Crawlora\Generated\VlrGroup $vlr
  * @property-read \Crawlora\Generated\VoxGroup $vox
  * @property-read \Crawlora\Generated\VrboGroup $vrbo
@@ -13165,6 +14954,7 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\WattpadGroup $wattpad
  * @property-read \Crawlora\Generated\WayfairGroup $wayfair
  * @property-read \Crawlora\Generated\WccftechGroup $wccftech
+ * @property-read \Crawlora\Generated\WebstaurantStoreGroup $webstaurantStore
  * @property-read \Crawlora\Generated\WebtoonGroup $webtoon
  * @property-read \Crawlora\Generated\WendysGroup $wendys
  * @property-read \Crawlora\Generated\WhataburgerGroup $whataburger
@@ -13173,8 +14963,11 @@ abstract class ZomatoGroup {}
  * @property-read \Crawlora\Generated\WiredGroup $wired
  * @property-read \Crawlora\Generated\WishGroup $wish
  * @property-read \Crawlora\Generated\WoltGroup $wolt
+ * @property-read \Crawlora\Generated\Work24Group $work24
+ * @property-read \Crawlora\Generated\WorkforceAustraliaGroup $workforceAustralia
  * @property-read \Crawlora\Generated\WallStreetJournalGroup $wallStreetJournal
  * @property-read \Crawlora\Generated\WtaGroup $wta
+ * @property-read \Crawlora\Generated\WyndhamGroup $wyndham
  * @property-read \Crawlora\Generated\XGroup $x
  * @property-read \Crawlora\Generated\XboxGroup $xbox
  * @property-read \Crawlora\Generated\XdaGroup $xda

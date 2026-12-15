@@ -15,7 +15,7 @@ plus retries, pagination, middleware hooks, and client-side rate limiting.
 Published on [Packagist](https://packagist.org/packages/crawlora/sdk). Install the stable release:
 
 ```sh
-composer require crawlora/sdk:1.53
+composer require crawlora/sdk:1.54
 ```
 
 ## Quick start
