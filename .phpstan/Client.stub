@@ -36,18 +36,21 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\NavArbeidsplassenGroup $navArbeidsplassen
  * @property-read \Crawlora\Generated\ArbeitsagenturGroup $arbeitsagentur
  * @property-read \Crawlora\Generated\ArbysGroup $arbys
+ * @property-read \Crawlora\Generated\ArenaClubGroup $arenaClub
  * @property-read \Crawlora\Generated\ArsTechnicaGroup $arsTechnica
  * @property-read \Crawlora\Generated\AsosGroup $asos
  * @property-read \Crawlora\Generated\AudibleGroup $audible
  * @property-read \Crawlora\Generated\AutoScout24Group $autoScout24
  * @property-read \Crawlora\Generated\AutotraderGroup $autotrader
  * @property-read \Crawlora\Generated\AxiosGroup $axios
+ * @property-read \Crawlora\Generated\BackMarketGroup $backMarket
  * @property-read \Crawlora\Generated\BaiduGroup $baidu
  * @property-read \Crawlora\Generated\BalenciagaGroup $balenciaga
  * @property-read \Crawlora\Generated\BandcampGroup $bandcamp
  * @property-read \Crawlora\Generated\BarronsGroup $barrons
  * @property-read \Crawlora\Generated\BbbGroup $bbb
  * @property-read \Crawlora\Generated\BbcGroup $bbc
+ * @property-read \Crawlora\Generated\BeckettGroup $beckett
  * @property-read \Crawlora\Generated\BenzingaGroup $benzinga
  * @property-read \Crawlora\Generated\BestBuyGroup $bestBuy
  * @property-read \Crawlora\Generated\BigCommerceGroup $bigCommerce
@@ -73,6 +76,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\BringAtrailerGroup $bringATrailer
  * @property-read \Crawlora\Generated\BrisbaneTimesGroup $brisbaneTimes
  * @property-read \Crawlora\Generated\BrooklinenGroup $brooklinen
+ * @property-read \Crawlora\Generated\BunjangGroup $bunjang
  * @property-read \Crawlora\Generated\BurberryGroup $burberry
  * @property-read \Crawlora\Generated\BurgerKingGroup $burgerKing
  * @property-read \Crawlora\Generated\BuscadorDeEmpleoGroup $buscadorDeEmpleo
@@ -80,6 +84,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\BusinessStandardGroup $businessStandard
  * @property-read \Crawlora\Generated\CapterraGroup $capterra
  * @property-read \Crawlora\Generated\CardmarketGroup $cardmarket
+ * @property-read \Crawlora\Generated\CardTraderGroup $cardTrader
  * @property-read \Crawlora\Generated\CarMaxGroup $carMax
  * @property-read \Crawlora\Generated\CarsComGroup $carsCom
  * @property-read \Crawlora\Generated\CbcNewsGroup $cbcNews
@@ -103,6 +108,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\CoinGeckoGroup $coinGecko
  * @property-read \Crawlora\Generated\CoinmarketcapGroup $coinmarketcap
  * @property-read \Crawlora\Generated\ColeHaanGroup $coleHaan
+ * @property-read \Crawlora\Generated\CollectrGroup $collectr
  * @property-read \Crawlora\Generated\ColliderGroup $collider
  * @property-read \Crawlora\Generated\ComcGroup $comc
  * @property-read \Crawlora\Generated\CompanyGroup $company
@@ -138,6 +144,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\DexScreenerGroup $dexScreener
  * @property-read \Crawlora\Generated\DiscogsGroup $discogs
  * @property-read \Crawlora\Generated\DiscordGroup $discord
+ * @property-read \Crawlora\Generated\DlsiteGroup $dlsite
  * @property-read \Crawlora\Generated\DollarTreeGroup $dollarTree
  * @property-read \Crawlora\Generated\DomainGroup $domain
  * @property-read \Crawlora\Generated\DominosGroup $dominos
@@ -302,6 +309,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\KnowYourMemeGroup $knowYourMeme
  * @property-read \Crawlora\Generated\KohlSGroup $kohlS
  * @property-read \Crawlora\Generated\KotakuGroup $kotaku
+ * @property-read \Crawlora\Generated\KreamGroup $kream
  * @property-read \Crawlora\Generated\KrogerGroup $kroger
  * @property-read \Crawlora\Generated\KylieCosmeticsGroup $kylieCosmetics
  * @property-read \Crawlora\Generated\LosAngelesTimesGroup $losAngelesTimes
@@ -593,6 +601,7 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\ViatorGroup $viator
  * @property-read \Crawlora\Generated\ViceGroup $vice
  * @property-read \Crawlora\Generated\VintedGroup $vinted
+ * @property-read \Crawlora\Generated\VividSeatsGroup $vividSeats
  * @property-read \Crawlora\Generated\VkGroup $vk
  * @property-read \Crawlora\Generated\VlrGroup $vlr
  * @property-read \Crawlora\Generated\VoxGroup $vox
@@ -633,11 +642,14 @@ namespace Crawlora;
  * @property-read \Crawlora\Generated\YahooShoppingGroup $yahooShopping
  * @property-read \Crawlora\Generated\YahooSportsGroup $yahooSports
  * @property-read \Crawlora\Generated\YahooTechGroup $yahooTech
+ * @property-read \Crawlora\Generated\YahooAuctionsGroup $yahooAuctions
+ * @property-read \Crawlora\Generated\YahooFleaGroup $yahooFlea
  * @property-read \Crawlora\Generated\YandexGroup $yandex
  * @property-read \Crawlora\Generated\YardbarkerGroup $yardbarker
  * @property-read \Crawlora\Generated\YelpGroup $yelp
  * @property-read \Crawlora\Generated\YooxGroup $yoox
  * @property-read \Crawlora\Generated\YoutubeGroup $youtube
+ * @property-read \Crawlora\Generated\YuyuTeiGroup $yuyuTei
  * @property-read \Crawlora\Generated\ZalandoGroup $zalando
  * @property-read \Crawlora\Generated\ZapposGroup $zappos
  * @property-read \Crawlora\Generated\ZaraGroup $zara

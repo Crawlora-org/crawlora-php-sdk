@@ -9339,6 +9339,451 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'arenaclub-auction-wins' => [
+            'id' => 'arenaclub-auction-wins',
+            'method' => 'GET',
+            'path' => '/arenaclub/auction-wins',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'arenaclub-auction' => [
+            'id' => 'arenaclub-auction',
+            'method' => 'GET',
+            'path' => '/arenaclub/auctions/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'arenaclub-item-by-cert' => [
+            'id' => 'arenaclub-item-by-cert',
+            'method' => 'GET',
+            'path' => '/arenaclub/items/by-cert/{cert}',
+            'pathParams' => [
+                'cert',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'arenaclub-item' => [
+            'id' => 'arenaclub-item',
+            'method' => 'GET',
+            'path' => '/arenaclub/items/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'arenaclub-card-ladder-value' => [
+            'id' => 'arenaclub-card-ladder-value',
+            'method' => 'GET',
+            'path' => '/arenaclub/items/{id}/card-ladder-value',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'arenaclub-comps' => [
+            'id' => 'arenaclub-comps',
+            'method' => 'GET',
+            'path' => '/arenaclub/items/{id}/comps',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'arenaclub-pop-report' => [
+            'id' => 'arenaclub-pop-report',
+            'method' => 'GET',
+            'path' => '/arenaclub/items/{id}/pop-report',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'arenaclub-marketplace-facets' => [
+            'id' => 'arenaclub-marketplace-facets',
+            'method' => 'GET',
+            'path' => '/arenaclub/marketplace/facets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'card',
+                        'watch',
+                        'coin',
+                        'wine',
+                    ],
+                ],
+                [
+                    'name' => 'tab',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'all',
+                        'auctions',
+                        'fixed_price',
+                        'premier_auctions',
+                    ],
+                ],
+                [
+                    'name' => 'attributes',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'max_values',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sport',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'grading_company',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'grade',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'overall',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'features',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'manufacturer',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'deal',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'facet',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'is_rookie',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'is_relic',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_bids',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'reserve_set',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'price_min',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'price_max',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'year_min',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'year_max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'arenaclub-marketplace-search' => [
+            'id' => 'arenaclub-marketplace-search',
+            'method' => 'GET',
+            'path' => '/arenaclub/marketplace/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'card',
+                        'watch',
+                        'coin',
+                        'wine',
+                    ],
+                ],
+                [
+                    'name' => 'tab',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'all',
+                        'auctions',
+                        'fixed_price',
+                        'premier_auctions',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'featured',
+                        'newest',
+                        'ending_soonest',
+                        'price_low_to_high',
+                        'price_high_to_low',
+                        'most_bids',
+                        'most_favorites',
+                    ],
+                ],
+                [
+                    'name' => 'sport',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'grading_company',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'grade',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'overall',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'features',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'manufacturer',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'deal',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'facet',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'is_rookie',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'is_relic',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_bids',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'reserve_set',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'price_min',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'price_max',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'year_min',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'year_max',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'arstechnica-article' => [
             'id' => 'arstechnica-article',
             'method' => 'GET',
@@ -11723,6 +12168,336 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'backmarket-categories' => [
+            'id' => 'backmarket-categories',
+            'method' => 'GET',
+            'path' => '/backmarket/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'at',
+                        'au',
+                        'be',
+                        'de',
+                        'es',
+                        'fi',
+                        'fr',
+                        'gb',
+                        'gr',
+                        'ie',
+                        'it',
+                        'jp',
+                        'nl',
+                        'pt',
+                        'se',
+                        'sk',
+                        'us',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'backmarket-category' => [
+            'id' => 'backmarket-category',
+            'method' => 'GET',
+            'path' => '/backmarket/category/{category_id}',
+            'pathParams' => [
+                'category_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'at',
+                        'au',
+                        'be',
+                        'de',
+                        'es',
+                        'fi',
+                        'fr',
+                        'gb',
+                        'gr',
+                        'ie',
+                        'it',
+                        'jp',
+                        'nl',
+                        'pt',
+                        'se',
+                        'sk',
+                        'us',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'backmarket-filters' => [
+            'id' => 'backmarket-filters',
+            'method' => 'GET',
+            'path' => '/backmarket/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'at',
+                        'au',
+                        'be',
+                        'de',
+                        'es',
+                        'fi',
+                        'fr',
+                        'gb',
+                        'gr',
+                        'ie',
+                        'it',
+                        'jp',
+                        'nl',
+                        'pt',
+                        'se',
+                        'sk',
+                        'us',
+                    ],
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'backmarket-markets' => [
+            'id' => 'backmarket-markets',
+            'method' => 'GET',
+            'path' => '/backmarket/markets',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'backmarket-popular-searches' => [
+            'id' => 'backmarket-popular-searches',
+            'method' => 'GET',
+            'path' => '/backmarket/popular-searches',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'at',
+                        'au',
+                        'be',
+                        'de',
+                        'es',
+                        'fi',
+                        'fr',
+                        'gb',
+                        'gr',
+                        'ie',
+                        'it',
+                        'jp',
+                        'nl',
+                        'pt',
+                        'se',
+                        'sk',
+                        'us',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'backmarket-product' => [
+            'id' => 'backmarket-product',
+            'method' => 'GET',
+            'path' => '/backmarket/product/{product_id}',
+            'pathParams' => [
+                'product_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'at',
+                        'au',
+                        'be',
+                        'de',
+                        'es',
+                        'fi',
+                        'fr',
+                        'gb',
+                        'gr',
+                        'ie',
+                        'it',
+                        'jp',
+                        'nl',
+                        'pt',
+                        'se',
+                        'sk',
+                        'us',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'backmarket-search' => [
+            'id' => 'backmarket-search',
+            'method' => 'GET',
+            'path' => '/backmarket/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'market',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'at',
+                        'au',
+                        'be',
+                        'de',
+                        'es',
+                        'fi',
+                        'fr',
+                        'gb',
+                        'gr',
+                        'ie',
+                        'it',
+                        'jp',
+                        'nl',
+                        'pt',
+                        'se',
+                        'sk',
+                        'us',
+                    ],
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'best_sales',
+                        'price_asc',
+                        'price_desc',
+                    ],
+                ],
+                [
+                    'name' => 'filter',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'price_min',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'price_max',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'baidu-search' => [
             'id' => 'baidu-search',
             'method' => 'GET',
@@ -12218,6 +12993,7 @@ final class Operations
                         'artists',
                         'albums',
                         'tracks',
+                        'fans',
                     ],
                 ],
             ],
@@ -13227,6 +14003,247 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'beckett-pop-report-card' => [
+            'id' => 'beckett-pop-report-card',
+            'method' => 'GET',
+            'path' => '/beckett/pop-report/card',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'master_item_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'grade_value',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'beckett-pop-report-cards' => [
+            'id' => 'beckett-pop-report-cards',
+            'method' => 'GET',
+            'path' => '/beckett/pop-report/cards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'player',
+                        'set',
+                        'card',
+                        'item',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sport',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'NAME_ASC',
+                        'NAME_DESC',
+                        'HIGHEST_GRADE_DESC',
+                        'LOWEST_GRADE_ASC',
+                    ],
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'manufacturer',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'set_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'brand',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'player_college',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'beckett-pop-report-search' => [
+            'id' => 'beckett-pop-report-search',
+            'method' => 'GET',
+            'path' => '/beckett/pop-report/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ALL',
+                        'PLAYER',
+                        'SET',
+                        'CARD',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sport',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'player',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'manufacturer',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'set_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'brand',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'team',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'player_college',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'benzinga-article' => [
             'id' => 'benzinga-article',
             'method' => 'GET',
@@ -13763,6 +14780,58 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'bilibili-creator' => [
+            'id' => 'bilibili-creator',
+            'method' => 'GET',
+            'path' => '/bilibili/creator',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'mid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bilibili-creator-top-video' => [
+            'id' => 'bilibili-creator-top-video',
+            'method' => 'GET',
+            'path' => '/bilibili/creator-top-video',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'mid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'bilibili-guochuang-home' => [
             'id' => 'bilibili-guochuang-home',
             'method' => 'GET',
@@ -14078,6 +15147,50 @@ final class Operations
             'id' => 'billing-me-checkout',
             'method' => 'POST',
             'path' => '/billing/me/checkout',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'request',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'billing-me-credit-packs' => [
+            'id' => 'billing-me-credit-packs',
+            'method' => 'GET',
+            'path' => '/billing/me/credit-packs',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'billing-me-credit-pack-checkout' => [
+            'id' => 'billing-me-credit-pack-checkout',
+            'method' => 'POST',
+            'path' => '/billing/me/credit-packs/checkout',
             'pathParams' => [],
             'queryParams' => [],
             'formParams' => [],
@@ -20638,6 +21751,7 @@ final class Operations
                         'previous_auctions',
                         'events',
                         'stories',
+                        'users',
                     ],
                 ],
                 [
@@ -21204,6 +22318,948 @@ final class Operations
             'consumes' => [
                 'application/json',
             ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-categories' => [
+            'id' => 'bunjang-categories',
+            'method' => 'GET',
+            'path' => '/bunjang/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'parent_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'depth',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-category-products' => [
+            'id' => 'bunjang-category-products',
+            'method' => 'GET',
+            'path' => '/bunjang/category/{category_id}/products',
+            'pathParams' => [
+                'category_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'latest',
+                        'popular',
+                        'price_asc',
+                        'price_desc',
+                    ],
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'model_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'option_value_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'NEW',
+                        'LIKE_NEW',
+                        'LIGHTLY_USED',
+                        'HEAVILY_USED',
+                        'DAMAGED',
+                        'UNDEFINED',
+                    ],
+                ],
+                [
+                    'name' => 'shipping',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'FREE',
+                        'CVS',
+                        'STANDARD',
+                    ],
+                ],
+                [
+                    'name' => 'shop_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'PRO',
+                        'NORMAL',
+                    ],
+                ],
+                [
+                    'name' => 'include_status',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'RESERVED',
+                        'SOLD_OUT',
+                    ],
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ONE_DAY',
+                        'THREE_DAYS',
+                        'ONE_WEEK',
+                        'ONE_MONTH',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'bunjang-home' => [
+            'id' => 'bunjang-home',
+            'method' => 'GET',
+            'path' => '/bunjang/home',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'bunjang-product' => [
+            'id' => 'bunjang-product',
+            'method' => 'GET',
+            'path' => '/bunjang/product/{pid}',
+            'pathParams' => [
+                'pid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-product-related' => [
+            'id' => 'bunjang-product-related',
+            'method' => 'GET',
+            'path' => '/bunjang/product/{pid}/related',
+            'pathParams' => [
+                'pid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-product-similar' => [
+            'id' => 'bunjang-product-similar',
+            'method' => 'GET',
+            'path' => '/bunjang/product/{pid}/similar',
+            'pathParams' => [
+                'pid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-search' => [
+            'id' => 'bunjang-search',
+            'method' => 'GET',
+            'path' => '/bunjang/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'score',
+                        'latest',
+                        'price_asc',
+                        'price_desc',
+                    ],
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'model_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'option_value_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'NEW',
+                        'LIKE_NEW',
+                        'LIGHTLY_USED',
+                        'HEAVILY_USED',
+                        'DAMAGED',
+                        'UNDEFINED',
+                    ],
+                ],
+                [
+                    'name' => 'shipping',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'FREE',
+                        'CVS',
+                        'STANDARD',
+                    ],
+                ],
+                [
+                    'name' => 'shop_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'PRO',
+                        'NORMAL',
+                    ],
+                ],
+                [
+                    'name' => 'include_status',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'RESERVED',
+                        'SOLD_OUT',
+                    ],
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ONE_DAY',
+                        'THREE_DAYS',
+                        'ONE_WEEK',
+                        'ONE_MONTH',
+                    ],
+                ],
+                [
+                    'name' => 'within',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'without',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'bunjang-search-count' => [
+            'id' => 'bunjang-search-count',
+            'method' => 'GET',
+            'path' => '/bunjang/search/count',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'uid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'model_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'option_value_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'NEW',
+                        'LIKE_NEW',
+                        'LIGHTLY_USED',
+                        'HEAVILY_USED',
+                        'DAMAGED',
+                        'UNDEFINED',
+                    ],
+                ],
+                [
+                    'name' => 'shipping',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'FREE',
+                        'CVS',
+                        'STANDARD',
+                    ],
+                ],
+                [
+                    'name' => 'shop_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'PRO',
+                        'NORMAL',
+                    ],
+                ],
+                [
+                    'name' => 'include_status',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'RESERVED',
+                        'SOLD_OUT',
+                    ],
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ONE_DAY',
+                        'THREE_DAYS',
+                        'ONE_WEEK',
+                        'ONE_MONTH',
+                    ],
+                ],
+                [
+                    'name' => 'within',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'without',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-search-filters' => [
+            'id' => 'bunjang-search-filters',
+            'method' => 'GET',
+            'path' => '/bunjang/search/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'uid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'model_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'option_value_id',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'NEW',
+                        'LIKE_NEW',
+                        'LIGHTLY_USED',
+                        'HEAVILY_USED',
+                        'DAMAGED',
+                        'UNDEFINED',
+                    ],
+                ],
+                [
+                    'name' => 'shipping',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'FREE',
+                        'CVS',
+                        'STANDARD',
+                    ],
+                ],
+                [
+                    'name' => 'shop_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'PRO',
+                        'NORMAL',
+                    ],
+                ],
+                [
+                    'name' => 'include_status',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'RESERVED',
+                        'SOLD_OUT',
+                    ],
+                ],
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ONE_DAY',
+                        'THREE_DAYS',
+                        'ONE_WEEK',
+                        'ONE_MONTH',
+                    ],
+                ],
+                [
+                    'name' => 'within',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'without',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-shop' => [
+            'id' => 'bunjang-shop',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-shop-cached-profile' => [
+            'id' => 'bunjang-shop-cached-profile',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}/cached-profile',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-shop-followers' => [
+            'id' => 'bunjang-shop-followers',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}/followers',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'bunjang-shop-followings' => [
+            'id' => 'bunjang-shop-followings',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}/followings',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'product_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'bunjang-shop-info' => [
+            'id' => 'bunjang-shop-info',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}/info',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-shop-products' => [
+            'id' => 'bunjang-shop-products',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}/products',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'latest',
+                        'popular',
+                        'price_asc',
+                        'price_desc',
+                    ],
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'bunjang-shop-review-stats' => [
+            'id' => 'bunjang-shop-review-stats',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}/review-stats',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-shop-reviews' => [
+            'id' => 'bunjang-shop-reviews',
+            'method' => 'GET',
+            'path' => '/bunjang/shop/{uid}/reviews',
+            'pathParams' => [
+                'uid',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'bunjang-shops-search' => [
+            'id' => 'bunjang-shops-search',
+            'method' => 'GET',
+            'path' => '/bunjang/shops/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'bunjang-suggest' => [
+            'id' => 'bunjang-suggest',
+            'method' => 'GET',
+            'path' => '/bunjang/suggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'bunjang-trending' => [
+            'id' => 'bunjang-trending',
+            'method' => 'GET',
+            'path' => '/bunjang/trending',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
             'produces' => [
                 'application/json',
             ],
@@ -22372,6 +24428,567 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'cardtrader-blueprint' => [
+            'id' => 'cardtrader-blueprint',
+            'method' => 'GET',
+            'path' => '/cardtrader/blueprint',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'magic',
+                        'pokemon',
+                        'yu-gi-oh',
+                        'flesh-and-blood',
+                        'digimon',
+                        'one-piece',
+                        'dragon-ball-super',
+                        'cardfight-vanguard',
+                        'lorcana',
+                        'star-wars',
+                        'union-arena',
+                        'riftbound',
+                        'gundam',
+                        'sorcery',
+                        'palworld',
+                        'cyberpunk',
+                    ],
+                ],
+                [
+                    'name' => 'listings_tab',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ct_zero',
+                        'direct',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'foil',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'reverse',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'first_edition',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'signed',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'altered',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'graded',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'one_day_ready',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'min_quantity',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-EU',
+                        'en-US',
+                        'it-IT',
+                        'es-ES',
+                        'fr-FR',
+                        'de-DE',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'cardtrader-categories' => [
+            'id' => 'cardtrader-categories',
+            'method' => 'GET',
+            'path' => '/cardtrader/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'magic',
+                        'pokemon',
+                        'yu-gi-oh',
+                        'flesh-and-blood',
+                        'digimon',
+                        'one-piece',
+                        'dragon-ball-super',
+                        'cardfight-vanguard',
+                        'lorcana',
+                        'star-wars',
+                        'union-arena',
+                        'riftbound',
+                        'gundam',
+                        'sorcery',
+                        'palworld',
+                        'cyberpunk',
+                    ],
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'item_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'de',
+                        'es',
+                        'fr',
+                        'it',
+                        'jp',
+                        'kr',
+                        'nl',
+                        'pl',
+                        'pt',
+                        'ru',
+                        'zh-CN',
+                        'zh-TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'cardtrader-expansions' => [
+            'id' => 'cardtrader-expansions',
+            'method' => 'GET',
+            'path' => '/cardtrader/expansions',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'magic',
+                        'pokemon',
+                        'yu-gi-oh',
+                        'flesh-and-blood',
+                        'digimon',
+                        'one-piece',
+                        'dragon-ball-super',
+                        'cardfight-vanguard',
+                        'lorcana',
+                        'star-wars',
+                        'union-arena',
+                        'riftbound',
+                        'gundam',
+                        'sorcery',
+                        'palworld',
+                        'cyberpunk',
+                    ],
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'item_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'de',
+                        'es',
+                        'fr',
+                        'it',
+                        'jp',
+                        'kr',
+                        'nl',
+                        'pl',
+                        'pt',
+                        'ru',
+                        'zh-CN',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'cardtrader-games' => [
+            'id' => 'cardtrader-games',
+            'method' => 'GET',
+            'path' => '/cardtrader/games',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'cardtrader-lookup' => [
+            'id' => 'cardtrader-lookup',
+            'method' => 'GET',
+            'path' => '/cardtrader/lookup',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-EU',
+                        'en-US',
+                        'it-IT',
+                        'es-ES',
+                        'fr-FR',
+                        'de-DE',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'cardtrader-price-history' => [
+            'id' => 'cardtrader-price-history',
+            'method' => 'GET',
+            'path' => '/cardtrader/price-history',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-EU',
+                        'en-US',
+                        'it-IT',
+                        'es-ES',
+                        'fr-FR',
+                        'de-DE',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'cardtrader-search' => [
+            'id' => 'cardtrader-search',
+            'method' => 'GET',
+            'path' => '/cardtrader/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'magic',
+                        'pokemon',
+                        'yu-gi-oh',
+                        'flesh-and-blood',
+                        'digimon',
+                        'one-piece',
+                        'dragon-ball-super',
+                        'cardfight-vanguard',
+                        'lorcana',
+                        'star-wars',
+                        'union-arena',
+                        'riftbound',
+                        'gundam',
+                        'sorcery',
+                        'palworld',
+                        'cyberpunk',
+                    ],
+                ],
+                [
+                    'name' => 'expansion',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'name_locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'it',
+                        'de',
+                        'fr',
+                        'es',
+                        'jp',
+                        'kr',
+                        'nl',
+                        'pl',
+                        'pt',
+                        'ru',
+                        'zh-CN',
+                        'zh-TW',
+                    ],
+                ],
+                [
+                    'name' => 'only_available',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'name+asc',
+                        'name+desc',
+                        'price+asc',
+                        'price+desc',
+                        'collector_number+asc',
+                        'collector_number+desc',
+                        'released_at+desc',
+                        'released_at+asc',
+                        'mtg_rarity+asc',
+                        'mtg_rarity+desc',
+                    ],
+                ],
+                [
+                    'name' => 'property',
+                    'in' => 'query',
+                    'collectionFormat' => 'csv',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en-EU',
+                        'en-US',
+                        'it-IT',
+                        'es-ES',
+                        'fr-FR',
+                        'de-DE',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'cardtrader-sellers' => [
+            'id' => 'cardtrader-sellers',
+            'method' => 'GET',
+            'path' => '/cardtrader/sellers',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'carmax-search' => [
             'id' => 'carmax-search',
@@ -31155,6 +33772,417 @@ final class Operations
             'consumes' => [
                 'application/json',
             ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-filters' => [
+            'id' => 'collectr-filters',
+            'method' => 'GET',
+            'path' => '/collectr/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'categories',
+                        'filters',
+                        'sorts',
+                        'grades',
+                        'currencies',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-product' => [
+            'id' => 'collectr-product',
+            'method' => 'GET',
+            'path' => '/collectr/product',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-search' => [
+            'id' => 'collectr-search',
+            'method' => 'GET',
+            'path' => '/collectr/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'cards',
+                        'sealed',
+                    ],
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'cn',
+                    ],
+                ],
+                [
+                    'name' => 'set_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_value',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'max_value',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'price',
+                        'priceChange',
+                        'cardNumber',
+                        'productName',
+                        'dateAdded',
+                        'percentChange',
+                        'trendingToday',
+                    ],
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'asc',
+                        'desc',
+                    ],
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'stacked',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'collectr-set-analytics' => [
+            'id' => 'collectr-set-analytics',
+            'method' => 'GET',
+            'path' => '/collectr/set-analytics',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'set_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-sets' => [
+            'id' => 'collectr-sets',
+            'method' => 'GET',
+            'path' => '/collectr/sets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'cn',
+                        'dex',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-showcase' => [
+            'id' => 'collectr-showcase',
+            'method' => 'GET',
+            'path' => '/collectr/showcase',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'profile',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'cards',
+                        'sealed',
+                    ],
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'en',
+                        'jp',
+                        'cn',
+                    ],
+                ],
+                [
+                    'name' => 'grading',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'graded',
+                        'ungraded',
+                    ],
+                ],
+                [
+                    'name' => 'watchlist',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'min_value',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'max_value',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'collection',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'stacked',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'collectr-showcase-banners' => [
+            'id' => 'collectr-showcase-banners',
+            'method' => 'GET',
+            'path' => '/collectr/showcase-banners',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-showcase-categories' => [
+            'id' => 'collectr-showcase-categories',
+            'method' => 'GET',
+            'path' => '/collectr/showcase-categories',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-showcases' => [
+            'id' => 'collectr-showcases',
+            'method' => 'GET',
+            'path' => '/collectr/showcases',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'collectr-suggest' => [
+            'id' => 'collectr-suggest',
+            'method' => 'GET',
+            'path' => '/collectr/suggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'set_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'collectr-trending' => [
+            'id' => 'collectr-trending',
+            'method' => 'GET',
+            'path' => '/collectr/trending',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
             'produces' => [
                 'application/json',
             ],
@@ -40265,7 +43293,6 @@ final class Operations
                         'provider',
                         'currency',
                         'discovery_country',
-                        'discovery_source',
                         'free',
                     ],
                 ],
@@ -40328,11 +43355,6 @@ final class Operations
                 ],
                 [
                     'name' => 'country',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'discovery_source',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -40452,11 +43474,6 @@ final class Operations
                 ],
                 [
                     'name' => 'country',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'discovery_source',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -42105,6 +45122,219 @@ final class Operations
                         'reported_desc',
                         'reported_asc',
                         'loss_desc',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'datasets-bilibili-creators-facets' => [
+            'id' => 'datasets-bilibili-creators-facets',
+            'method' => 'GET',
+            'path' => '/datasets/bilibili-creators/facets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'facet',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'follower_tier',
+                        'level',
+                        'category',
+                        'verified',
+                        'official_type',
+                        'vip_label',
+                    ],
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'mid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'follower_tier',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'under_1k',
+                        '1k_9k',
+                        '10k_99k',
+                        '100k_999k',
+                        '1m_plus',
+                    ],
+                ],
+                [
+                    'name' => 'verified',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_email',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'min_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_level',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'uploaded_within_days',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'datasets-bilibili-creators-item' => [
+            'id' => 'datasets-bilibili-creators-item',
+            'method' => 'GET',
+            'path' => '/datasets/bilibili-creators/items/{mid}',
+            'pathParams' => [
+                'mid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'datasets-bilibili-creators-search' => [
+            'id' => 'datasets-bilibili-creators-search',
+            'method' => 'GET',
+            'path' => '/datasets/bilibili-creators/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'mid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'follower_tier',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'under_1k',
+                        '1k_9k',
+                        '10k_99k',
+                        '100k_999k',
+                        '1m_plus',
+                    ],
+                ],
+                [
+                    'name' => 'verified',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_email',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'min_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_level',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'uploaded_within_days',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'relevance',
+                        'followers_desc',
+                        'followers_asc',
+                        'likes_desc',
+                        'views_desc',
+                        'last_video_desc',
                     ],
                 ],
                 [
@@ -43834,6 +47064,11 @@ final class Operations
                         'niche',
                         'country',
                         'verified',
+                        'country_source',
+                        'commerce_category',
+                        'commerce_account',
+                        'shop_seller',
+                        'organization_account',
                     ],
                 ],
                 [
@@ -43875,6 +47110,69 @@ final class Operations
                     'name' => 'has_email',
                     'in' => 'query',
                     'type' => 'boolean',
+                ],
+                [
+                    'name' => 'user_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country_source',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'profile',
+                        'posts',
+                        'follower_graph',
+                        'commented_video',
+                        'bio',
+                        'third_party',
+                    ],
+                ],
+                [
+                    'name' => 'has_instagram',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_youtube',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_twitter',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'commerce_account',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'commerce_category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'shop_seller',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'organization_account',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'created_after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'created_before',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
                 [
                     'name' => 'include_inactive',
@@ -43990,6 +47288,69 @@ final class Operations
                     'name' => 'has_email',
                     'in' => 'query',
                     'type' => 'boolean',
+                ],
+                [
+                    'name' => 'user_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country_source',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'profile',
+                        'posts',
+                        'follower_graph',
+                        'commented_video',
+                        'bio',
+                        'third_party',
+                    ],
+                ],
+                [
+                    'name' => 'has_instagram',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_youtube',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_twitter',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'commerce_account',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'commerce_category',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'shop_seller',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'organization_account',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'created_after',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'created_before',
+                    'in' => 'query',
+                    'type' => 'string',
                 ],
                 [
                     'name' => 'include_inactive',
@@ -45018,7 +48379,6 @@ final class Operations
                     'required' => true,
                     'enum' => [
                         'category',
-                        'discovery_source',
                     ],
                 ],
                 [
@@ -45038,11 +48398,6 @@ final class Operations
                 ],
                 [
                     'name' => 'category',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'discovery_source',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -45077,6 +48432,16 @@ final class Operations
                     'type' => 'integer',
                 ],
                 [
+                    'name' => 'min_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
                     'name' => 'hydrated_after',
                     'in' => 'query',
                     'type' => 'string',
@@ -45094,6 +48459,8 @@ final class Operations
                         'relevance',
                         'likes_desc',
                         'likes_asc',
+                        'followers_desc',
+                        'followers_asc',
                         'hydrated_at_desc',
                         'hydrated_at_asc',
                     ],
@@ -45160,11 +48527,6 @@ final class Operations
                     'type' => 'string',
                 ],
                 [
-                    'name' => 'discovery_source',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
                     'name' => 'has_website',
                     'in' => 'query',
                     'type' => 'boolean',
@@ -45195,6 +48557,16 @@ final class Operations
                     'type' => 'integer',
                 ],
                 [
+                    'name' => 'min_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_followers',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
                     'name' => 'hydrated_after',
                     'in' => 'query',
                     'type' => 'string',
@@ -45212,6 +48584,8 @@ final class Operations
                         'relevance',
                         'likes_desc',
                         'likes_asc',
+                        'followers_desc',
+                        'followers_asc',
                         'hydrated_at_desc',
                         'hydrated_at_asc',
                     ],
@@ -47332,6 +50706,11 @@ final class Operations
                     'type' => 'string',
                 ],
                 [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
                     'name' => 'is_verified',
                     'in' => 'query',
                     'type' => 'boolean',
@@ -47474,6 +50853,11 @@ final class Operations
                 ],
                 [
                     'name' => 'source_tier',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -47651,6 +51035,10 @@ final class Operations
                         'iskur',
                         'hkies',
                         'neaims',
+                        'bne',
+                        'inpa',
+                        'computrabajo',
+                        'jobtopgun',
                         'beisen',
                         'mcloud',
                         'mercedes-jobs',
@@ -47674,9 +51062,31 @@ final class Operations
                         'netease-jobs',
                         'smilegate-jobs',
                         'netmarble-jobs',
+                        'webtoon-jobs',
+                        'gamesworkshop-jobs',
+                        'herp',
+                        'vng-jobs',
+                        'ravensburger-jobs',
+                        'jobcan',
+                        'cornerstone',
+                        'sea-jobs',
+                        'garena-jobs',
+                        'pageup',
+                        'paycom',
+                        'softgarden',
+                        'dvinci',
+                        'paradox',
+                        'applitrack',
+                        'nelex',
+                        'fountain',
+                        'harri',
+                        'kuaishou-jobs',
+                        'trip-jobs',
+                        'naver-jobs',
                         'greetinghr',
                         'taleo',
                         'taleobe',
+                        'neogov',
                     ],
                 ],
                 [
@@ -47891,6 +51301,10 @@ final class Operations
                         'iskur',
                         'hkies',
                         'neaims',
+                        'bne',
+                        'inpa',
+                        'computrabajo',
+                        'jobtopgun',
                         'beisen',
                         'mcloud',
                         'mercedes-jobs',
@@ -47914,9 +51328,31 @@ final class Operations
                         'netease-jobs',
                         'smilegate-jobs',
                         'netmarble-jobs',
+                        'webtoon-jobs',
+                        'gamesworkshop-jobs',
+                        'herp',
+                        'vng-jobs',
+                        'ravensburger-jobs',
+                        'jobcan',
+                        'cornerstone',
+                        'sea-jobs',
+                        'garena-jobs',
+                        'pageup',
+                        'paycom',
+                        'softgarden',
+                        'dvinci',
+                        'paradox',
+                        'applitrack',
+                        'nelex',
+                        'fountain',
+                        'harri',
+                        'kuaishou-jobs',
+                        'trip-jobs',
+                        'naver-jobs',
                         'greetinghr',
                         'taleo',
                         'taleobe',
+                        'neogov',
                     ],
                 ],
                 [
@@ -48034,6 +51470,10 @@ final class Operations
                         'iskur',
                         'hkies',
                         'neaims',
+                        'bne',
+                        'inpa',
+                        'computrabajo',
+                        'jobtopgun',
                         'beisen',
                         'mcloud',
                         'mercedes-jobs',
@@ -48057,9 +51497,31 @@ final class Operations
                         'netease-jobs',
                         'smilegate-jobs',
                         'netmarble-jobs',
+                        'webtoon-jobs',
+                        'gamesworkshop-jobs',
+                        'herp',
+                        'vng-jobs',
+                        'ravensburger-jobs',
+                        'jobcan',
+                        'cornerstone',
+                        'sea-jobs',
+                        'garena-jobs',
+                        'pageup',
+                        'paycom',
+                        'softgarden',
+                        'dvinci',
+                        'paradox',
+                        'applitrack',
+                        'nelex',
+                        'fountain',
+                        'harri',
+                        'kuaishou-jobs',
+                        'trip-jobs',
+                        'naver-jobs',
                         'greetinghr',
                         'taleo',
                         'taleobe',
+                        'neogov',
                     ],
                 ],
                 [
@@ -53334,6 +56796,8 @@ final class Operations
                         'most_played',
                         'concurrent',
                         'top_sellers',
+                        'steam_deck',
+                        'most_wishlisted',
                     ],
                 ],
                 [
@@ -53965,6 +57429,7 @@ final class Operations
                         'date_desc',
                         'date_asc',
                         'players_desc',
+                        'peak_desc',
                     ],
                 ],
                 [
@@ -54038,6 +57503,7 @@ final class Operations
                         'date_desc',
                         'date_asc',
                         'players_desc',
+                        'peak_desc',
                     ],
                 ],
                 [
@@ -54639,6 +58105,16 @@ final class Operations
                     'type' => 'integer',
                 ],
                 [
+                    'name' => 'min_template_cluster_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_template_cluster_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
                     'name' => 'run_id',
                     'in' => 'query',
                     'type' => 'string',
@@ -54777,6 +58253,16 @@ final class Operations
                     'type' => 'integer',
                 ],
                 [
+                    'name' => 'min_template_cluster_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_template_cluster_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
                     'name' => 'run_id',
                     'in' => 'query',
                     'type' => 'string',
@@ -54831,7 +58317,6 @@ final class Operations
                     'required' => true,
                     'enum' => [
                         'follower_tier',
-                        'discovery_source',
                     ],
                 ],
                 [
@@ -54841,11 +58326,6 @@ final class Operations
                 ],
                 [
                     'name' => 'username',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'discovery_source',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -54917,11 +58397,6 @@ final class Operations
                 ],
                 [
                     'name' => 'username',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'discovery_source',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -56790,7 +60265,6 @@ final class Operations
                     'required' => true,
                     'enum' => [
                         'region',
-                        'discovery_source',
                     ],
                 ],
                 [
@@ -56805,11 +60279,6 @@ final class Operations
                 ],
                 [
                     'name' => 'region',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'discovery_source',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -56955,11 +60424,6 @@ final class Operations
                 ],
                 [
                     'name' => 'region',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'discovery_source',
                     'in' => 'query',
                     'type' => 'string',
                 ],
@@ -59932,6 +63396,1065 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'dlsite-genres' => [
+            'id' => 'dlsite-genres',
+            'method' => 'GET',
+            'path' => '/dlsite/genres',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ja_JP',
+                        'ar_AE',
+                        'de_DE',
+                        'en_US',
+                        'es_ES',
+                        'fr_FR',
+                        'id_ID',
+                        'it_IT',
+                        'ko_KR',
+                        'pt_BR',
+                        'pt_PT',
+                        'sv_SE',
+                        'th_TH',
+                        'vi_VN',
+                        'zh_CN',
+                        'zh_TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'dlsite-maker' => [
+            'id' => 'dlsite-maker',
+            'method' => 'GET',
+            'path' => '/dlsite/makers/{maker_id}',
+            'pathParams' => [
+                'maker_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'trend',
+                        'release_d',
+                        'release',
+                        'dl_d',
+                        'price',
+                        'price_d',
+                        'rate_d',
+                        'review_d',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '30',
+                        '50',
+                        '100',
+                    ],
+                ],
+                [
+                    'name' => 'work_type_category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'game',
+                        'comic',
+                        'illust',
+                        'novel',
+                        'movie',
+                        'audio',
+                        'music',
+                        'tool',
+                        'etc',
+                    ],
+                ],
+                [
+                    'name' => 'work_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'ACN',
+                        'QIZ',
+                        'ADV',
+                        'RPG',
+                        'TBL',
+                        'DNV',
+                        'SLN',
+                        'TYP',
+                        'STG',
+                        'PZL',
+                        'ETC',
+                        'MNG',
+                        'SCM',
+                        'WBT',
+                        'ICG',
+                        'NRE',
+                        'KSV',
+                        'MOV',
+                        'SOU',
+                        'MUS',
+                        'TOL',
+                        'IMT',
+                        'AMT',
+                        'ET3',
+                        'VCM',
+                    ],
+                ],
+                [
+                    'name' => 'options',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'JPN',
+                        'ENG',
+                        'CHI',
+                        'CHI_HANS',
+                        'CHI_HANT',
+                        'KO_KR',
+                        'SPA',
+                        'GER',
+                        'FRE',
+                        'IND',
+                        'ITA',
+                        'POR',
+                        'SWE',
+                        'THA',
+                        'VIE',
+                        'OTL',
+                        'NM',
+                        'DOT',
+                        'GRO',
+                        'MEN',
+                        'TRI',
+                        'REV',
+                        'SND',
+                        'MS2',
+                        'MV2',
+                        'SBK',
+                        'WPD',
+                        'WAP',
+                        'DLP',
+                        'EVT',
+                        'C83',
+                        'C84',
+                        'C85',
+                        'C86',
+                        'C87',
+                        'C88',
+                        'C89',
+                        'C90',
+                        'C91',
+                        'C92',
+                        'C93',
+                        'C94',
+                        'C95',
+                        'C96',
+                        'C97',
+                        'C99',
+                        'C100',
+                        'C101',
+                        'C102',
+                        'C103',
+                        'C104',
+                        'C105',
+                        'C106',
+                        'C107',
+                        'C108',
+                        'C109',
+                        'DE203',
+                        'AC2',
+                        'JGD',
+                        'CMT',
+                        'GO',
+                    ],
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'rate_average',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'price_low',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'price_high',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'dlsite-product' => [
+            'id' => 'dlsite-product',
+            'method' => 'GET',
+            'path' => '/dlsite/products/{product_id}',
+            'pathParams' => [
+                'product_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'dlsite-reviews' => [
+            'id' => 'dlsite-reviews',
+            'method' => 'GET',
+            'path' => '/dlsite/products/{product_id}/reviews',
+            'pathParams' => [
+                'product_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'top',
+                        'regist_d',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'mix_pickup',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ja_JP',
+                        'ar_AE',
+                        'de_DE',
+                        'en_US',
+                        'es_ES',
+                        'fr_FR',
+                        'id_ID',
+                        'it_IT',
+                        'ko_KR',
+                        'pt_BR',
+                        'pt_PT',
+                        'sv_SE',
+                        'th_TH',
+                        'vi_VN',
+                        'zh_CN',
+                        'zh_TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'dlsite-ranking' => [
+            'id' => 'dlsite-ranking',
+            'method' => 'GET',
+            'path' => '/dlsite/ranking',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
+                ],
+                [
+                    'name' => 'term',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'day',
+                        'week',
+                        'month',
+                        'year',
+                        'total',
+                        'announce',
+                    ],
+                ],
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'comic',
+                        'game',
+                        'voice',
+                        'anime',
+                        'magazine',
+                        'short',
+                        'adventure',
+                        'role_playing',
+                        'simulation',
+                    ],
+                ],
+                [
+                    'name' => 'sub',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ACN',
+                        'ADV',
+                        'DNV',
+                        'ET3',
+                        'ETC',
+                        'ICG',
+                        'MNG',
+                        'MOV',
+                        'MUS',
+                        'NRE',
+                        'PZL',
+                        'QIZ',
+                        'RPG',
+                        'SLN',
+                        'SOU',
+                        'STG',
+                        'TBL',
+                        'TYP',
+                        'etc',
+                        'mus',
+                    ],
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'ja',
+                        'nm',
+                        'en',
+                        'zh_cn',
+                        'zh_tw',
+                        'ko',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sale',
+                    ],
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ja_JP',
+                        'ar_AE',
+                        'de_DE',
+                        'en_US',
+                        'es_ES',
+                        'fr_FR',
+                        'id_ID',
+                        'it_IT',
+                        'ko_KR',
+                        'pt_BR',
+                        'pt_PT',
+                        'sv_SE',
+                        'th_TH',
+                        'vi_VN',
+                        'zh_CN',
+                        'zh_TW',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'dlsite-ranking-options' => [
+            'id' => 'dlsite-ranking-options',
+            'method' => 'GET',
+            'path' => '/dlsite/ranking/options',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'dlsite-search' => [
+            'id' => 'dlsite-search',
+            'method' => 'GET',
+            'path' => '/dlsite/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
+                ],
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'keyword_creater',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'title_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'cend',
+                        'cstart_d',
+                        'trend',
+                        'release_d',
+                        'release',
+                        'dl_d',
+                        'price',
+                        'price_d',
+                        'rate_d',
+                        'review_d',
+                        'recommend',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '30',
+                        '50',
+                        '100',
+                    ],
+                ],
+                [
+                    'name' => 'work_category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'doujin',
+                        'books',
+                        'pc',
+                        'app',
+                        'drama',
+                    ],
+                ],
+                [
+                    'name' => 'work_type_category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'game',
+                        'comic',
+                        'illust',
+                        'novel',
+                        'movie',
+                        'audio',
+                        'music',
+                        'tool',
+                        'etc',
+                    ],
+                ],
+                [
+                    'name' => 'work_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'ACN',
+                        'QIZ',
+                        'ADV',
+                        'RPG',
+                        'TBL',
+                        'DNV',
+                        'SLN',
+                        'TYP',
+                        'STG',
+                        'PZL',
+                        'ETC',
+                        'MNG',
+                        'SCM',
+                        'WBT',
+                        'ICG',
+                        'NRE',
+                        'KSV',
+                        'MOV',
+                        'SOU',
+                        'MUS',
+                        'TOL',
+                        'IMT',
+                        'AMT',
+                        'ET3',
+                        'VCM',
+                    ],
+                ],
+                [
+                    'name' => 'age_category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'general',
+                        'r15',
+                        'adult',
+                    ],
+                ],
+                [
+                    'name' => 'options',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'JPN',
+                        'ENG',
+                        'CHI',
+                        'CHI_HANS',
+                        'CHI_HANT',
+                        'KO_KR',
+                        'SPA',
+                        'GER',
+                        'FRE',
+                        'IND',
+                        'ITA',
+                        'POR',
+                        'SWE',
+                        'THA',
+                        'VIE',
+                        'OTL',
+                        'NM',
+                        'DOT',
+                        'GRO',
+                        'MEN',
+                        'TRI',
+                        'REV',
+                        'SND',
+                        'MS2',
+                        'MV2',
+                        'SBK',
+                        'WPD',
+                        'WAP',
+                        'DLP',
+                        'EVT',
+                        'C83',
+                        'C84',
+                        'C85',
+                        'C86',
+                        'C87',
+                        'C88',
+                        'C89',
+                        'C90',
+                        'C91',
+                        'C92',
+                        'C93',
+                        'C94',
+                        'C95',
+                        'C96',
+                        'C97',
+                        'C99',
+                        'C100',
+                        'C101',
+                        'C102',
+                        'C103',
+                        'C104',
+                        'C105',
+                        'C106',
+                        'C107',
+                        'C108',
+                        'C109',
+                        'DE203',
+                        'AC2',
+                        'JGD',
+                        'CMT',
+                        'GO',
+                    ],
+                ],
+                [
+                    'name' => 'options_not',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'AIG',
+                        'AIP',
+                    ],
+                ],
+                [
+                    'name' => 'sex_category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'male',
+                        'female',
+                        'gay',
+                    ],
+                ],
+                [
+                    'name' => 'os',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'W81',
+                        'W10',
+                        'W11',
+                        'MCX',
+                        'MC11',
+                        'AND7.0',
+                        'AND8.0',
+                        'AND9.0',
+                        'AND10.0',
+                        'AND11.0',
+                        'AND12.0',
+                        'AND13.0',
+                        'AND14.0',
+                        'IPH',
+                        'IPA',
+                        'IPO',
+                        'IOS7.0',
+                        'IOS8.0',
+                        'IOS9.0',
+                        'IOS10.0',
+                        'IOS11.0',
+                        'IOS12.0',
+                        'IOS13.0',
+                        'IOS14.0',
+                        'IOS15.0',
+                        'IOS16.0',
+                        'IOS17.0',
+                        'IOS18.0',
+                    ],
+                ],
+                [
+                    'name' => 'os_category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'windows',
+                        'mac',
+                        'android',
+                        'ios',
+                    ],
+                ],
+                [
+                    'name' => 'file_type',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'EXE',
+                        'HTI',
+                        'HTE',
+                        'HMO',
+                        'IJP',
+                        'IGF',
+                        'IME',
+                        'IBP',
+                        'PNG',
+                        'AVI',
+                        'MVF',
+                        'MPG',
+                        'MWM',
+                        'MP4',
+                        'AAC',
+                        'WAV',
+                        'MP3',
+                        'ADO',
+                        'WMA',
+                        'FLC',
+                        'OGG',
+                        'PDF',
+                        'APK',
+                        'ET1',
+                    ],
+                ],
+                [
+                    'name' => 'file_type_category',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                    'enum' => [
+                        'html',
+                        'image',
+                        'movie_file',
+                        'audio_file',
+                    ],
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'genre_and_or',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'and',
+                        'or',
+                    ],
+                ],
+                [
+                    'name' => 'discount_rates',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'off',
+                        'c7',
+                        'c8',
+                        'c9',
+                        'c10',
+                    ],
+                ],
+                [
+                    'name' => 'ana_flg',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'off',
+                        'on',
+                        'reserve',
+                        'all',
+                    ],
+                ],
+                [
+                    'name' => 'release_term',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'none',
+                        'week',
+                        'month',
+                        'year',
+                        'old',
+                    ],
+                ],
+                [
+                    'name' => 'rate_average',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'price_low',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'price_high',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'is_free',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'campaign',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'soon',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'is_reserve',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'dlsite_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'dlsite_lead',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'is_pointup',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'exclude_protect',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'vr_support',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'vr_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'is_tl',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'is_bl',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'is_gay',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'dlsite-search-options' => [
+            'id' => 'dlsite-search-options',
+            'method' => 'GET',
+            'path' => '/dlsite/search/options',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'site',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'maniax',
+                        'home',
+                        'girls',
+                        'bl',
+                        'pro',
+                        'soft',
+                        'appx',
+                        'books',
+                    ],
                 ],
             ],
             'formParams' => [],
@@ -63161,6 +67684,38 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'dramabox-book-comments' => [
+            'id' => 'dramabox-book-comments',
+            'method' => 'GET',
+            'path' => '/dramabox/book-comments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'book_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'dramabox-browse' => [
             'id' => 'dramabox-browse',
             'method' => 'GET',
@@ -63324,6 +67879,91 @@ final class Operations
             ],
             'security' => [
                 'ApiKeyAuth',
+            ],
+        ],
+        'dramabox-chapter-comments' => [
+            'id' => 'dramabox-chapter-comments',
+            'method' => 'GET',
+            'path' => '/dramabox/chapter-comments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'book_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'chapter_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'dramabox-comment-replies' => [
+            'id' => 'dramabox-comment-replies',
+            'method' => 'GET',
+            'path' => '/dramabox/comment-replies',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'book_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'chapter_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'comment_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
             ],
         ],
         'dramabox-drama' => [
@@ -65112,6 +69752,37 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'epicgames-achievements' => [
+            'id' => 'epicgames-achievements',
+            'method' => 'GET',
+            'path' => '/epicgames/achievements',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'namespace',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'epicgames-addons' => [
             'id' => 'epicgames-addons',
             'method' => 'GET',
@@ -65181,6 +69852,360 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'epicgames-bundle' => [
+            'id' => 'epicgames-bundle',
+            'method' => 'GET',
+            'path' => '/epicgames/bundle/{slug}',
+            'pathParams' => [
+                'slug',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-bundles' => [
+            'id' => 'epicgames-bundles',
+            'method' => 'GET',
+            'path' => '/epicgames/bundles',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-catalog-item' => [
+            'id' => 'epicgames-catalog-item',
+            'method' => 'GET',
+            'path' => '/epicgames/catalog-item',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'namespace',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-categories' => [
+            'id' => 'epicgames-categories',
+            'method' => 'GET',
+            'path' => '/epicgames/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-category' => [
+            'id' => 'epicgames-category',
+            'method' => 'GET',
+            'path' => '/epicgames/category/{slug}',
+            'pathParams' => [
+                'slug',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-country' => [
+            'id' => 'epicgames-country',
+            'method' => 'GET',
+            'path' => '/epicgames/country',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-event' => [
+            'id' => 'epicgames-event',
+            'method' => 'GET',
+            'path' => '/epicgames/event/{slug}',
+            'pathParams' => [
+                'slug',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-events' => [
+            'id' => 'epicgames-events',
+            'method' => 'GET',
+            'path' => '/epicgames/events',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-external-search' => [
+            'id' => 'epicgames-external-search',
+            'method' => 'GET',
+            'path' => '/epicgames/external-search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
         'epicgames-free-promotions' => [
             'id' => 'epicgames-free-promotions',
             'method' => 'GET',
@@ -65209,6 +70234,99 @@ final class Operations
             ],
             'security' => [
                 'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-namespace' => [
+            'id' => 'epicgames-namespace',
+            'method' => 'GET',
+            'path' => '/epicgames/namespace',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'namespace',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-news' => [
+            'id' => 'epicgames-news',
+            'method' => 'GET',
+            'path' => '/epicgames/news',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+                [
+                    'name' => 'category',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'Launcher',
+                        'News',
+                        'fortnite',
+                    ],
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
             ],
         ],
         'epicgames-offer' => [
@@ -65253,6 +70371,37 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'epicgames-product-config' => [
+            'id' => 'epicgames-product-config',
+            'method' => 'GET',
+            'path' => '/epicgames/product-config',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'namespace',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'epicgames-product' => [
             'id' => 'epicgames-product',
             'method' => 'GET',
@@ -65260,6 +70409,125 @@ final class Operations
             'pathParams' => [
                 'slug',
             ],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-ratings' => [
+            'id' => 'epicgames-ratings',
+            'method' => 'GET',
+            'path' => '/epicgames/ratings',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'namespace',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-sale' => [
+            'id' => 'epicgames-sale',
+            'method' => 'GET',
+            'path' => '/epicgames/sale/{slug}',
+            'pathParams' => [
+                'slug',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ar',
+                        'de',
+                        'en-US',
+                        'es-ES',
+                        'es-MX',
+                        'fr',
+                        'it',
+                        'ja',
+                        'ko',
+                        'pl',
+                        'pt-BR',
+                        'ru',
+                        'th',
+                        'tr',
+                        'zh-CN',
+                        'zh-Hant',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-sales' => [
+            'id' => 'epicgames-sales',
+            'method' => 'GET',
+            'path' => '/epicgames/sales',
+            'pathParams' => [],
             'queryParams' => [
                 [
                     'name' => 'locale',
@@ -65383,6 +70651,36 @@ final class Operations
                     'type' => 'string',
                 ],
                 [
+                    'name' => 'offerType',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'BASE_GAME',
+                        'ADD_ON',
+                        'DLC',
+                        'EDITION',
+                        'BUNDLE',
+                        'DYNAMIC_BUNDLE',
+                        'VIRTUAL_CURRENCY',
+                        'OTHERS',
+                    ],
+                ],
+                [
+                    'name' => 'comingSoon',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'priceRange',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'itemNs',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
                     'name' => 'releaseDate',
                     'in' => 'query',
                     'type' => 'string',
@@ -65391,6 +70689,110 @@ final class Operations
                     'name' => 'effectiveDate',
                     'in' => 'query',
                     'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'epicgames-sub-items' => [
+            'id' => 'epicgames-sub-items',
+            'method' => 'GET',
+            'path' => '/epicgames/sub-items',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'namespace',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'epicgames-tags' => [
+            'id' => 'epicgames-tags',
+            'method' => 'GET',
+            'path' => '/epicgames/tags',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'group',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'namespace',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'locale',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sortBy',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'referenceCount',
+                        'name',
+                    ],
+                ],
+                [
+                    'name' => 'sortDir',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ASC',
+                        'DESC',
+                    ],
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
                 ],
             ],
             'formParams' => [],
@@ -70593,6 +75995,27 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fanaticslive-break' => [
+            'id' => 'fanaticslive-break',
+            'method' => 'GET',
+            'path' => '/fanaticslive/break/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fanaticslive-browse' => [
             'id' => 'fanaticslive-browse',
             'method' => 'GET',
@@ -70807,6 +76230,99 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'fanaticslive-show-spots' => [
+            'id' => 'fanaticslive-show-spots',
+            'method' => 'GET',
+            'path' => '/fanaticslive/show/{id}/spots',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fanaticslive-spot-search' => [
+            'id' => 'fanaticslive-spot-search',
+            'method' => 'GET',
+            'path' => '/fanaticslive/spots/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'AT',
+                        'DE',
+                        'GB',
+                        'US',
+                    ],
+                ],
+                [
+                    'name' => 'league',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'shop_name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'show_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'fanduel-casino-categories' => [
             'id' => 'fanduel-casino-categories',
@@ -83854,12 +89370,57 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fotmob-audio-coverage' => [
+            'id' => 'fotmob-audio-coverage',
+            'method' => 'GET',
+            'path' => '/fotmob/audio-coverage',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fotmob-audio-matches' => [
             'id' => 'fotmob-audio-matches',
             'method' => 'GET',
             'path' => '/fotmob/audio-matches',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fotmob-commentary' => [
+            'id' => 'fotmob-commentary',
+            'method' => 'GET',
+            'path' => '/fotmob/commentary',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -83939,6 +89500,25 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fotmob-fifa-rankings-current' => [
+            'id' => 'fotmob-fifa-rankings-current',
+            'method' => 'GET',
+            'path' => '/fotmob/fifa-rankings-current',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fotmob-fixture-difficulty' => [
             'id' => 'fotmob-fixture-difficulty',
             'method' => 'GET',
@@ -83947,6 +89527,38 @@ final class Operations
             'queryParams' => [
                 [
                     'name' => 'league_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fotmob-head-to-head' => [
+            'id' => 'fotmob-head-to-head',
+            'method' => 'GET',
+            'path' => '/fotmob/head-to-head',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'home_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'away_id',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
@@ -83990,27 +89602,95 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'fotmob-league' => [
-            'id' => 'fotmob-league',
+        'fotmob-league-fixtures' => [
+            'id' => 'fotmob-league-fixtures',
             'method' => 'GET',
-            'path' => '/fotmob/league',
+            'path' => '/fotmob/league-fixtures',
             'pathParams' => [],
             'queryParams' => [
                 [
                     'name' => 'league_id',
                     'in' => 'query',
-                    'type' => 'integer',
+                    'type' => 'string',
                     'required' => true,
                 ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fotmob-league-profile' => [
+            'id' => 'fotmob-league-profile',
+            'method' => 'GET',
+            'path' => '/fotmob/league-profile',
+            'pathParams' => [],
+            'queryParams' => [
                 [
-                    'name' => 'season',
+                    'name' => 'league_id',
                     'in' => 'query',
                     'type' => 'string',
+                    'required' => true,
                 ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fotmob-league-table' => [
+            'id' => 'fotmob-league-table',
+            'method' => 'GET',
+            'path' => '/fotmob/league-table',
+            'pathParams' => [],
+            'queryParams' => [
                 [
-                    'name' => 'shotmap',
+                    'name' => 'league_id',
                     'in' => 'query',
-                    'type' => 'boolean',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fotmob-league-top-stats' => [
+            'id' => 'fotmob-league-top-stats',
+            'method' => 'GET',
+            'path' => '/fotmob/league-top-stats',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'league_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
                 ],
             ],
             'formParams' => [],
@@ -84201,6 +89881,43 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fotmob-match-odds' => [
+            'id' => 'fotmob-match-odds',
+            'method' => 'GET',
+            'path' => '/fotmob/match-odds',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'match_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'provider_name',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'status_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'fotmob-matches' => [
             'id' => 'fotmob-matches',
             'method' => 'GET',
@@ -84217,6 +89934,11 @@ final class Operations
                     'name' => 'timezone',
                     'in' => 'query',
                     'type' => 'string',
+                ],
+                [
+                    'name' => 'ongoing',
+                    'in' => 'query',
+                    'type' => 'boolean',
                 ],
             ],
             'formParams' => [],
@@ -84289,22 +90011,17 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'fotmob-player' => [
-            'id' => 'fotmob-player',
+        'fotmob-odds' => [
+            'id' => 'fotmob-odds',
             'method' => 'GET',
-            'path' => '/fotmob/player',
+            'path' => '/fotmob/odds',
             'pathParams' => [],
             'queryParams' => [
                 [
-                    'name' => 'id',
+                    'name' => 'country',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
-                ],
-                [
-                    'name' => 'include_market_values',
-                    'in' => 'query',
-                    'type' => 'boolean',
                 ],
             ],
             'formParams' => [],
@@ -84320,20 +90037,33 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'fotmob-player-match-stats' => [
-            'id' => 'fotmob-player-match-stats',
+        'fotmob-odds-countries' => [
+            'id' => 'fotmob-odds-countries',
             'method' => 'GET',
-            'path' => '/fotmob/player-match-stats',
+            'path' => '/fotmob/odds-countries',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fotmob-player' => [
+            'id' => 'fotmob-player',
+            'method' => 'GET',
+            'path' => '/fotmob/player',
             'pathParams' => [],
             'queryParams' => [
                 [
-                    'name' => 'player_id',
-                    'in' => 'query',
-                    'type' => 'string',
-                    'required' => true,
-                ],
-                [
-                    'name' => 'match_id',
+                    'name' => 'id',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
@@ -84393,20 +90123,56 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
-        'fotmob-player-stats' => [
-            'id' => 'fotmob-player-stats',
+        'fotmob-player-vs-player' => [
+            'id' => 'fotmob-player-vs-player',
             'method' => 'GET',
-            'path' => '/fotmob/player-stats',
+            'path' => '/fotmob/player-vs-player',
             'pathParams' => [],
             'queryParams' => [
                 [
-                    'name' => 'player_id',
+                    'name' => 'player_id1',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
                 ],
                 [
-                    'name' => 'season_id',
+                    'name' => 'player_id2',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'stage_ids1',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'stage_ids2',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'fotmob-referee-profile' => [
+            'id' => 'fotmob-referee-profile',
+            'method' => 'GET',
+            'path' => '/fotmob/referee-profile',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
@@ -84424,6 +90190,37 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'fotmob-rumours' => [
+            'id' => 'fotmob-rumours',
+            'method' => 'GET',
+            'path' => '/fotmob/rumours',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'last',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'fotmob-search' => [
             'id' => 'fotmob-search',
@@ -84436,139 +90233,6 @@ final class Operations
                     'in' => 'query',
                     'type' => 'string',
                     'required' => true,
-                ],
-            ],
-            'formParams' => [],
-            'bodyParam' => null,
-            'bodyRequired' => false,
-            'consumes' => [
-                'application/json',
-            ],
-            'produces' => [
-                'application/json',
-            ],
-            'security' => [
-                'ApiKeyAuth',
-            ],
-        ],
-        'fotmob-seasons' => [
-            'id' => 'fotmob-seasons',
-            'method' => 'GET',
-            'path' => '/fotmob/seasons',
-            'pathParams' => [],
-            'queryParams' => [
-                [
-                    'name' => 'league_id',
-                    'in' => 'query',
-                    'type' => 'integer',
-                    'required' => true,
-                ],
-            ],
-            'formParams' => [],
-            'bodyParam' => null,
-            'bodyRequired' => false,
-            'consumes' => [
-                'application/json',
-            ],
-            'produces' => [
-                'application/json',
-            ],
-            'security' => [
-                'ApiKeyAuth',
-            ],
-        ],
-        'fotmob-stats' => [
-            'id' => 'fotmob-stats',
-            'method' => 'GET',
-            'path' => '/fotmob/stats',
-            'pathParams' => [],
-            'queryParams' => [
-                [
-                    'name' => 'league_id',
-                    'in' => 'query',
-                    'type' => 'string',
-                    'required' => true,
-                ],
-                [
-                    'name' => 'season_id',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'type',
-                    'in' => 'query',
-                    'type' => 'string',
-                    'required' => true,
-                    'enum' => [
-                        'players',
-                        'teams',
-                    ],
-                ],
-                [
-                    'name' => 'stat',
-                    'in' => 'query',
-                    'type' => 'string',
-                    'required' => true,
-                ],
-                [
-                    'name' => 'team_id',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'position',
-                    'in' => 'query',
-                    'type' => 'string',
-                    'enum' => [
-                        'all',
-                        'striker',
-                        'winger',
-                        'attackingMidfielder',
-                        'midfielder',
-                        'fullback',
-                        'centerBack',
-                    ],
-                ],
-            ],
-            'formParams' => [],
-            'bodyParam' => null,
-            'bodyRequired' => false,
-            'consumes' => [
-                'application/json',
-            ],
-            'produces' => [
-                'application/json',
-            ],
-            'security' => [
-                'ApiKeyAuth',
-            ],
-        ],
-        'fotmob-stats-categories' => [
-            'id' => 'fotmob-stats-categories',
-            'method' => 'GET',
-            'path' => '/fotmob/stats-categories',
-            'pathParams' => [],
-            'queryParams' => [
-                [
-                    'name' => 'league_id',
-                    'in' => 'query',
-                    'type' => 'string',
-                    'required' => true,
-                ],
-                [
-                    'name' => 'season_id',
-                    'in' => 'query',
-                    'type' => 'string',
-                ],
-                [
-                    'name' => 'type',
-                    'in' => 'query',
-                    'type' => 'string',
-                    'required' => true,
-                    'enum' => [
-                        'players',
-                        'teams',
-                    ],
                 ],
             ],
             'formParams' => [],
@@ -84703,6 +90367,37 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'fotmob-transfer-feed' => [
+            'id' => 'fotmob-transfer-feed',
+            'method' => 'GET',
+            'path' => '/fotmob/transfer-feed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'last',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'fotmob-transfers' => [
             'id' => 'fotmob-transfers',
             'method' => 'GET',
@@ -84807,25 +90502,6 @@ final class Operations
             'id' => 'fotmob-trending-news',
             'method' => 'GET',
             'path' => '/fotmob/trending-news',
-            'pathParams' => [],
-            'queryParams' => [],
-            'formParams' => [],
-            'bodyParam' => null,
-            'bodyRequired' => false,
-            'consumes' => [
-                'application/json',
-            ],
-            'produces' => [
-                'application/json',
-            ],
-            'security' => [
-                'ApiKeyAuth',
-            ],
-        ],
-        'fotmob-trending-searches' => [
-            'id' => 'fotmob-trending-searches',
-            'method' => 'GET',
-            'path' => '/fotmob/trending-searches',
             'pathParams' => [],
             'queryParams' => [],
             'formParams' => [],
@@ -96660,6 +102336,327 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'google-ads-transparency-ad' => [
+            'id' => 'google-ads-transparency-ad',
+            'method' => 'GET',
+            'path' => '/google/ads-transparency/ad/{advertiser_id}/{creative_id}',
+            'pathParams' => [
+                'advertiser_id',
+                'creative_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-ads-transparency-ads' => [
+            'id' => 'google-ads-transparency-ads',
+            'method' => 'GET',
+            'path' => '/google/ads-transparency/ads',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'advertiser_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'domain',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'play',
+                        'maps',
+                        'search',
+                        'shopping',
+                        'youtube',
+                    ],
+                ],
+                [
+                    'name' => 'format',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'text',
+                        'image',
+                        'video',
+                    ],
+                ],
+                [
+                    'name' => 'political',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
+        'google-ads-transparency-advertisers-search' => [
+            'id' => 'google-ads-transparency-advertisers-search',
+            'method' => 'GET',
+            'path' => '/google/ads-transparency/advertisers/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'region',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-ads-transparency-advertiser' => [
+            'id' => 'google-ads-transparency-advertiser',
+            'method' => 'GET',
+            'path' => '/google/ads-transparency/advertisers/{advertiser_id}',
+            'pathParams' => [
+                'advertiser_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-ads-transparency-enums' => [
+            'id' => 'google-ads-transparency-enums',
+            'method' => 'GET',
+            'path' => '/google/ads-transparency/enums',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-arts-asset' => [
+            'id' => 'google-arts-asset',
+            'method' => 'GET',
+            'path' => '/google/arts/asset/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-arts-search' => [
+            'id' => 'google-arts-search',
+            'method' => 'GET',
+            'path' => '/google/arts/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-arts-story' => [
+            'id' => 'google-arts-story',
+            'method' => 'GET',
+            'path' => '/google/arts/story/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-books-search' => [
+            'id' => 'google-books-search',
+            'method' => 'POST',
+            'path' => '/google/books/search',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'option',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-books-volume' => [
+            'id' => 'google-books-volume',
+            'method' => 'GET',
+            'path' => '/google/books/volume/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-discussions' => [
+            'id' => 'google-discussions',
+            'method' => 'POST',
+            'path' => '/google/discussions',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'option',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'google-finance-analyst-articles' => [
             'id' => 'google-finance-analyst-articles',
             'method' => 'GET',
@@ -97143,6 +103140,248 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'google-flights-search' => [
+            'id' => 'google-flights-search',
+            'method' => 'GET',
+            'path' => '/google/flights/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'origin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'destination',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'departure_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'return_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'adults',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'children',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'infants_in_seat',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'infants_on_lap',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cabin',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'economy',
+                        'premium_economy',
+                        'business',
+                        'first',
+                    ],
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-hotels' => [
+            'id' => 'google-hotels',
+            'method' => 'POST',
+            'path' => '/google/hotels',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'hotelsOption',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-hotels-entity' => [
+            'id' => 'google-hotels-entity',
+            'method' => 'GET',
+            'path' => '/google/hotels/entity/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-hotels-reviews' => [
+            'id' => 'google-hotels-reviews',
+            'method' => 'GET',
+            'path' => '/google/hotels/entity/{id}/reviews',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'language',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-image' => [
+            'id' => 'google-image',
+            'method' => 'POST',
+            'path' => '/google/image',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'option',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-images-about' => [
+            'id' => 'google-images-about',
+            'method' => 'GET',
+            'path' => '/google/images/about',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'token',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'google-jobs' => [
             'id' => 'google-jobs',
             'method' => 'POST',
@@ -97152,6 +103391,196 @@ final class Operations
             'formParams' => [],
             'bodyParam' => 'option',
             'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-lens-ai-mode' => [
+            'id' => 'google-lens-ai-mode',
+            'method' => 'GET',
+            'path' => '/google/lens/ai-mode',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'image_url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-lens-exact' => [
+            'id' => 'google-lens-exact',
+            'method' => 'GET',
+            'path' => '/google/lens/exact',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'image_url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-lens-languages' => [
+            'id' => 'google-lens-languages',
+            'method' => 'GET',
+            'path' => '/google/lens/languages',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-lens-ocr' => [
+            'id' => 'google-lens-ocr',
+            'method' => 'GET',
+            'path' => '/google/lens/ocr',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'image_url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-lens-translate' => [
+            'id' => 'google-lens-translate',
+            'method' => 'GET',
+            'path' => '/google/lens/translate',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'image_url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'target_language',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-lens-visual' => [
+            'id' => 'google-lens-visual',
+            'method' => 'GET',
+            'path' => '/google/lens/visual',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'image_url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
             'consumes' => [
                 'application/json',
             ],
@@ -97322,6 +103751,340 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'google-news-topic' => [
+            'id' => 'google-news-topic',
+            'method' => 'GET',
+            'path' => '/google/news/topic/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-news-topics' => [
+            'id' => 'google-news-topics',
+            'method' => 'GET',
+            'path' => '/google/news/topics',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-ngrams' => [
+            'id' => 'google-ngrams',
+            'method' => 'GET',
+            'path' => '/google/ngrams',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'content',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'year_start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'year_end',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'corpus',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'de',
+                        'en',
+                        'en-GB',
+                        'en-US',
+                        'en-fiction',
+                        'es',
+                        'fr',
+                        'it',
+                        'iw',
+                        'ru',
+                        'zh',
+                    ],
+                ],
+                [
+                    'name' => 'smoothing',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '0',
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                        '5',
+                        '6',
+                        '7',
+                        '8',
+                        '9',
+                        '10',
+                        '20',
+                        '30',
+                        '40',
+                        '50',
+                    ],
+                ],
+                [
+                    'name' => 'case_insensitive',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-ngrams-corpora' => [
+            'id' => 'google-ngrams-corpora',
+            'method' => 'GET',
+            'path' => '/google/ngrams/corpora',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-scholar-author' => [
+            'id' => 'google-scholar-author',
+            'method' => 'GET',
+            'path' => '/google/scholar/author/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'citations',
+                        'date',
+                    ],
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'google-scholar-search' => [
+            'id' => 'google-scholar-search',
+            'method' => 'GET',
+            'path' => '/google/scholar/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'year_from',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'year_to',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'relevance',
+                        'date',
+                    ],
+                ],
+                [
+                    'name' => 'cites_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'cluster_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'google-search' => [
+            'id' => 'google-search',
+            'method' => 'POST',
+            'path' => '/google/search',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'searchOption',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-shopping-product' => [
+            'id' => 'google-shopping-product',
+            'method' => 'GET',
+            'path' => '/google/shopping/product',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'product_token',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'country',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'lang',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'google-suggest' => [
             'id' => 'google-suggest',
             'method' => 'GET',
@@ -97363,6 +104126,95 @@ final class Operations
                     'name' => 'rich',
                     'in' => 'query',
                     'type' => 'boolean',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-translate' => [
+            'id' => 'google-translate',
+            'method' => 'POST',
+            'path' => '/google/translate',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'translateOption',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-translate-batch' => [
+            'id' => 'google-translate-batch',
+            'method' => 'POST',
+            'path' => '/google/translate/batch',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => 'batchOption',
+            'bodyRequired' => true,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-translate-languages' => [
+            'id' => 'google-translate-languages',
+            'method' => 'GET',
+            'path' => '/google/translate/languages',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'google-translate-tts' => [
+            'id' => 'google-translate-tts',
+            'method' => 'GET',
+            'path' => '/google/translate/tts',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'tl',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
                 ],
             ],
             'formParams' => [],
@@ -101893,6 +108745,46 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'gtabase-comparison-options' => [
+            'id' => 'gtabase-comparison-options',
+            'method' => 'GET',
+            'path' => '/gtabase/comparison-options',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'gta-6',
+                        'gta-v',
+                    ],
+                ],
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'vehicles',
+                        'weapons',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'gtabase-database' => [
             'id' => 'gtabase-database',
             'method' => 'GET',
@@ -101925,6 +108817,70 @@ final class Operations
                     'required' => true,
                 ],
             ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-gallery' => [
+            'id' => 'gtabase-gallery',
+            'method' => 'GET',
+            'path' => '/gtabase/gallery',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-game' => [
+            'id' => 'gtabase-game',
+            'method' => 'GET',
+            'path' => '/gtabase/game',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'path',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-games' => [
+            'id' => 'gtabase-games',
+            'method' => 'GET',
+            'path' => '/gtabase/games',
+            'pathParams' => [],
+            'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -102118,6 +109074,130 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'gtabase-media' => [
+            'id' => 'gtabase-media',
+            'method' => 'GET',
+            'path' => '/gtabase/media',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'path',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'gtabase-mybase-ranking' => [
+            'id' => 'gtabase-mybase-ranking',
+            'method' => 'GET',
+            'path' => '/gtabase/mybase-ranking',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'gta-online',
+                        'red-dead-online',
+                    ],
+                ],
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'pc',
+                        'ps5',
+                        'xbox-seriesx',
+                        'ps4',
+                        'xboxone',
+                        'ps3',
+                        'xbox360',
+                    ],
+                ],
+                [
+                    'name' => 'filter-search',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-news' => [
+            'id' => 'gtabase-news',
+            'method' => 'GET',
+            'path' => '/gtabase/news',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'gta-6',
+                        'gta-v',
+                        'rdr2',
+                        'gta-4',
+                        'san-andreas',
+                        'vice-city',
+                        'gta-3',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'gtabase-sections' => [
             'id' => 'gtabase-sections',
             'method' => 'GET',
@@ -102142,6 +109222,102 @@ final class Operations
                         'chinatown-wars',
                         'gta-advance',
                     ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-sitemap' => [
+            'id' => 'gtabase-sitemap',
+            'method' => 'GET',
+            'path' => '/gtabase/sitemap',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'sitemap',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-tags' => [
+            'id' => 'gtabase-tags',
+            'method' => 'GET',
+            'path' => '/gtabase/tags',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tag',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-team' => [
+            'id' => 'gtabase-team',
+            'method' => 'GET',
+            'path' => '/gtabase/team',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'gtabase-team-member' => [
+            'id' => 'gtabase-team-member',
+            'method' => 'GET',
+            'path' => '/gtabase/team/member',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'member',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
                 ],
             ],
             'formParams' => [],
@@ -107033,6 +114209,45 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'hltb-game-reviews' => [
+            'id' => 'hltb-game-reviews',
+            'method' => 'GET',
+            'path' => '/hltb/game-reviews',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'latest',
+                        'score',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'hltb-game' => [
             'id' => 'hltb-game',
             'method' => 'GET',
@@ -107051,6 +114266,52 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'hltb-lists' => [
+            'id' => 'hltb-lists',
+            'method' => 'GET',
+            'path' => '/hltb/lists',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'follows',
+                        'updated',
+                        'totalgames',
+                        'totallength',
+                        'name',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'hltb-popular' => [
             'id' => 'hltb-popular',
@@ -107250,6 +114511,110 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'hltb-user-reviews' => [
+            'id' => 'hltb-user-reviews',
+            'method' => 'GET',
+            'path' => '/hltb/user-reviews',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'user',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'latest',
+                        'score',
+                        'completion',
+                        'alphabetical',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'hltb-user-stats' => [
+            'id' => 'hltb-user-stats',
+            'method' => 'GET',
+            'path' => '/hltb/user-stats',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'hltb-users' => [
+            'id' => 'hltb-users',
+            'method' => 'GET',
+            'path' => '/hltb/users',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'postcount',
+                        'name',
+                        'gender',
+                        'numbacklog',
+                        'numcomp',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'hltv-coach' => [
             'id' => 'hltv-coach',
@@ -121631,6 +128996,32 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'kick-channel-gift-leaderboard' => [
+            'id' => 'kick-channel-gift-leaderboard',
+            'method' => 'GET',
+            'path' => '/kick/channel-gift-leaderboard',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'kick-channel-links' => [
             'id' => 'kick-channel-links',
             'method' => 'GET',
@@ -122958,6 +130349,49 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'knowyourmeme-comment' => [
+            'id' => 'knowyourmeme-comment',
+            'method' => 'GET',
+            'path' => '/knowyourmeme/comment/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'knowyourmeme-comments' => [
+            'id' => 'knowyourmeme-comments',
+            'method' => 'GET',
+            'path' => '/knowyourmeme/comments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'knowyourmeme-entries' => [
             'id' => 'knowyourmeme-entries',
             'method' => 'GET',
@@ -123345,6 +130779,103 @@ final class Operations
             ],
             'paginatable' => true,
         ],
+        'knowyourmeme-user' => [
+            'id' => 'knowyourmeme-user',
+            'method' => 'GET',
+            'path' => '/knowyourmeme/user/{username}',
+            'pathParams' => [
+                'username',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'knowyourmeme-user-activity' => [
+            'id' => 'knowyourmeme-user-activity',
+            'method' => 'GET',
+            'path' => '/knowyourmeme/user/{username}/activity',
+            'pathParams' => [
+                'username',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'knowyourmeme-user-comments' => [
+            'id' => 'knowyourmeme-user-comments',
+            'method' => 'GET',
+            'path' => '/knowyourmeme/user/{username}/comments',
+            'pathParams' => [
+                'username',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'knowyourmeme-user-editorships' => [
+            'id' => 'knowyourmeme-user-editorships',
+            'method' => 'GET',
+            'path' => '/knowyourmeme/user/{username}/editorships',
+            'pathParams' => [
+                'username',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'knowyourmeme-video' => [
             'id' => 'knowyourmeme-video',
             'method' => 'GET',
@@ -123632,6 +131163,600 @@ final class Operations
             'id' => 'kotaku-sections',
             'method' => 'GET',
             'path' => '/kotaku/sections',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-brand-products' => [
+            'id' => 'kream-brand-products',
+            'method' => 'GET',
+            'path' => '/kream/brand/products',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'slug',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'tab',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'popular_score',
+                        'male_popularity',
+                        'female_popularity',
+                        'discount_rate',
+                        'pricepremium',
+                        'pricepremium[asc]',
+                        'lowest_ask',
+                        'highest_bid',
+                        'wish',
+                        'style_tags',
+                        'date_released',
+                    ],
+                ],
+                [
+                    'name' => 'shop_category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'delivery_method',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'gender',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sneakers_size',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'clothing_size',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'color',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'price',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'discount_rate',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'benefit',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'under_price',
+                    ],
+                ],
+                [
+                    'name' => 'stockout_invisible',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'kream-brands' => [
+            'id' => 'kream-brands',
+            'method' => 'GET',
+            'path' => '/kream/brands',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-categories' => [
+            'id' => 'kream-categories',
+            'method' => 'GET',
+            'path' => '/kream/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tab',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-category-products' => [
+            'id' => 'kream-category-products',
+            'method' => 'GET',
+            'path' => '/kream/category/products',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'tab',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'sub',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'popular_score',
+                        'male_popularity',
+                        'female_popularity',
+                        'discount_rate',
+                        'pricepremium',
+                        'pricepremium[asc]',
+                        'lowest_ask',
+                        'highest_bid',
+                        'wish',
+                        'style_tags',
+                        'date_released',
+                    ],
+                ],
+                [
+                    'name' => 'brand_name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'delivery_method',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'gender',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sneakers_size',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'clothing_size',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'color',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'price',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'discount_rate',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'benefit',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'under_price',
+                    ],
+                ],
+                [
+                    'name' => 'stockout_invisible',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'kream-filters' => [
+            'id' => 'kream-filters',
+            'method' => 'GET',
+            'path' => '/kream/filters',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-product' => [
+            'id' => 'kream-product',
+            'method' => 'GET',
+            'path' => '/kream/product',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'product_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-product-chart' => [
+            'id' => 'kream-product-chart',
+            'method' => 'GET',
+            'path' => '/kream/product/chart',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'product_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'option_key',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'trade_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'new',
+                        'used',
+                    ],
+                ],
+                [
+                    'name' => 'span',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        '1m',
+                        '3m',
+                        '6m',
+                        '1y',
+                        'all',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-product-market' => [
+            'id' => 'kream-product-market',
+            'method' => 'GET',
+            'path' => '/kream/product/market',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'product_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-product-options' => [
+            'id' => 'kream-product-options',
+            'method' => 'GET',
+            'path' => '/kream/product/options',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'product_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-product-related' => [
+            'id' => 'kream-product-related',
+            'method' => 'GET',
+            'path' => '/kream/product/related',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'product_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'kind',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'last-viewed',
+                        'category',
+                        'shop',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-search' => [
+            'id' => 'kream-search',
+            'method' => 'GET',
+            'path' => '/kream/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'recommend',
+                        'popular_score',
+                        'male_popularity',
+                        'female_popularity',
+                        'discount_rate',
+                        'pricepremium',
+                        'pricepremium[asc]',
+                        'lowest_ask',
+                        'highest_bid',
+                        'wish',
+                        'style_tags',
+                        'date_released',
+                    ],
+                ],
+                [
+                    'name' => 'shop_category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_name',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'delivery_method',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'gender',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sneakers_size',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'clothing_size',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'color',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'price',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'discount_rate',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'benefit',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'under_price',
+                    ],
+                ],
+                [
+                    'name' => 'stockout_invisible',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'keyword_filter',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'kream-suggest' => [
+            'id' => 'kream-suggest',
+            'method' => 'GET',
+            'path' => '/kream/suggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'keyword',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'kream-trending' => [
+            'id' => 'kream-trending',
+            'method' => 'GET',
+            'path' => '/kream/trending',
             'pathParams' => [],
             'queryParams' => [],
             'formParams' => [],
@@ -198225,6 +206350,25 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'shein-deals-categories' => [
+            'id' => 'shein-deals-categories',
+            'method' => 'GET',
+            'path' => '/shein/deals/categories',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'shein-deals-products' => [
             'id' => 'shein-deals-products',
             'method' => 'GET',
@@ -198363,6 +206507,25 @@ final class Operations
             'id' => 'shein-deals-tabs',
             'method' => 'GET',
             'path' => '/shein/deals/tabs',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'shein-home-channels' => [
+            'id' => 'shein-home-channels',
+            'method' => 'GET',
+            'path' => '/shein/home/channels',
             'pathParams' => [],
             'queryParams' => [],
             'formParams' => [],
@@ -217272,6 +225435,126 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'steam-app-dlc' => [
+            'id' => 'steam-app-dlc',
+            'method' => 'GET',
+            'path' => '/steam/app/dlc',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'cc',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'l',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-app-media' => [
+            'id' => 'steam-app-media',
+            'method' => 'GET',
+            'path' => '/steam/apps/{appid}/media',
+            'pathParams' => [
+                'appid',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'screenshots',
+                        'artwork',
+                        'videos',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'toprated',
+                        'trendday',
+                        'trendweek',
+                        'trendthreemonths',
+                        'trendsixmonths',
+                        'trendyear',
+                        'mostrecent',
+                    ],
+                ],
+                [
+                    'name' => 'term',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'steam-app-media-discovery' => [
+            'id' => 'steam-app-media-discovery',
+            'method' => 'GET',
+            'path' => '/steam/apps/{appid}/media/discovery',
+            'pathParams' => [
+                'appid',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'steam-category' => [
             'id' => 'steam-category',
             'method' => 'GET',
@@ -217333,12 +225616,81 @@ final class Operations
                 'start',
             ],
         ],
+        'steam-charts-best-of-year' => [
+            'id' => 'steam-charts-best-of-year',
+            'method' => 'GET',
+            'path' => '/steam/charts/best-of-year',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'steam-charts-concurrent' => [
             'id' => 'steam-charts-concurrent',
             'method' => 'GET',
             'path' => '/steam/charts/concurrent',
             'pathParams' => [],
             'queryParams' => [
+                [
+                    'name' => 'enrich',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'cc',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'l',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-charts-monthly-top-releases' => [
+            'id' => 'steam-charts-monthly-top-releases',
+            'method' => 'GET',
+            'path' => '/steam/charts/monthly-top-releases',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'month',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'include_dlc',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
                 [
                     'name' => 'enrich',
                     'in' => 'query',
@@ -217403,12 +225755,107 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'steam-charts-steam-deck' => [
+            'id' => 'steam-charts-steam-deck',
+            'method' => 'GET',
+            'path' => '/steam/charts/steam-deck',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'period',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'week',
+                        'month',
+                        'year',
+                    ],
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'enrich',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'cc',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'l',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'steam-charts-top-releases' => [
             'id' => 'steam-charts-top-releases',
             'method' => 'GET',
             'path' => '/steam/charts/top-releases',
             'pathParams' => [],
             'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-charts-yearly-top-releases' => [
+            'id' => 'steam-charts-yearly-top-releases',
+            'method' => 'GET',
+            'path' => '/steam/charts/yearly-top-releases',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'year',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'include_dlc',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'enrich',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'cc',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'l',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
             'formParams' => [],
             'bodyParam' => null,
             'bodyRequired' => false,
@@ -217476,6 +225923,381 @@ final class Operations
             'security' => [
                 'ApiKeyAuth',
             ],
+        ],
+        'steam-creator-profile' => [
+            'id' => 'steam-creator-profile',
+            'method' => 'GET',
+            'path' => '/steam/creators/{profile}',
+            'pathParams' => [
+                'profile',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-creator-media' => [
+            'id' => 'steam-creator-media',
+            'method' => 'GET',
+            'path' => '/steam/creators/{profile}/media',
+            'pathParams' => [
+                'profile',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'screenshots',
+                        'artwork',
+                        'videos',
+                    ],
+                ],
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'view',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'items',
+                        'favorited',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'score',
+                        'newestfirst',
+                        'oldestfirst',
+                    ],
+                ],
+                [
+                    'name' => 'layout',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'imagewall',
+                        'grid',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'steam-creator-media-discovery' => [
+            'id' => 'steam-creator-media-discovery',
+            'method' => 'GET',
+            'path' => '/steam/creators/{profile}/media/discovery',
+            'pathParams' => [
+                'profile',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'screenshots',
+                        'artwork',
+                        'videos',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-creator-workshop' => [
+            'id' => 'steam-creator-workshop',
+            'method' => 'GET',
+            'path' => '/steam/creators/{profile}/workshop',
+            'pathParams' => [
+                'profile',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'items',
+                        'collections',
+                        'merchandise',
+                    ],
+                ],
+                [
+                    'name' => 'view',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'items',
+                        'favorited',
+                    ],
+                ],
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'tag',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '9',
+                        '18',
+                        '30',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'steam-creator-workshop-discovery' => [
+            'id' => 'steam-creator-workshop-discovery',
+            'method' => 'GET',
+            'path' => '/steam/creators/{profile}/workshop/discovery',
+            'pathParams' => [
+                'profile',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'items',
+                        'collections',
+                        'merchandise',
+                    ],
+                ],
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-discussion-boards' => [
+            'id' => 'steam-discussion-boards',
+            'method' => 'GET',
+            'path' => '/steam/discussions/boards',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-discussion-board-topics' => [
+            'id' => 'steam-discussion-board-topics',
+            'method' => 'GET',
+            'path' => '/steam/discussions/boards/{forum_id}/topics',
+            'pathParams' => [
+                'forum_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'steam-discussion-search' => [
+            'id' => 'steam-discussion-search',
+            'method' => 'GET',
+            'path' => '/steam/discussions/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'search_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'term',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'steam-discussion-thread' => [
+            'id' => 'steam-discussion-thread',
+            'method' => 'GET',
+            'path' => '/steam/discussions/threads/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'forum_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
         ],
         'steam-featured' => [
             'id' => 'steam-featured',
@@ -217914,6 +226736,57 @@ final class Operations
                 'start',
             ],
         ],
+        'steam-hardware-survey' => [
+            'id' => 'steam-hardware-survey',
+            'method' => 'GET',
+            'path' => '/steam/hardware-survey',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'platform',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'combined',
+                        'windows',
+                        'mac',
+                        'linux',
+                    ],
+                ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'os_version',
+                        'system_ram',
+                        'intel_cpu_speeds',
+                        'physical_cpus',
+                        'video_card',
+                        'vram',
+                        'primary_display_resolution',
+                        'multi_monitor_resolution',
+                        'language',
+                        'free_disk_space',
+                        'total_disk_space',
+                        'vr_headsets',
+                        'other_settings',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'steam-items' => [
             'id' => 'steam-items',
             'method' => 'GET',
@@ -217953,6 +226826,194 @@ final class Operations
             ],
             'security' => [
                 'ApiKeyAuth',
+            ],
+        ],
+        'steam-market-listing' => [
+            'id' => 'steam-market-listing',
+            'method' => 'GET',
+            'path' => '/steam/market/listing',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'name',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'bucket',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'steam-market-price' => [
+            'id' => 'steam-market-price',
+            'method' => 'GET',
+            'path' => '/steam/market/price',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'market_hash_name',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'currency',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                        '5',
+                        '6',
+                        '7',
+                        '8',
+                        '9',
+                        '10',
+                        '11',
+                        '12',
+                        '13',
+                        '14',
+                        '15',
+                        '16',
+                        '17',
+                        '18',
+                        '19',
+                        '20',
+                        '21',
+                        '22',
+                        '23',
+                        '24',
+                        '25',
+                        '26',
+                        '27',
+                        '28',
+                        '29',
+                        '30',
+                        '31',
+                        '32',
+                        '34',
+                        '35',
+                        '37',
+                        '38',
+                        '39',
+                        '40',
+                        '41',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-market-search' => [
+            'id' => 'steam-market-search',
+            'method' => 'GET',
+            'path' => '/steam/market/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'filters',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'trending',
+                        'popularity',
+                        'price_asc',
+                        'price_desc',
+                        'quantity_asc',
+                        'quantity_desc',
+                        'name_asc',
+                        'name_desc',
+                    ],
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
             ],
         ],
         'steam-news' => [
@@ -218364,6 +227425,9 @@ final class Operations
                         'topsellers',
                         'popularnew',
                         'comingsoon',
+                        'popularwishlist',
+                        'popularcomingsoon',
+                        'weeklongdeals',
                     ],
                 ],
                 [
@@ -218475,6 +227539,212 @@ final class Operations
                 ],
                 [
                     'name' => 'start_date',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'start',
+            ],
+        ],
+        'steam-top-sellers-countries' => [
+            'id' => 'steam-top-sellers-countries',
+            'method' => 'GET',
+            'path' => '/steam/top-sellers/countries',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-workshop' => [
+            'id' => 'steam-workshop',
+            'method' => 'GET',
+            'path' => '/steam/workshop',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'section',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'readytouseitems',
+                        'collections',
+                        'mtxitems',
+                        'merchandise',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'trend',
+                        'toprated',
+                        'mostrecent',
+                        'lastupdated',
+                        'accepted',
+                        'totaluniquesubscribers',
+                        'playtime_trend',
+                        'num_parent_items',
+                    ],
+                ],
+                [
+                    'name' => 'term',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'tag',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'days',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '7',
+                        '30',
+                        '90',
+                        '180',
+                        '365',
+                    ],
+                ],
+                [
+                    'name' => 'special_filter',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '6',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '30',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'steam-workshop-discovery' => [
+            'id' => 'steam-workshop-discovery',
+            'method' => 'GET',
+            'path' => '/steam/workshop/discovery',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'appid',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-workshop-item' => [
+            'id' => 'steam-workshop-item',
+            'method' => 'GET',
+            'path' => '/steam/workshop/items/{id}',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'steam-workshop-comments' => [
+            'id' => 'steam-workshop-comments',
+            'method' => 'GET',
+            'path' => '/steam/workshop/items/{id}/comments',
+            'pathParams' => [
+                'id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'owner_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'start',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'count',
                     'in' => 'query',
                     'type' => 'integer',
                 ],
@@ -221726,6 +230996,44 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'suno-comments' => [
+            'id' => 'suno-comments',
+            'method' => 'GET',
+            'path' => '/suno/comments',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'song_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'cursor',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page_size',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+            'cursorParams' => [
+                'cursor',
+            ],
+        ],
         'suno-contest' => [
             'id' => 'suno-contest',
             'method' => 'GET',
@@ -223147,6 +232455,25 @@ final class Operations
             'method' => 'GET',
             'path' => '/taptap/home',
             'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'taptap-post' => [
+            'id' => 'taptap-post',
+            'method' => 'GET',
+            'path' => '/taptap/post/{id}',
+            'pathParams' => [
+                'id',
+            ],
             'queryParams' => [],
             'formParams' => [],
             'bodyParam' => null,
@@ -242481,6 +251808,449 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'vividseats-categories' => [
+            'id' => 'vividseats-categories',
+            'method' => 'GET',
+            'path' => '/vividseats/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '2',
+                        '3',
+                        '4',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-event' => [
+            'id' => 'vividseats-event',
+            'method' => 'GET',
+            'path' => '/vividseats/event/{event_id}',
+            'pathParams' => [
+                'event_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-event-listing' => [
+            'id' => 'vividseats-event-listing',
+            'method' => 'GET',
+            'path' => '/vividseats/event/{event_id}/listing/{listing_id}',
+            'pathParams' => [
+                'event_id',
+                'listing_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-event-listings' => [
+            'id' => 'vividseats-event-listings',
+            'method' => 'GET',
+            'path' => '/vividseats/event/{event_id}/listings',
+            'pathParams' => [
+                'event_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'quantity',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-event-top-deals' => [
+            'id' => 'vividseats-event-top-deals',
+            'method' => 'GET',
+            'path' => '/vividseats/event/{event_id}/top-deals',
+            'pathParams' => [
+                'event_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-events' => [
+            'id' => 'vividseats-events',
+            'method' => 'GET',
+            'path' => '/vividseats/events',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'performer_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'venue_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '2',
+                        '3',
+                        '4',
+                    ],
+                ],
+                [
+                    'name' => 'sub_category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'region_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'radius_meters',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'start_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'date',
+                        'rank',
+                        'price',
+                        'name',
+                    ],
+                ],
+                [
+                    'name' => 'exclude_parking',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'vividseats-events-onsale' => [
+            'id' => 'vividseats-events-onsale',
+            'method' => 'GET',
+            'path' => '/vividseats/events/onsale',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-events-related' => [
+            'id' => 'vividseats-events-related',
+            'method' => 'GET',
+            'path' => '/vividseats/events/related',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'performer_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'event_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-performer-directory' => [
+            'id' => 'vividseats-performer-directory',
+            'method' => 'GET',
+            'path' => '/vividseats/performer-directory',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'letter',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'a',
+                        'b',
+                        'c',
+                        'd',
+                        'e',
+                        'f',
+                        'g',
+                        'h',
+                        'i',
+                        'j',
+                        'k',
+                        'l',
+                        'm',
+                        'n',
+                        'o',
+                        'p',
+                        'q',
+                        'r',
+                        's',
+                        't',
+                        'u',
+                        'v',
+                        'w',
+                        'x',
+                        'y',
+                        'z',
+                        '0-9',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-performers' => [
+            'id' => 'vividseats-performers',
+            'method' => 'GET',
+            'path' => '/vividseats/performers',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '2',
+                        '3',
+                        '4',
+                    ],
+                ],
+                [
+                    'name' => 'sub_category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'vividseats-search' => [
+            'id' => 'vividseats-search',
+            'method' => 'GET',
+            'path' => '/vividseats/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-trending' => [
+            'id' => 'vividseats-trending',
+            'method' => 'GET',
+            'path' => '/vividseats/trending',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'vividseats-venues' => [
+            'id' => 'vividseats-venues',
+            'method' => 'GET',
+            'path' => '/vividseats/venues',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'region_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'latitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'longitude',
+                    'in' => 'query',
+                    'type' => 'number',
+                ],
+                [
+                    'name' => 'radius_meters',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'per_page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'vk-apps' => [
             'id' => 'vk-apps',
             'method' => 'GET',
@@ -259562,6 +269332,1373 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'yahooauctions-categories' => [
+            'id' => 'yahooauctions-categories',
+            'method' => 'GET',
+            'path' => '/yahooauctions/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooauctions-closed-search' => [
+            'id' => 'yahooauctions-closed-search',
+            'method' => 'GET',
+            'path' => '/yahooauctions/closed-search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'except_category_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'catalog_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seller_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seller_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'submit_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'conditions',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'shp_spec',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'car_spec',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'wheel_info',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'featured',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'finish_soon',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'finish_today',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'buy_soon',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'destination_prefecture_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'query_target',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'size_spec',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'min_remaining_time',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_remaining_time',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'search_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'include',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_buy_now_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_buy_now_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_start_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_start_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_bid_count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_bid_count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'shopping_shop_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'prefecture_codes',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'except_prefecture_codes',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'free_shipping',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'new_arrival',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'appraisal',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'privacy_delivery',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_image',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'convenience_store',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_buy_now_price',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'popular',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'free_or_official_shipping',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'shopping_seller_item',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'exclude_suspected_fake',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooauctions-filters' => [
+            'id' => 'yahooauctions-filters',
+            'method' => 'GET',
+            'path' => '/yahooauctions/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooauctions-item' => [
+            'id' => 'yahooauctions-item',
+            'method' => 'GET',
+            'path' => '/yahooauctions/item/{auction_id}',
+            'pathParams' => [
+                'auction_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooauctions-item-bids' => [
+            'id' => 'yahooauctions-item-bids',
+            'method' => 'GET',
+            'path' => '/yahooauctions/item/{auction_id}/bids',
+            'pathParams' => [
+                'auction_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooauctions-product' => [
+            'id' => 'yahooauctions-product',
+            'method' => 'GET',
+            'path' => '/yahooauctions/product/{catalog_id}',
+            'pathParams' => [
+                'catalog_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'include',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooauctions-products' => [
+            'id' => 'yahooauctions-products',
+            'method' => 'GET',
+            'path' => '/yahooauctions/products',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'catalog_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'shp_spec',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooauctions-search' => [
+            'id' => 'yahooauctions-search',
+            'method' => 'GET',
+            'path' => '/yahooauctions/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'except_category_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'catalog_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seller_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seller_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'submit_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'conditions',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'shp_spec',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'car_spec',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'size_spec',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'wheel_info',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'query_target',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'search_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'include',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_buy_now_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_buy_now_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_start_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_start_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_bid_count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_bid_count',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'min_remaining_time',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_remaining_time',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'shopping_shop_types',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'prefecture_codes',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'except_prefecture_codes',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'destination_prefecture_code',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date_from',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'end_date_to',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'free_shipping',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'new_arrival',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'featured',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'appraisal',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'privacy_delivery',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_image',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'finish_soon',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'finish_today',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'convenience_store',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'has_buy_now_price',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'buy_soon',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'popular',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'free_or_official_shipping',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'shopping_seller_item',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'exclude_suspected_fake',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooauctions-suggest' => [
+            'id' => 'yahooauctions-suggest',
+            'method' => 'GET',
+            'path' => '/yahooauctions/suggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-barter-fan-favorites' => [
+            'id' => 'yahooflea-barter-fan-favorites',
+            'method' => 'GET',
+            'path' => '/yahooflea/barter-fan-favorites',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-barter-payment-amounts' => [
+            'id' => 'yahooflea-barter-payment-amounts',
+            'method' => 'GET',
+            'path' => '/yahooflea/barter-payment-amounts',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-barter' => [
+            'id' => 'yahooflea-barter',
+            'method' => 'GET',
+            'path' => '/yahooflea/barter/{barter_id}',
+            'pathParams' => [
+                'barter_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-barter-recommend' => [
+            'id' => 'yahooflea-barter-recommend',
+            'method' => 'GET',
+            'path' => '/yahooflea/barter/{barter_id}/recommend',
+            'pathParams' => [
+                'barter_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooflea-brands' => [
+            'id' => 'yahooflea-brands',
+            'method' => 'GET',
+            'path' => '/yahooflea/brands',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'first_letter',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooflea-catalog' => [
+            'id' => 'yahooflea-catalog',
+            'method' => 'GET',
+            'path' => '/yahooflea/catalog/{catalog_id}',
+            'pathParams' => [
+                'catalog_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-catalog-related-catalogs' => [
+            'id' => 'yahooflea-catalog-related-catalogs',
+            'method' => 'GET',
+            'path' => '/yahooflea/catalog/{catalog_id}/related-catalogs',
+            'pathParams' => [
+                'catalog_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-catalogs' => [
+            'id' => 'yahooflea-catalogs',
+            'method' => 'GET',
+            'path' => '/yahooflea/catalogs',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooflea-categories' => [
+            'id' => 'yahooflea-categories',
+            'method' => 'GET',
+            'path' => '/yahooflea/categories',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'filter',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-filters' => [
+            'id' => 'yahooflea-filters',
+            'method' => 'GET',
+            'path' => '/yahooflea/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'product_category_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-item' => [
+            'id' => 'yahooflea-item',
+            'method' => 'GET',
+            'path' => '/yahooflea/item/{item_id}',
+            'pathParams' => [
+                'item_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-ranking' => [
+            'id' => 'yahooflea-ranking',
+            'method' => 'GET',
+            'path' => '/yahooflea/ranking',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'type',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-search' => [
+            'id' => 'yahooflea-search',
+            'method' => 'GET',
+            'path' => '/yahooflea/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'category_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'exclude_category_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'brand_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'catalog_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'seller_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'item_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'exclude_item_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'hashtag',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'conditions',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'has_brand',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'first_submit',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'sparkle_submit',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'countdown_campaign',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'include_bulk',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'expand_range',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'query_target',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'spec_query',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'exclude_suspected_fake',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'rewrite_query_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'with_speller',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'include',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooflea-seller' => [
+            'id' => 'yahooflea-seller',
+            'method' => 'GET',
+            'path' => '/yahooflea/seller/{seller_id}',
+            'pathParams' => [
+                'seller_id',
+            ],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yahooflea-seller-barters' => [
+            'id' => 'yahooflea-seller-barters',
+            'method' => 'GET',
+            'path' => '/yahooflea/seller/{seller_id}/barters',
+            'pathParams' => [
+                'seller_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooflea-seller-items' => [
+            'id' => 'yahooflea-seller-items',
+            'method' => 'GET',
+            'path' => '/yahooflea/seller/{seller_id}/items',
+            'pathParams' => [
+                'seller_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'status',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'order',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'exclude_item_ids',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'limit',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'offset',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooflea-seller-ratings' => [
+            'id' => 'yahooflea-seller-ratings',
+            'method' => 'GET',
+            'path' => '/yahooflea/seller/{seller_id}/ratings',
+            'pathParams' => [
+                'seller_id',
+            ],
+            'queryParams' => [
+                [
+                    'name' => 'score',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yahooflea-suggest' => [
+            'id' => 'yahooflea-suggest',
+            'method' => 'GET',
+            'path' => '/yahooflea/suggest',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
         'yandex-search' => [
             'id' => 'yandex-search',
             'method' => 'GET',
@@ -260648,6 +271785,722 @@ final class Operations
             'consumes' => [
                 'application/json',
             ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-card' => [
+            'id' => 'yuyutei-card',
+            'method' => 'GET',
+            'path' => '/yuyutei/card',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                    ],
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'card_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'list',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sell',
+                        'buy',
+                    ],
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'normal',
+                        'damaged',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-filters' => [
+            'id' => 'yuyutei-filters',
+            'method' => 'GET',
+            'path' => '/yuyutei/filters',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                    ],
+                ],
+                [
+                    'name' => 'list',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sell',
+                        'buy',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-games' => [
+            'id' => 'yuyutei-games',
+            'method' => 'GET',
+            'path' => '/yuyutei/games',
+            'pathParams' => [],
+            'queryParams' => [],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-sealed' => [
+            'id' => 'yuyutei-sealed',
+            'method' => 'GET',
+            'path' => '/yuyutei/sealed',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                        'supply',
+                    ],
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'bag',
+                        'boosterbox',
+                        'boosterpack',
+                        'choice',
+                        'deck',
+                        'deckbox',
+                        'deckpack',
+                        'extrabox',
+                        'extrapack',
+                        'set',
+                        'ticket',
+                        'new_all',
+                        'new_charasleeve',
+                        'new_playmat',
+                        'new_deckcase',
+                        'new_cardbox',
+                        'new_other',
+                        'yoyaku_all',
+                        'yoyaku_charasleeve',
+                        'yoyaku_playmat',
+                        'yoyaku_deckcase',
+                        'yoyaku_cardbox',
+                        'yoyaku_other',
+                        'loader',
+                        'brank',
+                        'allsleeve',
+                        'bushiall',
+                        'broall',
+                        'charasleeve',
+                        'chara_ensky',
+                        'chara_bandai',
+                        'chara_takaratomy',
+                        'charaother',
+                        'sleeve',
+                        'playmat',
+                        'playmat_bushi',
+                        'playmat_bro',
+                        'playmat_other',
+                        'deckcase_all',
+                        'deckcase_bushi',
+                        'deckcase_bro',
+                        'deckcase_other',
+                        'cardbox_all',
+                        'cardbox_bushi',
+                        'cardbox_bro',
+                        'cardbox_other',
+                        'limited_all',
+                        'omk_all',
+                        'select',
+                        'other',
+                        'new',
+                        'yoyaku',
+                        'charapro_all',
+                    ],
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yuyutei-sealed-genres' => [
+            'id' => 'yuyutei-sealed-genres',
+            'method' => 'GET',
+            'path' => '/yuyutei/sealed-genres',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                        'supply',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-sealed-item' => [
+            'id' => 'yuyutei-sealed-item',
+            'method' => 'GET',
+            'path' => '/yuyutei/sealed-item',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                        'supply',
+                    ],
+                ],
+                [
+                    'name' => 'ver',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'item_id',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-sealed-search' => [
+            'id' => 'yuyutei-sealed-search',
+            'method' => 'GET',
+            'path' => '/yuyutei/sealed-search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'genre',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'loader',
+                        'allsleeve',
+                        'charapro_all',
+                        'playmat',
+                        'deckcase_all',
+                        'cardbox_all',
+                        'omk_all',
+                        'select',
+                    ],
+                ],
+                [
+                    'name' => 'maker',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'ブシロード',
+                        'ブロッコリー',
+                        'ムービック',
+                        'エンスカイ',
+                        'バンダイ',
+                        'タカラトミー',
+                        '遊々亭',
+                        'その他',
+                    ],
+                ],
+                [
+                    'name' => 'sale_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
+        'yuyutei-search' => [
+            'id' => 'yuyutei-search',
+            'method' => 'GET',
+            'path' => '/yuyutei/search',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                    ],
+                ],
+                [
+                    'name' => 'list',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sell',
+                        'buy',
+                    ],
+                ],
+                [
+                    'name' => 'q',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'rarity',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'card_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'filter',
+                    'in' => 'query',
+                    'collectionFormat' => 'multi',
+                    'type' => 'array',
+                ],
+                [
+                    'name' => 'word_type',
+                    'in' => 'query',
+                    'type' => 'string',
+                ],
+                [
+                    'name' => 'in_stock',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'sale_only',
+                    'in' => 'query',
+                    'type' => 'boolean',
+                ],
+                [
+                    'name' => 'condition',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'normal',
+                        'damaged',
+                    ],
+                ],
+                [
+                    'name' => 'sort',
+                    'in' => 'query',
+                    'type' => 'integer',
+                    'enum' => [
+                        '1',
+                        '2',
+                        '3',
+                        '4',
+                    ],
+                ],
+                [
+                    'name' => 'min_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+                [
+                    'name' => 'max_price',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-set' => [
+            'id' => 'yuyutei-set',
+            'method' => 'GET',
+            'path' => '/yuyutei/set',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                    ],
+                ],
+                [
+                    'name' => 'set',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'list',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sell',
+                        'buy',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+        ],
+        'yuyutei-sets' => [
+            'id' => 'yuyutei-sets',
+            'method' => 'GET',
+            'path' => '/yuyutei/sets',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'game',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                    'enum' => [
+                        'ws',
+                        'wsr',
+                        'chaos',
+                        'vg',
+                        'pm',
+                        're',
+                        'hocg',
+                        'zx',
+                        'wx',
+                        'lo',
+                        'fe',
+                        'sev',
+                        'poc',
+                        'ygo',
+                        'yrd',
+                        'dm',
+                        'bs',
+                        'ua',
+                        'digi',
+                        'opc',
+                        'gcg',
+                        'xs',
+                        'n7',
+                        'gab',
+                        'ei',
+                    ],
+                ],
+                [
+                    'name' => 'list',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'enum' => [
+                        'sell',
+                        'buy',
+                    ],
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [],
             'produces' => [
                 'application/json',
             ],
@@ -262182,6 +274035,38 @@ final class Operations
                 'ApiKeyAuth',
             ],
         ],
+        'zomato-restaurant-reviews' => [
+            'id' => 'zomato-restaurant-reviews',
+            'method' => 'GET',
+            'path' => '/zomato/restaurant/reviews',
+            'pathParams' => [],
+            'queryParams' => [
+                [
+                    'name' => 'url',
+                    'in' => 'query',
+                    'type' => 'string',
+                    'required' => true,
+                ],
+                [
+                    'name' => 'page',
+                    'in' => 'query',
+                    'type' => 'integer',
+                ],
+            ],
+            'formParams' => [],
+            'bodyParam' => null,
+            'bodyRequired' => false,
+            'consumes' => [
+                'application/json',
+            ],
+            'produces' => [
+                'application/json',
+            ],
+            'security' => [
+                'ApiKeyAuth',
+            ],
+            'paginatable' => true,
+        ],
         'zomato-search' => [
             'id' => 'zomato-search',
             'method' => 'GET',
@@ -262539,6 +274424,17 @@ final class Operations
             'locations' => 'arbys-locations',
             'menu' => 'arbys-menu',
         ],
+        'arenaClub' => [
+            'arenaclubAuctionWins' => 'arenaclub-auction-wins',
+            'arenaclubAuction' => 'arenaclub-auction',
+            'arenaclubItemByCert' => 'arenaclub-item-by-cert',
+            'arenaclubItem' => 'arenaclub-item',
+            'arenaclubCardLadderValue' => 'arenaclub-card-ladder-value',
+            'arenaclubComps' => 'arenaclub-comps',
+            'arenaclubPopReport' => 'arenaclub-pop-report',
+            'arenaclubMarketplaceFacets' => 'arenaclub-marketplace-facets',
+            'arenaclubMarketplaceSearch' => 'arenaclub-marketplace-search',
+        ],
         'arsTechnica' => [
             'arstechnicaArticle' => 'arstechnica-article',
             'arstechnicaAuthor' => 'arstechnica-author',
@@ -262594,6 +274490,15 @@ final class Operations
             'categories' => 'axios-categories',
             'headlines' => 'axios-headlines',
         ],
+        'backMarket' => [
+            'backmarketCategories' => 'backmarket-categories',
+            'backmarketCategory' => 'backmarket-category',
+            'backmarketFilters' => 'backmarket-filters',
+            'backmarketMarkets' => 'backmarket-markets',
+            'backmarketPopularSearches' => 'backmarket-popular-searches',
+            'backmarketProduct' => 'backmarket-product',
+            'backmarketSearch' => 'backmarket-search',
+        ],
         'baidu' => [
             'search' => 'baidu-search',
             'suggest' => 'baidu-suggest',
@@ -262647,6 +274552,11 @@ final class Operations
             'live' => 'bbc-live',
             'search' => 'bbc-search',
         ],
+        'beckett' => [
+            'popReportCard' => 'beckett-pop-report-card',
+            'popReportCards' => 'beckett-pop-report-cards',
+            'popReportSearch' => 'beckett-pop-report-search',
+        ],
         'benzinga' => [
             'article' => 'benzinga-article',
             'headlines' => 'benzinga-headlines',
@@ -262675,6 +274585,8 @@ final class Operations
         'bilibili' => [
             'animeHome' => 'bilibili-anime-home',
             'autocomplete' => 'bilibili-autocomplete',
+            'creator' => 'bilibili-creator',
+            'creatorTopVideo' => 'bilibili-creator-top-video',
             'guochuangHome' => 'bilibili-guochuang-home',
             'mustWatch' => 'bilibili-must-watch',
             'popular' => 'bilibili-popular',
@@ -262692,6 +274604,8 @@ final class Operations
         'billing' => [
             'me' => 'billing-me',
             'meCheckout' => 'billing-me-checkout',
+            'meCreditPacks' => 'billing-me-credit-packs',
+            'meCreditPackCheckout' => 'billing-me-credit-pack-checkout',
             'meEvents' => 'billing-me-events',
             'mePeriods' => 'billing-me-periods',
             'mePeriod' => 'billing-me-period',
@@ -262902,6 +274816,28 @@ final class Operations
             'sitemaps' => 'brooklinen-sitemaps',
             'store' => 'brooklinen-store',
         ],
+        'bunjang' => [
+            'categories' => 'bunjang-categories',
+            'categoryProducts' => 'bunjang-category-products',
+            'home' => 'bunjang-home',
+            'product' => 'bunjang-product',
+            'productRelated' => 'bunjang-product-related',
+            'productSimilar' => 'bunjang-product-similar',
+            'search' => 'bunjang-search',
+            'searchCount' => 'bunjang-search-count',
+            'searchFilters' => 'bunjang-search-filters',
+            'shop' => 'bunjang-shop',
+            'shopCachedProfile' => 'bunjang-shop-cached-profile',
+            'shopFollowers' => 'bunjang-shop-followers',
+            'shopFollowings' => 'bunjang-shop-followings',
+            'shopInfo' => 'bunjang-shop-info',
+            'shopProducts' => 'bunjang-shop-products',
+            'shopReviewStats' => 'bunjang-shop-review-stats',
+            'shopReviews' => 'bunjang-shop-reviews',
+            'shopsSearch' => 'bunjang-shops-search',
+            'suggest' => 'bunjang-suggest',
+            'trending' => 'bunjang-trending',
+        ],
         'burberry' => [
             'categories' => 'burberry-categories',
             'category' => 'burberry-category',
@@ -262946,6 +274882,16 @@ final class Operations
             'games' => 'cardmarket-games',
             'priceGuide' => 'cardmarket-price-guide',
             'priceGuideCategories' => 'cardmarket-price-guide-categories',
+        ],
+        'cardTrader' => [
+            'cardtraderBlueprint' => 'cardtrader-blueprint',
+            'cardtraderCategories' => 'cardtrader-categories',
+            'cardtraderExpansions' => 'cardtrader-expansions',
+            'cardtraderGames' => 'cardtrader-games',
+            'cardtraderLookup' => 'cardtrader-lookup',
+            'cardtraderPriceHistory' => 'cardtrader-price-history',
+            'cardtraderSearch' => 'cardtrader-search',
+            'cardtraderSellers' => 'cardtrader-sellers',
         ],
         'carMax' => [
             'carmaxSearch' => 'carmax-search',
@@ -263206,6 +275152,19 @@ final class Operations
             'colehaanSitemapUrls' => 'colehaan-sitemap-urls',
             'colehaanSitemaps' => 'colehaan-sitemaps',
             'colehaanStore' => 'colehaan-store',
+        ],
+        'collectr' => [
+            'filters' => 'collectr-filters',
+            'product' => 'collectr-product',
+            'search' => 'collectr-search',
+            'setAnalytics' => 'collectr-set-analytics',
+            'sets' => 'collectr-sets',
+            'showcase' => 'collectr-showcase',
+            'showcaseBanners' => 'collectr-showcase-banners',
+            'showcaseCategories' => 'collectr-showcase-categories',
+            'showcases' => 'collectr-showcases',
+            'suggest' => 'collectr-suggest',
+            'trending' => 'collectr-trending',
         ],
         'collider' => [
             'article' => 'collider-article',
@@ -263524,6 +275483,9 @@ final class Operations
             'bbbScamtrackerReportsFacets' => 'datasets-bbb-scamtracker-reports-facets',
             'bbbScamtrackerReportsItem' => 'datasets-bbb-scamtracker-reports-item',
             'bbbScamtrackerReportsSearch' => 'datasets-bbb-scamtracker-reports-search',
+            'bilibiliCreatorsFacets' => 'datasets-bilibili-creators-facets',
+            'bilibiliCreatorsItem' => 'datasets-bilibili-creators-item',
+            'bilibiliCreatorsSearch' => 'datasets-bilibili-creators-search',
             'boxofficemojoFacets' => 'datasets-boxofficemojo-facets',
             'boxofficemojoItem' => 'datasets-boxofficemojo-item',
             'boxofficemojoSearch' => 'datasets-boxofficemojo-search',
@@ -263832,6 +275794,16 @@ final class Operations
             'template' => 'discord-template',
             'widget' => 'discord-widget',
         ],
+        'dlsite' => [
+            'genres' => 'dlsite-genres',
+            'maker' => 'dlsite-maker',
+            'product' => 'dlsite-product',
+            'reviews' => 'dlsite-reviews',
+            'ranking' => 'dlsite-ranking',
+            'rankingOptions' => 'dlsite-ranking-options',
+            'search' => 'dlsite-search',
+            'searchOptions' => 'dlsite-search-options',
+        ],
         'dollarTree' => [
             'dollartreeBlogArticle' => 'dollartree-blog-article',
             'dollartreeCategories' => 'dollartree-categories',
@@ -263945,10 +275917,13 @@ final class Operations
             'draftkingsTeams' => 'draftkings-teams',
         ],
         'dramaBox' => [
+            'dramaboxBookComments' => 'dramabox-book-comments',
             'dramaboxBrowse' => 'dramabox-browse',
             'dramaboxCategories' => 'dramabox-categories',
             'dramaboxCategoryBooks' => 'dramabox-category-books',
             'dramaboxChannels' => 'dramabox-channels',
+            'dramaboxChapterComments' => 'dramabox-chapter-comments',
+            'dramaboxCommentReplies' => 'dramabox-comment-replies',
             'dramaboxDrama' => 'dramabox-drama',
             'dramaboxGenres' => 'dramabox-genres',
             'dramaboxHome' => 'dramabox-home',
@@ -264018,11 +275993,29 @@ final class Operations
             'eonlineSections' => 'eonline-sections',
         ],
         'epicGamesStore' => [
+            'epicgamesAchievements' => 'epicgames-achievements',
             'epicgamesAddons' => 'epicgames-addons',
+            'epicgamesBundle' => 'epicgames-bundle',
+            'epicgamesBundles' => 'epicgames-bundles',
+            'epicgamesCatalogItem' => 'epicgames-catalog-item',
+            'epicgamesCategories' => 'epicgames-categories',
+            'epicgamesCategory' => 'epicgames-category',
+            'epicgamesCountry' => 'epicgames-country',
+            'epicgamesEvent' => 'epicgames-event',
+            'epicgamesEvents' => 'epicgames-events',
+            'epicgamesExternalSearch' => 'epicgames-external-search',
             'epicgamesFreePromotions' => 'epicgames-free-promotions',
+            'epicgamesNamespace' => 'epicgames-namespace',
+            'epicgamesNews' => 'epicgames-news',
             'epicgamesOffer' => 'epicgames-offer',
+            'epicgamesProductConfig' => 'epicgames-product-config',
             'epicgamesProduct' => 'epicgames-product',
+            'epicgamesRatings' => 'epicgames-ratings',
+            'epicgamesSale' => 'epicgames-sale',
+            'epicgamesSales' => 'epicgames-sales',
             'epicgamesSearch' => 'epicgames-search',
+            'epicgamesSubItems' => 'epicgames-sub-items',
+            'epicgamesTags' => 'epicgames-tags',
         ],
         'espn' => [
             'athlete' => 'espn-athlete',
@@ -264178,6 +276171,7 @@ final class Operations
             'fanaticscollectTrendingSearches' => 'fanaticscollect-trending-searches',
         ],
         'fanaticsLive' => [
+            'fanaticsliveBreak' => 'fanaticslive-break',
             'fanaticsliveBrowse' => 'fanaticslive-browse',
             'fanaticsliveChannel' => 'fanaticslive-channel',
             'fanaticsliveLeagues' => 'fanaticslive-leagues',
@@ -264186,6 +276180,8 @@ final class Operations
             'fanaticsliveShops' => 'fanaticslive-shops',
             'fanaticsliveShow' => 'fanaticslive-show',
             'fanaticsliveInstantRips' => 'fanaticslive-instant-rips',
+            'fanaticsliveShowSpots' => 'fanaticslive-show-spots',
+            'fanaticsliveSpotSearch' => 'fanaticslive-spot-search',
         ],
         'fanDuel' => [
             'fanduelCasinoCategories' => 'fanduel-casino-categories',
@@ -264560,12 +276556,19 @@ final class Operations
             'sections' => 'fortune-sections',
         ],
         'fotMob' => [
+            'fotmobAudioCoverage' => 'fotmob-audio-coverage',
             'fotmobAudioMatches' => 'fotmob-audio-matches',
+            'fotmobCommentary' => 'fotmob-commentary',
             'fotmobFifaRankingPeriods' => 'fotmob-fifa-ranking-periods',
             'fotmobFifaRankings' => 'fotmob-fifa-rankings',
+            'fotmobFifaRankingsCurrent' => 'fotmob-fifa-rankings-current',
             'fotmobFixtureDifficulty' => 'fotmob-fixture-difficulty',
+            'fotmobHeadToHead' => 'fotmob-head-to-head',
             'fotmobLatestNews' => 'fotmob-latest-news',
-            'fotmobLeague' => 'fotmob-league',
+            'fotmobLeagueFixtures' => 'fotmob-league-fixtures',
+            'fotmobLeagueProfile' => 'fotmob-league-profile',
+            'fotmobLeagueTable' => 'fotmob-league-table',
+            'fotmobLeagueTopStats' => 'fotmob-league-top-stats',
             'fotmobLeagues' => 'fotmob-leagues',
             'fotmobLineupBuilderPlayers' => 'fotmob-lineup-builder-players',
             'fotmobLineupBuilderTeam' => 'fotmob-lineup-builder-team',
@@ -264573,24 +276576,25 @@ final class Operations
             'fotmobMatchHeatmap' => 'fotmob-match-heatmap',
             'fotmobMatchMedia' => 'fotmob-match-media',
             'fotmobMatchNews' => 'fotmob-match-news',
+            'fotmobMatchOdds' => 'fotmob-match-odds',
             'fotmobMatches' => 'fotmob-matches',
             'fotmobNews' => 'fotmob-news',
             'fotmobNewsArticle' => 'fotmob-news-article',
+            'fotmobOdds' => 'fotmob-odds',
+            'fotmobOddsCountries' => 'fotmob-odds-countries',
             'fotmobPlayer' => 'fotmob-player',
-            'fotmobPlayerMatchStats' => 'fotmob-player-match-stats',
             'fotmobPlayerMatches' => 'fotmob-player-matches',
-            'fotmobPlayerStats' => 'fotmob-player-stats',
+            'fotmobPlayerVsPlayer' => 'fotmob-player-vs-player',
+            'fotmobRefereeProfile' => 'fotmob-referee-profile',
+            'fotmobRumours' => 'fotmob-rumours',
             'fotmobSearch' => 'fotmob-search',
-            'fotmobSeasons' => 'fotmob-seasons',
-            'fotmobStats' => 'fotmob-stats',
-            'fotmobStatsCategories' => 'fotmob-stats-categories',
             'fotmobTable' => 'fotmob-table',
             'fotmobTeam' => 'fotmob-team',
             'fotmobTeamFixtures' => 'fotmob-team-fixtures',
             'fotmobTeamNews' => 'fotmob-team-news',
+            'fotmobTransferFeed' => 'fotmob-transfer-feed',
             'fotmobTransfers' => 'fotmob-transfers',
             'fotmobTrendingNews' => 'fotmob-trending-news',
-            'fotmobTrendingSearches' => 'fotmob-trending-searches',
             'fotmobTvGuide' => 'fotmob-tv-guide',
             'fotmobTvGuideChannels' => 'fotmob-tv-guide-channels',
             'fotmobTvGuideCountries' => 'fotmob-tv-guide-countries',
@@ -264942,6 +276946,17 @@ final class Operations
             'search' => 'google-jobs-search',
         ],
         'google' => [
+            'adsTransparencyAd' => 'google-ads-transparency-ad',
+            'adsTransparencyAds' => 'google-ads-transparency-ads',
+            'adsTransparencyAdvertisersSearch' => 'google-ads-transparency-advertisers-search',
+            'adsTransparencyAdvertiser' => 'google-ads-transparency-advertiser',
+            'adsTransparencyEnums' => 'google-ads-transparency-enums',
+            'artsAsset' => 'google-arts-asset',
+            'artsSearch' => 'google-arts-search',
+            'artsStory' => 'google-arts-story',
+            'booksSearch' => 'google-books-search',
+            'booksVolume' => 'google-books-volume',
+            'discussions' => 'google-discussions',
             'financeAnalystArticles' => 'google-finance-analyst-articles',
             'financeChart' => 'google-finance-chart',
             'financeClassification' => 'google-finance-classification',
@@ -264962,14 +276977,38 @@ final class Operations
             'financeRelated' => 'google-finance-related',
             'financeSearch' => 'google-finance-search',
             'financeTicker' => 'google-finance-ticker',
+            'flightsSearch' => 'google-flights-search',
+            'hotels' => 'google-hotels',
+            'hotelsEntity' => 'google-hotels-entity',
+            'hotelsReviews' => 'google-hotels-reviews',
+            'image' => 'google-image',
+            'imagesAbout' => 'google-images-about',
             'jobs' => 'google-jobs',
+            'lensAiMode' => 'google-lens-ai-mode',
+            'lensExact' => 'google-lens-exact',
+            'lensLanguages' => 'google-lens-languages',
+            'lensOcr' => 'google-lens-ocr',
+            'lensTranslate' => 'google-lens-translate',
+            'lensVisual' => 'google-lens-visual',
             'mapPlace' => 'google-map-place',
             'mapPlacePhotos' => 'google-map-place-photos',
             'mapPlaceReviews' => 'google-map-place-reviews',
             'mapSearch' => 'google-map-search',
             'news' => 'google-news',
             'newsSearch' => 'google-news-search',
+            'newsTopic' => 'google-news-topic',
+            'newsTopics' => 'google-news-topics',
+            'ngrams' => 'google-ngrams',
+            'ngramsCorpora' => 'google-ngrams-corpora',
+            'scholarAuthor' => 'google-scholar-author',
+            'scholarSearch' => 'google-scholar-search',
+            'search' => 'google-search',
+            'shoppingProduct' => 'google-shopping-product',
             'suggest' => 'google-suggest',
+            'translate' => 'google-translate',
+            'translateBatch' => 'google-translate-batch',
+            'translateLanguages' => 'google-translate-languages',
+            'translateTts' => 'google-translate-tts',
             'trendsCategories' => 'google-trends-categories',
             'trendsEnums' => 'google-trends-enums',
             'trendsExplore' => 'google-trends-explore',
@@ -265099,13 +277138,24 @@ final class Operations
             'timepicker' => 'grubhub-timepicker',
         ],
         'gtabase' => [
+            'comparisonOptions' => 'gtabase-comparison-options',
             'database' => 'gtabase-database',
+            'gallery' => 'gtabase-gallery',
+            'game' => 'gtabase-game',
+            'games' => 'gtabase-games',
             'guide' => 'gtabase-guide',
             'guides' => 'gtabase-guides',
             'databaseItem' => 'gtabase-database-item',
             'map' => 'gtabase-map',
             'mapGuide' => 'gtabase-map-guide',
+            'media' => 'gtabase-media',
+            'mybaseRanking' => 'gtabase-mybase-ranking',
+            'news' => 'gtabase-news',
             'sections' => 'gtabase-sections',
+            'sitemap' => 'gtabase-sitemap',
+            'tags' => 'gtabase-tags',
+            'team' => 'gtabase-team',
+            'teamMember' => 'gtabase-team-member',
         ],
         'guardian' => [
             'article' => 'guardian-article',
@@ -265235,10 +277285,15 @@ final class Operations
         ],
         'howLongToBeat' => [
             'hltbFilters' => 'hltb-filters',
+            'hltbGameReviews' => 'hltb-game-reviews',
             'hltbGame' => 'hltb-game',
+            'hltbLists' => 'hltb-lists',
             'hltbPopular' => 'hltb-popular',
             'hltbSearch' => 'hltb-search',
             'hltbStats' => 'hltb-stats',
+            'hltbUserReviews' => 'hltb-user-reviews',
+            'hltbUserStats' => 'hltb-user-stats',
+            'hltbUsers' => 'hltb-users',
         ],
         'hltv' => [
             'coach' => 'hltv-coach',
@@ -265691,6 +277746,7 @@ final class Operations
             'channelChatroom' => 'kick-channel-chatroom',
             'channelClips' => 'kick-channel-clips',
             'channelEmotes' => 'kick-channel-emotes',
+            'channelGiftLeaderboard' => 'kick-channel-gift-leaderboard',
             'channelLinks' => 'kick-channel-links',
             'channelStreams' => 'kick-channel-streams',
             'channelVideos' => 'kick-channel-videos',
@@ -265738,6 +277794,8 @@ final class Operations
             'knowyourmemeArticle' => 'knowyourmeme-article',
             'knowyourmemeArticles' => 'knowyourmeme-articles',
             'knowyourmemeCategory' => 'knowyourmeme-category',
+            'knowyourmemeComment' => 'knowyourmeme-comment',
+            'knowyourmemeComments' => 'knowyourmeme-comments',
             'knowyourmemeEntries' => 'knowyourmeme-entries',
             'knowyourmemeFeed' => 'knowyourmeme-feed',
             'knowyourmemeMeme' => 'knowyourmeme-meme',
@@ -265749,6 +277807,10 @@ final class Operations
             'knowyourmemeSitemap' => 'knowyourmeme-sitemap',
             'knowyourmemeSitemaps' => 'knowyourmeme-sitemaps',
             'knowyourmemeType' => 'knowyourmeme-type',
+            'knowyourmemeUser' => 'knowyourmeme-user',
+            'knowyourmemeUserActivity' => 'knowyourmeme-user-activity',
+            'knowyourmemeUserComments' => 'knowyourmeme-user-comments',
+            'knowyourmemeUserEditorships' => 'knowyourmeme-user-editorships',
             'knowyourmemeVideo' => 'knowyourmeme-video',
             'knowyourmemeVideos' => 'knowyourmeme-videos',
         ],
@@ -265764,6 +277826,21 @@ final class Operations
             'headlines' => 'kotaku-headlines',
             'news' => 'kotaku-news',
             'sections' => 'kotaku-sections',
+        ],
+        'kream' => [
+            'brandProducts' => 'kream-brand-products',
+            'brands' => 'kream-brands',
+            'categories' => 'kream-categories',
+            'categoryProducts' => 'kream-category-products',
+            'filters' => 'kream-filters',
+            'product' => 'kream-product',
+            'productChart' => 'kream-product-chart',
+            'productMarket' => 'kream-product-market',
+            'productOptions' => 'kream-product-options',
+            'productRelated' => 'kream-product-related',
+            'search' => 'kream-search',
+            'suggest' => 'kream-suggest',
+            'trending' => 'kream-trending',
         ],
         'kroger' => [
             'categories' => 'kroger-categories',
@@ -267941,8 +280018,10 @@ final class Operations
             'categoryGoods' => 'shein-category-goods',
             'categoryNav' => 'shein-category-nav',
             'countries' => 'shein-countries',
+            'dealsCategories' => 'shein-deals-categories',
             'dealsProducts' => 'shein-deals-products',
             'dealsTabs' => 'shein-deals-tabs',
+            'homeChannels' => 'shein-home-channels',
             'productsAggregationFilters' => 'shein-products-aggregation-filters',
             'productsDetail' => 'shein-products-detail',
             'productsSearch' => 'shein-products-search',
@@ -268487,11 +280566,27 @@ final class Operations
         'steam' => [
             'achievements' => 'steam-achievements',
             'app' => 'steam-app',
+            'appDlc' => 'steam-app-dlc',
+            'appMedia' => 'steam-app-media',
+            'appMediaDiscovery' => 'steam-app-media-discovery',
             'category' => 'steam-category',
+            'chartsBestOfYear' => 'steam-charts-best-of-year',
             'chartsConcurrent' => 'steam-charts-concurrent',
+            'chartsMonthlyTopReleases' => 'steam-charts-monthly-top-releases',
             'chartsMostPlayed' => 'steam-charts-most-played',
+            'chartsSteamDeck' => 'steam-charts-steam-deck',
             'chartsTopReleases' => 'steam-charts-top-releases',
+            'chartsYearlyTopReleases' => 'steam-charts-yearly-top-releases',
             'communityRecommendations' => 'steam-community-recommendations',
+            'creatorProfile' => 'steam-creator-profile',
+            'creatorMedia' => 'steam-creator-media',
+            'creatorMediaDiscovery' => 'steam-creator-media-discovery',
+            'creatorWorkshop' => 'steam-creator-workshop',
+            'creatorWorkshopDiscovery' => 'steam-creator-workshop-discovery',
+            'discussionBoards' => 'steam-discussion-boards',
+            'discussionBoardTopics' => 'steam-discussion-board-topics',
+            'discussionSearch' => 'steam-discussion-search',
+            'discussionThread' => 'steam-discussion-thread',
             'featured' => 'steam-featured',
             'featuredCategories' => 'steam-featured-categories',
             'guides' => 'steam-guides',
@@ -268501,7 +280596,11 @@ final class Operations
             'guidesFeatured' => 'steam-guides-featured',
             'guide' => 'steam-guide',
             'guideComments' => 'steam-guide-comments',
+            'hardwareSurvey' => 'steam-hardware-survey',
             'items' => 'steam-items',
+            'marketListing' => 'steam-market-listing',
+            'marketPrice' => 'steam-market-price',
+            'marketSearch' => 'steam-market-search',
             'news' => 'steam-news',
             'package' => 'steam-package',
             'players' => 'steam-players',
@@ -268513,6 +280612,11 @@ final class Operations
             'tags' => 'steam-tags',
             'tagsList' => 'steam-tags-list',
             'topSellers' => 'steam-top-sellers',
+            'topSellersCountries' => 'steam-top-sellers-countries',
+            'workshop' => 'steam-workshop',
+            'workshopDiscovery' => 'steam-workshop-discovery',
+            'workshopItem' => 'steam-workshop-item',
+            'workshopComments' => 'steam-workshop-comments',
         ],
         'steveMadden' => [
             'stevemaddenCollections' => 'stevemadden-collections',
@@ -268617,6 +280721,7 @@ final class Operations
             'sunSections' => 'sun-sections',
         ],
         'suno' => [
+            'comments' => 'suno-comments',
             'contest' => 'suno-contest',
             'contests' => 'suno-contests',
             'explore' => 'suno-explore',
@@ -268660,6 +280765,7 @@ final class Operations
             'taptapAppReviews' => 'taptap-app-reviews',
             'taptapGenres' => 'taptap-genres',
             'taptapHome' => 'taptap-home',
+            'taptapPost' => 'taptap-post',
             'taptapTagGames' => 'taptap-tag-games',
             'taptapTopCharts' => 'taptap-top-charts',
         ],
@@ -269357,6 +281463,21 @@ final class Operations
             'item' => 'vinted-item',
             'member' => 'vinted-member',
         ],
+        'vividSeats' => [
+            'vividseatsCategories' => 'vividseats-categories',
+            'vividseatsEvent' => 'vividseats-event',
+            'vividseatsEventListing' => 'vividseats-event-listing',
+            'vividseatsEventListings' => 'vividseats-event-listings',
+            'vividseatsEventTopDeals' => 'vividseats-event-top-deals',
+            'vividseatsEvents' => 'vividseats-events',
+            'vividseatsEventsOnsale' => 'vividseats-events-onsale',
+            'vividseatsEventsRelated' => 'vividseats-events-related',
+            'vividseatsPerformerDirectory' => 'vividseats-performer-directory',
+            'vividseatsPerformers' => 'vividseats-performers',
+            'vividseatsSearch' => 'vividseats-search',
+            'vividseatsTrending' => 'vividseats-trending',
+            'vividseatsVenues' => 'vividseats-venues',
+        ],
         'vk' => [
             'apps' => 'vk-apps',
             'articles' => 'vk-articles',
@@ -269832,6 +281953,37 @@ final class Operations
             'category' => 'yahoo-tech-category',
             'home' => 'yahoo-tech-home',
         ],
+        'yahooAuctions' => [
+            'yahooauctionsCategories' => 'yahooauctions-categories',
+            'yahooauctionsClosedSearch' => 'yahooauctions-closed-search',
+            'yahooauctionsFilters' => 'yahooauctions-filters',
+            'yahooauctionsItem' => 'yahooauctions-item',
+            'yahooauctionsItemBids' => 'yahooauctions-item-bids',
+            'yahooauctionsProduct' => 'yahooauctions-product',
+            'yahooauctionsProducts' => 'yahooauctions-products',
+            'yahooauctionsSearch' => 'yahooauctions-search',
+            'yahooauctionsSuggest' => 'yahooauctions-suggest',
+        ],
+        'yahooFlea' => [
+            'yahoofleaBarterFanFavorites' => 'yahooflea-barter-fan-favorites',
+            'yahoofleaBarterPaymentAmounts' => 'yahooflea-barter-payment-amounts',
+            'yahoofleaBarter' => 'yahooflea-barter',
+            'yahoofleaBarterRecommend' => 'yahooflea-barter-recommend',
+            'yahoofleaBrands' => 'yahooflea-brands',
+            'yahoofleaCatalog' => 'yahooflea-catalog',
+            'yahoofleaCatalogRelatedCatalogs' => 'yahooflea-catalog-related-catalogs',
+            'yahoofleaCatalogs' => 'yahooflea-catalogs',
+            'yahoofleaCategories' => 'yahooflea-categories',
+            'yahoofleaFilters' => 'yahooflea-filters',
+            'yahoofleaItem' => 'yahooflea-item',
+            'yahoofleaRanking' => 'yahooflea-ranking',
+            'yahoofleaSearch' => 'yahooflea-search',
+            'yahoofleaSeller' => 'yahooflea-seller',
+            'yahoofleaSellerBarters' => 'yahooflea-seller-barters',
+            'yahoofleaSellerItems' => 'yahooflea-seller-items',
+            'yahoofleaSellerRatings' => 'yahooflea-seller-ratings',
+            'yahoofleaSuggest' => 'yahooflea-suggest',
+        ],
         'yandex' => [
             'search' => 'yandex-search',
             'suggest' => 'yandex-suggest',
@@ -269875,6 +282027,18 @@ final class Operations
             'transcript' => 'youtube-transcript',
             'transcriptLanguages' => 'youtube-transcript-languages',
             'video' => 'youtube-video',
+        ],
+        'yuyuTei' => [
+            'yuyuteiCard' => 'yuyutei-card',
+            'yuyuteiFilters' => 'yuyutei-filters',
+            'yuyuteiGames' => 'yuyutei-games',
+            'yuyuteiSealed' => 'yuyutei-sealed',
+            'yuyuteiSealedGenres' => 'yuyutei-sealed-genres',
+            'yuyuteiSealedItem' => 'yuyutei-sealed-item',
+            'yuyuteiSealedSearch' => 'yuyutei-sealed-search',
+            'yuyuteiSearch' => 'yuyutei-search',
+            'yuyuteiSet' => 'yuyutei-set',
+            'yuyuteiSets' => 'yuyutei-sets',
         ],
         'zalando' => [
             'categories' => 'zalando-categories',
@@ -269932,11 +282096,12 @@ final class Operations
             'collections' => 'zomato-collections',
             'restaurant' => 'zomato-restaurant',
             'restaurantMenu' => 'zomato-restaurant-menu',
+            'restaurantReviews' => 'zomato-restaurant-reviews',
             'search' => 'zomato-search',
         ],
     ];
 
-    public const OPERATION_COUNT = 6410;
+    public const OPERATION_COUNT = 6666;
 
     /** @var array<int,string> */
     public const OPERATION_IDS = [
@@ -270175,6 +282340,15 @@ final class Operations
         'arbys-location',
         'arbys-locations',
         'arbys-menu',
+        'arenaclub-auction-wins',
+        'arenaclub-auction',
+        'arenaclub-item-by-cert',
+        'arenaclub-item',
+        'arenaclub-card-ladder-value',
+        'arenaclub-comps',
+        'arenaclub-pop-report',
+        'arenaclub-marketplace-facets',
+        'arenaclub-marketplace-search',
         'arstechnica-article',
         'arstechnica-author',
         'arstechnica-headlines',
@@ -270218,6 +282392,13 @@ final class Operations
         'axios-article',
         'axios-categories',
         'axios-headlines',
+        'backmarket-categories',
+        'backmarket-category',
+        'backmarket-filters',
+        'backmarket-markets',
+        'backmarket-popular-searches',
+        'backmarket-product',
+        'backmarket-search',
         'baidu-search',
         'baidu-suggest',
         'balenciaga-categories',
@@ -270259,6 +282440,9 @@ final class Operations
         'bbc-headlines',
         'bbc-live',
         'bbc-search',
+        'beckett-pop-report-card',
+        'beckett-pop-report-cards',
+        'beckett-pop-report-search',
         'benzinga-article',
         'benzinga-headlines',
         'benzinga-news',
@@ -270280,6 +282464,8 @@ final class Operations
         'bigcommerce-search',
         'bilibili-anime-home',
         'bilibili-autocomplete',
+        'bilibili-creator',
+        'bilibili-creator-top-video',
         'bilibili-guochuang-home',
         'bilibili-must-watch',
         'bilibili-popular',
@@ -270293,6 +282479,8 @@ final class Operations
         'billboard-sections',
         'billing-me',
         'billing-me-checkout',
+        'billing-me-credit-packs',
+        'billing-me-credit-pack-checkout',
         'billing-me-events',
         'billing-me-periods',
         'billing-me-period',
@@ -270464,6 +282652,26 @@ final class Operations
         'brooklinen-sitemap-urls',
         'brooklinen-sitemaps',
         'brooklinen-store',
+        'bunjang-categories',
+        'bunjang-category-products',
+        'bunjang-home',
+        'bunjang-product',
+        'bunjang-product-related',
+        'bunjang-product-similar',
+        'bunjang-search',
+        'bunjang-search-count',
+        'bunjang-search-filters',
+        'bunjang-shop',
+        'bunjang-shop-cached-profile',
+        'bunjang-shop-followers',
+        'bunjang-shop-followings',
+        'bunjang-shop-info',
+        'bunjang-shop-products',
+        'bunjang-shop-review-stats',
+        'bunjang-shop-reviews',
+        'bunjang-shops-search',
+        'bunjang-suggest',
+        'bunjang-trending',
         'burberry-categories',
         'burberry-category',
         'burberry-product',
@@ -270495,6 +282703,14 @@ final class Operations
         'cardmarket-games',
         'cardmarket-price-guide',
         'cardmarket-price-guide-categories',
+        'cardtrader-blueprint',
+        'cardtrader-categories',
+        'cardtrader-expansions',
+        'cardtrader-games',
+        'cardtrader-lookup',
+        'cardtrader-price-history',
+        'cardtrader-search',
+        'cardtrader-sellers',
         'carmax-search',
         'carmax-search-suggestions',
         'carmax-shop-by-brand',
@@ -270709,6 +282925,17 @@ final class Operations
         'colehaan-sitemap-urls',
         'colehaan-sitemaps',
         'colehaan-store',
+        'collectr-filters',
+        'collectr-product',
+        'collectr-search',
+        'collectr-set-analytics',
+        'collectr-sets',
+        'collectr-showcase',
+        'collectr-showcase-banners',
+        'collectr-showcase-categories',
+        'collectr-showcases',
+        'collectr-suggest',
+        'collectr-trending',
         'collider-article',
         'collider-author',
         'collider-headlines',
@@ -270972,6 +283199,9 @@ final class Operations
         'datasets-bbb-scamtracker-reports-facets',
         'datasets-bbb-scamtracker-reports-item',
         'datasets-bbb-scamtracker-reports-search',
+        'datasets-bilibili-creators-facets',
+        'datasets-bilibili-creators-item',
+        'datasets-bilibili-creators-search',
         'datasets-boxofficemojo-facets',
         'datasets-boxofficemojo-item',
         'datasets-boxofficemojo-search',
@@ -271253,6 +283483,14 @@ final class Operations
         'discord-servers',
         'discord-template',
         'discord-widget',
+        'dlsite-genres',
+        'dlsite-maker',
+        'dlsite-product',
+        'dlsite-reviews',
+        'dlsite-ranking',
+        'dlsite-ranking-options',
+        'dlsite-search',
+        'dlsite-search-options',
         'dollartree-blog-article',
         'dollartree-categories',
         'dollartree-price',
@@ -271341,10 +283579,13 @@ final class Operations
         'draftkings-quick-links',
         'draftkings-team',
         'draftkings-teams',
+        'dramabox-book-comments',
         'dramabox-browse',
         'dramabox-categories',
         'dramabox-category-books',
         'dramabox-channels',
+        'dramabox-chapter-comments',
+        'dramabox-comment-replies',
         'dramabox-drama',
         'dramabox-genres',
         'dramabox-home',
@@ -271399,11 +283640,29 @@ final class Operations
         'eonline-headlines',
         'eonline-news',
         'eonline-sections',
+        'epicgames-achievements',
         'epicgames-addons',
+        'epicgames-bundle',
+        'epicgames-bundles',
+        'epicgames-catalog-item',
+        'epicgames-categories',
+        'epicgames-category',
+        'epicgames-country',
+        'epicgames-event',
+        'epicgames-events',
+        'epicgames-external-search',
         'epicgames-free-promotions',
+        'epicgames-namespace',
+        'epicgames-news',
         'epicgames-offer',
+        'epicgames-product-config',
         'epicgames-product',
+        'epicgames-ratings',
+        'epicgames-sale',
+        'epicgames-sales',
         'epicgames-search',
+        'epicgames-sub-items',
+        'epicgames-tags',
         'espn-athlete',
         'espn-athlete-gamelog',
         'espn-athlete-splits',
@@ -271532,6 +283791,7 @@ final class Operations
         'fanaticscollect-search',
         'fanaticscollect-sold-items',
         'fanaticscollect-trending-searches',
+        'fanaticslive-break',
         'fanaticslive-browse',
         'fanaticslive-channel',
         'fanaticslive-leagues',
@@ -271540,6 +283800,8 @@ final class Operations
         'fanaticslive-shops',
         'fanaticslive-show',
         'fanaticslive-instant-rips',
+        'fanaticslive-show-spots',
+        'fanaticslive-spot-search',
         'fanduel-casino-categories',
         'fanduel-casino-category',
         'fanduel-casino-game',
@@ -271868,12 +284130,19 @@ final class Operations
         'fortune-ranking-lists',
         'fortune-ranking-years',
         'fortune-sections',
+        'fotmob-audio-coverage',
         'fotmob-audio-matches',
+        'fotmob-commentary',
         'fotmob-fifa-ranking-periods',
         'fotmob-fifa-rankings',
+        'fotmob-fifa-rankings-current',
         'fotmob-fixture-difficulty',
+        'fotmob-head-to-head',
         'fotmob-latest-news',
-        'fotmob-league',
+        'fotmob-league-fixtures',
+        'fotmob-league-profile',
+        'fotmob-league-table',
+        'fotmob-league-top-stats',
         'fotmob-leagues',
         'fotmob-lineup-builder-players',
         'fotmob-lineup-builder-team',
@@ -271881,24 +284150,25 @@ final class Operations
         'fotmob-match-heatmap',
         'fotmob-match-media',
         'fotmob-match-news',
+        'fotmob-match-odds',
         'fotmob-matches',
         'fotmob-news',
         'fotmob-news-article',
+        'fotmob-odds',
+        'fotmob-odds-countries',
         'fotmob-player',
-        'fotmob-player-match-stats',
         'fotmob-player-matches',
-        'fotmob-player-stats',
+        'fotmob-player-vs-player',
+        'fotmob-referee-profile',
+        'fotmob-rumours',
         'fotmob-search',
-        'fotmob-seasons',
-        'fotmob-stats',
-        'fotmob-stats-categories',
         'fotmob-table',
         'fotmob-team',
         'fotmob-team-fixtures',
         'fotmob-team-news',
+        'fotmob-transfer-feed',
         'fotmob-transfers',
         'fotmob-trending-news',
-        'fotmob-trending-searches',
         'fotmob-tv-guide',
         'fotmob-tv-guide-channels',
         'fotmob-tv-guide-countries',
@@ -272188,6 +284458,17 @@ final class Operations
         'goodrx-pet-medications',
         'google-jobs-job',
         'google-jobs-search',
+        'google-ads-transparency-ad',
+        'google-ads-transparency-ads',
+        'google-ads-transparency-advertisers-search',
+        'google-ads-transparency-advertiser',
+        'google-ads-transparency-enums',
+        'google-arts-asset',
+        'google-arts-search',
+        'google-arts-story',
+        'google-books-search',
+        'google-books-volume',
+        'google-discussions',
         'google-finance-analyst-articles',
         'google-finance-chart',
         'google-finance-classification',
@@ -272208,14 +284489,38 @@ final class Operations
         'google-finance-related',
         'google-finance-search',
         'google-finance-ticker',
+        'google-flights-search',
+        'google-hotels',
+        'google-hotels-entity',
+        'google-hotels-reviews',
+        'google-image',
+        'google-images-about',
         'google-jobs',
+        'google-lens-ai-mode',
+        'google-lens-exact',
+        'google-lens-languages',
+        'google-lens-ocr',
+        'google-lens-translate',
+        'google-lens-visual',
         'google-map-place',
         'google-map-place-photos',
         'google-map-place-reviews',
         'google-map-search',
         'google-news',
         'google-news-search',
+        'google-news-topic',
+        'google-news-topics',
+        'google-ngrams',
+        'google-ngrams-corpora',
+        'google-scholar-author',
+        'google-scholar-search',
+        'google-search',
+        'google-shopping-product',
         'google-suggest',
+        'google-translate',
+        'google-translate-batch',
+        'google-translate-languages',
+        'google-translate-tts',
         'google-trends-categories',
         'google-trends-enums',
         'google-trends-explore',
@@ -272323,13 +284628,24 @@ final class Operations
         'grubhub-restaurant-reviews',
         'grubhub-search',
         'grubhub-timepicker',
+        'gtabase-comparison-options',
         'gtabase-database',
+        'gtabase-gallery',
+        'gtabase-game',
+        'gtabase-games',
         'gtabase-guide',
         'gtabase-guides',
         'gtabase-database-item',
         'gtabase-map',
         'gtabase-map-guide',
+        'gtabase-media',
+        'gtabase-mybase-ranking',
+        'gtabase-news',
         'gtabase-sections',
+        'gtabase-sitemap',
+        'gtabase-tags',
+        'gtabase-team',
+        'gtabase-team-member',
         'guardian-article',
         'guardian-author',
         'guardian-headlines',
@@ -272433,10 +284749,15 @@ final class Operations
         'hkies-job-titles',
         'hkies-search',
         'hltb-filters',
+        'hltb-game-reviews',
         'hltb-game',
+        'hltb-lists',
         'hltb-popular',
         'hltb-search',
         'hltb-stats',
+        'hltb-user-reviews',
+        'hltb-user-stats',
+        'hltb-users',
         'hltv-coach',
         'hltv-event',
         'hltv-events',
@@ -272797,6 +285118,7 @@ final class Operations
         'kick-channel-chatroom',
         'kick-channel-clips',
         'kick-channel-emotes',
+        'kick-channel-gift-leaderboard',
         'kick-channel-links',
         'kick-channel-streams',
         'kick-channel-videos',
@@ -272838,6 +285160,8 @@ final class Operations
         'knowyourmeme-article',
         'knowyourmeme-articles',
         'knowyourmeme-category',
+        'knowyourmeme-comment',
+        'knowyourmeme-comments',
         'knowyourmeme-entries',
         'knowyourmeme-feed',
         'knowyourmeme-meme',
@@ -272849,6 +285173,10 @@ final class Operations
         'knowyourmeme-sitemap',
         'knowyourmeme-sitemaps',
         'knowyourmeme-type',
+        'knowyourmeme-user',
+        'knowyourmeme-user-activity',
+        'knowyourmeme-user-comments',
+        'knowyourmeme-user-editorships',
         'knowyourmeme-video',
         'knowyourmeme-videos',
         'kohls-category',
@@ -272860,6 +285188,19 @@ final class Operations
         'kotaku-headlines',
         'kotaku-news',
         'kotaku-sections',
+        'kream-brand-products',
+        'kream-brands',
+        'kream-categories',
+        'kream-category-products',
+        'kream-filters',
+        'kream-product',
+        'kream-product-chart',
+        'kream-product-market',
+        'kream-product-options',
+        'kream-product-related',
+        'kream-search',
+        'kream-suggest',
+        'kream-trending',
         'kroger-categories',
         'kroger-category',
         'kroger-coupons',
@@ -274687,8 +287028,10 @@ final class Operations
         'shein-category-goods',
         'shein-category-nav',
         'shein-countries',
+        'shein-deals-categories',
         'shein-deals-products',
         'shein-deals-tabs',
+        'shein-home-channels',
         'shein-products-aggregation-filters',
         'shein-products-detail',
         'shein-products-search',
@@ -275169,11 +287512,27 @@ final class Operations
         'startribune-news',
         'steam-achievements',
         'steam-app',
+        'steam-app-dlc',
+        'steam-app-media',
+        'steam-app-media-discovery',
         'steam-category',
+        'steam-charts-best-of-year',
         'steam-charts-concurrent',
+        'steam-charts-monthly-top-releases',
         'steam-charts-most-played',
+        'steam-charts-steam-deck',
         'steam-charts-top-releases',
+        'steam-charts-yearly-top-releases',
         'steam-community-recommendations',
+        'steam-creator-profile',
+        'steam-creator-media',
+        'steam-creator-media-discovery',
+        'steam-creator-workshop',
+        'steam-creator-workshop-discovery',
+        'steam-discussion-boards',
+        'steam-discussion-board-topics',
+        'steam-discussion-search',
+        'steam-discussion-thread',
         'steam-featured',
         'steam-featured-categories',
         'steam-guides',
@@ -275183,7 +287542,11 @@ final class Operations
         'steam-guides-featured',
         'steam-guide',
         'steam-guide-comments',
+        'steam-hardware-survey',
         'steam-items',
+        'steam-market-listing',
+        'steam-market-price',
+        'steam-market-search',
         'steam-news',
         'steam-package',
         'steam-players',
@@ -275195,6 +287558,11 @@ final class Operations
         'steam-tags',
         'steam-tags-list',
         'steam-top-sellers',
+        'steam-top-sellers-countries',
+        'steam-workshop',
+        'steam-workshop-discovery',
+        'steam-workshop-item',
+        'steam-workshop-comments',
         'stevemadden-collections',
         'stevemadden-collection-products',
         'stevemadden-pages',
@@ -275277,6 +287645,7 @@ final class Operations
         'sun-headlines',
         'sun-news',
         'sun-sections',
+        'suno-comments',
         'suno-contest',
         'suno-contests',
         'suno-explore',
@@ -275310,6 +287679,7 @@ final class Operations
         'taptap-app-reviews',
         'taptap-genres',
         'taptap-home',
+        'taptap-post',
         'taptap-tag-games',
         'taptap-top-charts',
         'target-categories',
@@ -275870,6 +288240,19 @@ final class Operations
         'vinted-category',
         'vinted-item',
         'vinted-member',
+        'vividseats-categories',
+        'vividseats-event',
+        'vividseats-event-listing',
+        'vividseats-event-listings',
+        'vividseats-event-top-deals',
+        'vividseats-events',
+        'vividseats-events-onsale',
+        'vividseats-events-related',
+        'vividseats-performer-directory',
+        'vividseats-performers',
+        'vividseats-search',
+        'vividseats-trending',
+        'vividseats-venues',
         'vk-apps',
         'vk-articles',
         'vk-board-comments',
@@ -276274,6 +288657,33 @@ final class Operations
         'yahoo-tech-article',
         'yahoo-tech-category',
         'yahoo-tech-home',
+        'yahooauctions-categories',
+        'yahooauctions-closed-search',
+        'yahooauctions-filters',
+        'yahooauctions-item',
+        'yahooauctions-item-bids',
+        'yahooauctions-product',
+        'yahooauctions-products',
+        'yahooauctions-search',
+        'yahooauctions-suggest',
+        'yahooflea-barter-fan-favorites',
+        'yahooflea-barter-payment-amounts',
+        'yahooflea-barter',
+        'yahooflea-barter-recommend',
+        'yahooflea-brands',
+        'yahooflea-catalog',
+        'yahooflea-catalog-related-catalogs',
+        'yahooflea-catalogs',
+        'yahooflea-categories',
+        'yahooflea-filters',
+        'yahooflea-item',
+        'yahooflea-ranking',
+        'yahooflea-search',
+        'yahooflea-seller',
+        'yahooflea-seller-barters',
+        'yahooflea-seller-items',
+        'yahooflea-seller-ratings',
+        'yahooflea-suggest',
         'yandex-search',
         'yandex-suggest',
         'yardbarker-article',
@@ -276308,6 +288718,16 @@ final class Operations
         'youtube-transcript',
         'youtube-transcript-languages',
         'youtube-video',
+        'yuyutei-card',
+        'yuyutei-filters',
+        'yuyutei-games',
+        'yuyutei-sealed',
+        'yuyutei-sealed-genres',
+        'yuyutei-sealed-item',
+        'yuyutei-sealed-search',
+        'yuyutei-search',
+        'yuyutei-set',
+        'yuyutei-sets',
         'zalando-categories',
         'zalando-category',
         'zalando-markets',
@@ -276349,6 +288769,7 @@ final class Operations
         'zomato-collections',
         'zomato-restaurant',
         'zomato-restaurant-menu',
+        'zomato-restaurant-reviews',
         'zomato-search',
     ];
 
@@ -276602,6 +289023,15 @@ final class OperationId
     public const ARBYS_LOCATION = 'arbys-location';
     public const ARBYS_LOCATIONS = 'arbys-locations';
     public const ARBYS_MENU = 'arbys-menu';
+    public const ARENA_CLUB_ARENACLUB_AUCTION = 'arenaclub-auction';
+    public const ARENA_CLUB_ARENACLUB_AUCTION_WINS = 'arenaclub-auction-wins';
+    public const ARENA_CLUB_ARENACLUB_CARD_LADDER_VALUE = 'arenaclub-card-ladder-value';
+    public const ARENA_CLUB_ARENACLUB_COMPS = 'arenaclub-comps';
+    public const ARENA_CLUB_ARENACLUB_ITEM = 'arenaclub-item';
+    public const ARENA_CLUB_ARENACLUB_ITEM_BY_CERT = 'arenaclub-item-by-cert';
+    public const ARENA_CLUB_ARENACLUB_MARKETPLACE_FACETS = 'arenaclub-marketplace-facets';
+    public const ARENA_CLUB_ARENACLUB_MARKETPLACE_SEARCH = 'arenaclub-marketplace-search';
+    public const ARENA_CLUB_ARENACLUB_POP_REPORT = 'arenaclub-pop-report';
     public const ARS_TECHNICA_ARSTECHNICA_ARTICLE = 'arstechnica-article';
     public const ARS_TECHNICA_ARSTECHNICA_AUTHOR = 'arstechnica-author';
     public const ARS_TECHNICA_ARSTECHNICA_HEADLINES = 'arstechnica-headlines';
@@ -276645,6 +289075,13 @@ final class OperationId
     public const AXIOS_ARTICLE = 'axios-article';
     public const AXIOS_CATEGORIES = 'axios-categories';
     public const AXIOS_HEADLINES = 'axios-headlines';
+    public const BACK_MARKET_BACKMARKET_CATEGORIES = 'backmarket-categories';
+    public const BACK_MARKET_BACKMARKET_CATEGORY = 'backmarket-category';
+    public const BACK_MARKET_BACKMARKET_FILTERS = 'backmarket-filters';
+    public const BACK_MARKET_BACKMARKET_MARKETS = 'backmarket-markets';
+    public const BACK_MARKET_BACKMARKET_POPULAR_SEARCHES = 'backmarket-popular-searches';
+    public const BACK_MARKET_BACKMARKET_PRODUCT = 'backmarket-product';
+    public const BACK_MARKET_BACKMARKET_SEARCH = 'backmarket-search';
     public const BAIDU_SEARCH = 'baidu-search';
     public const BAIDU_SUGGEST = 'baidu-suggest';
     public const BALENCIAGA_CATEGORIES = 'balenciaga-categories';
@@ -276686,6 +289123,9 @@ final class OperationId
     public const BBC_HEADLINES = 'bbc-headlines';
     public const BBC_LIVE = 'bbc-live';
     public const BBC_SEARCH = 'bbc-search';
+    public const BECKETT_POP_REPORT_CARD = 'beckett-pop-report-card';
+    public const BECKETT_POP_REPORT_CARDS = 'beckett-pop-report-cards';
+    public const BECKETT_POP_REPORT_SEARCH = 'beckett-pop-report-search';
     public const BENZINGA_ARTICLE = 'benzinga-article';
     public const BENZINGA_HEADLINES = 'benzinga-headlines';
     public const BENZINGA_NEWS = 'benzinga-news';
@@ -276707,6 +289147,8 @@ final class OperationId
     public const BIG_COMMERCE_BIGCOMMERCE_SEARCH = 'bigcommerce-search';
     public const BILIBILI_ANIME_HOME = 'bilibili-anime-home';
     public const BILIBILI_AUTOCOMPLETE = 'bilibili-autocomplete';
+    public const BILIBILI_CREATOR = 'bilibili-creator';
+    public const BILIBILI_CREATOR_TOP_VIDEO = 'bilibili-creator-top-video';
     public const BILIBILI_GUOCHUANG_HOME = 'bilibili-guochuang-home';
     public const BILIBILI_MUST_WATCH = 'bilibili-must-watch';
     public const BILIBILI_POPULAR = 'bilibili-popular';
@@ -276720,6 +289162,8 @@ final class OperationId
     public const BILLBOARD_SECTIONS = 'billboard-sections';
     public const BILLING_ME = 'billing-me';
     public const BILLING_ME_CHECKOUT = 'billing-me-checkout';
+    public const BILLING_ME_CREDIT_PACK_CHECKOUT = 'billing-me-credit-pack-checkout';
+    public const BILLING_ME_CREDIT_PACKS = 'billing-me-credit-packs';
     public const BILLING_ME_EVENTS = 'billing-me-events';
     public const BILLING_ME_PERIOD = 'billing-me-period';
     public const BILLING_ME_PERIOD_STATEMENT = 'billing-me-period-statement';
@@ -276891,6 +289335,26 @@ final class OperationId
     public const BROOKLINEN_SITEMAP_URLS = 'brooklinen-sitemap-urls';
     public const BROOKLINEN_SITEMAPS = 'brooklinen-sitemaps';
     public const BROOKLINEN_STORE = 'brooklinen-store';
+    public const BUNJANG_CATEGORIES = 'bunjang-categories';
+    public const BUNJANG_CATEGORY_PRODUCTS = 'bunjang-category-products';
+    public const BUNJANG_HOME = 'bunjang-home';
+    public const BUNJANG_PRODUCT = 'bunjang-product';
+    public const BUNJANG_PRODUCT_RELATED = 'bunjang-product-related';
+    public const BUNJANG_PRODUCT_SIMILAR = 'bunjang-product-similar';
+    public const BUNJANG_SEARCH = 'bunjang-search';
+    public const BUNJANG_SEARCH_COUNT = 'bunjang-search-count';
+    public const BUNJANG_SEARCH_FILTERS = 'bunjang-search-filters';
+    public const BUNJANG_SHOP = 'bunjang-shop';
+    public const BUNJANG_SHOP_CACHED_PROFILE = 'bunjang-shop-cached-profile';
+    public const BUNJANG_SHOP_FOLLOWERS = 'bunjang-shop-followers';
+    public const BUNJANG_SHOP_FOLLOWINGS = 'bunjang-shop-followings';
+    public const BUNJANG_SHOP_INFO = 'bunjang-shop-info';
+    public const BUNJANG_SHOP_PRODUCTS = 'bunjang-shop-products';
+    public const BUNJANG_SHOP_REVIEW_STATS = 'bunjang-shop-review-stats';
+    public const BUNJANG_SHOP_REVIEWS = 'bunjang-shop-reviews';
+    public const BUNJANG_SHOPS_SEARCH = 'bunjang-shops-search';
+    public const BUNJANG_SUGGEST = 'bunjang-suggest';
+    public const BUNJANG_TRENDING = 'bunjang-trending';
     public const BURBERRY_CATEGORIES = 'burberry-categories';
     public const BURBERRY_CATEGORY = 'burberry-category';
     public const BURBERRY_PRODUCT = 'burberry-product';
@@ -276924,6 +289388,14 @@ final class OperationId
     public const CAR_MAX_CARMAX_STORES = 'carmax-stores';
     public const CAR_MAX_CARMAX_VEHICLE = 'carmax-vehicle';
     public const CAR_MAX_CARMAX_VEHICLE_RECOMMENDATIONS = 'carmax-vehicle-recommendations';
+    public const CARD_TRADER_CARDTRADER_BLUEPRINT = 'cardtrader-blueprint';
+    public const CARD_TRADER_CARDTRADER_CATEGORIES = 'cardtrader-categories';
+    public const CARD_TRADER_CARDTRADER_EXPANSIONS = 'cardtrader-expansions';
+    public const CARD_TRADER_CARDTRADER_GAMES = 'cardtrader-games';
+    public const CARD_TRADER_CARDTRADER_LOOKUP = 'cardtrader-lookup';
+    public const CARD_TRADER_CARDTRADER_PRICE_HISTORY = 'cardtrader-price-history';
+    public const CARD_TRADER_CARDTRADER_SEARCH = 'cardtrader-search';
+    public const CARD_TRADER_CARDTRADER_SELLERS = 'cardtrader-sellers';
     public const CARDMARKET_CATALOG = 'cardmarket-catalog';
     public const CARDMARKET_CATALOG_CATEGORIES = 'cardmarket-catalog-categories';
     public const CARDMARKET_GAMES = 'cardmarket-games';
@@ -277136,6 +289608,17 @@ final class OperationId
     public const COLE_HAAN_COLEHAAN_SITEMAP_URLS = 'colehaan-sitemap-urls';
     public const COLE_HAAN_COLEHAAN_SITEMAPS = 'colehaan-sitemaps';
     public const COLE_HAAN_COLEHAAN_STORE = 'colehaan-store';
+    public const COLLECTR_FILTERS = 'collectr-filters';
+    public const COLLECTR_PRODUCT = 'collectr-product';
+    public const COLLECTR_SEARCH = 'collectr-search';
+    public const COLLECTR_SET_ANALYTICS = 'collectr-set-analytics';
+    public const COLLECTR_SETS = 'collectr-sets';
+    public const COLLECTR_SHOWCASE = 'collectr-showcase';
+    public const COLLECTR_SHOWCASE_BANNERS = 'collectr-showcase-banners';
+    public const COLLECTR_SHOWCASE_CATEGORIES = 'collectr-showcase-categories';
+    public const COLLECTR_SHOWCASES = 'collectr-showcases';
+    public const COLLECTR_SUGGEST = 'collectr-suggest';
+    public const COLLECTR_TRENDING = 'collectr-trending';
     public const COLLIDER_ARTICLE = 'collider-article';
     public const COLLIDER_AUTHOR = 'collider-author';
     public const COLLIDER_HEADLINES = 'collider-headlines';
@@ -277392,6 +289875,9 @@ final class OperationId
     public const DATASETS_BBB_SCAMTRACKER_REPORTS_FACETS = 'datasets-bbb-scamtracker-reports-facets';
     public const DATASETS_BBB_SCAMTRACKER_REPORTS_ITEM = 'datasets-bbb-scamtracker-reports-item';
     public const DATASETS_BBB_SCAMTRACKER_REPORTS_SEARCH = 'datasets-bbb-scamtracker-reports-search';
+    public const DATASETS_BILIBILI_CREATORS_FACETS = 'datasets-bilibili-creators-facets';
+    public const DATASETS_BILIBILI_CREATORS_ITEM = 'datasets-bilibili-creators-item';
+    public const DATASETS_BILIBILI_CREATORS_SEARCH = 'datasets-bilibili-creators-search';
     public const DATASETS_BOXOFFICEMOJO_FACETS = 'datasets-boxofficemojo-facets';
     public const DATASETS_BOXOFFICEMOJO_ITEM = 'datasets-boxofficemojo-item';
     public const DATASETS_BOXOFFICEMOJO_SEARCH = 'datasets-boxofficemojo-search';
@@ -277666,6 +290152,14 @@ final class OperationId
     public const DISCORD_SERVERS = 'discord-servers';
     public const DISCORD_TEMPLATE = 'discord-template';
     public const DISCORD_WIDGET = 'discord-widget';
+    public const DLSITE_GENRES = 'dlsite-genres';
+    public const DLSITE_MAKER = 'dlsite-maker';
+    public const DLSITE_PRODUCT = 'dlsite-product';
+    public const DLSITE_RANKING = 'dlsite-ranking';
+    public const DLSITE_RANKING_OPTIONS = 'dlsite-ranking-options';
+    public const DLSITE_REVIEWS = 'dlsite-reviews';
+    public const DLSITE_SEARCH = 'dlsite-search';
+    public const DLSITE_SEARCH_OPTIONS = 'dlsite-search-options';
     public const DOLLAR_TREE_DOLLARTREE_BLOG_ARTICLE = 'dollartree-blog-article';
     public const DOLLAR_TREE_DOLLARTREE_CATEGORIES = 'dollartree-categories';
     public const DOLLAR_TREE_DOLLARTREE_KEYWORD_TYPEAHEAD = 'dollartree-keyword-typeahead';
@@ -277754,10 +290248,13 @@ final class OperationId
     public const DRAFT_KINGS_SPORTSBOOK_DRAFTKINGS_QUICK_LINKS = 'draftkings-quick-links';
     public const DRAFT_KINGS_SPORTSBOOK_DRAFTKINGS_TEAM = 'draftkings-team';
     public const DRAFT_KINGS_SPORTSBOOK_DRAFTKINGS_TEAMS = 'draftkings-teams';
+    public const DRAMA_BOX_DRAMABOX_BOOK_COMMENTS = 'dramabox-book-comments';
     public const DRAMA_BOX_DRAMABOX_BROWSE = 'dramabox-browse';
     public const DRAMA_BOX_DRAMABOX_CATEGORIES = 'dramabox-categories';
     public const DRAMA_BOX_DRAMABOX_CATEGORY_BOOKS = 'dramabox-category-books';
     public const DRAMA_BOX_DRAMABOX_CHANNELS = 'dramabox-channels';
+    public const DRAMA_BOX_DRAMABOX_CHAPTER_COMMENTS = 'dramabox-chapter-comments';
+    public const DRAMA_BOX_DRAMABOX_COMMENT_REPLIES = 'dramabox-comment-replies';
     public const DRAMA_BOX_DRAMABOX_DRAMA = 'dramabox-drama';
     public const DRAMA_BOX_DRAMABOX_GENRES = 'dramabox-genres';
     public const DRAMA_BOX_DRAMABOX_HOME = 'dramabox-home';
@@ -277816,11 +290313,29 @@ final class OperationId
     public const ENTERTAINMENT_WEEKLY_EW_HEADLINES = 'ew-headlines';
     public const ENTERTAINMENT_WEEKLY_EW_NEWS = 'ew-news';
     public const ENTERTAINMENT_WEEKLY_EW_SECTIONS = 'ew-sections';
+    public const EPIC_GAMES_STORE_EPICGAMES_ACHIEVEMENTS = 'epicgames-achievements';
     public const EPIC_GAMES_STORE_EPICGAMES_ADDONS = 'epicgames-addons';
+    public const EPIC_GAMES_STORE_EPICGAMES_BUNDLE = 'epicgames-bundle';
+    public const EPIC_GAMES_STORE_EPICGAMES_BUNDLES = 'epicgames-bundles';
+    public const EPIC_GAMES_STORE_EPICGAMES_CATALOG_ITEM = 'epicgames-catalog-item';
+    public const EPIC_GAMES_STORE_EPICGAMES_CATEGORIES = 'epicgames-categories';
+    public const EPIC_GAMES_STORE_EPICGAMES_CATEGORY = 'epicgames-category';
+    public const EPIC_GAMES_STORE_EPICGAMES_COUNTRY = 'epicgames-country';
+    public const EPIC_GAMES_STORE_EPICGAMES_EVENT = 'epicgames-event';
+    public const EPIC_GAMES_STORE_EPICGAMES_EVENTS = 'epicgames-events';
+    public const EPIC_GAMES_STORE_EPICGAMES_EXTERNAL_SEARCH = 'epicgames-external-search';
     public const EPIC_GAMES_STORE_EPICGAMES_FREE_PROMOTIONS = 'epicgames-free-promotions';
+    public const EPIC_GAMES_STORE_EPICGAMES_NAMESPACE = 'epicgames-namespace';
+    public const EPIC_GAMES_STORE_EPICGAMES_NEWS = 'epicgames-news';
     public const EPIC_GAMES_STORE_EPICGAMES_OFFER = 'epicgames-offer';
     public const EPIC_GAMES_STORE_EPICGAMES_PRODUCT = 'epicgames-product';
+    public const EPIC_GAMES_STORE_EPICGAMES_PRODUCT_CONFIG = 'epicgames-product-config';
+    public const EPIC_GAMES_STORE_EPICGAMES_RATINGS = 'epicgames-ratings';
+    public const EPIC_GAMES_STORE_EPICGAMES_SALE = 'epicgames-sale';
+    public const EPIC_GAMES_STORE_EPICGAMES_SALES = 'epicgames-sales';
     public const EPIC_GAMES_STORE_EPICGAMES_SEARCH = 'epicgames-search';
+    public const EPIC_GAMES_STORE_EPICGAMES_SUB_ITEMS = 'epicgames-sub-items';
+    public const EPIC_GAMES_STORE_EPICGAMES_TAGS = 'epicgames-tags';
     public const ESPN_ATHLETE = 'espn-athlete';
     public const ESPN_ATHLETE_GAMELOG = 'espn-athlete-gamelog';
     public const ESPN_ATHLETE_SPLITS = 'espn-athlete-splits';
@@ -278020,6 +290535,7 @@ final class OperationId
     public const FANATICS_COLLECT_FANATICSCOLLECT_SEARCH = 'fanaticscollect-search';
     public const FANATICS_COLLECT_FANATICSCOLLECT_SOLD_ITEMS = 'fanaticscollect-sold-items';
     public const FANATICS_COLLECT_FANATICSCOLLECT_TRENDING_SEARCHES = 'fanaticscollect-trending-searches';
+    public const FANATICS_LIVE_FANATICSLIVE_BREAK = 'fanaticslive-break';
     public const FANATICS_LIVE_FANATICSLIVE_BROWSE = 'fanaticslive-browse';
     public const FANATICS_LIVE_FANATICSLIVE_CHANNEL = 'fanaticslive-channel';
     public const FANATICS_LIVE_FANATICSLIVE_INSTANT_RIPS = 'fanaticslive-instant-rips';
@@ -278028,6 +290544,8 @@ final class OperationId
     public const FANATICS_LIVE_FANATICSLIVE_SHOP_SHOWS = 'fanaticslive-shop-shows';
     public const FANATICS_LIVE_FANATICSLIVE_SHOPS = 'fanaticslive-shops';
     public const FANATICS_LIVE_FANATICSLIVE_SHOW = 'fanaticslive-show';
+    public const FANATICS_LIVE_FANATICSLIVE_SHOW_SPOTS = 'fanaticslive-show-spots';
+    public const FANATICS_LIVE_FANATICSLIVE_SPOT_SEARCH = 'fanaticslive-spot-search';
     public const FANATICS_PRODUCT = 'fanatics-product';
     public const FANATICS_SEARCH = 'fanatics-search';
     public const FARFETCH_CATEGORIES = 'farfetch-categories';
@@ -278283,12 +290801,19 @@ final class OperationId
     public const FORTUNE_RANKING_LISTS = 'fortune-ranking-lists';
     public const FORTUNE_RANKING_YEARS = 'fortune-ranking-years';
     public const FORTUNE_SECTIONS = 'fortune-sections';
+    public const FOT_MOB_FOTMOB_AUDIO_COVERAGE = 'fotmob-audio-coverage';
     public const FOT_MOB_FOTMOB_AUDIO_MATCHES = 'fotmob-audio-matches';
+    public const FOT_MOB_FOTMOB_COMMENTARY = 'fotmob-commentary';
     public const FOT_MOB_FOTMOB_FIFA_RANKING_PERIODS = 'fotmob-fifa-ranking-periods';
     public const FOT_MOB_FOTMOB_FIFA_RANKINGS = 'fotmob-fifa-rankings';
+    public const FOT_MOB_FOTMOB_FIFA_RANKINGS_CURRENT = 'fotmob-fifa-rankings-current';
     public const FOT_MOB_FOTMOB_FIXTURE_DIFFICULTY = 'fotmob-fixture-difficulty';
+    public const FOT_MOB_FOTMOB_HEAD_TO_HEAD = 'fotmob-head-to-head';
     public const FOT_MOB_FOTMOB_LATEST_NEWS = 'fotmob-latest-news';
-    public const FOT_MOB_FOTMOB_LEAGUE = 'fotmob-league';
+    public const FOT_MOB_FOTMOB_LEAGUE_FIXTURES = 'fotmob-league-fixtures';
+    public const FOT_MOB_FOTMOB_LEAGUE_PROFILE = 'fotmob-league-profile';
+    public const FOT_MOB_FOTMOB_LEAGUE_TABLE = 'fotmob-league-table';
+    public const FOT_MOB_FOTMOB_LEAGUE_TOP_STATS = 'fotmob-league-top-stats';
     public const FOT_MOB_FOTMOB_LEAGUES = 'fotmob-leagues';
     public const FOT_MOB_FOTMOB_LINEUP_BUILDER_PLAYERS = 'fotmob-lineup-builder-players';
     public const FOT_MOB_FOTMOB_LINEUP_BUILDER_TEAM = 'fotmob-lineup-builder-team';
@@ -278296,24 +290821,25 @@ final class OperationId
     public const FOT_MOB_FOTMOB_MATCH_HEATMAP = 'fotmob-match-heatmap';
     public const FOT_MOB_FOTMOB_MATCH_MEDIA = 'fotmob-match-media';
     public const FOT_MOB_FOTMOB_MATCH_NEWS = 'fotmob-match-news';
+    public const FOT_MOB_FOTMOB_MATCH_ODDS = 'fotmob-match-odds';
     public const FOT_MOB_FOTMOB_MATCHES = 'fotmob-matches';
     public const FOT_MOB_FOTMOB_NEWS = 'fotmob-news';
     public const FOT_MOB_FOTMOB_NEWS_ARTICLE = 'fotmob-news-article';
+    public const FOT_MOB_FOTMOB_ODDS = 'fotmob-odds';
+    public const FOT_MOB_FOTMOB_ODDS_COUNTRIES = 'fotmob-odds-countries';
     public const FOT_MOB_FOTMOB_PLAYER = 'fotmob-player';
-    public const FOT_MOB_FOTMOB_PLAYER_MATCH_STATS = 'fotmob-player-match-stats';
     public const FOT_MOB_FOTMOB_PLAYER_MATCHES = 'fotmob-player-matches';
-    public const FOT_MOB_FOTMOB_PLAYER_STATS = 'fotmob-player-stats';
+    public const FOT_MOB_FOTMOB_PLAYER_VS_PLAYER = 'fotmob-player-vs-player';
+    public const FOT_MOB_FOTMOB_REFEREE_PROFILE = 'fotmob-referee-profile';
+    public const FOT_MOB_FOTMOB_RUMOURS = 'fotmob-rumours';
     public const FOT_MOB_FOTMOB_SEARCH = 'fotmob-search';
-    public const FOT_MOB_FOTMOB_SEASONS = 'fotmob-seasons';
-    public const FOT_MOB_FOTMOB_STATS = 'fotmob-stats';
-    public const FOT_MOB_FOTMOB_STATS_CATEGORIES = 'fotmob-stats-categories';
     public const FOT_MOB_FOTMOB_TABLE = 'fotmob-table';
     public const FOT_MOB_FOTMOB_TEAM = 'fotmob-team';
     public const FOT_MOB_FOTMOB_TEAM_FIXTURES = 'fotmob-team-fixtures';
     public const FOT_MOB_FOTMOB_TEAM_NEWS = 'fotmob-team-news';
+    public const FOT_MOB_FOTMOB_TRANSFER_FEED = 'fotmob-transfer-feed';
     public const FOT_MOB_FOTMOB_TRANSFERS = 'fotmob-transfers';
     public const FOT_MOB_FOTMOB_TRENDING_NEWS = 'fotmob-trending-news';
-    public const FOT_MOB_FOTMOB_TRENDING_SEARCHES = 'fotmob-trending-searches';
     public const FOT_MOB_FOTMOB_TV_GUIDE = 'fotmob-tv-guide';
     public const FOT_MOB_FOTMOB_TV_GUIDE_CHANNELS = 'fotmob-tv-guide-channels';
     public const FOT_MOB_FOTMOB_TV_GUIDE_COUNTRIES = 'fotmob-tv-guide-countries';
@@ -278601,6 +291127,17 @@ final class OperationId
     public const GOODREADS_LIST = 'goodreads-list';
     public const GOODREADS_LISTS = 'goodreads-lists';
     public const GOODREADS_SEARCH = 'goodreads-search';
+    public const GOOGLE_ADS_TRANSPARENCY_AD = 'google-ads-transparency-ad';
+    public const GOOGLE_ADS_TRANSPARENCY_ADS = 'google-ads-transparency-ads';
+    public const GOOGLE_ADS_TRANSPARENCY_ADVERTISER = 'google-ads-transparency-advertiser';
+    public const GOOGLE_ADS_TRANSPARENCY_ADVERTISERS_SEARCH = 'google-ads-transparency-advertisers-search';
+    public const GOOGLE_ADS_TRANSPARENCY_ENUMS = 'google-ads-transparency-enums';
+    public const GOOGLE_ARTS_ASSET = 'google-arts-asset';
+    public const GOOGLE_ARTS_SEARCH = 'google-arts-search';
+    public const GOOGLE_ARTS_STORY = 'google-arts-story';
+    public const GOOGLE_BOOKS_SEARCH = 'google-books-search';
+    public const GOOGLE_BOOKS_VOLUME = 'google-books-volume';
+    public const GOOGLE_DISCUSSIONS = 'google-discussions';
     public const GOOGLE_FINANCE_ANALYST_ARTICLES = 'google-finance-analyst-articles';
     public const GOOGLE_FINANCE_CHART = 'google-finance-chart';
     public const GOOGLE_FINANCE_CLASSIFICATION = 'google-finance-classification';
@@ -278621,15 +291158,31 @@ final class OperationId
     public const GOOGLE_FINANCE_RELATED = 'google-finance-related';
     public const GOOGLE_FINANCE_SEARCH = 'google-finance-search';
     public const GOOGLE_FINANCE_TICKER = 'google-finance-ticker';
+    public const GOOGLE_FLIGHTS_SEARCH = 'google-flights-search';
+    public const GOOGLE_HOTELS = 'google-hotels';
+    public const GOOGLE_HOTELS_ENTITY = 'google-hotels-entity';
+    public const GOOGLE_HOTELS_REVIEWS = 'google-hotels-reviews';
+    public const GOOGLE_IMAGE = 'google-image';
+    public const GOOGLE_IMAGES_ABOUT = 'google-images-about';
     public const GOOGLE_JOBS = 'google-jobs';
     public const GOOGLE_JOBS_JOB = 'google-jobs-job';
     public const GOOGLE_JOBS_SEARCH = 'google-jobs-search';
+    public const GOOGLE_LENS_AI_MODE = 'google-lens-ai-mode';
+    public const GOOGLE_LENS_EXACT = 'google-lens-exact';
+    public const GOOGLE_LENS_LANGUAGES = 'google-lens-languages';
+    public const GOOGLE_LENS_OCR = 'google-lens-ocr';
+    public const GOOGLE_LENS_TRANSLATE = 'google-lens-translate';
+    public const GOOGLE_LENS_VISUAL = 'google-lens-visual';
     public const GOOGLE_MAP_PLACE = 'google-map-place';
     public const GOOGLE_MAP_PLACE_PHOTOS = 'google-map-place-photos';
     public const GOOGLE_MAP_PLACE_REVIEWS = 'google-map-place-reviews';
     public const GOOGLE_MAP_SEARCH = 'google-map-search';
     public const GOOGLE_NEWS = 'google-news';
     public const GOOGLE_NEWS_SEARCH = 'google-news-search';
+    public const GOOGLE_NEWS_TOPIC = 'google-news-topic';
+    public const GOOGLE_NEWS_TOPICS = 'google-news-topics';
+    public const GOOGLE_NGRAMS = 'google-ngrams';
+    public const GOOGLE_NGRAMS_CORPORA = 'google-ngrams-corpora';
     public const GOOGLE_PATENTS_GOOGLEPATENTS_CLASSIFICATION = 'googlepatents-classification';
     public const GOOGLE_PATENTS_GOOGLEPATENTS_COVERAGE = 'googlepatents-coverage';
     public const GOOGLE_PATENTS_GOOGLEPATENTS_DETAIL = 'googlepatents-detail';
@@ -278647,7 +291200,15 @@ final class OperationId
     public const GOOGLE_PLAY_SEARCH = 'googleplay-search';
     public const GOOGLE_PLAY_SIMILAR = 'googleplay-similar';
     public const GOOGLE_PLAY_SUGGEST = 'googleplay-suggest';
+    public const GOOGLE_SCHOLAR_AUTHOR = 'google-scholar-author';
+    public const GOOGLE_SCHOLAR_SEARCH = 'google-scholar-search';
+    public const GOOGLE_SEARCH = 'google-search';
+    public const GOOGLE_SHOPPING_PRODUCT = 'google-shopping-product';
     public const GOOGLE_SUGGEST = 'google-suggest';
+    public const GOOGLE_TRANSLATE = 'google-translate';
+    public const GOOGLE_TRANSLATE_BATCH = 'google-translate-batch';
+    public const GOOGLE_TRANSLATE_LANGUAGES = 'google-translate-languages';
+    public const GOOGLE_TRANSLATE_TTS = 'google-translate-tts';
     public const GOOGLE_TRENDS_CATEGORIES = 'google-trends-categories';
     public const GOOGLE_TRENDS_ENUMS = 'google-trends-enums';
     public const GOOGLE_TRENDS_EXPLORE = 'google-trends-explore';
@@ -278738,13 +291299,24 @@ final class OperationId
     public const GRUBHUB_RESTAURANT_REVIEWS = 'grubhub-restaurant-reviews';
     public const GRUBHUB_SEARCH = 'grubhub-search';
     public const GRUBHUB_TIMEPICKER = 'grubhub-timepicker';
+    public const GTABASE_COMPARISON_OPTIONS = 'gtabase-comparison-options';
     public const GTABASE_DATABASE = 'gtabase-database';
     public const GTABASE_DATABASE_ITEM = 'gtabase-database-item';
+    public const GTABASE_GALLERY = 'gtabase-gallery';
+    public const GTABASE_GAME = 'gtabase-game';
+    public const GTABASE_GAMES = 'gtabase-games';
     public const GTABASE_GUIDE = 'gtabase-guide';
     public const GTABASE_GUIDES = 'gtabase-guides';
     public const GTABASE_MAP = 'gtabase-map';
     public const GTABASE_MAP_GUIDE = 'gtabase-map-guide';
+    public const GTABASE_MEDIA = 'gtabase-media';
+    public const GTABASE_MYBASE_RANKING = 'gtabase-mybase-ranking';
+    public const GTABASE_NEWS = 'gtabase-news';
     public const GTABASE_SECTIONS = 'gtabase-sections';
+    public const GTABASE_SITEMAP = 'gtabase-sitemap';
+    public const GTABASE_TAGS = 'gtabase-tags';
+    public const GTABASE_TEAM = 'gtabase-team';
+    public const GTABASE_TEAM_MEMBER = 'gtabase-team-member';
     public const GUARDIAN_ARTICLE = 'guardian-article';
     public const GUARDIAN_AUTHOR = 'guardian-author';
     public const GUARDIAN_HEADLINES = 'guardian-headlines';
@@ -278895,9 +291467,14 @@ final class OperationId
     public const HOUSTON_CHRONICLE_SECTIONS = 'houston-chronicle-sections';
     public const HOW_LONG_TO_BEAT_HLTB_FILTERS = 'hltb-filters';
     public const HOW_LONG_TO_BEAT_HLTB_GAME = 'hltb-game';
+    public const HOW_LONG_TO_BEAT_HLTB_GAME_REVIEWS = 'hltb-game-reviews';
+    public const HOW_LONG_TO_BEAT_HLTB_LISTS = 'hltb-lists';
     public const HOW_LONG_TO_BEAT_HLTB_POPULAR = 'hltb-popular';
     public const HOW_LONG_TO_BEAT_HLTB_SEARCH = 'hltb-search';
     public const HOW_LONG_TO_BEAT_HLTB_STATS = 'hltb-stats';
+    public const HOW_LONG_TO_BEAT_HLTB_USER_REVIEWS = 'hltb-user-reviews';
+    public const HOW_LONG_TO_BEAT_HLTB_USER_STATS = 'hltb-user-stats';
+    public const HOW_LONG_TO_BEAT_HLTB_USERS = 'hltb-users';
     public const HOW_TO_GEEK_HOWTOGEEK_NEWS = 'howtogeek-news';
     public const HUFF_POST_HUFFPOST_ARTICLE = 'huffpost-article';
     public const HUFF_POST_HUFFPOST_AUTHOR = 'huffpost-author';
@@ -279192,6 +291769,7 @@ final class OperationId
     public const KICK_CHANNEL_CHATROOM = 'kick-channel-chatroom';
     public const KICK_CHANNEL_CLIPS = 'kick-channel-clips';
     public const KICK_CHANNEL_EMOTES = 'kick-channel-emotes';
+    public const KICK_CHANNEL_GIFT_LEADERBOARD = 'kick-channel-gift-leaderboard';
     public const KICK_CHANNEL_LINKS = 'kick-channel-links';
     public const KICK_CHANNEL_STREAMS = 'kick-channel-streams';
     public const KICK_CHANNEL_VIDEOS = 'kick-channel-videos';
@@ -279233,6 +291811,8 @@ final class OperationId
     public const KNOW_YOUR_MEME_KNOWYOURMEME_ARTICLE = 'knowyourmeme-article';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_ARTICLES = 'knowyourmeme-articles';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_CATEGORY = 'knowyourmeme-category';
+    public const KNOW_YOUR_MEME_KNOWYOURMEME_COMMENT = 'knowyourmeme-comment';
+    public const KNOW_YOUR_MEME_KNOWYOURMEME_COMMENTS = 'knowyourmeme-comments';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_ENTRIES = 'knowyourmeme-entries';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_FEED = 'knowyourmeme-feed';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_MEME = 'knowyourmeme-meme';
@@ -279244,6 +291824,10 @@ final class OperationId
     public const KNOW_YOUR_MEME_KNOWYOURMEME_SITEMAP = 'knowyourmeme-sitemap';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_SITEMAPS = 'knowyourmeme-sitemaps';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_TYPE = 'knowyourmeme-type';
+    public const KNOW_YOUR_MEME_KNOWYOURMEME_USER = 'knowyourmeme-user';
+    public const KNOW_YOUR_MEME_KNOWYOURMEME_USER_ACTIVITY = 'knowyourmeme-user-activity';
+    public const KNOW_YOUR_MEME_KNOWYOURMEME_USER_COMMENTS = 'knowyourmeme-user-comments';
+    public const KNOW_YOUR_MEME_KNOWYOURMEME_USER_EDITORSHIPS = 'knowyourmeme-user-editorships';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_VIDEO = 'knowyourmeme-video';
     public const KNOW_YOUR_MEME_KNOWYOURMEME_VIDEOS = 'knowyourmeme-videos';
     public const KOHL_SKOHLS_CATEGORY = 'kohls-category';
@@ -279255,6 +291839,19 @@ final class OperationId
     public const KOTAKU_HEADLINES = 'kotaku-headlines';
     public const KOTAKU_NEWS = 'kotaku-news';
     public const KOTAKU_SECTIONS = 'kotaku-sections';
+    public const KREAM_BRAND_PRODUCTS = 'kream-brand-products';
+    public const KREAM_BRANDS = 'kream-brands';
+    public const KREAM_CATEGORIES = 'kream-categories';
+    public const KREAM_CATEGORY_PRODUCTS = 'kream-category-products';
+    public const KREAM_FILTERS = 'kream-filters';
+    public const KREAM_PRODUCT = 'kream-product';
+    public const KREAM_PRODUCT_CHART = 'kream-product-chart';
+    public const KREAM_PRODUCT_MARKET = 'kream-product-market';
+    public const KREAM_PRODUCT_OPTIONS = 'kream-product-options';
+    public const KREAM_PRODUCT_RELATED = 'kream-product-related';
+    public const KREAM_SEARCH = 'kream-search';
+    public const KREAM_SUGGEST = 'kream-suggest';
+    public const KREAM_TRENDING = 'kream-trending';
     public const KROGER_CATEGORIES = 'kroger-categories';
     public const KROGER_CATEGORY = 'kroger-category';
     public const KROGER_COUPONS = 'kroger-coupons';
@@ -281112,8 +293709,10 @@ final class OperationId
     public const SHEIN_CATEGORY_GOODS = 'shein-category-goods';
     public const SHEIN_CATEGORY_NAV = 'shein-category-nav';
     public const SHEIN_COUNTRIES = 'shein-countries';
+    public const SHEIN_DEALS_CATEGORIES = 'shein-deals-categories';
     public const SHEIN_DEALS_PRODUCTS = 'shein-deals-products';
     public const SHEIN_DEALS_TABS = 'shein-deals-tabs';
+    public const SHEIN_HOME_CHANNELS = 'shein-home-channels';
     public const SHEIN_PRODUCTS_AGGREGATION_FILTERS = 'shein-products-aggregation-filters';
     public const SHEIN_PRODUCTS_DETAIL = 'shein-products-detail';
     public const SHEIN_PRODUCTS_SEARCH = 'shein-products-search';
@@ -281578,11 +294177,27 @@ final class OperationId
     public const STARTPAGE_SUGGEST = 'startpage-suggest';
     public const STEAM_ACHIEVEMENTS = 'steam-achievements';
     public const STEAM_APP = 'steam-app';
+    public const STEAM_APP_DLC = 'steam-app-dlc';
+    public const STEAM_APP_MEDIA = 'steam-app-media';
+    public const STEAM_APP_MEDIA_DISCOVERY = 'steam-app-media-discovery';
     public const STEAM_CATEGORY = 'steam-category';
+    public const STEAM_CHARTS_BEST_OF_YEAR = 'steam-charts-best-of-year';
     public const STEAM_CHARTS_CONCURRENT = 'steam-charts-concurrent';
+    public const STEAM_CHARTS_MONTHLY_TOP_RELEASES = 'steam-charts-monthly-top-releases';
     public const STEAM_CHARTS_MOST_PLAYED = 'steam-charts-most-played';
+    public const STEAM_CHARTS_STEAM_DECK = 'steam-charts-steam-deck';
     public const STEAM_CHARTS_TOP_RELEASES = 'steam-charts-top-releases';
+    public const STEAM_CHARTS_YEARLY_TOP_RELEASES = 'steam-charts-yearly-top-releases';
     public const STEAM_COMMUNITY_RECOMMENDATIONS = 'steam-community-recommendations';
+    public const STEAM_CREATOR_MEDIA = 'steam-creator-media';
+    public const STEAM_CREATOR_MEDIA_DISCOVERY = 'steam-creator-media-discovery';
+    public const STEAM_CREATOR_PROFILE = 'steam-creator-profile';
+    public const STEAM_CREATOR_WORKSHOP = 'steam-creator-workshop';
+    public const STEAM_CREATOR_WORKSHOP_DISCOVERY = 'steam-creator-workshop-discovery';
+    public const STEAM_DISCUSSION_BOARD_TOPICS = 'steam-discussion-board-topics';
+    public const STEAM_DISCUSSION_BOARDS = 'steam-discussion-boards';
+    public const STEAM_DISCUSSION_SEARCH = 'steam-discussion-search';
+    public const STEAM_DISCUSSION_THREAD = 'steam-discussion-thread';
     public const STEAM_FEATURED = 'steam-featured';
     public const STEAM_FEATURED_CATEGORIES = 'steam-featured-categories';
     public const STEAM_GUIDE = 'steam-guide';
@@ -281592,7 +294207,11 @@ final class OperationId
     public const STEAM_GUIDES_AUTHOR_DISCOVERY = 'steam-guides-author-discovery';
     public const STEAM_GUIDES_DISCOVERY = 'steam-guides-discovery';
     public const STEAM_GUIDES_FEATURED = 'steam-guides-featured';
+    public const STEAM_HARDWARE_SURVEY = 'steam-hardware-survey';
     public const STEAM_ITEMS = 'steam-items';
+    public const STEAM_MARKET_LISTING = 'steam-market-listing';
+    public const STEAM_MARKET_PRICE = 'steam-market-price';
+    public const STEAM_MARKET_SEARCH = 'steam-market-search';
     public const STEAM_NEWS = 'steam-news';
     public const STEAM_PACKAGE = 'steam-package';
     public const STEAM_PLAYERS = 'steam-players';
@@ -281604,6 +294223,11 @@ final class OperationId
     public const STEAM_TAGS = 'steam-tags';
     public const STEAM_TAGS_LIST = 'steam-tags-list';
     public const STEAM_TOP_SELLERS = 'steam-top-sellers';
+    public const STEAM_TOP_SELLERS_COUNTRIES = 'steam-top-sellers-countries';
+    public const STEAM_WORKSHOP = 'steam-workshop';
+    public const STEAM_WORKSHOP_COMMENTS = 'steam-workshop-comments';
+    public const STEAM_WORKSHOP_DISCOVERY = 'steam-workshop-discovery';
+    public const STEAM_WORKSHOP_ITEM = 'steam-workshop-item';
     public const STEVE_MADDEN_STEVEMADDEN_COLLECTION_PRODUCTS = 'stevemadden-collection-products';
     public const STEVE_MADDEN_STEVEMADDEN_COLLECTIONS = 'stevemadden-collections';
     public const STEVE_MADDEN_STEVEMADDEN_PAGE = 'stevemadden-page';
@@ -281676,6 +294300,7 @@ final class OperationId
     public const SUBWAY_NEARBY = 'subway-nearby';
     public const SUBWAY_SITEMAP = 'subway-sitemap';
     public const SUBWAY_STORE = 'subway-store';
+    public const SUNO_COMMENTS = 'suno-comments';
     public const SUNO_CONTEST = 'suno-contest';
     public const SUNO_CONTESTS = 'suno-contests';
     public const SUNO_EXPLORE = 'suno-explore';
@@ -281709,6 +294334,7 @@ final class OperationId
     public const TAP_TAP_TAPTAP_APP_REVIEWS = 'taptap-app-reviews';
     public const TAP_TAP_TAPTAP_GENRES = 'taptap-genres';
     public const TAP_TAP_TAPTAP_HOME = 'taptap-home';
+    public const TAP_TAP_TAPTAP_POST = 'taptap-post';
     public const TAP_TAP_TAPTAP_TAG_GAMES = 'taptap-tag-games';
     public const TAP_TAP_TAPTAP_TOP_CHARTS = 'taptap-top-charts';
     public const TARGET_CATEGORIES = 'target-categories';
@@ -282326,6 +294952,19 @@ final class OperationId
     public const VINTED_CATEGORY = 'vinted-category';
     public const VINTED_ITEM = 'vinted-item';
     public const VINTED_MEMBER = 'vinted-member';
+    public const VIVID_SEATS_VIVIDSEATS_CATEGORIES = 'vividseats-categories';
+    public const VIVID_SEATS_VIVIDSEATS_EVENT = 'vividseats-event';
+    public const VIVID_SEATS_VIVIDSEATS_EVENT_LISTING = 'vividseats-event-listing';
+    public const VIVID_SEATS_VIVIDSEATS_EVENT_LISTINGS = 'vividseats-event-listings';
+    public const VIVID_SEATS_VIVIDSEATS_EVENT_TOP_DEALS = 'vividseats-event-top-deals';
+    public const VIVID_SEATS_VIVIDSEATS_EVENTS = 'vividseats-events';
+    public const VIVID_SEATS_VIVIDSEATS_EVENTS_ONSALE = 'vividseats-events-onsale';
+    public const VIVID_SEATS_VIVIDSEATS_EVENTS_RELATED = 'vividseats-events-related';
+    public const VIVID_SEATS_VIVIDSEATS_PERFORMER_DIRECTORY = 'vividseats-performer-directory';
+    public const VIVID_SEATS_VIVIDSEATS_PERFORMERS = 'vividseats-performers';
+    public const VIVID_SEATS_VIVIDSEATS_SEARCH = 'vividseats-search';
+    public const VIVID_SEATS_VIVIDSEATS_TRENDING = 'vividseats-trending';
+    public const VIVID_SEATS_VIVIDSEATS_VENUES = 'vividseats-venues';
     public const VK_APPS = 'vk-apps';
     public const VK_ARTICLES = 'vk-articles';
     public const VK_BOARD_COMMENTS = 'vk-board-comments';
@@ -282595,6 +295234,15 @@ final class OperationId
     public const XIAOHONGSHU_NOTE = 'xiaohongshu-note';
     public const XIAOHONGSHU_NOTE_COMMENTS = 'xiaohongshu-note-comments';
     public const XIAOHONGSHU_SEARCH_SUGGEST = 'xiaohongshu-search-suggest';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_CATEGORIES = 'yahooauctions-categories';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_CLOSED_SEARCH = 'yahooauctions-closed-search';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_FILTERS = 'yahooauctions-filters';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_ITEM = 'yahooauctions-item';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_ITEM_BIDS = 'yahooauctions-item-bids';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_PRODUCT = 'yahooauctions-product';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_PRODUCTS = 'yahooauctions-products';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_SEARCH = 'yahooauctions-search';
+    public const YAHOO_AUCTIONS_YAHOOAUCTIONS_SUGGEST = 'yahooauctions-suggest';
     public const YAHOO_AUTOS_ARTICLE = 'yahoo-autos-article';
     public const YAHOO_AUTOS_CATEGORY = 'yahoo-autos-category';
     public const YAHOO_AUTOS_HOME = 'yahoo-autos-home';
@@ -282640,6 +295288,24 @@ final class OperationId
     public const YAHOO_FINANCE_TICKER_SUSTAINABILITY = 'yahoo-finance-ticker-sustainability';
     public const YAHOO_FINANCE_TICKER_VALUATION = 'yahoo-finance-ticker-valuation';
     public const YAHOO_FINANCE_TRENDING = 'yahoo-finance-trending';
+    public const YAHOO_FLEA_YAHOOFLEA_BARTER = 'yahooflea-barter';
+    public const YAHOO_FLEA_YAHOOFLEA_BARTER_FAN_FAVORITES = 'yahooflea-barter-fan-favorites';
+    public const YAHOO_FLEA_YAHOOFLEA_BARTER_PAYMENT_AMOUNTS = 'yahooflea-barter-payment-amounts';
+    public const YAHOO_FLEA_YAHOOFLEA_BARTER_RECOMMEND = 'yahooflea-barter-recommend';
+    public const YAHOO_FLEA_YAHOOFLEA_BRANDS = 'yahooflea-brands';
+    public const YAHOO_FLEA_YAHOOFLEA_CATALOG = 'yahooflea-catalog';
+    public const YAHOO_FLEA_YAHOOFLEA_CATALOG_RELATED_CATALOGS = 'yahooflea-catalog-related-catalogs';
+    public const YAHOO_FLEA_YAHOOFLEA_CATALOGS = 'yahooflea-catalogs';
+    public const YAHOO_FLEA_YAHOOFLEA_CATEGORIES = 'yahooflea-categories';
+    public const YAHOO_FLEA_YAHOOFLEA_FILTERS = 'yahooflea-filters';
+    public const YAHOO_FLEA_YAHOOFLEA_ITEM = 'yahooflea-item';
+    public const YAHOO_FLEA_YAHOOFLEA_RANKING = 'yahooflea-ranking';
+    public const YAHOO_FLEA_YAHOOFLEA_SEARCH = 'yahooflea-search';
+    public const YAHOO_FLEA_YAHOOFLEA_SELLER = 'yahooflea-seller';
+    public const YAHOO_FLEA_YAHOOFLEA_SELLER_BARTERS = 'yahooflea-seller-barters';
+    public const YAHOO_FLEA_YAHOOFLEA_SELLER_ITEMS = 'yahooflea-seller-items';
+    public const YAHOO_FLEA_YAHOOFLEA_SELLER_RATINGS = 'yahooflea-seller-ratings';
+    public const YAHOO_FLEA_YAHOOFLEA_SUGGEST = 'yahooflea-suggest';
     public const YAHOO_HEALTH_ARTICLE = 'yahoo-health-article';
     public const YAHOO_HEALTH_CATEGORY = 'yahoo-health-category';
     public const YAHOO_HEALTH_HOME = 'yahoo-health-home';
@@ -282761,6 +295427,16 @@ final class OperationId
     public const YOUTUBE_TRANSCRIPT = 'youtube-transcript';
     public const YOUTUBE_TRANSCRIPT_LANGUAGES = 'youtube-transcript-languages';
     public const YOUTUBE_VIDEO = 'youtube-video';
+    public const YUYU_TEI_YUYUTEI_CARD = 'yuyutei-card';
+    public const YUYU_TEI_YUYUTEI_FILTERS = 'yuyutei-filters';
+    public const YUYU_TEI_YUYUTEI_GAMES = 'yuyutei-games';
+    public const YUYU_TEI_YUYUTEI_SEALED = 'yuyutei-sealed';
+    public const YUYU_TEI_YUYUTEI_SEALED_GENRES = 'yuyutei-sealed-genres';
+    public const YUYU_TEI_YUYUTEI_SEALED_ITEM = 'yuyutei-sealed-item';
+    public const YUYU_TEI_YUYUTEI_SEALED_SEARCH = 'yuyutei-sealed-search';
+    public const YUYU_TEI_YUYUTEI_SEARCH = 'yuyutei-search';
+    public const YUYU_TEI_YUYUTEI_SET = 'yuyutei-set';
+    public const YUYU_TEI_YUYUTEI_SETS = 'yuyutei-sets';
     public const ZALANDO_CATEGORIES = 'zalando-categories';
     public const ZALANDO_CATEGORY = 'zalando-category';
     public const ZALANDO_MARKETS = 'zalando-markets';
@@ -282802,5 +295478,6 @@ final class OperationId
     public const ZOMATO_COLLECTIONS = 'zomato-collections';
     public const ZOMATO_RESTAURANT = 'zomato-restaurant';
     public const ZOMATO_RESTAURANT_MENU = 'zomato-restaurant-menu';
+    public const ZOMATO_RESTAURANT_REVIEWS = 'zomato-restaurant-reviews';
     public const ZOMATO_SEARCH = 'zomato-search';
 }
