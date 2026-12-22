@@ -277,3 +277,28 @@ The current contract includes NASCAR race schedules, PGA Tour player records, Mo
 $tracks = $client->request('nascar-tracks', []);
 $players = $client->request('wta-player-search', ['q' => 'Iga Swiatek']);
 ```
+
+
+## Additional Platform Catalogs
+
+Yahoo Flea catalog relation lookup:
+
+```php
+$related = $client->request("yahooflea-catalog-related-catalogs", ["catalog_id" => "catalog-id"]);
+```
+
+
+```php
+$arenaClub = $client->request('arenaclub-auction-wins', []);
+$refurbished = $client->request('backmarket-categories', ['market' => 'us']);
+$beckett = $client->request('beckett-pop-report-card', ['master_item_id' => 12345, 'grade_value' => '10']);
+$bunjang = $client->request('bunjang-categories', []);
+$cardTrader = $client->request('cardtrader-blueprint', ['id' => 123, 'game' => 'magic']);
+$collectr = $client->request('collectr-filters', ['kind' => 'categories']);
+$dlsite = $client->request('dlsite-genres', ['site' => 'maniax']);
+$kream = $client->request('kream-brand-products', ['slug' => 'brand-slug']);
+$vividSeats = $client->request('vividseats-categories', ['category_id' => '2']);
+$auctions = $client->request('yahooauctions-categories', []);
+$flea = $client->request('yahooflea-barter-fan-favorites', ['q' => 'cards']);
+$yuyutei = $client->request('yuyutei-card', ['game' => 'ws', 'set' => 'set-id', 'card_id' => 'card-id']);
+```
