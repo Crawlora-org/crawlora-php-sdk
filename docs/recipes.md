@@ -302,3 +302,15 @@ $auctions = $client->request('yahooauctions-categories', []);
 $flea = $client->request('yahooflea-barter-fan-favorites', ['q' => 'cards']);
 $yuyutei = $client->request('yuyutei-card', ['game' => 'ws', 'set' => 'set-id', 'card_id' => 'card-id']);
 ```
+
+```php
+$crunchbase = $client->request('crunchbase-filters', []);
+$hackernews = $client->request('hackernews-maxitem', []);
+$kworb = $client->request('kworb-radio', []);
+$linkme = $client->request('linkme-page', []);
+$pillar = $client->request('pillar-page', []);
+$stan = $client->request('stan-page', []);
+$steamcharts = $client->request('steamcharts-search', ['q' => 'dota 2']);
+$taplink = $client->request('taplink-page', []);
+$tcdb = $client->request('tcdb-card-of-the-day', []);
+```
